@@ -1,0 +1,509 @@
+{
+  "source": "HeCHX.grid",
+  "records": [
+    {
+      "distance_bohr": 4.0,
+      "angle_degree": 0.0,
+      "vsum_inverse_centimeter": 4221.0714,
+      "vdif_inverse_centimeter": 0.0,
+      "a_double_prime_inverse_centimeter": 4221.0714,
+      "a_prime_inverse_centimeter": 4221.0714
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 114.0,
+      "vsum_inverse_centimeter": 871.910974,
+      "vdif_inverse_centimeter": -626.279594,
+      "a_double_prime_inverse_centimeter": 245.63138,
+      "a_prime_inverse_centimeter": 1498.190568
+    },
+    {
+      "distance_bohr": 4.75,
+      "angle_degree": 46.0,
+      "vsum_inverse_centimeter": 760.84345,
+      "vdif_inverse_centimeter": -144.406979,
+      "a_double_prime_inverse_centimeter": 616.436471,
+      "a_prime_inverse_centimeter": 905.250428
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 160.0,
+      "vsum_inverse_centimeter": 1241.433503,
+      "vdif_inverse_centimeter": -30.095174,
+      "a_double_prime_inverse_centimeter": 1211.338329,
+      "a_prime_inverse_centimeter": 1271.528676
+    },
+    {
+      "distance_bohr": 5.5,
+      "angle_degree": 92.0,
+      "vsum_inverse_centimeter": 37.592896,
+      "vdif_inverse_centimeter": -89.034607,
+      "a_double_prime_inverse_centimeter": -51.441711,
+      "a_prime_inverse_centimeter": 126.627504
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 26.0,
+      "vsum_inverse_centimeter": 49.153991,
+      "vdif_inverse_centimeter": -4.729145,
+      "a_double_prime_inverse_centimeter": 44.424846,
+      "a_prime_inverse_centimeter": 53.883136
+    },
+    {
+      "distance_bohr": 6.25,
+      "angle_degree": 140.0,
+      "vsum_inverse_centimeter": 7.924259,
+      "vdif_inverse_centimeter": -11.694386,
+      "a_double_prime_inverse_centimeter": -3.770127,
+      "a_prime_inverse_centimeter": 19.618645
+    },
+    {
+      "distance_bohr": 6.75,
+      "angle_degree": 72.0,
+      "vsum_inverse_centimeter": -10.517872,
+      "vdif_inverse_centimeter": -6.944398,
+      "a_double_prime_inverse_centimeter": -17.46227,
+      "a_prime_inverse_centimeter": -3.573475
+    },
+    {
+      "distance_bohr": 7.25,
+      "angle_degree": 4.0,
+      "vsum_inverse_centimeter": -12.020158,
+      "vdif_inverse_centimeter": -0.004655,
+      "a_double_prime_inverse_centimeter": -12.024813,
+      "a_prime_inverse_centimeter": -12.015503
+    },
+    {
+      "distance_bohr": 7.5,
+      "angle_degree": 120.0,
+      "vsum_inverse_centimeter": -12.72125,
+      "vdif_inverse_centimeter": -1.50135,
+      "a_double_prime_inverse_centimeter": -14.2226,
+      "a_prime_inverse_centimeter": -11.2199
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 52.0,
+      "vsum_inverse_centimeter": -9.019774,
+      "vdif_inverse_centimeter": 0.05384,
+      "a_double_prime_inverse_centimeter": -8.965934,
+      "a_prime_inverse_centimeter": -9.073613
+    },
+    {
+      "distance_bohr": 8.25,
+      "angle_degree": 166.0,
+      "vsum_inverse_centimeter": -10.682157,
+      "vdif_inverse_centimeter": -0.024414,
+      "a_double_prime_inverse_centimeter": -10.706572,
+      "a_prime_inverse_centimeter": -10.657743
+    },
+    {
+      "distance_bohr": 8.75,
+      "angle_degree": 98.0,
+      "vsum_inverse_centimeter": -5.174029,
+      "vdif_inverse_centimeter": 0.217581,
+      "a_double_prime_inverse_centimeter": -4.956448,
+      "a_prime_inverse_centimeter": -5.39161
+    },
+    {
+      "distance_bohr": 9.25,
+      "angle_degree": 30.0,
+      "vsum_inverse_centimeter": -4.62675,
+      "vdif_inverse_centimeter": 0.08705,
+      "a_double_prime_inverse_centimeter": -4.5397,
+      "a_prime_inverse_centimeter": -4.7138
+    },
+    {
+      "distance_bohr": 9.5,
+      "angle_degree": 146.0,
+      "vsum_inverse_centimeter": -4.291684,
+      "vdif_inverse_centimeter": 0.051407,
+      "a_double_prime_inverse_centimeter": -4.240277,
+      "a_prime_inverse_centimeter": -4.34309
+    },
+    {
+      "distance_bohr": 10.0,
+      "angle_degree": 78.0,
+      "vsum_inverse_centimeter": -2.396161,
+      "vdif_inverse_centimeter": 0.188699,
+      "a_double_prime_inverse_centimeter": -2.207462,
+      "a_prime_inverse_centimeter": -2.584861
+    },
+    {
+      "distance_bohr": 10.5,
+      "angle_degree": 10.0,
+      "vsum_inverse_centimeter": -2.196919,
+      "vdif_inverse_centimeter": 0.005264,
+      "a_double_prime_inverse_centimeter": -2.191655,
+      "a_prime_inverse_centimeter": -2.202182
+    },
+    {
+      "distance_bohr": 10.75,
+      "angle_degree": 124.0,
+      "vsum_inverse_centimeter": -1.62429,
+      "vdif_inverse_centimeter": 0.073644,
+      "a_double_prime_inverse_centimeter": -1.550646,
+      "a_prime_inverse_centimeter": -1.697934
+    },
+    {
+      "distance_bohr": 11.25,
+      "angle_degree": 58.0,
+      "vsum_inverse_centimeter": -1.232112,
+      "vdif_inverse_centimeter": 0.070888,
+      "a_double_prime_inverse_centimeter": -1.161224,
+      "a_prime_inverse_centimeter": -1.302999
+    },
+    {
+      "distance_bohr": 11.5,
+      "angle_degree": 172.0,
+      "vsum_inverse_centimeter": -1.435558,
+      "vdif_inverse_centimeter": 0.001093,
+      "a_double_prime_inverse_centimeter": -1.434465,
+      "a_prime_inverse_centimeter": -1.436651
+    },
+    {
+      "distance_bohr": 12.0,
+      "angle_degree": 104.0,
+      "vsum_inverse_centimeter": -0.749522,
+      "vdif_inverse_centimeter": 0.049125,
+      "a_double_prime_inverse_centimeter": -0.700397,
+      "a_prime_inverse_centimeter": -0.798647
+    },
+    {
+      "distance_bohr": 12.5,
+      "angle_degree": 36.0,
+      "vsum_inverse_centimeter": -0.678574,
+      "vdif_inverse_centimeter": 0.016561,
+      "a_double_prime_inverse_centimeter": -0.662013,
+      "a_prime_inverse_centimeter": -0.695135
+    },
+    {
+      "distance_bohr": 12.75,
+      "angle_degree": 150.0,
+      "vsum_inverse_centimeter": -0.656058,
+      "vdif_inverse_centimeter": 0.006757,
+      "a_double_prime_inverse_centimeter": -0.649301,
+      "a_prime_inverse_centimeter": -0.662815
+    },
+    {
+      "distance_bohr": 13.25,
+      "angle_degree": 84.0,
+      "vsum_inverse_centimeter": -0.405534,
+      "vdif_inverse_centimeter": 0.025535,
+      "a_double_prime_inverse_centimeter": -0.379999,
+      "a_prime_inverse_centimeter": -0.431069
+    },
+    {
+      "distance_bohr": 13.75,
+      "angle_degree": 16.0,
+      "vsum_inverse_centimeter": -0.384271,
+      "vdif_inverse_centimeter": 0.001816,
+      "a_double_prime_inverse_centimeter": -0.382455,
+      "a_prime_inverse_centimeter": -0.386088
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 130.0,
+      "vsum_inverse_centimeter": -0.320417,
+      "vdif_inverse_centimeter": 0.007801,
+      "a_double_prime_inverse_centimeter": -0.312616,
+      "a_prime_inverse_centimeter": -0.328218
+    },
+    {
+      "distance_bohr": 14.5,
+      "angle_degree": 62.0,
+      "vsum_inverse_centimeter": -0.243577,
+      "vdif_inverse_centimeter": 0.010808,
+      "a_double_prime_inverse_centimeter": -0.232769,
+      "a_prime_inverse_centimeter": -0.254386
+    },
+    {
+      "distance_bohr": 14.75,
+      "angle_degree": 178.0,
+      "vsum_inverse_centimeter": -0.284941,
+      "vdif_inverse_centimeter": 9e-06,
+      "a_double_prime_inverse_centimeter": -0.284932,
+      "a_prime_inverse_centimeter": -0.28495
+    },
+    {
+      "distance_bohr": 15.25,
+      "angle_degree": 110.0,
+      "vsum_inverse_centimeter": -0.173083,
+      "vdif_inverse_centimeter": 0.00654,
+      "a_double_prime_inverse_centimeter": -0.166543,
+      "a_prime_inverse_centimeter": -0.179623
+    },
+    {
+      "distance_bohr": 15.75,
+      "angle_degree": 42.0,
+      "vsum_inverse_centimeter": -0.153833,
+      "vdif_inverse_centimeter": 0.003602,
+      "a_double_prime_inverse_centimeter": -0.150231,
+      "a_prime_inverse_centimeter": -0.157435
+    },
+    {
+      "distance_bohr": 16.0,
+      "angle_degree": 156.0,
+      "vsum_inverse_centimeter": -0.160543,
+      "vdif_inverse_centimeter": 0.000636,
+      "a_double_prime_inverse_centimeter": -0.159908,
+      "a_prime_inverse_centimeter": -0.161179
+    },
+    {
+      "distance_bohr": 16.5,
+      "angle_degree": 90.0,
+      "vsum_inverse_centimeter": -0.104069,
+      "vdif_inverse_centimeter": 0.004592,
+      "a_double_prime_inverse_centimeter": -0.099477,
+      "a_prime_inverse_centimeter": -0.10866
+    },
+    {
+      "distance_bohr": 17.0,
+      "angle_degree": 22.0,
+      "vsum_inverse_centimeter": -0.100357,
+      "vdif_inverse_centimeter": 0.000682,
+      "a_double_prime_inverse_centimeter": -0.099675,
+      "a_prime_inverse_centimeter": -0.101039
+    },
+    {
+      "distance_bohr": 17.25,
+      "angle_degree": 136.0,
+      "vsum_inverse_centimeter": -0.090613,
+      "vdif_inverse_centimeter": 0.001209,
+      "a_double_prime_inverse_centimeter": -0.089404,
+      "a_prime_inverse_centimeter": -0.091822
+    },
+    {
+      "distance_bohr": 17.75,
+      "angle_degree": 68.0,
+      "vsum_inverse_centimeter": -0.068768,
+      "vdif_inverse_centimeter": 0.002719,
+      "a_double_prime_inverse_centimeter": -0.066049,
+      "a_prime_inverse_centimeter": -0.071487
+    },
+    {
+      "distance_bohr": 18.25,
+      "angle_degree": 0.0,
+      "vsum_inverse_centimeter": -0.066297,
+      "vdif_inverse_centimeter": 0.0,
+      "a_double_prime_inverse_centimeter": -0.066297,
+      "a_prime_inverse_centimeter": -0.066297
+    },
+    {
+      "distance_bohr": 18.5,
+      "angle_degree": 116.0,
+      "vsum_inverse_centimeter": -0.053862,
+      "vdif_inverse_centimeter": 0.001552,
+      "a_double_prime_inverse_centimeter": -0.052309,
+      "a_prime_inverse_centimeter": -0.055414
+    },
+    {
+      "distance_bohr": 19.0,
+      "angle_degree": 48.0,
+      "vsum_inverse_centimeter": -0.047961,
+      "vdif_inverse_centimeter": 0.001222,
+      "a_double_prime_inverse_centimeter": -0.04674,
+      "a_prime_inverse_centimeter": -0.049183
+    },
+    {
+      "distance_bohr": 19.25,
+      "angle_degree": 162.0,
+      "vsum_inverse_centimeter": -0.050989,
+      "vdif_inverse_centimeter": 0.000122,
+      "a_double_prime_inverse_centimeter": -0.050867,
+      "a_prime_inverse_centimeter": -0.051111
+    },
+    {
+      "distance_bohr": 19.75,
+      "angle_degree": 94.0,
+      "vsum_inverse_centimeter": -0.03469,
+      "vdif_inverse_centimeter": 0.001308,
+      "a_double_prime_inverse_centimeter": -0.033382,
+      "a_prime_inverse_centimeter": -0.035998
+    },
+    {
+      "distance_bohr": 20.25,
+      "angle_degree": 28.0,
+      "vsum_inverse_centimeter": -0.034152,
+      "vdif_inverse_centimeter": 0.000322,
+      "a_double_prime_inverse_centimeter": -0.03383,
+      "a_prime_inverse_centimeter": -0.034474
+    },
+    {
+      "distance_bohr": 20.5,
+      "angle_degree": 142.0,
+      "vsum_inverse_centimeter": -0.03186,
+      "vdif_inverse_centimeter": 0.000309,
+      "a_double_prime_inverse_centimeter": -0.031551,
+      "a_prime_inverse_centimeter": -0.032169
+    },
+    {
+      "distance_bohr": 21.0,
+      "angle_degree": 74.0,
+      "vsum_inverse_centimeter": -0.02436,
+      "vdif_inverse_centimeter": 0.000932,
+      "a_double_prime_inverse_centimeter": -0.023428,
+      "a_prime_inverse_centimeter": -0.025292
+    },
+    {
+      "distance_bohr": 21.5,
+      "angle_degree": 6.0,
+      "vsum_inverse_centimeter": -0.024444,
+      "vdif_inverse_centimeter": 1.4e-05,
+      "a_double_prime_inverse_centimeter": -0.02443,
+      "a_prime_inverse_centimeter": -0.024458
+    },
+    {
+      "distance_bohr": 21.75,
+      "angle_degree": 120.0,
+      "vsum_inverse_centimeter": -0.02036,
+      "vdif_inverse_centimeter": 0.000573,
+      "a_double_prime_inverse_centimeter": -0.019787,
+      "a_prime_inverse_centimeter": -0.020933
+    },
+    {
+      "distance_bohr": 22.25,
+      "angle_degree": 54.0,
+      "vsum_inverse_centimeter": -0.018022,
+      "vdif_inverse_centimeter": 0.000494,
+      "a_double_prime_inverse_centimeter": -0.017527,
+      "a_prime_inverse_centimeter": -0.018516
+    },
+    {
+      "distance_bohr": 22.5,
+      "angle_degree": 168.0,
+      "vsum_inverse_centimeter": -0.019583,
+      "vdif_inverse_centimeter": -3e-06,
+      "a_double_prime_inverse_centimeter": -0.019585,
+      "a_prime_inverse_centimeter": -0.01958
+    },
+    {
+      "distance_bohr": 23.0,
+      "angle_degree": 100.0,
+      "vsum_inverse_centimeter": -0.01377,
+      "vdif_inverse_centimeter": 0.000436,
+      "a_double_prime_inverse_centimeter": -0.013334,
+      "a_prime_inverse_centimeter": -0.014206
+    },
+    {
+      "distance_bohr": 23.5,
+      "angle_degree": 32.0,
+      "vsum_inverse_centimeter": -0.013665,
+      "vdif_inverse_centimeter": 0.000171,
+      "a_double_prime_inverse_centimeter": -0.013495,
+      "a_prime_inverse_centimeter": -0.013836
+    },
+    {
+      "distance_bohr": 23.75,
+      "angle_degree": 148.0,
+      "vsum_inverse_centimeter": -0.013232,
+      "vdif_inverse_centimeter": 8.8e-05,
+      "a_double_prime_inverse_centimeter": -0.013144,
+      "a_prime_inverse_centimeter": -0.013319
+    },
+    {
+      "distance_bohr": 24.25,
+      "angle_degree": 80.0,
+      "vsum_inverse_centimeter": -0.010122,
+      "vdif_inverse_centimeter": 0.000385,
+      "a_double_prime_inverse_centimeter": -0.009737,
+      "a_prime_inverse_centimeter": -0.010507
+    },
+    {
+      "distance_bohr": 24.75,
+      "angle_degree": 12.0,
+      "vsum_inverse_centimeter": -0.01031,
+      "vdif_inverse_centimeter": 3.9e-05,
+      "a_double_prime_inverse_centimeter": -0.010271,
+      "a_prime_inverse_centimeter": -0.010349
+    },
+    {
+      "distance_bohr": 25.0,
+      "angle_degree": 126.0,
+      "vsum_inverse_centimeter": -0.008893,
+      "vdif_inverse_centimeter": 0.000157,
+      "a_double_prime_inverse_centimeter": -0.008737,
+      "a_prime_inverse_centimeter": -0.00905
+    },
+    {
+      "distance_bohr": 25.5,
+      "angle_degree": 58.0,
+      "vsum_inverse_centimeter": -0.007797,
+      "vdif_inverse_centimeter": 0.000221,
+      "a_double_prime_inverse_centimeter": -0.007576,
+      "a_prime_inverse_centimeter": -0.008018
+    },
+    {
+      "distance_bohr": 25.75,
+      "angle_degree": 174.0,
+      "vsum_inverse_centimeter": -0.008581,
+      "vdif_inverse_centimeter": -1e-06,
+      "a_double_prime_inverse_centimeter": -0.008582,
+      "a_prime_inverse_centimeter": -0.00858
+    },
+    {
+      "distance_bohr": 26.25,
+      "angle_degree": 106.0,
+      "vsum_inverse_centimeter": -0.006228,
+      "vdif_inverse_centimeter": 0.00019,
+      "a_double_prime_inverse_centimeter": -0.006038,
+      "a_prime_inverse_centimeter": -0.006418
+    },
+    {
+      "distance_bohr": 26.75,
+      "angle_degree": 38.0,
+      "vsum_inverse_centimeter": -0.006141,
+      "vdif_inverse_centimeter": 8.1e-05,
+      "a_double_prime_inverse_centimeter": -0.00606,
+      "a_prime_inverse_centimeter": -0.006222
+    },
+    {
+      "distance_bohr": 27.0,
+      "angle_degree": 152.0,
+      "vsum_inverse_centimeter": -0.006118,
+      "vdif_inverse_centimeter": 1.4e-05,
+      "a_double_prime_inverse_centimeter": -0.006105,
+      "a_prime_inverse_centimeter": -0.006132
+    },
+    {
+      "distance_bohr": 27.5,
+      "angle_degree": 86.0,
+      "vsum_inverse_centimeter": -0.004671,
+      "vdif_inverse_centimeter": 0.00014,
+      "a_double_prime_inverse_centimeter": -0.004531,
+      "a_prime_inverse_centimeter": -0.004812
+    },
+    {
+      "distance_bohr": 28.0,
+      "angle_degree": 18.0,
+      "vsum_inverse_centimeter": -0.004819,
+      "vdif_inverse_centimeter": 1.3e-05,
+      "a_double_prime_inverse_centimeter": -0.004807,
+      "a_prime_inverse_centimeter": -0.004832
+    },
+    {
+      "distance_bohr": 28.25,
+      "angle_degree": 132.0,
+      "vsum_inverse_centimeter": -0.004329,
+      "vdif_inverse_centimeter": 6.4e-05,
+      "a_double_prime_inverse_centimeter": -0.004265,
+      "a_prime_inverse_centimeter": -0.004393
+    },
+    {
+      "distance_bohr": 28.75,
+      "angle_degree": 64.0,
+      "vsum_inverse_centimeter": -0.003708,
+      "vdif_inverse_centimeter": 0.000136,
+      "a_double_prime_inverse_centimeter": -0.003572,
+      "a_prime_inverse_centimeter": -0.003844
+    },
+    {
+      "distance_bohr": 29.0,
+      "angle_degree": 180.0,
+      "vsum_inverse_centimeter": -0.004169,
+      "vdif_inverse_centimeter": 0.0,
+      "a_double_prime_inverse_centimeter": -0.004169,
+      "a_prime_inverse_centimeter": -0.004169
+    }
+  ]
+}

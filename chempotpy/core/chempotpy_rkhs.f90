@@ -5,6 +5,7 @@ module chempotpy_rkhs
     private
     public :: evaluate_ts2_rp25_2d
     public :: evaluate_ts2_rp26_3d
+    public :: reciprocal_power_n2_m5
 
     contains
 
@@ -124,7 +125,7 @@ module chempotpy_rkhs
     end function reciprocal_power_n2_m6
 
     !> @brief Evaluate the n=2, m=5 reciprocal-power radial kernel.
-    pure function reciprocal_power_n2_m5( first, second ) result(value)
+    pure elemental function reciprocal_power_n2_m5( first, second ) result(value)
         real(wp), intent(in) :: first, second
         real(wp)             :: value, larger, smaller
         smaller = min(first, second); larger = max(first, second)

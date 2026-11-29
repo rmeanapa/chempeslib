@@ -1,0 +1,320 @@
+{
+  "source": "crhhe_mrcisdq_fit_export.f",
+  "records": [
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 84848.88130288188
+    },
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": 49485.84932595365
+    },
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": 11762.26453825054
+    },
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": 9910.999266709972
+    },
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": 9858.90702064283
+    },
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": 3730.6882732642034
+    },
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": 1789.6119318484693
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 50997.84417137049
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": 30065.1073898305
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": 4779.07687956469
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": 4003.236157076079
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": 4763.918955416615
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -364.6897694465751
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -3014.798959762288
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 55514.36163018887
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": 17212.54682114504
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": 2676.7206319086376
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": 2370.6722623931696
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": 2902.2603746062227
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -252.6851617095291
+    },
+    {
+      "distance_bohr": 4.25,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -2500.5356230059906
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 20455.651331822894
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": 6565.91475951386
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": 986.0615175006867
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": 1017.7673357135303
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": 1278.1587167772987
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": 4.048434402247271
+    },
+    {
+      "distance_bohr": 5.0,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -1137.4698469554735
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 4127.049419929342
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": 1407.670626691511
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": 200.35600982592683
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": 285.05536775490356
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": 360.392090028814
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": 1.846285562959565
+    },
+    {
+      "distance_bohr": 6.0,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -315.92141107698444
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 83.34915700676112
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": 13.979716451181659
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": -8.61318647275665
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": 7.930147695149595
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": 8.354218815068771
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -27.118975730505923
+    },
+    {
+      "distance_bohr": 8.0,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -53.772043762462296
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": -5.974786276503452
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": -4.723239037320132
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": -2.958409959353708
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": -2.3442784323245367
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": -2.9296196803648895
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -4.323666719090824
+    },
+    {
+      "distance_bohr": 11.2,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -5.1667399691642695
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": -1.4523060375779226
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": -1.2051597416530406
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": -0.7748992071990236
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": -0.5871559969598764
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": -0.7498232227185717
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -1.146125191288915
+    },
+    {
+      "distance_bohr": 14.0,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -1.3751310844928653
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": -0.16481720813738984
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 30.0,
+      "energy_inverse_centimeter": -0.13927593906767005
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 60.0,
+      "energy_inverse_centimeter": -0.09191338876414613
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 90.0,
+      "energy_inverse_centimeter": -0.06971089676399576
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": -0.08984826851595427
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -0.13441420127447157
+    },
+    {
+      "distance_bohr": 20.0,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -0.15846155151468413
+    }
+  ]
+}

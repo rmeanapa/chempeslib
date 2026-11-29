@@ -1,0 +1,320 @@
+{
+  "source": "arn2_pes_output_example.txt",
+  "records": [
+    {
+      "distance_bohr": 3.0,
+      "angle_degree": 0.0,
+      "energy_inverse_centimeter": 265801.256804
+    },
+    {
+      "distance_bohr": 3.24,
+      "angle_degree": 164.0,
+      "energy_inverse_centimeter": 151124.404349
+    },
+    {
+      "distance_bohr": 3.5,
+      "angle_degree": 146.0,
+      "energy_inverse_centimeter": 90251.68841
+    },
+    {
+      "distance_bohr": 3.76,
+      "angle_degree": 128.0,
+      "energy_inverse_centimeter": 43347.452151
+    },
+    {
+      "distance_bohr": 4.02,
+      "angle_degree": 110.0,
+      "energy_inverse_centimeter": 19929.439715
+    },
+    {
+      "distance_bohr": 4.28,
+      "angle_degree": 92.0,
+      "energy_inverse_centimeter": 10442.784047
+    },
+    {
+      "distance_bohr": 4.54,
+      "angle_degree": 76.0,
+      "energy_inverse_centimeter": 6918.10335
+    },
+    {
+      "distance_bohr": 4.8,
+      "angle_degree": 58.0,
+      "energy_inverse_centimeter": 6167.807031
+    },
+    {
+      "distance_bohr": 5.06,
+      "angle_degree": 40.0,
+      "energy_inverse_centimeter": 6571.642209
+    },
+    {
+      "distance_bohr": 5.32,
+      "angle_degree": 22.0,
+      "energy_inverse_centimeter": 6544.171759
+    },
+    {
+      "distance_bohr": 5.58,
+      "angle_degree": 4.0,
+      "energy_inverse_centimeter": 4983.321618
+    },
+    {
+      "distance_bohr": 5.82,
+      "angle_degree": 168.0,
+      "energy_inverse_centimeter": 2824.134839
+    },
+    {
+      "distance_bohr": 6.08,
+      "angle_degree": 152.0,
+      "energy_inverse_centimeter": 1095.430632
+    },
+    {
+      "distance_bohr": 6.34,
+      "angle_degree": 134.0,
+      "energy_inverse_centimeter": 222.256098
+    },
+    {
+      "distance_bohr": 6.6,
+      "angle_degree": 116.0,
+      "energy_inverse_centimeter": -46.705759
+    },
+    {
+      "distance_bohr": 6.86,
+      "angle_degree": 98.0,
+      "energy_inverse_centimeter": -96.224696
+    },
+    {
+      "distance_bohr": 7.12,
+      "angle_degree": 80.0,
+      "energy_inverse_centimeter": -97.57169
+    },
+    {
+      "distance_bohr": 7.38,
+      "angle_degree": 64.0,
+      "energy_inverse_centimeter": -92.736089
+    },
+    {
+      "distance_bohr": 7.64,
+      "angle_degree": 46.0,
+      "energy_inverse_centimeter": -86.305652
+    },
+    {
+      "distance_bohr": 7.9,
+      "angle_degree": 28.0,
+      "energy_inverse_centimeter": -79.641536
+    },
+    {
+      "distance_bohr": 8.16,
+      "angle_degree": 10.0,
+      "energy_inverse_centimeter": -74.71797
+    },
+    {
+      "distance_bohr": 8.4,
+      "angle_degree": 174.0,
+      "energy_inverse_centimeter": -69.515973
+    },
+    {
+      "distance_bohr": 8.66,
+      "angle_degree": 156.0,
+      "energy_inverse_centimeter": -59.630335
+    },
+    {
+      "distance_bohr": 8.92,
+      "angle_degree": 140.0,
+      "energy_inverse_centimeter": -46.83171
+    },
+    {
+      "distance_bohr": 9.18,
+      "angle_degree": 122.0,
+      "energy_inverse_centimeter": -34.356376
+    },
+    {
+      "distance_bohr": 9.44,
+      "angle_degree": 104.0,
+      "energy_inverse_centimeter": -25.614019
+    },
+    {
+      "distance_bohr": 9.7,
+      "angle_degree": 86.0,
+      "energy_inverse_centimeter": -20.89642
+    },
+    {
+      "distance_bohr": 9.96,
+      "angle_degree": 68.0,
+      "energy_inverse_centimeter": -18.999431
+    },
+    {
+      "distance_bohr": 10.22,
+      "angle_degree": 50.0,
+      "energy_inverse_centimeter": -18.393114
+    },
+    {
+      "distance_bohr": 10.48,
+      "angle_degree": 34.0,
+      "energy_inverse_centimeter": -17.570059
+    },
+    {
+      "distance_bohr": 10.74,
+      "angle_degree": 16.0,
+      "energy_inverse_centimeter": -16.362946
+    },
+    {
+      "distance_bohr": 10.98,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -14.519505
+    },
+    {
+      "distance_bohr": 11.24,
+      "angle_degree": 162.0,
+      "energy_inverse_centimeter": -11.985954
+    },
+    {
+      "distance_bohr": 11.5,
+      "angle_degree": 144.0,
+      "energy_inverse_centimeter": -9.383705
+    },
+    {
+      "distance_bohr": 11.76,
+      "angle_degree": 128.0,
+      "energy_inverse_centimeter": -7.268813
+    },
+    {
+      "distance_bohr": 12.02,
+      "angle_degree": 110.0,
+      "energy_inverse_centimeter": -5.661621
+    },
+    {
+      "distance_bohr": 12.28,
+      "angle_degree": 92.0,
+      "energy_inverse_centimeter": -4.705529
+    },
+    {
+      "distance_bohr": 12.54,
+      "angle_degree": 74.0,
+      "energy_inverse_centimeter": -4.254977
+    },
+    {
+      "distance_bohr": 12.8,
+      "angle_degree": 56.0,
+      "energy_inverse_centimeter": -4.092331
+    },
+    {
+      "distance_bohr": 13.06,
+      "angle_degree": 38.0,
+      "energy_inverse_centimeter": -4.019643
+    },
+    {
+      "distance_bohr": 13.32,
+      "angle_degree": 22.0,
+      "energy_inverse_centimeter": -3.839443
+    },
+    {
+      "distance_bohr": 13.58,
+      "angle_degree": 4.0,
+      "energy_inverse_centimeter": -3.543801
+    },
+    {
+      "distance_bohr": 13.82,
+      "angle_degree": 168.0,
+      "energy_inverse_centimeter": -3.117974
+    },
+    {
+      "distance_bohr": 14.08,
+      "angle_degree": 150.0,
+      "energy_inverse_centimeter": -2.576245
+    },
+    {
+      "distance_bohr": 14.34,
+      "angle_degree": 132.0,
+      "energy_inverse_centimeter": -2.067393
+    },
+    {
+      "distance_bohr": 14.6,
+      "angle_degree": 114.0,
+      "energy_inverse_centimeter": -1.67914
+    },
+    {
+      "distance_bohr": 14.86,
+      "angle_degree": 98.0,
+      "energy_inverse_centimeter": -1.433187
+    },
+    {
+      "distance_bohr": 15.12,
+      "angle_degree": 80.0,
+      "energy_inverse_centimeter": -1.291629
+    },
+    {
+      "distance_bohr": 15.38,
+      "angle_degree": 62.0,
+      "energy_inverse_centimeter": -1.235981
+    },
+    {
+      "distance_bohr": 15.64,
+      "angle_degree": 44.0,
+      "energy_inverse_centimeter": -1.224996
+    },
+    {
+      "distance_bohr": 15.9,
+      "angle_degree": 26.0,
+      "energy_inverse_centimeter": -1.210382
+    },
+    {
+      "distance_bohr": 16.16,
+      "angle_degree": 10.0,
+      "energy_inverse_centimeter": -1.148057
+    },
+    {
+      "distance_bohr": 16.4,
+      "angle_degree": 174.0,
+      "energy_inverse_centimeter": -1.051281
+    },
+    {
+      "distance_bohr": 16.66,
+      "angle_degree": 156.0,
+      "energy_inverse_centimeter": -0.908291
+    },
+    {
+      "distance_bohr": 16.92,
+      "angle_degree": 138.0,
+      "energy_inverse_centimeter": -0.757237
+    },
+    {
+      "distance_bohr": 17.18,
+      "angle_degree": 120.0,
+      "energy_inverse_centimeter": -0.628737
+    },
+    {
+      "distance_bohr": 17.44,
+      "angle_degree": 102.0,
+      "energy_inverse_centimeter": -0.538143
+    },
+    {
+      "distance_bohr": 17.7,
+      "angle_degree": 86.0,
+      "energy_inverse_centimeter": -0.485867
+    },
+    {
+      "distance_bohr": 17.96,
+      "angle_degree": 68.0,
+      "energy_inverse_centimeter": -0.463089
+    },
+    {
+      "distance_bohr": 18.22,
+      "angle_degree": 50.0,
+      "energy_inverse_centimeter": -0.458766
+    },
+    {
+      "distance_bohr": 18.48,
+      "angle_degree": 32.0,
+      "energy_inverse_centimeter": -0.456181
+    },
+    {
+      "distance_bohr": 18.74,
+      "angle_degree": 14.0,
+      "energy_inverse_centimeter": -0.44155
+    },
+    {
+      "distance_bohr": 18.98,
+      "angle_degree": 180.0,
+      "energy_inverse_centimeter": -0.412704
+    }
+  ]
+}

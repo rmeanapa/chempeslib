@@ -732,6 +732,16 @@
       "variable_atom_count": true
     },
     {
+      "system_name": "ArN2",
+      "surface_name": "ArN2_Klos_2019",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ArNO",
       "surface_name": "ArNO_Ap_PIPNN",
       "entry_point": "pes",
@@ -2464,6 +2474,36 @@
     {
       "system_name": "HeBeO",
       "surface_name": "HeBeO_Klos_2013",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeCH",
+      "surface_name": "HeCH_Klos_2015",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeCrH",
+      "surface_name": "HeCrH_Klos_2016_MRCISDQ",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeCrH",
+      "surface_name": "HeCrH_Klos_2016_RCCSDT",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,

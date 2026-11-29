@@ -202,7 +202,7 @@ def manual():
     To show the list of Systems, use:
       chempotpy.system()
 
-    ALC AlmHn Aln ArNO 
+    ALC AlmHn Aln ArN2 ArNO
     BrH2 BrHCl BrNH3
     C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O 
     C2H6OH C2H7 COCO C3H7NO C6H5SH C6H6O C7H8S 
@@ -211,7 +211,7 @@ def manual():
     CH5 CH5p Cl2H ClH2 ClH2O ClNH3 CH5O2 CO2
     F2H F2H2 FH2 FH2O 
     GeH4OH GeH5 
-    H2CO H2O2 H2OBr HeBeO HeH2p HeNO HNi HOBr H3 H3m H3O2m H3plus H3S H7p
+    H2CO H2O2 H2OBr HeBeO HeCH HeCrH HeH2p HeNO HNi HOBr H3 H3m H3O2m H3plus H3S H7p
     H3ClO HClOH HO3 HOCO-Ar 
     I2H IH2 K2Rb2 KrNO LiFH LiH2p malonaldehyde MCH MXH N2HOCp
     N2O N2O2 N3 N4 NaFH NaH2 NeNO NH3 NH3CN NH3OH NH4 NinR
@@ -999,7 +999,7 @@ def system():
     print("""
 
     ====Alphabetical List of Systems====
-    ALC AlmHn Aln ArNO 
+    ALC AlmHn Aln ArN2 ArNO
     BrH2 BrHCl BrNH3
     C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O 
     C2H6OH C2H7 COCO C3H7NO C6H5SH C6H6O C7H8S 
@@ -1008,7 +1008,7 @@ def system():
     CH5 CH5p Cl2H ClH2 ClH2O ClNH3 CH5O2 CO2
     F2H F2H2 FH2 FH2O 
     GeH4OH GeH5 
-    H2CO H2O2 H2OBr HeBeO HeH2p HeNO HNi HOBr H3 H3Cl H3m H3O2m H3plus H3S H4O2 H7p
+    H2CO H2O2 H2OBr HeBeO HeCH HeCrH HeH2p HeNO HNi HOBr H3 H3Cl H3m H3O2m H3plus H3S H4O2 H7p
     H3ClO HClOH HO3 HOCO-Ar 
     I2H IH2 K2Rb2 KrNO LiFH LiH2p malonaldehyde MCH MXH N2HOCp
     N2O N2O2 N3 N4 NaFH NaH2 NeNO NH3 NH3CN NH3OH NH4 NinR
