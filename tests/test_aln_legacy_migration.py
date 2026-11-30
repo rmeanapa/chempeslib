@@ -70,6 +70,20 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
         )
         self.assertEqual(fixed_sources, [])
 
+    def test_all_aln_sources_fit_standard_free_form_lines( self ) -> None:
+        offenders = [
+            "{}:{}".format(source.name, line_number)
+            for source in sorted(
+                (self.repository / "chempotpy" / "Aln").glob("*.f90")
+            )
+            for line_number, line in enumerate(
+                source.read_text(errors="replace").splitlines(),
+                start=1,
+            )
+            if len(line) > 132
+        ]
+        self.assertEqual(offenders, [])
+
 
 if __name__ == "__main__":
     unittest.main()

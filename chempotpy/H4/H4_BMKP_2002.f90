@@ -1,7 +1,9 @@
 ! System:                        H4
 ! Functional form:               Global analytic many-body expansion with Schwenke pair decompositions
 ! Common name:                   BMKP H4
-! Reference:                     A. I. Boothroyd, P. G. Martin, W. J. Keogh, and M. R. Peterson, J. Chem. Phys. 116, 666-689 (2002), doi:10.1063/1.1405008
+! Reference:                     A. I. Boothroyd, P. G. Martin, W. J. Keogh,
+!                                and M. R. Peterson, J. Chem. Phys. 116,
+!                                666-689 (2002), doi:10.1063/1.1405008
 ! Number of derivatives:         1
 ! Number of bodies:              4
 ! Number of electronic surfaces: 1
@@ -503,8 +505,12 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: dvdr(6)
         real(wp), intent(inout) :: derr
         integer, intent(in)     :: ideriv
-        integer                 :: i, i1, i2, ia(4), iden, ii, ipt, j, j1, j2, j3, jj, k, k12, k13, k24, k34, klong, kloop, kloop_hi, knot, nok_1, nok_2, nuse
-        real(wp)                :: ccsh(4,3), cosphi, d, dcc, dcci(3), dersh(9,3), dershmin_1, dershmin_2, dlim, dpdrrv(3), dpdrvp(2,3), dridcc_0(6,12), dsh_1, dsh_2, dsh_at, dsh_hi, dvdcc_0(12), dvdccsh(12), dvdrsh(6,9,3), esh, f_1, f_2, rmax, rrv(3), rsh(6), rvp(2,3)
+        integer                 :: i, i1, i2, ia(4), iden, ii, ipt, j, j1, j2, j3, jj, k
+        integer                 :: k12, k13, k24, k34, klong, kloop, kloop_hi, knot, nok_1, nok_2, nuse
+        real(wp)                :: ccsh(4,3), cosphi, d, dcc, dcci(3), dersh(9,3), dershmin_1
+        real(wp)                :: dershmin_2, dlim, dpdrrv(3), dpdrvp(2,3), dridcc_0(6,12)
+        real(wp)                :: dsh_1, dsh_2, dsh_at, dsh_hi, dvdcc_0(12), dvdccsh(12)
+        real(wp)                :: dvdrsh(6,9,3), esh, f_1, f_2, rmax, rrv(3), rsh(6), rvp(2,3)
         real(wp), parameter     :: v_big    = 1.e+36_wp
         real(wp), parameter     :: v_bigger = 1.01e+36_wp
         real(wp), parameter     :: tol_derr = 1.e-6_wp
@@ -604,7 +610,9 @@ module chempotpy_h4_bmkp_2002_pes
         nok_2      = 0
         kloop      = 0
         kloop_hi   = 30
-        do while ( dsh_at .le. dsh_hi .and. ( nok_1 .eq. 0 .or. nok_2 .eq. 0 .or. dershmin_2 .lt. dershmin_1 ) .and. ( kloop .lt. kloop_hi .or. dershmin_1 .gt. 1.e-3_wp ) )
+        do while ( dsh_at .le. dsh_hi .and. &
+                ( nok_1 .eq. 0 .or. nok_2 .eq. 0 .or. dershmin_2 .lt. dershmin_1 ) .and. &
+                ( kloop .lt. kloop_hi .or. dershmin_1 .gt. 1.e-3_wp ) )
             kloop = kloop + 1
             if( kloop .eq. 2 .or. dershmin_2 .lt. dershmin_1 )then
                 dsh_1      = dsh_2
@@ -722,7 +730,8 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: dvdr(6)
         integer, intent(in)     :: ideriv
         integer                 :: i, ierr, ig, ii, j, jj, k
-        real(wp)                :: dcc, dvlindgeo(3,6), dvlindri(3,6), dvlondfsa(3), dvlondri(6), dvmbedri(6), dvnsbdri(6), vc_tmp, vlonh4, vnsb, vr_tmp
+        real(wp)                :: dcc, dvlindgeo(3,6), dvlindri(3,6), dvlondfsa(3), dvlondri(6)
+        real(wp)                :: dvmbedri(6), dvnsbdri(6), vc_tmp, vlonh4, vnsb, vr_tmp
         do i = 1, 4
             dvdcc(i,1) = 0.e0_wp
             dvdcc(i,2) = 0.e0_wp
@@ -790,6 +799,7 @@ module chempotpy_h4_bmkp_2002_pes
         implicit none
         type(h4_workspace_t), intent(inout) :: state
         integer             :: i, ij, ikeep, j, ji, k, kshift, l, lshift, mshift, n, n_terms, ni, nisq, nk, nprev, nqqm, nshift
+        logical             :: bounds_differ
         real(wp), parameter :: z3     = 3.e0_wp
         real(wp), parameter :: z4     = 4.e0_wp
         real(wp), parameter :: z5     = 5.e0_wp
@@ -841,7 +851,13 @@ module chempotpy_h4_bmkp_2002_pes
             else
                 state%ieqp(n) = 1
                 if( nprev .gt. 0 )then
-                    if( state%imin(n) .ne. state%imin(nprev) .or. state%imax(n) .ne. state%imax(nprev) .or. state%kmin(n) .ne. state%kmin(nprev) .or. state%kmax(n) .ne. state%kmax(nprev) ) state%ieqp(n) = 0
+                    bounds_differ = state%imin(n) .ne. state%imin(nprev)
+                    bounds_differ = bounds_differ .or. state%imax(n) .ne. state%imax(nprev)
+                    bounds_differ = bounds_differ .or. state%kmin(n) .ne. state%kmin(nprev)
+                    bounds_differ = bounds_differ .or. state%kmax(n) .ne. state%kmax(nprev)
+                    if( bounds_differ )then
+                        state%ieqp(n) = 0
+                    endif
                 endif
                 state%ikmin_lo = min( state%ikmin_lo, state%imin(n), state%kmin(n) )
                 state%ikmax_hi = max( state%ikmax_hi, state%imax(n), state%kmax(n) )
@@ -895,7 +911,8 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: q(6)
         real(wp), intent(inout) :: derr(6,6)
         integer                 :: i, j, k
-        real(wp)                :: cc, ccs, cm1x, cm1y, cm1z, cm2x, cm2y, cm2z, dd(9,6), der(6), r1z, r2x, r2y, r2z, rij2(6), riji(6), rx, ry, rz, x(3,4), xd(3,4,6)
+        real(wp)                :: cc, ccs, cm1x, cm1y, cm1z, cm2x, cm2y, cm2z, dd(9,6), der(6)
+        real(wp)                :: r1z, r2x, r2y, r2z, rij2(6), riji(6), rx, ry, rz, x(3,4), xd(3,4,6)
         real(wp), parameter     :: zero   = 0.e0_wp
         real(wp), parameter     :: half   = 0.5e0_wp
         real(wp), parameter     :: one    = 1.e0_wp
@@ -1041,7 +1058,9 @@ module chempotpy_h4_bmkp_2002_pes
         integer, intent(in)     :: ideriv
         integer, intent(inout)  :: ierr
         integer                 :: i, i1, i2, iden, ig, isin1, isin2, j, k, l1, l2
-        real(wp)                :: com(6,3), cosphi, costh1, costh2, dpdrrv(3), dpdrvp(2,3), dqdrjac(6,6), drrv1, drrv2, drrv3, qjac(6), r1, r2, r3, rjac(6), rrv(3), rv(6,3), rvp(2,3)
+        real(wp)                :: com(6,3), cosphi, costh1, costh2, dpdrrv(3), dpdrvp(2,3)
+        real(wp)                :: dqdrjac(6,6), drrv1, drrv2, drrv3, qjac(6), r1, r2, r3
+        real(wp)                :: rjac(6), rrv(3), rv(6,3), rvp(2,3)
         real(wp), parameter     :: epsilon  = 1.e-06_wp
         real(wp), parameter     :: zh       = 0.5e0_wp
         real(wp), parameter     :: rmin_err = 0.301e0_wp
@@ -1417,7 +1436,10 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: dvlondri(6)
         real(wp), intent(inout) :: dvlondfsa(3)
         integer                 :: i
-        real(wp)                :: deps2dfsa(3), deps2dri(6), derfac, djdri(6), dqdri(6), dsumjhalfdri(6), eps, eps2, esing(3), etrip(3), o_msw, o_mxd, o_pxd, rpd(6), s_f, sfterm1, sfterm2, sfterm3, sumjhalf, sumq, sw_use, termj1, termj2, termj3, termjsub, vj(6), vq(6)
+        real(wp)                :: deps2dfsa(3), deps2dri(6), derfac, djdri(6), dqdri(6)
+        real(wp)                :: dsumjhalfdri(6), eps, eps2, esing(3), etrip(3), o_msw, o_mxd, o_pxd
+        real(wp)                :: rpd(6), s_f, sfterm1, sfterm2, sfterm3, sumjhalf, sumq, sw_use
+        real(wp)                :: termj1, termj2, termj3, termjsub, vj(6), vq(6)
         real(wp), parameter     :: f_1o4      = 1.e0_wp / 4.e0_wp
         real(wp), parameter     :: eps_h3lond = 1.e-6_wp
         real(wp), parameter     :: half       = 0.5e0_wp
@@ -1445,11 +1467,17 @@ module chempotpy_h4_bmkp_2002_pes
                 if( s_f .le. state%sfmid_lond )then
                     sw_use = o_pxd**3 * o_mxd * 0.5e0_wp
                     o_msw  = 1.e0_wp - sw_use
-                    if( ideriv .gt. 0 ) derfac = 0.5e0_wp * state%dhsfinv_lond * o_pxd**2 * ( 3.e0_wp * o_mxd - o_pxd ) * ( eps_h3lond - state%eps_lond )
+                    if( ideriv .gt. 0 )then
+                        derfac = 0.5e0_wp * state%dhsfinv_lond * o_pxd**2 * ( 3.e0_wp * o_mxd - o_pxd ) * &
+                            & ( eps_h3lond - state%eps_lond )
+                    endif
                 else
                     o_msw  = o_mxd**3 * o_pxd * 0.5e0_wp
                     sw_use = 1.e0_wp - o_msw
-                    if( ideriv .gt. 0 ) derfac = 0.5e0_wp * state%dhsfinv_lond * o_mxd**2 * ( o_mxd - 3.e0_wp * o_pxd ) * ( state%eps_lond - eps_h3lond )
+                    if( ideriv .gt. 0 )then
+                        derfac = 0.5e0_wp * state%dhsfinv_lond * o_mxd**2 * ( o_mxd - 3.e0_wp * o_pxd ) * &
+                            & ( state%eps_lond - eps_h3lond )
+                    endif
                 endif
                 eps = o_msw * state%eps_lond + sw_use * eps_h3lond
                 if( ideriv .gt. 0 )then
@@ -1571,7 +1599,10 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: dvlindgeo(3,6)
         real(wp), intent(inout) :: dvmbedri(6)
         integer                 :: i, ig, ii, iklo, j, jj, jm1, jp1, k, kk, kt, nd0, nd1, nd2, nd3, nd4, ndone
-        real(wp)                :: dadri(8,6), dds, detdri(8,6), et(8), r_3, r_a(-9:9), r_b(-9:9), r_r(-9:9), rbar, rho, tcda(64), tcdb(64), tcdr(64), tcor(64), teda(64), tedb(64), tedr(64), temp(64), v_s, vmbe, vs(6), vsa(6), vsb(6), vsr(6)
+        real(wp)                :: dadri(8,6), dds, detdri(8,6), et(8), r_3, r_a(-9:9)
+        real(wp)                :: r_b(-9:9), r_r(-9:9), rbar, rho, tcda(64), tcdb(64), tcdr(64)
+        real(wp)                :: tcor(64), teda(64), tedb(64), tedr(64), temp(64), v_s, vmbe
+        real(wp)                :: vs(6), vsa(6), vsb(6), vsr(6)
         integer, parameter      :: nterms  = 8
         real(wp), parameter     :: r3toler = 1.e-6_wp
         ndone            = 0
@@ -1851,7 +1882,15 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: aselect(8)
         real(wp), intent(inout) :: dadri(8,6)
         integer                 :: i, j
-        real(wp)                :: acomp, agen, ah2h2, ah3h, akite, anonlinh3h, asq0, asq2, asq2x, asqden, atet, atetden, atetx, ddd, ddr1, ddr2, ddr3, dds, r1, r1256, r1346, r1pr6, r2, r2345, r2pr5, r3, r3pr4, r4, r5, r6, rat16sq, rat25sq, rat34sq, rat43sq, rat52sq, rat61sq, rbar16, rbar2, rbar4, rbar8, ri, ta, ta1d, ta2d, tb, tb1d, tb2d, tc, tc1d, tc2d, td, td1d, td2d, te, te1d, te2d, tf, tf1d, tf2d, v16d, v16s, v25d, v25s, v34d, v34s, w1, w2, w3, w4, wn1, wn1_w1_11, wn1a, wn1b, wn1c, wn2, wn2_w2_11, wn2a, wn2b, wn2c, wn3, wn3_w3_11, wn3a, wn3b, wn3c, wn4, wn4_w4_11, wn4a, wn4b, wn4c
+        real(wp)                :: acomp, agen, ah2h2, ah3h, akite, anonlinh3h, asq0, asq2, asq2x
+        real(wp)                :: asqden, atet, atetden, atetx, ddd, ddr1, ddr2, ddr3, dds
+        real(wp)                :: r1, r1256, r1346, r1pr6, r2, r2345, r2pr5, r3, r3pr4, r4, r5, r6
+        real(wp)                :: rat16sq, rat25sq, rat34sq, rat43sq, rat52sq, rat61sq
+        real(wp)                :: rbar16, rbar2, rbar4, rbar8, ri, ta, ta1d, ta2d, tb, tb1d, tb2d
+        real(wp)                :: tc, tc1d, tc2d, td, td1d, td2d, te, te1d, te2d, tf, tf1d, tf2d
+        real(wp)                :: v16d, v16s, v25d, v25s, v34d, v34s, w1, w2, w3, w4
+        real(wp)                :: wn1, wn1_w1_11, wn1a, wn1b, wn1c, wn2, wn2_w2_11, wn2a, wn2b, wn2c
+        real(wp)                :: wn3, wn3_w3_11, wn3a, wn3b, wn3c, wn4, wn4_w4_11, wn4a, wn4b, wn4c
         real(wp), parameter     :: fside      = 0.87867965644035752e0_wp
         real(wp), parameter     :: fs2        = 2.e0_wp*fside
         real(wp), parameter     :: fdiag      = 1.2426406871192852e0_wp
@@ -2086,7 +2125,8 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: vmbe
         real(wp), intent(inout) :: dvmbedri(6)
         integer                 :: i, i1, i2, i3, i4, i5, i6, j, kcoef, kind3, kind4, kind5, kind6
-        real(wp)                :: dlnpdri(6), dlnvdri(24,6), pi(6), ppow(0:12,6), val_1(24), val_2(24), val_3(24), val_4(24), val_5(24), val_6(24), value
+        real(wp)                :: dlnpdri(6), dlnvdri(24,6), pi(6), ppow(0:12,6)
+        real(wp)                :: val_1(24), val_2(24), val_3(24), val_4(24), val_5(24), val_6(24), value
         do i = 1, 6
             pi(i)     = r(i) * exp( -state%beta_p * r(i) )
             ppow(0,i) = 1.e0_wp
@@ -2231,7 +2271,8 @@ module chempotpy_h4_bmkp_2002_pes
         integer, intent(in)     :: ideriv
         real(wp), intent(inout) :: vxyz
         real(wp), intent(inout) :: dv(6)
-        real(wp)                :: calasbe, dcalasbe(3), derfac, dvasbe(3), es1, es2, f1, f2, roh, rohsq, rot, rotsq, rt(3), s_1, s_2, vasbe
+        real(wp)                :: calasbe, dcalasbe(3), derfac, dvasbe(3), es1, es2, f1, f2
+        real(wp)                :: roh, rohsq, rot, rotsq, rt(3), s_1, s_2, vasbe
         rotsq = 1.e0_wp/rt1**2 + 1.e0_wp/rt2**2 + 1.e0_wp/rt3**2
         rohsq = 1.e0_wp/rh1**2 + 1.e0_wp/rh2**2 + 1.e0_wp/rh3**2
         rot   = sqrt( rotsq )
@@ -2270,7 +2311,9 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: calasbe
         real(wp), intent(inout) :: dcalasbe(3)
         integer                 :: i, icompc
-        real(wp)                :: acalc, cal, cas, cbnda, cbndb, dacalc(3), dcal(3), dcas(3), dcbnda(3), dcbndb(3), dt(3), dvas(3), dvbnda(3), dvbndb(3), dvlon(3), t(3), vas, vbnda, vbndb, vlon
+        real(wp)                :: acalc, cal, cas, cbnda, cbndb, dacalc(3), dcal(3), dcas(3)
+        real(wp)                :: dcbnda(3), dcbndb(3), dt(3), dvas(3), dvbnda(3), dvbndb(3)
+        real(wp)                :: dvlon(3), t(3), vas, vbnda, vbndb, vlon
         vlon  = 0.e0_wp
         vas   = 0.e0_wp
         vbnda = 0.e0_wp
@@ -2363,7 +2406,9 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(in)    :: r
         real(wp), intent(inout) :: e(3)
         integer, intent(in)     :: ideriv
-        real(wp)                :: alphar, dalphr, dvlr, dvsr, exalph, r02, r04, r06, r10, r11, r12, r13, r14, r15, r2, r3, r4, r5, r6, r7, r8, r9, rr2, rr25, rr26, rr4, rr43, rr6, vlr, vsr
+        real(wp)                :: alphar, dalphr, dvlr, dvsr, exalph, r02, r04, r06
+        real(wp)                :: r10, r11, r12, r13, r14, r15, r2, r3, r4, r5, r6, r7, r8, r9
+        real(wp)                :: rr2, rr25, rr26, rr4, rr43, rr6, vlr, vsr
         real(wp), parameter     :: a0  = 0.03537359271649620e0_wp
         real(wp), parameter     :: a1  = 2.013977588700072e0_wp
         real(wp), parameter     :: a2  = -2.827452449964767e0_wp
@@ -2532,7 +2577,8 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(in)    :: a
         real(wp), intent(in)    :: da(3)
         integer                 :: i
-        real(wp)                :: a2, determ(3), dpr(3), dseries(3), dsumt(3), dterm1(3), eterm, pr, pr2, pr3, series, sr, sr2, sr3, sumt, term1
+        real(wp)                :: a2, determ(3), dpr(3), dseries(3), dsumt(3), dterm1(3), eterm
+        real(wp)                :: pr, pr2, pr3, series, sr, sr2, sr3, sumt, term1
         real(wp), parameter     :: u1  = 0.2210243144e+00_wp
         real(wp), parameter     :: u2  = 0.4367417579e+00_wp
         real(wp), parameter     :: u3  = 0.6994985432e-02_wp
@@ -2637,7 +2683,17 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), intent(inout) :: cbndb
         real(wp), intent(inout) :: dcbnda(3)
         real(wp), intent(inout) :: dcbndb(3)
-        real(wp)                :: aasum, asum, b1, b12, b13, b14, b15, b1a, b1b, b2, b3, b3b, bsum, c1, c1cube, c2, c2cube, c3, c3cube, cb(2,25), cbnds(2), cos3t1, cos3t2, cos3t3, csum, cx1, d1, d2, d3, daasum, dasum, db1a(3), db1b(3), db2(3), db3(6), dbsum, dc1dr1, dc1dr2, dc1dr3, dc2dr1, dc2dr2, dc2dr3, dc3dr1, dc3dr2, dc3dr3, dcb1(3), dcb2(3), dcb3(3), dcb4(3), dcb5(3), dcb6(3), dcb7(3), dcb8(3), dcbnds(2,3), ddsum1, ddsum2, dexp1, dexp2, dexp7, dffsum, dfsum, dgsum, dp(3), dsum1, dsum2, dvb1(3), dvb2(3), dvb3(3), dvb4(3), dvb5(3), dx1, eps2, exp1, exp2, exp7, ffsum, fsum, gsum, p, pcu, psq, r, r1, r2, r3, rcu, rsq, sum, sumb, sumt, t1, t2, t3, vb(2,25), vbnd(2)
+        real(wp)                :: aasum, asum, b1, b12, b13, b14, b15, b1a, b1b, b2, b3, b3b, bsum
+        real(wp)                :: c1, c1cube, c2, c2cube, c3, c3cube, cb(2,25), cbnds(2)
+        real(wp)                :: cos3t1, cos3t2, cos3t3, csum, cx1, d1, d2, d3, daasum, dasum
+        real(wp)                :: db1a(3), db1b(3), db2(3), db3(6), dbsum
+        real(wp)                :: dc1dr1, dc1dr2, dc1dr3, dc2dr1, dc2dr2, dc2dr3
+        real(wp)                :: dc3dr1, dc3dr2, dc3dr3, dcb1(3), dcb2(3), dcb3(3), dcb4(3)
+        real(wp)                :: dcb5(3), dcb6(3), dcb7(3), dcb8(3), dcbnds(2,3)
+        real(wp)                :: ddsum1, ddsum2, dexp1, dexp2, dexp7, dffsum, dfsum, dgsum
+        real(wp)                :: dp(3), dsum1, dsum2, dvb1(3), dvb2(3), dvb3(3), dvb4(3), dvb5(3)
+        real(wp)                :: dx1, eps2, exp1, exp2, exp7, ffsum, fsum, gsum, p, pcu, psq
+        real(wp)                :: r, r1, r2, r3, rcu, rsq, sum, sumb, sumt, t1, t2, t3, vb(2,25), vbnd(2)
         real(wp), parameter     :: z58   = 0.625e0_wp
         real(wp), parameter     :: z38   = 0.375e0_wp
         real(wp), parameter     :: beta1 = 0.52e0_wp
@@ -2735,6 +2791,11 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp), parameter     :: d82   = -.4889246569e+00_wp
         real(wp), parameter     :: d83   = -.1127439280e+04_wp
         real(wp), parameter     :: d84   = -.2269932295e+01_wp
+        db1a   = 0.e0_wp
+        db1b   = 0.e0_wp
+        db2    = 0.e0_wp
+        db3    = 0.e0_wp
+        dcbnds = 0.e0_wp
         cx1    = c51 + c83
         dx1    = d51 + d83
         r1     = rpass(1)

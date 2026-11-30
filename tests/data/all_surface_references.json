@@ -294,7 +294,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "0e043489c5c190e494e087d7b59e63a408960ae69e66487aa154f2d49cff7f58",
+      "source_sha256": "7dcb669c36a1fc14383bec454f72f7d816ae1300c8761a3459bbd48263b1de15",
       "values": [
         "-4.04278875995418119E+000",
         "1.28656078053611900E+001",
@@ -402,7 +402,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "59330c0cbb506e724dc39f6e422e59d9507aa0b7016832db98033a7971f8f552",
+      "source_sha256": "a0c70bc86560022a70f0b0867c848a0dd6594d2a933becaaa2a563d069899b4f",
       "values": [
         "-7.87987970448770092E+000",
         "-4.54428228941238466E+000",
@@ -456,7 +456,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "6ff0e8f08cfd6ac94a7dc549f559ba35c9014f435eca1971234282785cad216b",
+      "source_sha256": "4db32b53c71c404200756970e60bc3a937c1f07a735cdb0a77c6aac3918ebba2",
       "values": [
         "-7.15985891938120833E+000",
         "-2.84722163140831386E+000",
@@ -492,7 +492,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "321011fabb15621f67d998494b41ef57d8f7fbc259facbd8ceab5ac34d0c1e6c",
+      "source_sha256": "e8e104061285e4b8c2f5a41a83a7a0d55359281b4235486354da3c4fcdd62c58",
       "values": [
         "-6.43074907819394070E+000",
         "-2.18595914902330435E+000",
@@ -528,7 +528,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "a77829bfcc4b295958f8582d5f0137bd3be3ebcf7283c74346f03c173055824b",
+      "source_sha256": "82e5449ff535292c9b1f2d4dbe87b3950571cbb987bafe958edd9a9eaead28fc",
       "values": [
         "-6.48678147774341607E+000",
         "-2.98509986088786361E+000",
@@ -546,7 +546,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "1d49b51553b6a92a35ab5806c8684a472626a4650cd61ac70d5fb56c61d15967",
+      "source_sha256": "280a6c7265baa1691e676e2cbc29bc33875f9529cc1be63fd7528273a0c7f51f",
       "values": [
         "-6.13444848204766124E+000",
         "-2.40983765485640555E+000",
@@ -618,7 +618,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "4776d31c4c5340e0f84c15dc0c0f7aaf6a300668066e3700df3ab704b68e4803",
+      "source_sha256": "72d5e037458cb4420dd215799a3023e868c197ea46bba3e37c6aca1a71034d8d",
       "values": [
         "-6.58886799460408579E+000",
         "-3.83403758117774540E+000",
@@ -690,7 +690,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "92e4f85abf45633b5b320f51459c63b40de579ad1149ab47785cbeef252a5d27",
+      "source_sha256": "49d8849a4c307129d090199aa6658a2a617311f3a630d11698752c09edb0b37a",
       "values": [
         "-4.91300436162462528E+000",
         "5.45267801317199954E+001",
@@ -1068,7 +1068,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "daec9f556e54f348e98d9590773c40475923e98b3f4d3ee5dda9ba6896d28818",
+      "source_sha256": "b25d925341bbdeb36e648e2a7a93831ccda5f3092960163e4fa1c613875c5785",
       "values": [
         "-5.85564624604275785E+000",
         "-2.17850390875147770E+000",
@@ -1104,7 +1104,7 @@
       "natoms": 5,
       "nstates": 1,
       "signature": "coordinates_angstrom,atom_count,derivative_order,energy_ev,gradient_ev_per_angstrom,coupling_per_angstrom",
-      "source_sha256": "4c0ca10458f584a5de053038286ba9fe563a0721e67377fa42a1d5554842c5f3",
+      "source_sha256": "598fff6c705e6d4f4db59dde1c4b52f88677b996484d076906797a15e5a8b819",
       "values": [
         "-5.43139020797719230E+000",
         "-5.03518550290943434E+000",
@@ -5613,7 +5613,7 @@
       "natoms": 4,
       "nstates": 1,
       "signature": "x,igrad,p,g,d",
-      "source_sha256": "5ca0fd9ed94c22506c624e09cb5f301082c1b1d764440e84b517d6490bb46996",
+      "source_sha256": "35948e023812c3e342d9c76e9bc36ad422885994c46f4b321eda9640887c323d",
       "values": [
         "-7.42748707785868056E+000",
         "-6.03451105252175690E+000",

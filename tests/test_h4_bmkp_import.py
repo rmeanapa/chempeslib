@@ -81,7 +81,6 @@ end program test_h4_bmkp_import
                     "-Werror",
                     "-Wno-unused-dummy-argument",
                     "-Wno-compare-reals",
-                    "-ffree-line-length-none",
                     str(core / "chempotpy_kinds.f90"),
                     str(core / "chempotpy_status.f90"),
                     str(core / "chempotpy_constants.f90"),
