@@ -13,7 +13,52 @@ concurrency:
     group: all-pes-numerical-${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
+env:
+    CHEMPOTPY_JOBS: "4"
+
 jobs:
+    unit-tests:
+        name: Run test modules in parallel (${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                os:
+                    - ubuntu-24.04
+                    - macos-15-intel
+        steps:
+            - name: Check out the tested revision
+              uses: actions/checkout@v7
+
+            - name: Set up current Python
+              uses: actions/setup-python@v7
+              with:
+                  python-version: "3.14"
+
+            - name: Install GNU Fortran on Linux
+              if: runner.os == 'Linux'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install --yes gfortran
+
+            - name: Select GNU Fortran on macOS
+              if: runner.os == 'macOS'
+              run: |
+                  compiler="$(command -v gfortran-15 || command -v gfortran-14 || command -v gfortran-13)"
+                  test -n "$compiler"
+                  mkdir -p "$RUNNER_TEMP/bin"
+                  ln -s "$compiler" "$RUNNER_TEMP/bin/gfortran"
+                  echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+            - name: Install the Python runtime dependency
+              run: |
+                  python -m pip install --upgrade pip numpy
+
+            - name: Run unittest modules concurrently
+              run: |
+                  python scripts/run_parallel_tests.py --jobs "$CHEMPOTPY_JOBS"
+
     numerical-regression:
         name: Compare all PES values (${{ matrix.os }})
         runs-on: ${{ matrix.os }}
@@ -133,7 +178,7 @@ jobs:
                       cd "$base_checkout"
                       python scripts/capture_library_references.py \
                           --all \
-                          --jobs 4 \
+                          --jobs "$CHEMPOTPY_JOBS" \
                           --output "$fixture"
                   )
                   echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
@@ -157,7 +202,7 @@ jobs:
                   output="${RUNNER_TEMP}/numerical-regression.txt"
                   python scripts/check_numerical_regression.py \
                       --baseline "${{ steps.baseline.outputs.fixture }}" \
-                      --jobs 4 2>&1 | tee "$output"
+                      --jobs "$CHEMPOTPY_JOBS" 2>&1 | tee "$output"
                   status=${PIPESTATUS[0]}
                   {
                       echo "## All PES numerical regression"

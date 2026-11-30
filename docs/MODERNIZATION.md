@@ -222,24 +222,26 @@ Create the current conda-forge validation environment once, then activate it:
 
 From the repository root, run the complete Python extension gate with:
 
-    make check-conda BUILD_FLAGS="--jobs 4"
+    make check-conda
 
-This command builds all 404 f2py extensions, checks their native-library
-linkage, imports every extension in an isolated Python process, and performs
-3,636 numerical evaluations. A successful run ends with counters equivalent to:
+This command divides the detected CPU budget between the extension build and
+parallel unittest modules, runs both branches concurrently, then checks binary
+linkage and extension imports in parallel. Set `JOBS=4` to impose an explicit
+total worker budget. It builds all 419 f2py extensions and performs 3,771
+numerical evaluations. A successful run ends with counters equivalent to:
 
-    pes_extensions_checked: 404
+    pes_extensions_checked: 419
     missing_or_ambiguous_extensions: 0
     external_mkl_lapack_blas_links: 0
-    python_extensions_checked: 404
-    python_extension_evaluations: 3636
+    python_extensions_checked: 419
+    python_extension_evaluations: 3771
     python_extension_failures: 0
 
 Run the catalog-wide compiler warning gate with:
 
     make check-fortran-warnings
 
-This compiles all 466 PES and system-support units with `-Wall`, `-Wextra`, and
+This compiles all 486 PES and system-support units with `-Wall`, `-Wextra`, and
 `-Werror`. Unused dummy arguments are exempt because the stable PES contracts
 intentionally include inputs that some implementations do not consume. Exact
 real comparisons are also exempt because released lookup and branch logic uses
@@ -258,7 +260,9 @@ failed run therefore cannot become the protected baseline. Capturing both
 revisions with the same compiler and math runtime on each runner prevents
 platform differences from being mistaken for a source change. Each revision
 uses its own versioned geometry harness so an explicitly reviewed baseline
-transition remains visible. Existing surfaces must remain within a relative
+transition remains visible. Separate Linux and macOS unit-test jobs run
+concurrently with the compilation/regression jobs, and both layers use bounded
+worker pools. Existing surfaces must remain within a relative
 tolerance of `1e-11` and an absolute tolerance of `5e-10`; removed surfaces,
 interface changes, non-finite results, compilation failures, and execution
 failures also fail the workflow. Aln and NH3 use

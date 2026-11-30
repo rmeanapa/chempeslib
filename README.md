@@ -469,12 +469,25 @@ cd chempotpy
 conda env create --file environment.yml
 conda activate chempotpy
 python -m pip install -e .
-make build BUILD_FLAGS="--jobs 4"
+make build
 ```
 
 The package includes its numerical support code and does not require external
 MKL, LAPACK, or BLAS libraries. A Fortran compiler is required when building
-the extensions from source.
+the extensions from source. Builds and test modules use the available logical
+CPUs by default. Set `JOBS=4` or another explicit limit when sharing a machine:
+
+```bash
+make build JOBS=4
+make test TEST_JOBS=4
+```
+
+`make check-conda` launches the extension build and the parallel test suite at
+the same time, dividing the detected worker budget between them, then checks
+the resulting binaries and imports concurrently.
+The GitHub workflow follows the same model on independent Linux and macOS
+runners: unit-test modules execute in parallel while the catalog-wide PES
+compilation and numerical regression jobs run alongside them.
 
 To explore the installed catalog:
 

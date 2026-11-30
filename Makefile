@@ -1,4 +1,4 @@
-.PHONY: all audit build check check-binaries check-conda check-embedded-parameters check-fortran check-fortran-warnings check-generated check-modernization check-modernization-source check-new-pes check-numerical-regression check-python-extensions check-style clean test test-surfaces
+.PHONY: all audit build check check-binaries check-conda check-embedded-parameters check-fortran check-fortran-warnings check-generated check-modernization check-modernization-source check-new-pes check-numerical-regression check-python-extensions check-style clean test test-serial test-surfaces
 
 CONDA_ENV ?= chempotpy
 PYTHON ?= $(shell \
@@ -21,15 +21,18 @@ BUILD_FLAGS ?=
 BUILD_OUTPUT ?= chempotpy
 NUMERICAL_BASELINE ?= tests/data/all_surface_references.json
 BASE_REF ?= HEAD^
+JOBS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.logicalcpu 2>/dev/null || echo 4)
+TEST_JOBS ?= $(JOBS)
+CONCURRENT_JOBS ?= $(shell workers=$(JOBS); half=$$((workers / 2)); if test $$half -lt 1; then half=1; fi; echo $$half)
 
 audit:
 	$(PYTHON) scripts/audit_pes.py
 
 check-fortran:
-	$(PYTHON) scripts/check_fortran.py
+	$(PYTHON) scripts/check_fortran.py --jobs $(JOBS)
 
 check-fortran-warnings:
-	$(PYTHON) scripts/check_fortran.py --include-support --warnings-as-errors
+	$(PYTHON) scripts/check_fortran.py --jobs $(JOBS) --include-support --warnings-as-errors
 
 check-binaries:
 	$(PYTHON) scripts/check_binaries.py --output-root $(BUILD_OUTPUT)
@@ -37,7 +40,9 @@ check-binaries:
 check-python-extensions:
 	$(PYTHON) scripts/check_python_extensions.py --output-root $(BUILD_OUTPUT)
 
-check-conda: build check-binaries check-python-extensions
+check-conda:
+	+$(MAKE) --no-print-directory -j2 JOBS=$(CONCURRENT_JOBS) TEST_JOBS=$(CONCURRENT_JOBS) build test
+	+$(MAKE) --no-print-directory -j2 check-binaries check-python-extensions
 
 check-style:
 	$(PYTHON) scripts/check_fortran_style.py
@@ -61,7 +66,7 @@ check-generated: check-embedded-parameters
 	$(PYTHON) scripts/generate_readme_catalog.py --check
 
 build:
-	$(PYTHON) scripts/build_pes.py $(BUILD_FLAGS)
+	$(PYTHON) scripts/build_pes.py --jobs $(JOBS) $(BUILD_FLAGS)
 
 all: build
 
@@ -70,6 +75,9 @@ check: audit check-modernization-source check-generated test check-fortran check
 check-modernization: check
 
 test:
+	$(PYTHON) scripts/run_parallel_tests.py --jobs $(TEST_JOBS)
+
+test-serial:
 	$(PYTHON) -m unittest discover -s tests -v
 
 test-surfaces:
@@ -77,7 +85,7 @@ test-surfaces:
 
 check-numerical-regression:
 	$(PYTHON) scripts/check_numerical_regression.py \
-		--baseline $(NUMERICAL_BASELINE) --jobs 4
+		--baseline $(NUMERICAL_BASELINE) --jobs $(JOBS)
 
 clean:
 	$(PYTHON) scripts/clean_generated.py

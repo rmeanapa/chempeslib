@@ -163,10 +163,13 @@ integration test. Then run the repository gates:
 make check
 make check-fortran-warnings
 make check-numerical-regression
-python -m unittest discover -s tests -v
+make test
 ```
 
-Use `make clean` to remove generated extensions and compiler artifacts.
+`make test` runs independent unittest modules concurrently. Use
+`make test-serial` when debugging ordering or output, and use `JOBS` or
+`TEST_JOBS` to cap parallel workers. Use `make clean` to remove generated
+extensions and compiler artifacts.
 
 ## Pull-request checklist
 
