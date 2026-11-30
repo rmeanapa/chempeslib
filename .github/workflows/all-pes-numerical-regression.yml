@@ -28,7 +28,7 @@ jobs:
                 os:
                     - ubuntu-24.04
                     - macos-15-intel
-                    - macos-15
+                    - macos-latest
         steps:
             - name: Check out the tested revision
               uses: actions/checkout@v7
@@ -73,7 +73,7 @@ jobs:
                 os:
                     - ubuntu-24.04
                     - macos-15-intel
-                    - macos-15
+                    - macos-latest
         steps:
             - name: Check out the tested revision
               uses: actions/checkout@v7
