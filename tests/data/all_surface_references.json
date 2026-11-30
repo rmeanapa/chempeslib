@@ -5613,7 +5613,7 @@
       "natoms": 4,
       "nstates": 1,
       "signature": "x,igrad,p,g,d",
-      "source_sha256": "069bc42691410733e73a6b71b1567b4ccf6ed19a67fc6c405e024fac31d9647c",
+      "source_sha256": "5ca0fd9ed94c22506c624e09cb5f301082c1b1d764440e84b517d6490bb46996",
       "values": [
         "-7.42748707785868056E+000",
         "-6.03451105252175690E+000",

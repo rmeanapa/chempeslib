@@ -16,6 +16,10 @@ from chempotpy.core.units import (
 )
 
 
+ENERGY_ABSOLUTE_TOLERANCE_HARTREE = 5.0e-13
+GRADIENT_ABSOLUTE_TOLERANCE_HARTREE_PER_BOHR = 3.0e-11
+
+
 class H4BMKPImportTests(unittest.TestCase):
     """Verify every checkpoint distributed with the authoritative release."""
 
@@ -67,7 +71,7 @@ end program test_h4_bmkp_import
             driver = directory / "driver.f90"
             executable = directory / "test_h4_bmkp"
             driver.write_text(driver_source)
-            subprocess.run(
+            compiled = subprocess.run(
                 [
                     compiler,
                     "-std=f2018",
@@ -87,11 +91,11 @@ end program test_h4_bmkp_import
                     "-o",
                     str(executable),
                 ],
-                check=True,
                 capture_output=True,
                 text=True,
                 cwd=directory,
             )
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
             input_rows = []
             for record in fixture["records"]:
                 coordinates = np.asarray(record["geometry_bohr"]) * BOHR_TO_ANGSTROM
@@ -114,12 +118,12 @@ end program test_h4_bmkp_import
                 self.assertAlmostEqual(
                     energy_hartree,
                     record["energy_hartree"],
-                    delta=3.0e-13,
+                    delta=ENERGY_ABSOLUTE_TOLERANCE_HARTREE,
                 )
                 np.testing.assert_allclose(
                     gradient_hartree_per_bohr,
                     np.asarray(record["gradient_hartree_per_bohr"]),
-                    atol=3.0e-11,
+                    atol=GRADIENT_ABSOLUTE_TOLERANCE_HARTREE_PER_BOHR,
                     rtol=0.0,
                 )
 

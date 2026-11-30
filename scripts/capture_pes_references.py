@@ -106,20 +106,31 @@ def capture_source(compiler: str, source: Path, directory: Path) -> dict:
     driver = work_directory / "driver.f90"
     executable = work_directory / "capture"
     driver.write_text(driver_source())
-    subprocess.run(
+    form_flags = (
+        [] if source.suffix.lower() == ".f" else ["-ffree-line-length-none"]
+    )
+    compiled = subprocess.run(
         [
             compiler,
+            *form_flags,
             *(str(path) for path in source_dependencies(source)),
             str(source),
             str(driver),
             "-o",
             str(executable),
         ],
-        check=True,
         capture_output=True,
         text=True,
         cwd=work_directory,
     )
+    if compiled.returncode:
+        raise RuntimeError(
+            "compile failed for {}:\n{}{}".format(
+                source,
+                compiled.stdout,
+                compiled.stderr,
+            )
+        )
     completed = subprocess.run(
         [str(executable)],
         check=True,

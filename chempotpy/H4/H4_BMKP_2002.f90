@@ -1574,6 +1574,7 @@ module chempotpy_h4_bmkp_2002_pes
         real(wp)                :: dadri(8,6), dds, detdri(8,6), et(8), r_3, r_a(-9:9), r_b(-9:9), r_r(-9:9), rbar, rho, tcda(64), tcdb(64), tcdr(64), tcor(64), teda(64), tedb(64), tedr(64), temp(64), v_s, vmbe, vs(6), vsa(6), vsb(6), vsr(6)
         integer, parameter      :: nterms  = 8
         real(wp), parameter     :: r3toler = 1.e-6_wp
+        ndone            = 0
         vmbe             = 0.e0_wp
         state%vlinear(1) = 0.e0_wp
         state%vlinear(2) = 0.e0_wp
