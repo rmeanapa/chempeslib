@@ -70,6 +70,17 @@ interpretation does not depend on the hosts' byte order. The protocol carries
 atomic-unit coordinates and results and preserves CHEMPOTPY's adiabatic,
 diabatic, and nonadiabatic result shapes.
 
+`chempotpy-socket-client` and `examples/chempotpy_socket_client.f90` are the
+Python and Fortran reference consumers. They read an XYZ geometry and request
+the surface's energies or diabatic matrix, gradients, and available electronic
+couplings. Both compute a Cartesian Hessian by central-differencing gradient
+requests over the same persistent connection. The Fortran program implements
+the framing, JSON messages, base64 binary64 arrays, and byte-order conversion
+directly; only its TCP connection calls use POSIX through `ISO_C_BINDING`.
+This composition deliberately does not add a Hessian field to protocol version
+1: existing servers remain compatible, and any local or remote object that
+implements `PotentialEnergySurface` can use the same derivative utility.
+
 The socket layer is a CHEMPOTPY transport, not a replacement for MDI or i-PI.
 The bundled MDI engine maps the standard `<NATOMS`, `<LABELS`, `<ELEMENTS`,
 `<COORDS`, `>COORDS`, `<ENERGY`, and `<FORCES` commands onto the same provider
@@ -80,7 +91,7 @@ returns energy, forces, a zero virial, and identifying JSON extras. All three
 transports use atomic units.
 
 `chempotpy-provider` constructs these bridges from the generated installed
-catalog, which is checked against all 404 numerical-regression entries. The
+catalog, which is checked against all 419 numerical-regression entries. The
 bridge selects an adiabatic state by zero-based index. For a DPEM it
 diagonalizes the symmetric matrix and transforms its gradient with the
 Hellmann-Feynman expression. If a PES has no published analytic gradient, the
@@ -105,6 +116,21 @@ from chempotpy.core import PESRequest, SocketPESClient
 with SocketPESClient.connect_tcp("127.0.0.1", 8021) as surface:
     result = surface.evaluate(coordinates_bohr, PESRequest(gradient=True))
 ```
+
+The standalone client emits explicitly unit-tagged JSON with these shapes:
+
+- adiabatic energy: `(nstates)`
+- adiabatic gradient: `(nstates,natoms,3)`
+- adiabatic Hessian: `(nstates,natoms,3,natoms,3)`
+- nonadiabatic coupling: `(nstates,nstates,natoms,3)`
+- diabatic matrix: `(nstates,nstates)`
+- diabatic gradient: `(nstates,nstates,natoms,3)`
+- diabatic Hessian: `(nstates,nstates,natoms,3,natoms,3)`
+
+Coordinates are in bohr, energy-like quantities are in hartree, gradients are
+in hartree/bohr, Hessians are in hartree/bohr^2, and nonadiabatic couplings are
+in 1/bohr. `diabatic_coupling` in the JSON document is the diabatic matrix with
+its diagonal removed, making the off-diagonal electronic couplings explicit.
 
 The first protocol version intentionally serves one configured surface per
 connection and serializes evaluations on that connection. Process launch,

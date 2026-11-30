@@ -16,6 +16,7 @@ from chempotpy.core.contract import (
     Representation,
     validate_coordinates,
 )
+from chempotpy.core.derivatives import evaluate_with_numerical_hessian
 from chempotpy.core.socket_transport import (
     PESWireProtocolError,
     RemotePESError,
@@ -135,6 +136,52 @@ class SocketTransportTests( unittest.TestCase ):
         )
         np.testing.assert_array_equal(
             result.nonadiabatic_coupling[1, 0], -self.coordinates
+        )
+
+    def test_evaluates_adiabatic_numerical_hessian( self ) -> None:
+        request = PESRequest(
+            gradient=True,
+            nonadiabatic_coupling=True,
+        )
+        evaluation = evaluate_with_numerical_hessian(
+            self.client,
+            self.coordinates,
+            request,
+            step_bohr=1.0e-4,
+        )
+        identity = np.eye(6).reshape(2, 3, 2, 3)
+        expected = np.stack((2.0*identity, 4.0*identity))
+        np.testing.assert_allclose(
+            evaluation.hessian,
+            expected,
+            rtol=0.0,
+            atol=2.0e-12,
+        )
+        np.testing.assert_array_equal(
+            evaluation.result.nonadiabatic_coupling[0, 1],
+            self.coordinates,
+        )
+
+    def test_evaluates_diabatic_numerical_hessian( self ) -> None:
+        request = PESRequest(
+            representation=Representation.DIABATIC,
+            gradient=True,
+        )
+        evaluation = evaluate_with_numerical_hessian(
+            self.client,
+            self.coordinates,
+            request,
+            step_bohr=1.0e-4,
+        )
+        identity = np.eye(6).reshape(2, 3, 2, 3)
+        factors = np.array([[1.0, 0.5], [0.5, 2.0]])
+        expected = 2.0*factors[:, :, np.newaxis, np.newaxis,
+                               np.newaxis, np.newaxis]*identity
+        np.testing.assert_allclose(
+            evaluation.hessian,
+            expected,
+            rtol=0.0,
+            atol=2.0e-12,
         )
 
     def test_remote_contract_error_does_not_end_session( self ) -> None:

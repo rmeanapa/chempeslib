@@ -7,6 +7,7 @@ from .python import (
     catalog,
     constants,
     contract,
+    derivatives,
     ipi,
     mdi,
     providers,
@@ -32,6 +33,10 @@ from .python.contract import (
     PotentialEnergySurface,
     Representation,
 )
+from .python.derivatives import (
+    NumericalHessianEvaluation,
+    evaluate_with_numerical_hessian,
+)
 from .python.registry import SurfaceSource, discover_surface_sources
 from .python.runtime import LegacyRuntime, SurfaceRuntimeError
 from .python.ipi import IPIDriver, IPIProtocolError
@@ -56,6 +61,7 @@ sys.modules[__name__ + ".adapters"] = adapters
 sys.modules[__name__ + ".catalog"] = catalog
 sys.modules[__name__ + ".constants"] = constants
 sys.modules[__name__ + ".contract"] = contract
+sys.modules[__name__ + ".derivatives"] = derivatives
 sys.modules[__name__ + ".ipi"] = ipi
 sys.modules[__name__ + ".mdi"] = mdi
 sys.modules[__name__ + ".providers"] = providers
@@ -73,6 +79,7 @@ __all__ = [
     "IPIProtocolError",
     "MDIBridgeError",
     "MDIEngine",
+    "NumericalHessianEvaluation",
     "PESCapabilities",
     "PESContractError",
     "PESMetadata",
@@ -91,6 +98,7 @@ __all__ = [
     "discover_surface_sources",
     "create_surface",
     "evaluate_state",
+    "evaluate_with_numerical_hessian",
     "get_surface_record",
     "initialize_mdi",
     "resolve_atom_symbols",

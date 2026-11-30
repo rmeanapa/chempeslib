@@ -527,6 +527,68 @@ Run the persistent CHEMPOTPY socket service:
 chempotpy-provider socket H3 H3_GEN_A2_2002 --host 127.0.0.1 --port 8021
 ```
 
+The repository includes a standalone client that demonstrates the complete
+socket-to-socket exchange. Start a two-state provider in the first terminal:
+
+```bash
+chempotpy-provider socket YRH YRH_LEPS_ModelSurface \
+    --host 127.0.0.1 --port 8021
+```
+
+Then send an XYZ geometry from a second terminal:
+
+```bash
+chempotpy-socket-client YRH YRH_LEPS_ModelSurface examples/YRH.xyz \
+    --host 127.0.0.1 --port 8021 --units angstrom \
+    --output YRH_result.json
+```
+
+The client verifies the system, surface, and atom order advertised during the
+protocol handshake. Its JSON result contains energies, gradients, a Cartesian
+Hessian, and nonadiabatic couplings when the surface provides them. Energies
+and derivatives are reported in atomic units. The Hessian is obtained by
+central differences of gradients over the same persistent socket connection.
+The equivalent source-checkout command is:
+
+```bash
+python examples/socket_pes_client.py \
+    YRH YRH_LEPS_ModelSurface examples/YRH.xyz \
+    --host 127.0.0.1 --port 8021 --units angstrom
+```
+
+A dependency-free Fortran client is also provided. It implements the same
+versioned protocol directly with `ISO_C_BINDING` and the operating system's
+POSIX socket interface; it does not invoke Python on the client side. Compile
+it on Linux or macOS with:
+
+```bash
+mkdir -p build/socket-client
+gfortran -std=f2008 -O2 -ffree-form -ffree-line-length-none \
+    -J build/socket-client \
+    examples/chempotpy_socket_client.f90 \
+    -o build/socket-client/chempotpy_socket_client
+```
+
+With the YRH provider still running in the other terminal, request the same
+complete evaluation with:
+
+```bash
+./build/socket-client/chempotpy_socket_client \
+    YRH YRH_LEPS_ModelSurface examples/YRH.xyz \
+    127.0.0.1 8021 adiabatic angstrom 1e-3
+```
+
+The positional arguments after the XYZ file are `HOST`, `PORT`,
+`REPRESENTATION`, `XYZ_UNITS`, and `HESSIAN_STEP_BOHR`; they are optional and
+default to `127.0.0.1`, `8021`, `auto`, `angstrom`, and `1e-3`. The standalone
+Fortran client accepts a numeric IPv4 address, verifies the handshake metadata
+and XYZ atom order, and prints every result with explicit indices and units.
+
+To request the diabatic matrix, its off-diagonal couplings, gradient, and
+Hessian instead, serve `YRH_LEPS_ModelSurface_DPEM` and add
+`--representation diabatic` to the Python client command, or pass `diabatic`
+as the sixth positional argument to the Fortran client.
+
 Connect the same surface as an [i-PI](https://ipi-code.org/) force driver:
 
 ```bash

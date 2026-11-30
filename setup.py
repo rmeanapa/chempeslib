@@ -43,6 +43,7 @@ setup(
     entry_points={
         "console_scripts": [
             "chempotpy-provider=chempotpy.core.python.provider_cli:main",
+            "chempotpy-socket-client=chempotpy.core.python.socket_client_cli:main",
         ],
     },
     zip_safe=False,

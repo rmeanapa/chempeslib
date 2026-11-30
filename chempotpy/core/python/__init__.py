@@ -10,6 +10,10 @@ from .contract import (
     PotentialEnergySurface,
     Representation,
 )
+from .derivatives import (
+    NumericalHessianEvaluation,
+    evaluate_with_numerical_hessian,
+)
 from .catalog import (
     CatalogSurfaceRecord,
     SurfaceCatalogError,
@@ -37,6 +41,7 @@ __all__ = [
     "IPIProtocolError",
     "MDIBridgeError",
     "MDIEngine",
+    "NumericalHessianEvaluation",
     "PESCapabilities",
     "PESContractError",
     "PESMetadata",
@@ -51,6 +56,7 @@ __all__ = [
     "create_surface",
     "discover_surface_sources",
     "evaluate_state",
+    "evaluate_with_numerical_hessian",
     "get_surface_record",
     "initialize_mdi",
     "resolve_atom_symbols",
