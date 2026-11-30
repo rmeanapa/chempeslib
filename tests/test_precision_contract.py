@@ -23,6 +23,10 @@ WORKING_PRECISION_CORE_SOURCES = (
     "chempotpy_constants.f90",
     "chempotpy_units.f90",
 )
+WIRE_BINARY64_SOURCES = {
+    "chempotpy_socket_server.f90",
+    "chempotpy_socket_wire.f90",
+}
 
 
 class PrecisionContractTests( unittest.TestCase ):
@@ -109,6 +113,8 @@ class PrecisionContractTests( unittest.TestCase ):
         for source in sorted(self.repository.glob("chempotpy/**/*.f90")):
             if source == self.core / "chempotpy_kinds.f90":
                 continue
+            if source.parent == self.core and source.name in WIRE_BINARY64_SOURCES:
+                continue
             if source.parent.name == "save":
                 continue
             with self.subTest(source=str(source.relative_to(self.repository))):
@@ -117,6 +123,23 @@ class PrecisionContractTests( unittest.TestCase ):
                         source.read_text(errors="replace")
                     ))
                 )
+
+    def test_socket_protocol_uses_explicit_ieee_binary64_on_the_wire(
+        self,
+    ) -> None:
+        forbidden_legacy_kind = re.compile(
+            r"\bdouble\s*precision|\breal\s*\*\s*8\b|"
+            r"\breal\s*\(\s*(?:kind\s*=\s*)?8\s*\)",
+            flags=re.IGNORECASE,
+        )
+        for source_name in sorted(WIRE_BINARY64_SOURCES):
+            with self.subTest(source=source_name):
+                source = (self.core / source_name).read_text()
+                executable = self.executable_fortran(source)
+                self.assertIn("real64", executable)
+                self.assertIsNone(forbidden_legacy_kind.search(executable))
+        server = (self.core / "chempotpy_socket_server.f90").read_text()
+        self.assertIn('"dtype":"float64"', server)
 
     def test_catalog_uses_shared_hartree_to_kilocalorie_conversion(
         self,

@@ -349,7 +349,7 @@ module chempotpy_socket_server
     integer function json_integer( document, key, status )
         character(len=*), intent(in) :: document, key
         type(chempotpy_status_t), intent(inout)   :: status
-        integer :: finish, start, read_status
+        integer :: digit, finish, start
         json_integer = 0
         start        = index(document, '"'//trim(key)//'":')
         if( start == 0 )then
@@ -366,8 +366,16 @@ module chempotpy_socket_server
             call status%set(status_invalid_input, 'required JSON integer is malformed')
             return
         endif
-        read(document(start:finish-1), *, iostat=read_status) json_integer
-        if( read_status /= 0 ) call status%set(status_invalid_input, 'required JSON integer is malformed')
+        do while( start < finish )
+            digit = iachar(document(start:start))-iachar('0')
+            if( json_integer > (huge(json_integer)-digit)/10 )then
+                call status%set(status_invalid_input, 'required JSON integer exceeds the supported range')
+                json_integer = 0
+                return
+            endif
+            json_integer = 10*json_integer+digit
+            start        = start+1
+        enddo
     end function json_integer
 
     !> @brief Extract a logical value from the protocol's compact JSON object.
