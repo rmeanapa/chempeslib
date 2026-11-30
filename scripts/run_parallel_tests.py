@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+from contextlib import ExitStack
 from dataclasses import dataclass
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -16,6 +18,9 @@ from typing import Optional, Sequence, Tuple
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TEST_DIRECTORY = REPOSITORY_ROOT / "tests"
+FORTRAN_COMPILER_MARKER = re.compile(
+    r"shutil\.which\(\s*['\"]gfortran['\"]\s*\)"
+)
 
 
 @dataclass(frozen=True)
@@ -63,32 +68,86 @@ def run_test_module(module_name: str) -> TestModuleResult:
     )
 
 
+def is_compiler_test_module(module_name: str) -> bool:
+    """Return whether one test module launches a GNU Fortran compiler."""
+
+    source = REPOSITORY_ROOT.joinpath(*module_name.split(".")).with_suffix(".py")
+    if not source.is_file():
+        return False
+    return FORTRAN_COMPILER_MARKER.search(
+        source.read_text(errors="replace")
+    ) is not None
+
+
+def report_completed_test(future: concurrent.futures.Future) -> TestModuleResult:
+    """Report and return one completed test-module result."""
+
+    result = future.result()
+    state = "PASS" if result.passed else "FAIL"
+    print(
+        "[{}] {} ({:.2f} s)".format(
+            state,
+            result.module_name,
+            result.duration_seconds,
+        ),
+        flush=True,
+    )
+    if not result.passed and result.output:
+        print(result.output, flush=True)
+    return result
+
+
 def run_modules(
     module_names: Sequence[str],
     jobs: int,
+    compiler_jobs: int = 1,
 ) -> Tuple[TestModuleResult, ...]:
-    """Run unittest modules concurrently and report each completed module."""
+    """Run test modules while bounding compiler-driving module concurrency."""
 
+    if jobs < 1:
+        raise ValueError("jobs must be positive")
+    if compiler_jobs < 1 or compiler_jobs > jobs:
+        raise ValueError("compiler_jobs must be between one and jobs")
+    compiler_modules = tuple(
+        module for module in module_names if is_compiler_test_module(module)
+    )
+    regular_modules = tuple(
+        module for module in module_names if module not in compiler_modules
+    )
     results = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
-        futures = {
-            executor.submit(run_test_module, module_name): module_name
-            for module_name in module_names
-        }
-        for future in concurrent.futures.as_completed(futures):
-            result = future.result()
-            results.append(result)
-            state = "PASS" if result.passed else "FAIL"
-            print(
-                "[{}] {} ({:.2f} s)".format(
-                    state,
-                    result.module_name,
-                    result.duration_seconds,
-                ),
-                flush=True,
+    with ExitStack() as stack:
+        futures = {}
+        if jobs == 1 or not compiler_modules or not regular_modules:
+            workers = jobs if regular_modules else compiler_jobs
+            executor = stack.enter_context(
+                concurrent.futures.ThreadPoolExecutor(max_workers=workers)
             )
-            if not result.passed and result.output:
-                print(result.output, flush=True)
+            futures.update({
+                executor.submit(run_test_module, module_name): module_name
+                for module_name in module_names
+            })
+        else:
+            bounded_compiler_jobs = min(compiler_jobs, jobs-1)
+            regular_executor = stack.enter_context(
+                concurrent.futures.ThreadPoolExecutor(
+                    max_workers=jobs-bounded_compiler_jobs
+                )
+            )
+            compiler_executor = stack.enter_context(
+                concurrent.futures.ThreadPoolExecutor(
+                    max_workers=bounded_compiler_jobs
+                )
+            )
+            futures.update({
+                regular_executor.submit(run_test_module, module_name): module_name
+                for module_name in regular_modules
+            })
+            futures.update({
+                compiler_executor.submit(run_test_module, module_name): module_name
+                for module_name in compiler_modules
+            })
+        for future in concurrent.futures.as_completed(futures):
+            results.append(report_completed_test(future))
     return tuple(sorted(results, key=lambda result: result.module_name))
 
 
@@ -108,6 +167,12 @@ def main( argv: Optional[Sequence[str]] = None ) -> int:
         help="maximum concurrently running unittest modules",
     )
     parser.add_argument(
+        "--compiler-jobs",
+        type=int,
+        default=1,
+        help="maximum compiler-driving modules within the worker budget",
+    )
+    parser.add_argument(
         "--pattern",
         default="test_*.py",
         help="discovery pattern used when no modules are listed",
@@ -115,13 +180,21 @@ def main( argv: Optional[Sequence[str]] = None ) -> int:
     arguments = parser.parse_args(argv)
     if arguments.jobs < 1:
         parser.error("--jobs must be positive")
+    if arguments.compiler_jobs < 1:
+        parser.error("--compiler-jobs must be positive")
+    if arguments.compiler_jobs > arguments.jobs:
+        parser.error("--compiler-jobs cannot exceed --jobs")
     module_names = tuple(arguments.modules) or discover_test_modules(
         pattern=arguments.pattern
     )
     if not module_names:
         parser.error("no unittest modules matched the requested scope")
     started = time.monotonic()
-    results = run_modules(module_names, arguments.jobs)
+    results = run_modules(
+        module_names,
+        arguments.jobs,
+        arguments.compiler_jobs,
+    )
     failures = tuple(result for result in results if not result.passed)
     print("test_modules_run: {}".format(len(results)))
     print("test_modules_failed: {}".format(len(failures)))

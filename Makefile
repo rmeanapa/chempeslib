@@ -23,6 +23,7 @@ NUMERICAL_BASELINE ?= tests/data/all_surface_references.json
 BASE_REF ?= HEAD^
 JOBS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.logicalcpu 2>/dev/null || echo 4)
 TEST_JOBS ?= $(JOBS)
+COMPILER_TEST_JOBS ?= 1
 CONCURRENT_JOBS ?= $(shell workers=$(JOBS); half=$$((workers / 2)); if test $$half -lt 1; then half=1; fi; echo $$half)
 
 audit:
@@ -41,7 +42,7 @@ check-python-extensions:
 	$(PYTHON) scripts/check_python_extensions.py --output-root $(BUILD_OUTPUT)
 
 check-conda:
-	+$(MAKE) --no-print-directory -j2 JOBS=$(CONCURRENT_JOBS) TEST_JOBS=$(CONCURRENT_JOBS) build test
+	+$(MAKE) --no-print-directory -j2 JOBS=$(CONCURRENT_JOBS) TEST_JOBS=$(CONCURRENT_JOBS) COMPILER_TEST_JOBS=$(COMPILER_TEST_JOBS) build test
 	+$(MAKE) --no-print-directory -j2 check-binaries check-python-extensions
 
 check-style:
@@ -75,7 +76,7 @@ check: audit check-modernization-source check-generated test check-fortran check
 check-modernization: check
 
 test:
-	$(PYTHON) scripts/run_parallel_tests.py --jobs $(TEST_JOBS)
+	$(PYTHON) scripts/run_parallel_tests.py --jobs $(TEST_JOBS) --compiler-jobs $(COMPILER_TEST_JOBS)
 
 test-serial:
 	$(PYTHON) -m unittest discover -s tests -v

@@ -15,6 +15,7 @@ concurrency:
 
 env:
     CHEMPOTPY_JOBS: "4"
+    CHEMPOTPY_COMPILER_TEST_JOBS: "1"
 
 jobs:
     unit-tests:
@@ -57,7 +58,9 @@ jobs:
 
             - name: Run unittest modules concurrently
               run: |
-                  python scripts/run_parallel_tests.py --jobs "$CHEMPOTPY_JOBS"
+                  python scripts/run_parallel_tests.py \
+                      --jobs "$CHEMPOTPY_JOBS" \
+                      --compiler-jobs "$CHEMPOTPY_COMPILER_TEST_JOBS"
 
     numerical-regression:
         name: Compare all PES values (${{ matrix.os }})

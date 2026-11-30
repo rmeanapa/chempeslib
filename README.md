@@ -479,12 +479,16 @@ CPUs by default. Set `JOBS=4` or another explicit limit when sharing a machine:
 
 ```bash
 make build JOBS=4
-make test TEST_JOBS=4
+make test TEST_JOBS=4 COMPILER_TEST_JOBS=1
 ```
 
 `make check-conda` launches the extension build and the parallel test suite at
 the same time, dividing the detected worker budget between them, then checks
 the resulting binaries and imports concurrently.
+The test runner reserves one worker for modules that invoke GNU Fortran. This
+keeps source-only tests parallel without stacking several internally parallel
+PES compilations on the same machine. Increase `COMPILER_TEST_JOBS` only when
+the available memory can support the additional compiler processes.
 The GitHub workflow follows the same model on independent Linux and macOS
 runners: unit-test modules execute in parallel while the catalog-wide PES
 compilation and numerical regression jobs run alongside them.
