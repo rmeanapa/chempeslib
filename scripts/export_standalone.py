@@ -6,10 +6,15 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
+from typing import Optional, Sequence
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
+from chempotpy.core.catalog import (
+    get_surface_record,
+    resolve_atom_symbols,
+)
 from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 from scripts.capture_library_references import (
     REGRESSION_GEOMETRY_COUNT,
@@ -65,6 +70,7 @@ def surface_interface(source: SurfaceSource) -> tuple[str, str, int, int]:
 def standalone_sources(
     source: SurfaceSource,
     include_validation: bool = False,
+    include_socket_server: bool = False,
 ) -> tuple[Path, ...]:
     """Return dependency-first sources required by one PES."""
 
@@ -75,6 +81,16 @@ def standalone_sources(
             "only: central_finite_difference\n"+source_text
         )
     ordered = [*compile_dependencies(source.path, source_text), source.path]
+    if include_socket_server:
+        socket_sources = (
+            "chempotpy_status.f90",
+            "chempotpy_contract.f90",
+            "chempotpy_provider_registry.f90",
+            "chempotpy_socket_wire.f90",
+            "chempotpy_socket_server.f90",
+        )
+        core_directory = REPOSITORY_ROOT / "chempotpy" / "core"
+        ordered.extend(core_directory / name for name in socket_sources)
     unique = []
     seen = set()
     for path in ordered:
@@ -88,16 +104,283 @@ def standalone_sources(
 def combined_source(
     source: SurfaceSource,
     include_validation: bool = False,
+    include_socket_server: bool = False,
+    atom_symbols: Optional[Sequence[str]] = None,
 ) -> str:
     """Return one dependency-first free-form source file for a PES."""
 
     sections = []
-    for path in standalone_sources(source, include_validation):
+    for path in standalone_sources(
+        source,
+        include_validation,
+        include_socket_server,
+    ):
         relative = path.relative_to(REPOSITORY_ROOT)
         sections.append("! Standalone source: {}\n{}".format(
             relative, path.read_text(errors="strict").rstrip()
         ))
+    if include_socket_server:
+        sections.append(native_provider_registry(source, atom_symbols).rstrip())
+        sections.append(native_server_program().rstrip())
     return "\n\n".join(sections) + "\n"
+
+
+def native_provider_registry(
+    source: SurfaceSource,
+    atom_symbols: Optional[Sequence[str]] = None,
+) -> str:
+    """Return a generated registry adapter for one statically linked PES."""
+
+    entry_point, signature, atom_count, state_count = surface_interface(source)
+    record = get_surface_record(source.system_name, source.surface_name)
+    symbols = resolve_atom_symbols(record, atom_symbols)
+    if len(symbols) != atom_count:
+        raise ValueError(
+            "native socket export requires {} atom symbols, found {}".format(
+                atom_count,
+                len(symbols),
+            )
+        )
+    symbol_values = ", ".join("'{}'".format(symbol) for symbol in symbols)
+    gradient = ".true." if record.analytic_gradient else ".false."
+    coupling = ".true." if record.nonadiabatic_coupling else ".false."
+    diabatic = ".true." if entry_point == "dpem" else ".false."
+    interface = evaluator_interface(entry_point, signature)
+    species_counts = tuple(
+        symbols.count(symbol)
+        for symbol in species_symbols(signature, len(signature.split(",")))
+    )
+    body = native_evaluator_body(
+        entry_point,
+        signature,
+        species_counts,
+    )
+    return """\
+!> @brief Register {system}/{surface} with the native CHEMPOTPY provider contract.
+module chempotpy_generated_provider_registry
+    use chempotpy_contract, only: pes_metadata_t, pes_request_t, pes_result_t
+    use chempotpy_kinds, only: wp
+    use chempotpy_provider_registry, only: pes_provider_evaluator, pes_provider_t
+    use chempotpy_status, only: chempotpy_status_t
+    use chempotpy_units, only: bohr_to_angstrom, electronvolt_to_hartree, &
+        ev_per_angstrom_to_hartree_per_bohr
+    implicit none
+    private
+    integer, parameter :: natoms  = {atom_count}
+    integer, parameter :: nstates = {state_count}
+    public :: create_registered_provider
+
+    contains
+
+    !> @brief Bind the generated PES metadata and normalized evaluator.
+    subroutine create_registered_provider( provider, status )
+        type(pes_provider_t), intent(out)        :: provider
+        type(chempotpy_status_t), intent(inout)  :: status
+        type(pes_metadata_t)                     :: metadata
+        procedure(pes_provider_evaluator), pointer :: evaluator
+        metadata%system_name                        = '{system}'
+        metadata%surface_name                       = '{surface}'
+        metadata%state_count                        = nstates
+        metadata%capabilities%gradient              = {gradient}
+        metadata%capabilities%nonadiabatic_coupling = {coupling}
+        metadata%capabilities%diabatic_matrix       = {diabatic}
+        metadata%capabilities%diabatic_gradient     = {gradient}
+        allocate(metadata%atom_symbols(natoms))
+        metadata%atom_symbols = [character(len=3) :: {symbol_values}]
+        evaluator => evaluate_registered_surface
+        call provider%bind(metadata, evaluator, status)
+    end subroutine create_registered_provider
+
+    !> @brief Evaluate the registered historical entry point in atomic units.
+    subroutine evaluate_registered_surface( coordinates, request, result, status )
+        real(wp), intent(in)                    :: coordinates(:,:)
+        type(pes_request_t), intent(in)         :: request
+        type(pes_result_t), intent(inout)       :: result
+        type(chempotpy_status_t), intent(inout) :: status
+        real(wp)                                :: coordinates_angstrom(natoms,3)
+{interface}
+{body}
+    end subroutine evaluate_registered_surface
+end module chempotpy_generated_provider_registry
+""".format(
+        system=source.system_name,
+        surface=source.surface_name,
+        atom_count=atom_count,
+        state_count=state_count,
+        gradient=gradient,
+        coupling=coupling,
+        diabatic=diabatic,
+        symbol_values=symbol_values,
+        interface=interface,
+        body=body,
+    )
+
+
+def species_symbols(signature: str, argument_count: int) -> tuple[str, ...]:
+    """Infer variable-composition element symbols from legacy count names."""
+
+    if argument_count not in {8, 9} or not signature.startswith("xyz,"):
+        return ()
+    symbols = []
+    for name in signature.split(",")[1:-5]:
+        token = name[1:] if name.startswith("n") else name
+        symbols.append(token[:1].upper() + token[1:].lower())
+    return tuple(symbols)
+
+
+def native_evaluator_body(
+    entry_point: str,
+    signature: str,
+    species_counts: Sequence[int] = (),
+) -> str:
+    """Return the normalized allocation, legacy call, and unit conversion."""
+
+    arguments = signature.split(",")
+    derivative_order = "merge(1, 0, request%gradient)"
+    if entry_point == "pes":
+        derivative_order = (
+            "merge(2, merge(1, 0, request%gradient), "
+            "request%nonadiabatic_coupling)"
+        )
+        declarations = """\
+        real(wp) :: energy_ev(nstates), gradient_ev(nstates,natoms,3)
+        real(wp) :: coupling_per_angstrom(nstates,nstates,natoms,3)
+        integer  :: derivative_order"""
+        if len(arguments) == 5:
+            call = "call pes(coordinates_angstrom, derivative_order, energy_ev, gradient_ev, coupling_per_angstrom)"
+        elif len(arguments) == 6 and arguments[2] == "path":
+            declarations += "\n        character(len=*), parameter :: data_path = ''"
+            call = (
+                "call pes(coordinates_angstrom, derivative_order, data_path, "
+                "energy_ev, gradient_ev, coupling_per_angstrom)"
+            )
+        elif len(arguments) == 6:
+            declarations += "\n        real(wp), allocatable :: workspace(:,:)"
+            call = (
+                "allocate(workspace(10000,3)); workspace = 0.0_wp\n"
+                "        workspace(1:natoms,:) = coordinates_angstrom\n"
+                "        call pes(workspace, natoms, derivative_order, energy_ev, "
+                "gradient_ev, coupling_per_angstrom)"
+            )
+        elif len(arguments) in {8, 9}:
+            if len(species_counts) != len(arguments)-6:
+                raise ValueError(
+                    "could not infer variable-composition counts for {}".format(
+                        signature
+                    )
+                )
+            declarations += "\n        real(wp), allocatable :: workspace(:,:)"
+            counts = ", ".join(str(value) for value in species_counts)
+            call = (
+                "allocate(workspace(10000,3)); workspace = 0.0_wp\n"
+                "        workspace(1:natoms,:) = coordinates_angstrom\n"
+                "        call pes(workspace, {}, natoms, derivative_order, energy_ev, "
+                "gradient_ev, coupling_per_angstrom)".format(counts)
+            )
+        else:
+            raise ValueError(
+                "native socket export does not yet support {}({})".format(
+                    entry_point,
+                    signature,
+                )
+            )
+        return """\
+{declarations}
+        if( status%failed() ) return
+        coordinates_angstrom = coordinates*bohr_to_angstrom
+        derivative_order = {derivative_order}
+        {call}
+        allocate(result%energy(nstates))
+        result%energy = energy_ev*electronvolt_to_hartree
+        if( request%gradient )then
+            allocate(result%gradient(nstates,natoms,3))
+            result%gradient = gradient_ev*ev_per_angstrom_to_hartree_per_bohr
+        endif
+        if( request%nonadiabatic_coupling )then
+            allocate(result%nonadiabatic_coupling(nstates,nstates,natoms,3))
+            result%nonadiabatic_coupling = coupling_per_angstrom*bohr_to_angstrom
+        endif""".format(
+            declarations=declarations,
+            derivative_order=derivative_order,
+            call=call,
+        )
+    if entry_point == "dpem" and len(arguments) == 4:
+        return """\
+        real(wp) :: matrix_ev(nstates,nstates)
+        real(wp) :: gradient_ev(nstates,nstates,natoms,3)
+        integer  :: derivative_order
+        if( status%failed() ) return
+        coordinates_angstrom = coordinates*bohr_to_angstrom
+        derivative_order = {derivative_order}
+        call dpem(coordinates_angstrom, derivative_order, matrix_ev, gradient_ev)
+        allocate(result%diabatic_matrix(nstates,nstates))
+        result%diabatic_matrix = matrix_ev*electronvolt_to_hartree
+        if( request%gradient )then
+            allocate(result%diabatic_gradient(nstates,nstates,natoms,3))
+            result%diabatic_gradient = gradient_ev*ev_per_angstrom_to_hartree_per_bohr
+        endif""".format(derivative_order=derivative_order)
+    if entry_point == "dpem" and len(arguments) == 8:
+        return """\
+        real(wp) :: energy_ev(nstates), gradient_ev(nstates,natoms,3)
+        real(wp) :: coupling_per_angstrom(nstates,nstates,natoms,3)
+        real(wp) :: transform(nstates,nstates), matrix_ev(nstates,nstates)
+        real(wp) :: matrix_gradient_ev(nstates,nstates,natoms,3)
+        integer  :: derivative_order
+        if( status%failed() ) return
+        coordinates_angstrom = coordinates*bohr_to_angstrom
+        derivative_order = {derivative_order}
+        call dpem(coordinates_angstrom, derivative_order, energy_ev, gradient_ev, &
+            coupling_per_angstrom, transform, matrix_ev, matrix_gradient_ev)
+        allocate(result%diabatic_matrix(nstates,nstates))
+        result%diabatic_matrix = matrix_ev*electronvolt_to_hartree
+        if( request%gradient )then
+            allocate(result%diabatic_gradient(nstates,nstates,natoms,3))
+            result%diabatic_gradient = matrix_gradient_ev*ev_per_angstrom_to_hartree_per_bohr
+        endif""".format(derivative_order=derivative_order)
+    raise ValueError(
+        "native socket export does not yet support {}({})".format(
+            entry_point,
+            signature,
+        )
+    )
+
+
+def native_server_program() -> str:
+    """Return a small native TCP listener for the generated provider."""
+
+    return """\
+!> @brief Serve the statically linked PES through CHEMPOTPY protocol version 1.
+program chempotpy_native_socket_server
+    use chempotpy_generated_provider_registry, only: create_registered_provider
+    use chempotpy_provider_registry, only: pes_provider_t
+    use chempotpy_socket_server, only: serve_native_provider
+    use chempotpy_status, only: chempotpy_status_t
+    implicit none
+    type(pes_provider_t)       :: provider
+    type(chempotpy_status_t)   :: status
+    character(len=64)          :: argument
+    character(len=128)         :: host
+    integer                    :: maximum_clients, port
+    host = '127.0.0.1'
+    port = 8021
+    maximum_clients = huge(maximum_clients)
+    if( command_argument_count() >= 1 ) call get_command_argument(1, host)
+    if( command_argument_count() >= 2 )then
+        call get_command_argument(2, argument)
+        read(argument, *) port
+    endif
+    if( command_argument_count() >= 3 )then
+        call get_command_argument(3, argument)
+        read(argument, *) maximum_clients
+    endif
+    call create_registered_provider(provider, status)
+    call serve_native_provider(provider, trim(host), port, status, maximum_clients)
+    if( status%failed() )then
+        write(*, '(a)') trim(status%message)
+        error stop 1
+    endif
+end program chempotpy_native_socket_server
+"""
 
 
 def evaluator_body(entry_point: str, signature: str) -> str:
@@ -229,9 +512,10 @@ def evaluator_interface(entry_point: str, signature: str) -> str:
                 import :: wp, natoms, nstates
                 integer, intent(in)   :: igrad
                 real(wp), intent(in)  :: x(natoms,3)
-                real(wp), intent(out) :: energy(nstates), gradient(nstates,natoms,3)
-                real(wp), intent(out) :: coupling(nstates,nstates,natoms,3)
-                real(wp), intent(out) :: transform(nstates,nstates), matrix(nstates,nstates)
+                real(wp)              :: energy(nstates), gradient(nstates,natoms,3)
+                real(wp)              :: coupling(nstates,nstates,natoms,3)
+                real(wp)              :: transform(nstates,nstates)
+                real(wp), intent(out) :: matrix(nstates,nstates)
                 real(wp), intent(out) :: matrix_gradient(nstates,nstates,natoms,3)
             end subroutine dpem
         end interface"""
@@ -350,13 +634,18 @@ def export_surface(
     with_driver: bool,
     geometry_count: int,
     difference_step: float,
+    with_socket_server: bool = False,
+    atom_symbols: Optional[Sequence[str]] = None,
 ) -> tuple[Path, ...]:
     """Write the requested standalone artifacts and return their paths."""
 
     output_directory.mkdir(parents=True, exist_ok=True)
     source_output = output_directory / (source.surface_name + "_standalone.f90")
     source_output.write_text(combined_source(
-        source, include_validation=with_driver
+        source,
+        include_validation=with_driver,
+        include_socket_server=with_socket_server,
+        atom_symbols=atom_symbols,
     ))
     outputs = [source_output]
     if with_driver:
@@ -375,6 +664,11 @@ def main() -> int:
     parser.add_argument("--surface", required=True)
     parser.add_argument("--output", type=Path, default=Path("standalone"))
     parser.add_argument("--with-driver", action="store_true")
+    parser.add_argument("--with-socket-server", action="store_true")
+    parser.add_argument(
+        "--atoms",
+        help="comma-separated atom symbols for variable-composition systems",
+    )
     parser.add_argument("--geometries", type=int, default=2)
     parser.add_argument("--difference-step", type=float, default=1.0e-3)
     args = parser.parse_args()
@@ -384,12 +678,23 @@ def main() -> int:
         parser.error("--difference-step must be positive")
     try:
         source = select_surface(args.surface)
+        atom_symbols = None
+        if args.atoms is not None:
+            atom_symbols = tuple(
+                symbol.strip()
+                for symbol in args.atoms.split(",")
+                if symbol.strip()
+            )
+            if not atom_symbols:
+                parser.error("--atoms must contain at least one symbol")
         outputs = export_surface(
             source,
             args.output,
             args.with_driver,
             args.geometries,
             args.difference_step,
+            args.with_socket_server,
+            atom_symbols,
         )
     except ValueError as error:
         parser.error(str(error))

@@ -14,6 +14,14 @@ from tests.test_socket_transport import QuadraticSurface
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 FORTRAN_CLIENT = REPOSITORY_ROOT / "examples" / "chempotpy_socket_client.f90"
+FORTRAN_CLIENT_SUPPORT = (
+    REPOSITORY_ROOT
+    / "examples"
+    / "chempotpy_socket_client_support.f90"
+)
+FORTRAN_SOCKET_WIRE = (
+    REPOSITORY_ROOT / "chempotpy" / "core" / "chempotpy_socket_wire.f90"
+)
 
 
 @unittest.skipUnless(shutil.which("gfortran"), "gfortran is unavailable")
@@ -36,9 +44,11 @@ class FortranSocketClientTests( unittest.TestCase ):
                 "-Werror",
                 "-fcheck=all",
                 "-ffree-form",
-                "-ffree-line-length-none",
                 "-J",
                 cls.temporary_directory.name,
+                str(REPOSITORY_ROOT / "chempotpy" / "core" / "chempotpy_status.f90"),
+                str(REPOSITORY_ROOT / "chempotpy" / "core" / "chempotpy_socket_wire.f90"),
+                str(FORTRAN_CLIENT_SUPPORT),
                 str(FORTRAN_CLIENT),
                 "-o",
                 str(cls.executable),
@@ -72,16 +82,20 @@ class FortranSocketClientTests( unittest.TestCase ):
         self.assertIn("HESSIAN", output)
 
     def test_source_follows_the_modern_fortran_format_manifest( self ) -> None:
-        source = FORTRAN_CLIENT.read_text()
+        source = (
+            FORTRAN_SOCKET_WIRE.read_text()
+            + FORTRAN_CLIENT_SUPPORT.read_text()
+            + FORTRAN_CLIENT.read_text()
+        )
         self.assertNotIn("\t", source)
         self.assertNotIn("!> @brief Evaluate c_", source)
         self.assertNotIn("(:, :, :)", source)
         for constant in (
-            "AF_INET",
-            "SOCK_STREAM",
-            "MAX_MESSAGE_BYTES",
-            "BASE64_TABLE",
-            "ANGSTROM_TO_BOHR",
+            "af_inet",
+            "sock_stream",
+            "max_message_bytes",
+            "base64_table",
+            "angstrom_to_bohr",
         ):
             self.assertRegex(source, r"\b{}\b".format(constant))
         default_assignments = [

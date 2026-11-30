@@ -98,16 +98,18 @@ module chempotpy_sioh_gen_1988_pes
             & maxatom, ien )
         use chempotpy_kinds, only: wp
         implicit none
-        real(wp) :: aa(14,14,3), alambda(14,14,14), alpha(14,14), bb(14,14,3), beta(14,14), cc(14,14,3), &
+        real(wp), parameter   :: rn    = 10.393496649e0_wp
+        real(wp), parameter   :: pener = 4.3597482e-11_wp
+        real(wp), parameter   :: pdis  = 0.52917706e0_wp
+        real(wp), parameter   :: pang  = 57.2957795e0_wp
+        integer, intent(in)   :: ien, maxatom, natom
+        integer, intent(in)   :: indmm(maxatom)
+        real(wp), intent(in)  :: q(maxatom), x(maxatom), y(maxatom), z(maxatom)
+        real(wp), intent(out) :: dvdx(maxatom), dvdy(maxatom), dvdz(maxatom), v
+        real(wp)              :: aa(14,14,3), alambda(14,14,14), alpha(14,14), bb(14,14,3), beta(14,14), cc(14,14,3), &
             & dx(maxatom, maxatom), dy(maxatom, maxatom), dz(maxatom, maxatom), e, e1, e2, e3, f, f3, f4, f5, g, gamma(22, 36), h, &
-            & p, q(maxatom), r0(22, 36), rho(14, 14), rij(maxatom, maxatom), theta(14, 14, 14), tmp, v, v1, v2, v3
-        integer             :: i, ien, indmm(maxatom), j, k, maxatom, natom
-        real(wp), parameter :: rn    = 10.393496649e0_wp
-        real(wp), parameter :: pener = 4.3597482e-11_wp
-        real(wp), parameter :: pdis  = 0.52917706e0_wp
-        real(wp), parameter :: pang  = 57.2957795e0_wp
-        real(wp)            :: dvdy(maxatom), dvdz(maxatom), dvdx(maxatom), &
-            & x(maxatom), y(maxatom), z(maxatom)
+            & p, r0(22, 36), rho(14, 14), rij(maxatom, maxatom), theta(14, 14, 14), tmp, v1, v2, v3
+        integer :: i, j, k
         aa      = 0.0e0_wp
         bb      = 0.0e0_wp
         cc      = 0.0e0_wp

@@ -78,13 +78,22 @@ module chempotpy_almhn_vbo1_pes
         use chempotpy_geometry, only: fill_distance_matrix
         use chempotpy_kinds,    only: wp
         implicit none
-        real(wp)            :: add, c1, c1_al, c1_h, c1_hal, c2, c2_al, c2_h, c2_hal, c3, c3_al, c3_h, c4, c4_al, c4_h, del1, den1, den2, den3, den4, en, en1, en2, esn, esn_al, esn_h, fa, gam1_al, gam1_h, gam1_hal, gam2_al, gam2_h, gam2_hal, gam3_al, gam3_alh, gam3_h, gam3_hal, gam4_al, gam4_alh, gam4_h, gam4_hal, r(maxatom,maxatom), r1, rij, sig3_alh, sig3_hal, sig4_alh, sig4_hal, v, v1, vi3, vi4, x(maxatom), y(maxatom), z(maxatom)
-        integer             :: i, id(maxatom), j, k, maxatom, natom
-        real(wp), parameter :: autoev  = 27.2113961e0_wp
-        real(wp), parameter :: autoang = 0.529177249e0_wp
-        character(len=2)    :: symbol(maxatom)
-        real(wp)            :: b(4,maxatom,maxatom), sigma(4,maxatom,maxatom)
-        real(wp)            :: cn(4,maxatom,maxatom), gam(4,maxatom,maxatom)
+        real(wp), parameter          :: autoev  = 27.2113961e0_wp
+        real(wp), parameter          :: autoang = 0.529177249e0_wp
+        integer, intent(in)          :: maxatom, natom
+        real(wp), intent(in)         :: x(maxatom), y(maxatom), z(maxatom)
+        character(len=2), intent(in) :: symbol(maxatom)
+        real(wp), intent(out)        :: v
+        real(wp)                     :: add, c1, c1_al, c1_h, c1_hal, c2, c2_al, c2_h, c2_hal
+        real(wp)                     :: c3, c3_al, c3_h, c4, c4_al, c4_h, del1, den1, den2, den3, den4
+        real(wp)                     :: en, en1, en2, esn, esn_al, esn_h, fa, gam1_al, gam1_h, gam1_hal
+        real(wp)                     :: gam2_al, gam2_h, gam2_hal, gam3_al, gam3_alh, gam3_h, gam3_hal
+        real(wp)                     :: gam4_al, gam4_alh, gam4_h, gam4_hal, r1, rij, sig3_alh, sig3_hal
+        real(wp)                     :: sig4_alh, sig4_hal, v1, vi3, vi4
+        real(wp)                     :: r(maxatom,maxatom)
+        integer                      :: i, id(maxatom), j, k
+        real(wp)                     :: b(4,maxatom,maxatom), sigma(4,maxatom,maxatom)
+        real(wp)                     :: cn(4,maxatom,maxatom), gam(4,maxatom,maxatom)
         !   gam1_h to gam4_h are gammaij in Eq. (1) of Ref. 1
         !   c1_h to c4_h are ci,1 to ci,4 in Eqs. (6) and (7)
         !   esn_h is the exponent of Vi in Eq. (6)

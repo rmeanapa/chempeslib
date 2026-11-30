@@ -273,26 +273,27 @@ module chempotpy_o3_14_3ap_2024_dpem_pes
         enddo
     end subroutine backprop
 
-    !activation function, gelu
-    !> @brief Evaluate activation_gelu.
+    !> @brief Apply the Gaussian-error linear-unit activation to one neural-network layer.
     subroutine activation_gelu( z, a, n )
         use chempotpy_kinds, only: wp
         implicit none
+        integer, intent(in)     :: n
         real(wp), intent(in)    :: z(n)
         real(wp), intent(inout) :: a(n)
-        integer                 :: i, n
+        integer                 :: i
         do i=1, n
             a(i) = 0.5*z(i)*(1+erf(z(i)/sqrt(2.e0_wp)))
         enddo
     end subroutine activation_gelu
 
-    !> @brief Evaluate activation_derivative_gelu.
+    !> @brief Multiply a neural-network derivative by the Gaussian-error linear-unit derivative.
     subroutine activation_derivative_gelu( z, a, b, n )
         use chempotpy_kinds, only: wp
         implicit none
+        integer, intent(in)     :: n
         real(wp), intent(in)    :: z(n), a(n)
         real(wp), intent(inout) :: b(n)
-        integer                 :: i, n
+        integer                 :: i
         do i=1, n
             b(i) = b(i)*(a(i)/z(i) + 0.398942*z(i)*exp(-z(i)**2/2) )
         enddo

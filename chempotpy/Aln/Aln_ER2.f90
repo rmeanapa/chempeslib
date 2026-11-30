@@ -60,8 +60,8 @@ module chempotpy_aln_er2_pes
             0.12997068464756011963e0_wp
         real(wp), parameter   :: cutoff_shape         = 0.14324377477169036865e0_wp
         real(wp), parameter   :: cutoff_distance_bohr = 6.5e0_wp/bohr_to_angstrom
-        real(wp), intent(in)  :: coordinates_bohr(atom_count,3)
         integer, intent(in)   :: atom_count
+        real(wp), intent(in)  :: coordinates_bohr(atom_count,3)
         real(wp), intent(out) :: energy_hartree
         real(wp)              :: distance_bohr
         real(wp)              :: radial_offset, polynomial, exponential, cutoff

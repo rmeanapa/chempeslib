@@ -139,6 +139,15 @@ orchestrator responsibilities. Remote TCP deployments must use a trusted
 network, tunnel, or separately authenticated proxy; the bundled protocol does
 not claim to provide transport security.
 
+The same wire contract is implemented in both languages. The reusable native
+Fortran transport, client support, provider type, and serial listener live in
+`chempotpy/core`. A standalone export generated with
+`--with-socket-server` adds a compile-time registry adapter for the selected
+PES and a small listener program. That adapter alone converts the historical
+angstrom/eV entry point to the bohr/hartree contract; the socket layer contains
+no surface-specific numerical logic. Python transport classes remain the
+reference orchestration option and interoperate with either native endpoint.
+
 ## Boundary
 
 The portable low-level boundary uses:

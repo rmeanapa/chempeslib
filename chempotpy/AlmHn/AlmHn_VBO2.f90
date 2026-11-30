@@ -77,15 +77,26 @@ module chempotpy_almhn_vbo2_pes
         use chempotpy_geometry, only: fill_distance_matrix
         use chempotpy_kinds,    only: wp
         implicit none
-        real(wp)            :: add, alpha, alpha_al, alpha_alh, alpha_h, beta, beta_al, beta_alh, beta_h, ca, ca_al, ca_bar, ca_bar_al, ca_bar_h, ca_h, cb, cb_al, cb_bar, cb_bar_al, cb_bar_h, cb_h, cgam, cgam_al, cgam_bar, cgam_bar_al, cgam_bar_h, cgam_h, del1, den1, den2, den3, den4, den5, en, en1, en2, fa, gam1_al, gam1_alh, gam1_h, gam2_al, gam2_alh, gam2_h, gam3_al, gam3_h, gam4_al, gam4_alh, gam4_h, gam5_alh, r(maxatom,maxatom), r1, rij, sig5_alh, v, v1, vi3, vi4, vi5, x(maxatom), y(maxatom), z(maxatom)
-        integer             :: i, id(maxatom), j, k, maxatom, natom
-        real(wp), parameter :: autoev  = 27.2113961e0_wp
-        real(wp), parameter :: autoang = 0.529177249e0_wp
-        character(len=2)    :: symbol(maxatom)
-        real(wp)            :: b(5,maxatom,maxatom), sigma(5,maxatom,maxatom)
-        real(wp)            :: kap3(2,2,2), kap4(2,2,2), kap5(2,2,2)
-        real(wp)            :: kap4_hhal, kap4_halal
-        real(wp)            :: cn(5,maxatom,maxatom), gam(5,maxatom,maxatom)
+        real(wp), parameter          :: autoev  = 27.2113961e0_wp
+        real(wp), parameter          :: autoang = 0.529177249e0_wp
+        integer, intent(in)          :: maxatom, natom
+        real(wp), intent(in)         :: x(maxatom), y(maxatom), z(maxatom)
+        character(len=2), intent(in) :: symbol(maxatom)
+        real(wp), intent(out)        :: v
+        real(wp)                     :: add, alpha, alpha_al, alpha_alh, alpha_h
+        real(wp)                     :: beta, beta_al, beta_alh, beta_h, ca, ca_al, ca_bar, ca_bar_al
+        real(wp)                     :: ca_bar_h, ca_h, cb, cb_al, cb_bar, cb_bar_al, cb_bar_h, cb_h
+        real(wp)                     :: cgam, cgam_al, cgam_bar, cgam_bar_al, cgam_bar_h, cgam_h
+        real(wp)                     :: del1, den1, den2, den3, den4, den5, en, en1, en2, fa
+        real(wp)                     :: gam1_al, gam1_alh, gam1_h, gam2_al, gam2_alh, gam2_h
+        real(wp)                     :: gam3_al, gam3_h, gam4_al, gam4_alh, gam4_h, gam5_alh
+        real(wp)                     :: r1, rij, sig5_alh, v1, vi3, vi4, vi5
+        real(wp)                     :: r(maxatom,maxatom)
+        integer                      :: i, id(maxatom), j, k
+        real(wp)                     :: b(5,maxatom,maxatom), sigma(5,maxatom,maxatom)
+        real(wp)                     :: kap3(2,2,2), kap4(2,2,2), kap5(2,2,2)
+        real(wp)                     :: kap4_hhal, kap4_halal
+        real(wp)                     :: cn(5,maxatom,maxatom), gam(5,maxatom,maxatom)
         !     gam1_h to gam4_h are gammaij in Eq. (1) of Ref. 1
         !     alpha_h and beta_h correspond to alphaij and betaij in Eq. (11)
         !     ca_h is Ai, cb_h is Bi, ca_bar_h is Ai(bar), and cb_bar_h is Bi(ba

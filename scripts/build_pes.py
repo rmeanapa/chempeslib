@@ -267,6 +267,15 @@ CORE_MODULE_SOURCES = {
         CORE_FORTRAN_ROOT / "chempotpy_constants.f90"
     ),
     "chempotpy_status": CORE_FORTRAN_ROOT / "chempotpy_status.f90",
+    "chempotpy_provider_registry": (
+        CORE_FORTRAN_ROOT / "chempotpy_provider_registry.f90"
+    ),
+    "chempotpy_socket_server": (
+        CORE_FORTRAN_ROOT / "chempotpy_socket_server.f90"
+    ),
+    "chempotpy_socket_wire": (
+        CORE_FORTRAN_ROOT / "chempotpy_socket_wire.f90"
+    ),
     "chempotpy_surfgen": CORE_FORTRAN_ROOT / "chempotpy_surfgen.f90",
     "chempotpy_linear_algebra": (
         CORE_FORTRAN_ROOT / "chempotpy_linear_algebra.f90"

@@ -573,15 +573,20 @@ python examples/socket_pes_client.py \
     --host 127.0.0.1 --port 8021 --units angstrom
 ```
 
-A dependency-free Fortran client is also provided. It implements the same
-versioned protocol directly with `ISO_C_BINDING` and the operating system's
-POSIX socket interface; it does not invoke Python on the client side. Compile
-it on Linux or macOS with:
+A dependency-free Fortran client is also provided. Its reusable POSIX framing
+and binary-array implementation lives in the Fortran core; the example support
+file owns only command-line parsing, Hessian sampling, and reporting. It
+implements the same versioned protocol directly with
+`ISO_C_BINDING` and the operating system's POSIX socket interface; it does not
+invoke Python on the client side. Compile it on Linux or macOS with:
 
 ```bash
 mkdir -p build/socket-client
-gfortran -std=f2008 -O2 -ffree-form -ffree-line-length-none \
+gfortran -std=f2018 -O2 -ffree-form \
     -J build/socket-client \
+    chempotpy/core/chempotpy_status.f90 \
+    chempotpy/core/chempotpy_socket_wire.f90 \
+    examples/chempotpy_socket_client_support.f90 \
     examples/chempotpy_socket_client.f90 \
     -o build/socket-client/chempotpy_socket_client
 ```
@@ -626,33 +631,26 @@ require `--atoms`, for example `--atoms Al,Al,Al,Al`. See the
 [PES interface contract](docs/PES_CONTRACT.md#provider-transports) for the
 native protocol and supported i-PI/MDI quantities.
 
-## Generate a standalone Fortran PES
+## Generate standalone Fortran PES programs
 
-Any catalog surface can be exported as one dependency-complete `.f90` source
-file. From the repository root:
+The exporter supports two distinct standalone workflows. The first evaluates a
+PES directly inside one process and contains no communication code. The second
+adds the native CHEMPOTPY socket protocol so a separate program can request PES
+evaluations. In both cases, the generated Fortran contains the selected PES,
+all fit parameters, PES-specific support, and every required core module. The
+compiled program does not need an installed CHEMPOTPY package or Python.
 
-```bash
-python scripts/export_standalone.py \
-    --surface H3/H3_GEN_A2_2002 \
-    --output standalone/H3_GEN_A2_2002
-```
+Use the unambiguous `SYSTEM/SURFACE` selector whenever a surface name is shared
+by more than one system. Variable-composition systems such as `Aln`, `AlmHn`,
+and `SiOH` additionally require `--atoms`, for example
+`--atoms Al,Al,Al,Al`.
 
-The generated file is:
+### Option 1: standalone PES without communication
 
-```text
-standalone/H3_GEN_A2_2002/H3_GEN_A2_2002_standalone.f90
-```
-
-It contains the selected PES, its embedded parameters, PES-specific support,
-and the required CHEMPOTPY core modules. It can be compiled directly with a
-program that calls the documented `pes(...)` or `dpem(...)` entry point:
-
-```bash
-gfortran -O2 -ffree-form -ffree-line-length-none \
-    H3_GEN_A2_2002_standalone.f90 my_program.f90 -o my_program
-```
-
-To generate a runnable demonstration program as well:
+Use this option when the PES and the calling program will be linked into the
+same executable. `--with-driver` also generates a complete Fortran example
+that evaluates geometries directly and reports energies, numerical gradients,
+and numerical Hessians:
 
 ```bash
 python scripts/export_standalone.py \
@@ -660,18 +658,114 @@ python scripts/export_standalone.py \
     --output standalone/H3_GEN_A2_2002 \
     --with-driver \
     --geometries 2
-
-cd standalone/H3_GEN_A2_2002
-gfortran -O2 -ffree-form -ffree-line-length-none \
-    H3_GEN_A2_2002_standalone.f90 \
-    H3_GEN_A2_2002_example.f90 \
-    -o H3_GEN_A2_2002_example
-./H3_GEN_A2_2002_example
 ```
 
-The example reports energies and finite-difference gradients and Hessians for
-the selected surface. Use the unambiguous `SYSTEM/SURFACE` selector whenever a
-surface name is shared by more than one system.
+This produces two complete Fortran source files:
+
+```text
+standalone/H3_GEN_A2_2002/
+├── H3_GEN_A2_2002_standalone.f90  # PES, parameters, and required core
+└── H3_GEN_A2_2002_example.f90     # complete direct-call example program
+```
+
+Compile and run the complete example:
+
+```bash
+mkdir -p build/H3_GEN_A2_2002
+gfortran -std=f2018 -O2 -ffree-form \
+    -J build/H3_GEN_A2_2002 \
+    standalone/H3_GEN_A2_2002/H3_GEN_A2_2002_standalone.f90 \
+    standalone/H3_GEN_A2_2002/H3_GEN_A2_2002_example.f90 \
+    -o build/H3_GEN_A2_2002/H3_GEN_A2_2002_example
+
+./build/H3_GEN_A2_2002/H3_GEN_A2_2002_example
+```
+
+There is no socket, server, client, or interprocess communication in this
+executable. A different Fortran application can replace the generated example
+and call the exported `pes(...)` or `dpem(...)` entry point directly:
+
+```bash
+gfortran -std=f2018 -O2 -ffree-form \
+    standalone/H3_GEN_A2_2002/H3_GEN_A2_2002_standalone.f90 \
+    my_program.f90 \
+    -o my_program
+```
+
+### Option 2: standalone PES with native socket communication
+
+Use this option when the PES must run as an independent service. The generated
+`.f90` file contains the complete PES plus its generated provider registry,
+atomic-unit adapter, POSIX wire implementation, and native Fortran listener:
+
+```bash
+python scripts/export_standalone.py \
+    --surface OH2/OH2_LEPS_JW1977 \
+    --output standalone/OH2_LEPS_JW1977 \
+    --with-socket-server
+```
+
+This produces one complete server source:
+
+```text
+standalone/OH2_LEPS_JW1977/
+└── OH2_LEPS_JW1977_standalone.f90  # PES and native Fortran server
+```
+
+Compile the standalone server:
+
+```bash
+mkdir -p build/OH2-server
+gfortran -std=f2018 -O2 -ffree-form \
+    -J build/OH2-server \
+    standalone/OH2_LEPS_JW1977/OH2_LEPS_JW1977_standalone.f90 \
+    -o build/OH2-server/OH2_LEPS_JW1977_server
+```
+
+Compile the complete standalone Fortran client. It uses the same core wire
+implementation as the server and does not invoke Python:
+
+```bash
+mkdir -p build/socket-client
+gfortran -std=f2018 -O2 -ffree-form \
+    -J build/socket-client \
+    chempotpy/core/chempotpy_status.f90 \
+    chempotpy/core/chempotpy_socket_wire.f90 \
+    examples/chempotpy_socket_client_support.f90 \
+    examples/chempotpy_socket_client.f90 \
+    -o build/socket-client/chempotpy_socket_client
+```
+
+Start the server in terminal 1:
+
+```bash
+./build/OH2-server/OH2_LEPS_JW1977_server 127.0.0.1 8021
+```
+
+Create an ordered OH2 geometry and request energies, gradients, a numerical
+Hessian, and available electronic couplings from terminal 2:
+
+```bash
+mkdir -p build/OH2-client
+printf '%s\n' \
+    '3' \
+    'OH2 example geometry in angstrom' \
+    'O 0.00 0.00 0.13' \
+    'H 0.93 0.11 0.39' \
+    'H 1.86 0.22 0.00' \
+    > build/OH2-client/OH2.xyz
+
+./build/socket-client/chempotpy_socket_client \
+    OH2 OH2_LEPS_JW1977 build/OH2-client/OH2.xyz \
+    127.0.0.1 8021 adiabatic angstrom 1e-3
+```
+
+The generated adapter converts the historical angstrom/eV interface once at
+the provider boundary and publishes coordinates, energies, gradients, and
+couplings in atomic units. The listener is serial because legacy PES kernels
+are not assumed to be thread-safe. Python providers and clients remain
+available and use the same protocol, so Python and Fortran endpoints can also
+be mixed in either direction.
 
 ## Contributing a PES
 

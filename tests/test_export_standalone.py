@@ -2,17 +2,26 @@
 
 import json
 import shutil
+import socket
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
+import numpy as np
+
+from chempotpy.core.contract import PESRequest
+from chempotpy.core.socket_transport import SocketPESClient
+from chempotpy.core.units import ANGSTROM_TO_BOHR, EV_TO_HARTREE
 from chempotpy.core.registry import discover_surface_sources
 from scripts.export_standalone import (
     combined_source,
     example_driver,
     export_surface,
+    native_provider_registry,
     select_surface,
+    surface_interface,
 )
 
 
@@ -39,6 +48,31 @@ class ExportStandaloneTests(unittest.TestCase):
                     source, geometry_count=1, difference_step=1.0e-3
                 )
                 self.assertIn("program chempotpy_standalone_example", driver)
+
+    def test_every_callable_surface_can_generate_a_native_registry(self) -> None:
+        for source in discover_surface_sources():
+            if not source.is_surface:
+                continue
+            atoms = None
+            if source.system_name == "Aln":
+                _, _, atom_count, _ = surface_interface(source)
+                atoms = ("Al",) * atom_count
+            elif source.system_name == "AlmHn":
+                _, _, atom_count, _ = surface_interface(source)
+                atoms = ("Al",) + ("H",) * (atom_count - 1)
+            elif source.system_name == "SiOH":
+                atoms = ("Si", "O", "H")
+            with self.subTest(
+                surface="{}/{}".format(
+                    source.system_name,
+                    source.surface_name,
+                )
+            ):
+                registry = native_provider_registry(source, atoms)
+                self.assertIn(
+                    "module chempotpy_generated_provider_registry",
+                    registry,
+                )
 
     def test_combined_source_contains_core_before_surface(self) -> None:
         source = select_surface("H3/H3_GEN_A2_2002")
@@ -187,6 +221,100 @@ class ExportStandaloneTests(unittest.TestCase):
                 outputs[0].read_text(),
             )
 
+    def test_native_socket_export_contains_registry_and_server(self) -> None:
+        compiler = shutil.which("gfortran")
+        if compiler is None:
+            self.skipTest("gfortran is not available")
+        source = select_surface("OH2/OH2_LEPS_JW1977")
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            directory = Path(temporary_directory)
+            outputs = export_surface(
+                source,
+                directory,
+                with_driver=False,
+                geometry_count=1,
+                difference_step=1.0e-3,
+                with_socket_server=True,
+            )
+            generated = outputs[0].read_text()
+            self.assertIn(
+                "module chempotpy_generated_provider_registry",
+                generated,
+            )
+            self.assertIn("program chempotpy_native_socket_server", generated)
+            subprocess.run(
+                [
+                    compiler,
+                    "-std=f2018",
+                    "-pedantic",
+                    "-Wall",
+                    "-Wextra",
+                    "-Werror",
+                    "-Wimplicit-interface",
+                    "-fimplicit-none",
+                    "-J",
+                    str(directory),
+                    str(outputs[0]),
+                    "-o",
+                    str(directory / "native-server"),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+            probe.close()
+            server = subprocess.Popen(
+                [
+                    str(directory / "native-server"),
+                    "127.0.0.1",
+                    str(port),
+                    "1",
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            client = None
+            try:
+                for _ in range(100):
+                    try:
+                        client = SocketPESClient.connect_tcp(
+                            "127.0.0.1",
+                            port,
+                        )
+                        break
+                    except ConnectionRefusedError:
+                        time.sleep(0.01)
+                self.assertIsNotNone(client)
+                coordinates_angstrom = np.asarray([
+                    [0.00, 0.00, 0.13],
+                    [0.93, 0.11, 0.39],
+                    [1.86, 0.22, 0.00],
+                ])
+                result = client.evaluate(
+                    coordinates_angstrom * ANGSTROM_TO_BOHR,
+                    PESRequest(),
+                )
+                np.testing.assert_allclose(
+                    result.energy,
+                    [0.737493160996366970 * EV_TO_HARTREE],
+                    rtol=1.0e-13,
+                    atol=1.0e-14,
+                )
+                client.close()
+                client = None
+                stdout, stderr = server.communicate(timeout=5.0)
+                self.assertEqual(server.returncode, 0, stdout + stderr)
+            finally:
+                if client is not None:
+                    client.close()
+                if server.poll() is None:
+                    server.terminate()
+                    server.wait(timeout=5.0)
+
     def test_exported_example_compiles_and_runs( self ) -> None:
         compiler = shutil.which("gfortran")
         if compiler is None:
@@ -212,7 +340,8 @@ class ExportStandaloneTests(unittest.TestCase):
                     "-Werror",
                     "-Wimplicit-interface",
                     "-fimplicit-none",
-                    "-ffree-line-length-none",
+                    "-J",
+                    str(directory),
                     str(source_output),
                     str(driver_output),
                     "-o",
