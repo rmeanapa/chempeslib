@@ -1,0 +1,45 @@
+! System:                        NO2
+! Functional form:               three-channel reproducing-kernel Hilbert-space interpolation
+! Common name:                   NO2 quartet A-prime RKHS 2020
+! Reference:                     J. C. San Vicente Veliz, D. Koner, M. Schwilk,
+!                                R. J. Bemish, and M. Meuwly, arXiv:1911.04792
+! Number of derivatives:         1 (centered finite difference)
+! Number of bodies:              3
+! Number of electronic surfaces: 1
+! Interface:                     PES
+! Data file:                     none; immutable RKHS and asymptotic parameters are embedded
+! Notes:                         Global quartet A-prime surface for N + O2 and O + NO.
+
+!> @brief Expose the NO2 quartet A-prime RKHS potential.
+module chempotpy_no2_4ap_rkhs_2020_pes
+    use chempotpy_kinds, only: wp
+    implicit none
+    private
+    public :: evaluate
+
+    contains
+
+    !> @brief Return the quartet A-prime energy and optional numerical gradient.
+    subroutine evaluate( x, igrad, p, g, d, status )
+        use chempotpy_no2_rkhs_runtime, only: evaluate_no2_rkhs, surface_4ap
+        use chempotpy_status,           only: chempotpy_status_t
+        type(chempotpy_status_t), intent(out), optional :: status
+        integer, parameter    :: natoms = 3, nstates = 1
+        integer, intent(in)   :: igrad
+        real(wp), intent(in)  :: x(natoms,3)
+        real(wp), intent(out) :: p(nstates), g(nstates,natoms,3), d(nstates,nstates,natoms,3)
+        call evaluate_no2_rkhs(x, igrad, surface_4ap, p, g, d, status)
+    end subroutine evaluate
+end module chempotpy_no2_4ap_rkhs_2020_pes
+
+!> @brief Expose NO2_4Ap_RKHS_2020 through the Python-facing PES entry point.
+subroutine pes( x, igrad, p, g, d )
+    use chempotpy_no2_4ap_rkhs_2020_pes, only: evaluate
+    use chempotpy_kinds,                 only: wp
+    implicit none
+    integer, parameter    :: natoms = 3, nstates = 1
+    integer, intent(in)   :: igrad
+    real(wp), intent(in)  :: x(natoms,3)
+    real(wp), intent(out) :: p(nstates), g(nstates,natoms,3), d(nstates,nstates,natoms,3)
+    call evaluate(x, igrad, p, g, d)
+end subroutine pes

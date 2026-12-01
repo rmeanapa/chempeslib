@@ -55,6 +55,13 @@ extension check, and a standalone-export check.
 | HeCH_Klos_2015 | Implemented and independently compared | None; 63 released two-component checkpoints pass |
 | HeCrH_Klos_2016_RCCSDT | Implemented and independently compared | None; 63 rebuilt-release checkpoints pass |
 | HeCrH_Klos_2016_MRCISDQ | Implemented and independently compared | None; 63 rebuilt-release checkpoints pass |
+| N3+ four-surface RKHS family | Implemented and independently compared | None; 36 release checkpoints, catalog, and standalone gates pass |
+| N3_4App_RKHS_2024 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| N2O triplet RKHS pair | Implemented and independently compared | None; 18 release checkpoints, catalog, and standalone gates pass |
+| NO2 three-surface RKHS family | Implemented and independently compared | None; 27 release checkpoints, catalog, and standalone gates pass |
+| CNO three-surface RKHS family | Implemented and independently compared | None; 27 release checkpoints, catalog, and standalone gates pass |
+| HeH2p FCI, MRCI+Q+LR, and MP2 RKHS family | Implemented and independently compared | None; 27 release checkpoints, catalog, and standalone gates pass |
+| NeH2p CCSD(T) RKHS | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 
 The fully variable Ni surface/cluster models still require a separate
 variable-atom/environment contract and are not disguised as fixed-size
@@ -454,3 +461,195 @@ reported by those grids. Both `HeCrH_Klos_2016_RCCSDT` and
 rebuilding their released Fortran evaluators; the modern and released values
 agree within `5e-8` inverse centimeters. The He--CH interface exposes the
 published A-double-prime and A-prime energies as two electronic surfaces.
+
+## Reactive-PES expansion
+
+The reactive-PES expansion imports the following released evaluators without
+changing their fitted numerical models. Full-dimensional global surfaces are
+implemented first, followed by proton-transfer fits and reduced-dimensional
+reactive or photochemical Hamiltonians. Every item remains incomplete until it
+has independent release comparisons, nine catalog geometries, an embedded-data
+runtime, strict compilation, an isolated Python extension, and a standalone
+export.
+
+| Batch | Surface | Source revision | Status |
+| --- | --- | --- | --- |
+| CQPES | CH3CN-CC-2025 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | H4O-CC-MRCI-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | H4S2-CC-2024 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | H5CO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | NH4-anion-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| MMunibas CNO | CNO 2A-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
+| MMunibas CNO | CNO 2A-double-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
+| MMunibas CNO | CNO 4A-double-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
+| MMunibas N3 | N3 4A-double-prime RKHS | `054c6aec76728998c213dfeb83d310d7d42820e2` | Implemented and independently compared |
+| MMunibas N3+ | N3+ CCSD(T)-F12b/aVQZ-F12 | `62ef4dc1d17e3525b121ab0503f34ddccb426545` | Implemented and independently compared |
+| MMunibas N3+ | N3+ CCSD(T)-F12b/aVTZ-F12 | `62ef4dc1d17e3525b121ab0503f34ddccb426545` | Implemented and independently compared |
+| MMunibas N3+ | N3+ MRCISD-F12/aVTZ-F12 | `62ef4dc1d17e3525b121ab0503f34ddccb426545` | Implemented and independently compared |
+| MMunibas N3+ | N3+ MRCISD/aVTZ | `62ef4dc1d17e3525b121ab0503f34ddccb426545` | Implemented and independently compared |
+| MMunibas HeH2+ | He-H2+ FCI | `f0f884bd15dc74331f708440eb8f86266d95f1c8` | Implemented and independently compared |
+| MMunibas HeH2+ | He-H2+ MRCI+Q | `f0f884bd15dc74331f708440eb8f86266d95f1c8` | Implemented and independently compared |
+| MMunibas HeH2+ | He-H2+ MP2 | `0f8797af387bfec7ec4f2c7bf4a56e78339586b7` | Implemented and independently compared |
+| MMunibas NeH2+ | Ne-H2+ CCSD(T) | `8cebd02281cca56648ff9f3e2743eb748cb9c6ef` | Implemented and independently compared |
+| MMunibas N2O | N2O 3A-prime RKHS | `5f2ff3b7fe90b2287db5b539febf5000d4404e6c` | Implemented and independently compared |
+| MMunibas N2O | N2O 3A-double-prime RKHS | `5f2ff3b7fe90b2287db5b539febf5000d4404e6c` | Implemented and independently compared |
+| MMunibas NO2 | NO2 2A-prime RKHS | `8bc127d4f01c7d7ab44960427dfb8c30fd95f369` | Implemented and independently compared |
+| MMunibas NO2 | NO2 2A-double-prime RKHS | `8bc127d4f01c7d7ab44960427dfb8c30fd95f369` | Implemented and independently compared |
+| MMunibas NO2 | NO2 4A-prime RKHS | `8bc127d4f01c7d7ab44960427dfb8c30fd95f369` | Implemented and independently compared |
+| Rocha | HC3 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 triplet CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 triplet CHIPR two-body exponential | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | SiC2 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 ground-state DMBE-II | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C4 ground-state DMBE | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 ES-DMBE-II beta 10 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 ES-DMBE-II beta 50 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Caracal | P + O2 CHIPR | `7f95ce9818b7f6d81d7cb3b634f360373c090820` | Implemented and independently compared |
+| Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
+| Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
+| QML | ClH2+ CCSD(T)-F12 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | ClH2+ Botschwina | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | CNH Murrell | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | H2SiN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | H2NSi | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | HNNH+ | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | PH4 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | Formic acid | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | HONO | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Phenol | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Fulvene | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | PSB3 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Retinal JPCB 2000 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Uracil | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | DMABN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+
+The MMunibas RKHS family shares one core kernel evaluator, but each PES
+owns its published grid, kernel coefficients, asymptotic fits, electronic
+state, and energy zero. The CQPES and FI-NN releases will reuse the core neural
+network operations while embedding their surface-owned weights. QML models
+will not be presented as full Cartesian reactive surfaces when their published
+contract is a reduced coordinate Hamiltonian; those entries require an
+explicit reduced-coordinate adapter and metadata declaration.
+
+### PO2_CHIPR_2023 independent evidence
+
+The ground-state PO2 CHIPR evaluator was imported from Caracal revision
+`7f95ce9818b7f6d81d7cb3b634f360373c090820`. Its 227 three-body coefficients,
+two diatomic fits, and contracted-basis parameters are immutable module
+parameters; evaluation performs no setup call or runtime file access. The
+public `P,O,O` Cartesian geometry is converted with the shared CODATA 2022
+units and triatomic-distance adapter before evaluating the release's
+`O-O,P-O,P-O` internal-coordinate order.
+
+The released fixed-form evaluator was rebuilt independently and evaluated at
+nine geometries, including the distributed transition-state geometry and
+controlled interpolations and distortions. After applying the same public
+angstrom-to-bohr boundary, the largest modern-to-release energy difference is
+`1.22e-11` hartree. Strict warning compilation, the isolated Python extension,
+the nine-geometry standalone driver, and the catalog regression all pass.
+
+### N3+ RKHS family independent evidence
+
+The four published N3+ surfaces were imported from MMunibas revision
+`62ef4dc1d17e3525b121ab0503f34ddccb426545`. Each surface owns its immutable
+three-dimensional grid, RKHS coefficients, and asymptotic correction while
+sharing the stateless Jacobi-coordinate and RKHS evaluation code. Installed
+evaluators perform no initialization or file access. Their public boundary is
+an unordered three-nitrogen Cartesian geometry in angstrom and returns energy
+in eV.
+
+The authors' released evaluator was rebuilt separately and exercised at nine
+geometries for every electronic-structure level. The release uses
+compiler-generated pre-summed binary caches; the portable implementation
+contracts the published decimal coefficients directly. The largest resulting
+energy differences are `7.24e-8`, `2.58e-6`, `2.71e-8`, and `1.00e-5`
+hartree for CCSD(T)-F12b/aVQZ-F12, CCSD(T)-F12b/aVTZ-F12,
+MRCISD-F12/aVTZ-F12, and MRCISD/aVTZ, respectively. The largest is about
+`0.0063` kcal/mol. The four independent comparisons, strict warning builds,
+isolated Python extensions, standalone drivers, and catalog regressions pass.
+
+### N3_4App_RKHS_2024 independent evidence
+
+The neutral N3 quartet A-double-prime surface was imported from MMunibas
+revision `054c6aec76728998c213dfeb83d310d7d42820e2`. Three arrangement channels
+share one published RKHS fit and are blended with the released distance-based
+weights. The three binary grids, interpolation coefficients, and N2
+asymptotic correction are immutable module parameters, and evaluation opens
+no files. The Cartesian boundary converts angstrom distances to the release's
+bohr-domain coordinates through the core triatomic adapter.
+
+At nine Cartesian geometries the portable coefficient contraction differs
+from the authors' compiler-generated fast cache by at most `6.60e-7` hartree.
+The test retains those released fast-cache energies as independent references.
+Strict warning compilation, the Python extension, standalone export, and
+catalog regression pass.
+
+### N2O triplet RKHS independent evidence
+
+The global triplet A-prime and A-double-prime N2O surfaces were imported from
+MMunibas revision `5f2ff3b7fe90b2287db5b539febf5000d4404e6c`. Each owns
+separate N2 and NO arrangement-channel grids, coefficients, and asymptotic
+fits; both reuse one stateless mass-weighted Jacobi and RKHS runtime. The
+public `N,N,O` Cartesian geometry is converted from angstrom to the release's
+bohr-domain grids by the core triatomic adapter. No initialization or runtime
+file access remains.
+
+The authors' evaluators were rebuilt and evaluated at nine geometries per
+surface. Portable direct contractions reproduce the released binary fast
+caches within `3.00e-8` hartree for A-prime and `1.37e-8` hartree for
+A-double-prime. Both independent tests, strict warning builds, Python
+extensions, standalone exports, and catalog regressions pass.
+
+### NO2 RKHS family independent evidence
+
+The doublet A-prime, doublet A-double-prime, and quartet A-prime NO2 surfaces
+were imported from MMunibas revision
+`8bc127d4f01c7d7ab44960427dfb8c30fd95f369`. Each owns separate O2 and NO
+arrangement-channel data while sharing one immutable, stateless runtime. The
+public order is `O,O,N`; core geometry and unit adapters produce the released
+bohr-domain distance convention without runtime file access.
+
+Rebuilt author evaluators supplied nine independent reference energies per
+surface. The largest portable-direct versus released-fast-cache differences
+are `2.85e-8`, `5.60e-8`, and `1.53e-8` hartree for doublet A-prime, doublet
+A-double-prime, and quartet A-prime, respectively. All 27 comparisons, strict
+warning builds, Python extensions, standalone exports, and catalog
+regressions pass.
+
+### CNO RKHS family independent evidence
+
+The doublet A-prime, doublet A-double-prime, and quartet A-double-prime CNO
+surfaces were imported from MMunibas revision
+`8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4`. Each CN, NO, and CO arrangement
+channel owns an immutable grid, coefficient tensor, and asymptotic fit. The
+shared stateless runtime preserves the published mass-weighted Jacobi
+transformations, channel weights, and CO energy offset.
+
+The released CSV grids were used to rebuild the authors' omitted binary
+kernels before evaluating nine independent geometries per surface. The
+largest portable-direct versus released-fast-cache differences are `3.0e-7`,
+`5.9e-7`, and `2.9e-6` hartree for doublet A-prime, doublet A-double-prime,
+and quartet A-double-prime, respectively. All 27 comparisons, strict warning
+builds, Python extensions, standalone exports, and catalog regressions pass.
+
+### Rare-gas--H2+ RKHS independent evidence
+
+The He--H2+ FCI and MRCI+Q+LR fits were imported from MMunibas revision
+`f0f884bd15dc74331f708440eb8f86266d95f1c8`, the MP2 fit from revision
+`0f8797af387bfec7ec4f2c7bf4a56e78339586b7`, and the Ne--H2+ CCSD(T) fit
+from revision `8cebd02281cca56648ff9f3e2743eb748cb9c6ef`. Their released RKHS
+objects and pair-potential data are embedded as immutable parameters. A common
+Cartesian-to-Jacobi adapter handles the two equivalent hydrogen atoms, while
+the FCI, MRCI+Q, MP2, and CCSD(T) two-body corrections remain with their
+owning fits. The MRCI+Q implementation includes the published analytical
+long-range tail and stable switching function.
+
+Nine independently released energies are retained for each surface. The
+largest differences are `2.0e-8`, `1.3e-7`, `3.6e-5`, and `3.7e-8` hartree
+for He--H2+ FCI, He--H2+ MRCI+Q+LR, He--H2+ MP2, and Ne--H2+ CCSD(T),
+respectively. The MP2 difference, about `0.023` kcal/mol, reflects direct
+portable coefficient contraction versus the release's presummed fast cache.
+All 36 comparisons, strict warning builds, Python extensions, standalone
+exports, and catalog regressions pass.

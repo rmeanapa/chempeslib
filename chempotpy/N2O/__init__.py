@@ -20,6 +20,8 @@ def intro():
     Single-State Surfaces:
     1.  N2O_3Ap_PIP:         single-state surface of N2O, triplet, A' symmetry ground state,      P/G
     2.  N2O_3App_PIP:        single-state surface of N2O, triplet, A'' symmetry ground state,     P/G
+    3.  N2O_3Ap_RKHS_2020:   global triplet A' RKHS surface,                                      P/G
+    4.  N2O_3App_RKHS_2020:  global triplet A'' RKHS surface,                                     P/G
 
     Multi-State Surfaces:
     M1. N2O_13_1Ap_2025      multi-state surface of N2O, singlet, A' symmetry 1-13 state,         P/G
@@ -83,6 +85,13 @@ def intro_detail():
                                   "Potential Energy Surfaces for the N2(X 1Σ) + O(3P) → NO(X 2Π)
                                   + N(4S) Reaction",
                                   J. Chem. Phys. 144, 024309 (2016).
+
+    3.  N2O_3Ap_RKHS_2020 and N2O_3App_RKHS_2020:
+                             global triplet A' and A'' RKHS surfaces,
+                             availability: potential energy, numerical gradient
+                             ref: D. Koner, J. C. San Vicente Veliz, R. J. Bemish,
+                                  and M. Meuwly, Phys. Chem. Chem. Phys. 22,
+                                  18488-18498 (2020).
 
     Multi-State Surfaces:
     1.  N2O_13_1Ap_2025:     multi-state surface of N2O, singlet, A' symmetry 1-13 state,

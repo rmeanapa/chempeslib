@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **419 callable surfaces** across **112 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **437 callable surfaces** across **116 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -213,6 +213,9 @@ The catalog currently exposes **419 callable surfaces** across **112 chemical sy
 <tr><td><code>ClH2_LEPS_TTGI2_1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>2</sub>O</strong></td><td><code>ClH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClNH<sub>3</sub></strong></td><td><code>ClNH3_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>CNO</strong></td><td><code>CNO_2Ap_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
+<tr><td><code>CNO_2App_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
+<tr><td><code>CNO_4App_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="5" valign="top"><strong>CO<sub>2</sub></strong></td><td><code>CO2_1Ap_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CO2_1App_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CO2_21Ap_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -285,7 +288,10 @@ The catalog currently exposes **419 callable surfaces** across **112 chemical sy
 <tr><td rowspan="1" valign="top"><strong>HeCH</strong></td><td><code>HeCH_Klos_2015</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td rowspan="2" valign="top"><strong>HeCrH</strong></td><td><code>HeCrH_Klos_2016_MRCISDQ</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>HeCrH_Klos_2016_RCCSDT</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
-<tr><td rowspan="2" valign="top"><strong>HeH<sub>2</sub><sup>+</sup></strong></td><td><code>HeH2p_DIM_1976</code></td><td>Diatomics-in-molecules potential</td><td align="center">1</td></tr>
+<tr><td rowspan="5" valign="top"><strong>HeH<sub>2</sub><sup>+</sup></strong></td><td><code>HeH2p_DIM_1976</code></td><td>Diatomics-in-molecules potential</td><td align="center">1</td></tr>
+<tr><td><code>HeH2p_FCI_RKHS_2019</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
+<tr><td><code>HeH2p_MP2_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
+<tr><td><code>HeH2p_MRCIQ_LR_RKHS_2019</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>HeH2p_MTJS_1987</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeNO</strong></td><td><code>HeNO_Klos_2000</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td rowspan="3" valign="top"><strong>HNi</strong></td><td><code>HNi_EAM5_1995</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
@@ -331,20 +337,27 @@ The catalog currently exposes **419 callable surfaces** across **112 chemical sy
 <tr><td><code>MXHWL_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>MXHWL_LEPS_ModelSurface_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>N<sub>2</sub>HOC<sup>+</sup></strong></td><td><code>N2HOCp_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="10" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_11_1App_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
+<tr><td rowspan="12" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_11_1App_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
 <tr><td><code>N2O_11_1App_AE_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
 <tr><td><code>N2O_13_1Ap_2025</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_13_1Ap_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_13_1Ap_AE_2025</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_13_1Ap_AE_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_3Ap_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_3Ap_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3App_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_3App_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>N<sub>2</sub>O<sub>2</sub></strong></td><td><code>N2O2_3A_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O2_3A_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
-<tr><td rowspan="2" valign="top"><strong>N<sub>3</sub></strong></td><td><code>N3_4App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>N<sub>3</sub></strong></td><td><code>N3_4App_RKHS_2024</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
+<tr><td><code>N3_4App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N3_MBP_2017</code></td><td>Many-body polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="4" valign="top"><strong>N<sub>3</sub><sup>+</sup></strong></td><td><code>N3p_CCSDT_F12b_aVQZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N3p_CCSDT_F12b_aVTZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N3p_MRCISD_aVTZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N3p_MRCISD_F12_aVTZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="6" valign="top"><strong>N<sub>4</sub></strong></td><td><code>N4_1A_MEG2_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N4_1A_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>N4_1A_PIP_2013</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
@@ -371,6 +384,7 @@ The catalog currently exposes **419 callable surfaces** across **112 chemical sy
 <tr><td><code>NaH2_LEPS_7S_2000_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_7SD_2000</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_7SD_2000_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
+<tr><td rowspan="1" valign="top"><strong>NeH<sub>2</sub><sup>+</sup></strong></td><td><code>NeH2p_CCSDT_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NeNO</strong></td><td><code>NeNO_Klos_2016_v0</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NeNO_Klos_2016_v2</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td rowspan="6" valign="top"><strong>NH<sub>3</sub></strong></td><td><code>NH3_GEN_FFW1_2006</code></td><td>General analytic potential</td><td align="center">2</td></tr>
@@ -383,9 +397,12 @@ The catalog currently exposes **419 callable surfaces** across **112 chemical sy
 <tr><td rowspan="1" valign="top"><strong>NH<sub>3</sub>OH</strong></td><td><code>NH3OH_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NH<sub>4</sub></strong></td><td><code>NH4_VBMM_1997</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td><code>NH4_VBMM_2010</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
-<tr><td rowspan="6" valign="top"><strong>NO<sub>2</sub></strong></td><td><code>NO2_2Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="9" valign="top"><strong>NO<sub>2</sub></strong></td><td><code>NO2_2Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td><code>NO2_2Ap_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_2Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>NO2_2App_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_4Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td><code>NO2_4Ap_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_4Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_6Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_6Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
@@ -447,6 +464,7 @@ The catalog currently exposes **419 callable surfaces** across **112 chemical sy
 <tr><td><code>OH3_PIP_FFW1_2019_DPEM</code></td><td>Permutationally invariant polynomial diabatic representation</td><td align="center">3</td></tr>
 <tr><td><code>OH3_PIP_FFW2_2022</code></td><td>Permutationally invariant polynomial potential</td><td align="center">3</td></tr>
 <tr><td><code>OH3_PIP_FFW2_2022_DPEM</code></td><td>Permutationally invariant polynomial diabatic representation</td><td align="center">3</td></tr>
+<tr><td rowspan="1" valign="top"><strong>PO<sub>2</sub></strong></td><td><code>PO2_CHIPR_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>SiH<sub>4</sub>Cl</strong></td><td><code>SiH4Cl_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>SiH<sub>5</sub></strong></td><td><code>SiH5_LEP_1998v1</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>SiH5_LEP_1998v2</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>

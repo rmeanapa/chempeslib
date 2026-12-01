@@ -230,6 +230,75 @@ end program test_model_utilities
             )
             subprocess.run([str(executable)], check=True, cwd=directory)
 
+    def test_rkhs_mixed_radial_powers( self ) -> None:
+        """Exercise the shared RKHS evaluator used by imported reactive PESs."""
+
+        compiler = shutil.which("gfortran")
+        if compiler is None:
+            self.skipTest("gfortran is not available")
+        repository = Path(__file__).resolve().parents[1]
+        core = repository / "chempotpy" / "core"
+        driver_source = """\
+program test_rkhs_mixed_radial_powers
+    use chempotpy_kinds, only: wp
+    use chempotpy_rkhs, only: evaluate_ts2_rp2_3d, evaluate_ts2_rp26_3d
+    implicit none
+    real(wp), parameter :: step = 1.0e-6_wp
+    real(wp) :: angular_grid(2), coefficients(8), derivative(3), finite_difference
+    real(wp) :: first_grid(2), point(3), second_grid(2), shifted_derivative(3)
+    real(wp) :: value, value_minus, value_plus, wrapper_derivative(3), wrapper_value
+    integer  :: coordinate
+    angular_grid = [0.2_wp, 0.8_wp]
+    first_grid   = [2.0_wp, 3.0_wp]
+    second_grid  = [1.5_wp, 2.5_wp]
+    coefficients = [0.3_wp, -0.2_wp, 0.5_wp, 0.7_wp, -0.4_wp, 0.1_wp, 0.9_wp, -0.6_wp]
+    point        = [0.35_wp, 2.4_wp, 2.1_wp]
+    call evaluate_ts2_rp2_3d(point, angular_grid, first_grid, second_grid, coefficients, 4, 5, value, derivative)
+    do coordinate=1, 3
+        point(coordinate) = point(coordinate)-step
+        call evaluate_ts2_rp2_3d(point, angular_grid, first_grid, second_grid, coefficients, 4, 5, value_minus, &
+            & shifted_derivative)
+        point(coordinate) = point(coordinate)+2.0_wp*step
+        call evaluate_ts2_rp2_3d(point, angular_grid, first_grid, second_grid, coefficients, 4, 5, value_plus, &
+            & shifted_derivative)
+        point(coordinate) = point(coordinate)-step
+        finite_difference = (value_plus-value_minus)/(2.0_wp*step)
+        if( abs(derivative(coordinate)-finite_difference) > 2.0e-10_wp ) &
+            error stop 'mixed-power RKHS derivative failed'
+    enddo
+    call evaluate_ts2_rp2_3d(point, angular_grid, first_grid, second_grid, coefficients, 6, 6, value, derivative)
+    call evaluate_ts2_rp26_3d(point, angular_grid, first_grid, second_grid, coefficients, wrapper_value, &
+        & wrapper_derivative)
+    if( abs(value-wrapper_value) > epsilon(value) .or. &
+            any(abs(derivative-wrapper_derivative) > epsilon(value)) ) &
+        error stop 'm=6 RKHS compatibility wrapper failed'
+end program test_rkhs_mixed_radial_powers
+"""
+        with tempfile.TemporaryDirectory(prefix="chempotpy-rkhs-core-") as tmp:
+            directory = Path(tmp)
+            driver = directory / "driver.f90"
+            executable = directory / "test_rkhs"
+            driver.write_text(driver_source)
+            subprocess.run(
+                [
+                    compiler,
+                    "-std=f2018",
+                    "-Wall",
+                    "-Wextra",
+                    "-Werror",
+                    str(core / "chempotpy_kinds.f90"),
+                    str(core / "chempotpy_rkhs.f90"),
+                    str(driver),
+                    "-o",
+                    str(executable),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+                cwd=directory,
+            )
+            subprocess.run([str(executable)], check=True, cwd=directory)
+
     def test_units_geometry_and_status_contract( self ) -> None:
         compiler = shutil.which("gfortran")
         if compiler is None:

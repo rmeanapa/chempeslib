@@ -6,7 +6,13 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("H", "H", "He")
-SURFACES = ("HeH2p_DIM_1976", "HeH2p_MTJS_1987")
+SURFACES = (
+    "HeH2p_DIM_1976",
+    "HeH2p_MTJS_1987",
+    "HeH2p_FCI_RKHS_2019",
+    "HeH2p_MRCIQ_LR_RKHS_2019",
+    "HeH2p_MP2_RKHS_2023",
+)
 
 
 def intro():
@@ -24,7 +30,14 @@ def intro_detail():
         "64, 3624 (1976).\n"
         "HeH2p_MTJS_1987: single-state Carter-Murrell-Sorbie many-body "
         "surface; energy only. T. Joseph and N. Sathyamurthy, J. Chem. "
-        "Phys. 86, 704 (1987)."
+        "Phys. 86, 704 (1987).\n"
+        "HeH2p_FCI_RKHS_2019 and HeH2p_MRCIQ_LR_RKHS_2019: full-dimensional "
+        "RKHS surfaces at the FCI and MRCI+Q levels, respectively; energy and "
+        "numerical gradient. D. Koner et al., Phys. Chem. Chem. Phys. 21, "
+        "24976 (2019).\n"
+        "HeH2p_MP2_RKHS_2023: MP2/aug-cc-pVTZ RKHS surface; energy and "
+        "numerical gradient. L. I. Vazquez-Salazar and M. Meuwly, Zenodo "
+        "10.5281/zenodo.10358206 (2023)."
     )
 
 

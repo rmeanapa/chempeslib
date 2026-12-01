@@ -24,6 +24,11 @@ def intro():
     2.  NO2_4Ap_PIPNN:      single-state surface of NO2, quartet, A' symmetry ground state,      P/G
     3.  NO2_6Ap_PIPNN:      single-state surface of NO2, sextet, A' symmetry ground state,       P/G
 
+    RKHS Surfaces:
+    1.  NO2_2Ap_RKHS_2020:  global doublet A' surface,                                           P/G
+    2.  NO2_2App_RKHS_2020: global doublet A'' surface,                                          P/G
+    3.  NO2_4Ap_RKHS_2020:  global quartet A' surface,                                           P/G
+
 
         """)
 
@@ -91,6 +96,13 @@ def intro_detail():
                              "Potential energy surfaces for high-energy N + O2 collisions",
                              J. Chem. Phys. 154, 084304 (2021). 
 
+    RKHS Surfaces:
+    NO2_2Ap_RKHS_2020, NO2_2App_RKHS_2020, and NO2_4Ap_RKHS_2020:
+                             global reactive RKHS surfaces for N + O2 and O + NO,
+                             availability: potential energy, numerical gradient
+                             ref: J. C. San Vicente Veliz, D. Koner, M. Schwilk,
+                                  R. J. Bemish, and M. Meuwly, arXiv:1911.04792.
+
 
         """)
 
@@ -126,7 +138,12 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for NO2_2Ap_ZV, NO2_4Ap_ZV, NO2_6Ap_ZV: input Cartesian should in order of OON
-    if surface=='NO2_2Ap_ZV' or surface=='NO2_4Ap_ZV' or surface=='NO2_6Ap_ZV' or surface=='NO2_2Ap_PIPNN' or surface=='NO2_4Ap_PIPNN' or surface=='NO2_6Ap_PIPNN': 
+    ordered_surfaces = (
+        'NO2_2Ap_ZV', 'NO2_4Ap_ZV', 'NO2_6Ap_ZV',
+        'NO2_2Ap_PIPNN', 'NO2_4Ap_PIPNN', 'NO2_6Ap_PIPNN',
+        'NO2_2Ap_RKHS_2020', 'NO2_2App_RKHS_2020', 'NO2_4Ap_RKHS_2020',
+    )
+    if surface in ordered_surfaces:
         geom_ordered=sorted(geom, key=lambda x: (x[0], x[1]),reverse=True)
         rank_ordered=sorted(rank, key=lambda x: (x[0], x[1]),reverse=True)
         for iatom in range(natoms):

@@ -15,6 +15,7 @@ def intro():
     Single-State Surfaces:
     ===using unified N2, O2, and NO pairwise potentials developed by Z. Varga 
     1.  N3_4App_ZV:       single-state surface of N3, quartet, A'' symmetry ground state,      P/G
+    2.  N3_4App_RKHS_2024: global quartet A'' RKHS surface for N + N2,                         P/G
 
 
     Single-State Surfaces:
@@ -43,6 +44,12 @@ def intro_detail():
                           ref: Z. Varga, and D. G. Truhlar,
                                "Potential energy surface for high-energy N + N2 collisions",
                                Phys. Chem. Chem. Phys. 23, 26273-26284 (2021).
+
+    2.  N3_4App_RKHS_2024: single-state global N3 quartet A'' RKHS surface,
+                           availability: potential energy, numerical gradient
+                           functional form: three-channel RKHS interpolation
+                           ref: J. Wang, J. C. San Vicente Veliz, and M. Meuwly,
+                                J. Phys. Chem. A 128, 8322-8332 (2024).
 
 
 

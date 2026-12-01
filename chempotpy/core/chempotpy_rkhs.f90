@@ -4,7 +4,9 @@ module chempotpy_rkhs
     implicit none
     private
     public :: evaluate_ts2_rp25_2d
+    public :: evaluate_ts2_rp2_3d
     public :: evaluate_ts2_rp26_3d
+    public :: reciprocal_power_n2
     public :: reciprocal_power_n2_m5
 
     contains
@@ -34,6 +36,63 @@ module chempotpy_rkhs
         value = partial(1)+correction(1)
     end subroutine evaluate_ts2_rp25_2d
 
+    !> @brief Evaluate a 3D Taylor-spline/reciprocal-power tensor-product RKHS.
+    pure subroutine evaluate_ts2_rp2_3d( point, angular_grid, first_radial_grid, second_radial_grid, &
+            coefficients, first_decay_power, second_decay_power, value, derivative, compensated )
+        real(wp), intent(in)          :: point(3), angular_grid(:), first_radial_grid(:), second_radial_grid(:)
+        real(wp), intent(in)          :: coefficients(:)
+        integer, intent(in)           :: first_decay_power, second_decay_power
+        real(wp), intent(out)         :: value, derivative(3)
+        logical, intent(in), optional :: compensated
+        real(wp)                      :: angular_kernel(size(angular_grid)), angular_derivative(size(angular_grid))
+        real(wp)                      :: first_kernel(size(first_radial_grid)), first_derivative(size(first_radial_grid))
+        real(wp)                      :: second_kernel(size(second_radial_grid)), second_derivative(size(second_radial_grid))
+        real(wp)                      :: correction(4), partial(4), term(4)
+        logical                       :: use_compensation
+        integer                       :: coefficient_index, first_index, second_index, third_index
+        do first_index=1, size(angular_grid)
+            angular_kernel(first_index)     = taylor_spline_n2(point(1), angular_grid(first_index))
+            angular_derivative(first_index) = taylor_spline_n2_derivative(point(1), angular_grid(first_index))
+        enddo
+        do second_index=1, size(first_radial_grid)
+            first_kernel(second_index) = reciprocal_power_n2(point(2), first_radial_grid(second_index), &
+                & first_decay_power)
+            first_derivative(second_index) = reciprocal_power_n2_derivative(point(2), first_radial_grid(second_index), &
+                & first_decay_power)
+        enddo
+        do third_index=1, size(second_radial_grid)
+            second_kernel(third_index) = reciprocal_power_n2(point(3), second_radial_grid(third_index), &
+                & second_decay_power)
+            second_derivative(third_index) = reciprocal_power_n2_derivative(point(3), second_radial_grid(third_index), &
+                & second_decay_power)
+        enddo
+        use_compensation = .true.
+        if( present(compensated) ) use_compensation = compensated
+        partial = 0.0_wp; correction = 0.0_wp; coefficient_index = 0
+        do first_index=1, size(angular_grid)
+            do second_index=1, size(first_radial_grid)
+                do third_index=1, size(second_radial_grid)
+                    coefficient_index = coefficient_index+1
+                    term(1) = coefficients(coefficient_index)*angular_kernel(first_index)*first_kernel(second_index)* &
+                        & second_kernel(third_index)
+                    term(2) = coefficients(coefficient_index)*angular_derivative(first_index)* &
+                        & first_kernel(second_index)*second_kernel(third_index)
+                    term(3) = coefficients(coefficient_index)*angular_kernel(first_index)* &
+                        & first_derivative(second_index)*second_kernel(third_index)
+                    term(4) = coefficients(coefficient_index)*angular_kernel(first_index)*first_kernel(second_index)* &
+                        & second_derivative(third_index)
+                    if( use_compensation )then
+                        call add_compensated(term, partial, correction)
+                    else
+                        partial = partial+term
+                    endif
+                enddo
+            enddo
+        enddo
+        value      = partial(1)+correction(1)
+        derivative = partial(2:4)+correction(2:4)
+    end subroutine evaluate_ts2_rp2_3d
+
     !> @brief Evaluate a 3D tensor-product RKHS and its first derivatives.
     pure subroutine evaluate_ts2_rp26_3d( point, angular_grid, first_radial_grid, second_radial_grid, &
             coefficients, value, derivative )
@@ -45,24 +104,24 @@ module chempotpy_rkhs
         real(wp)              :: second_kernel(size(second_radial_grid)), second_derivative(size(second_radial_grid))
         real(wp)              :: correction(4), partial(4), term(4)
         integer               :: coefficient_index, first_index, second_index, third_index
-        do first_index = 1, size(angular_grid)
+        do first_index=1, size(angular_grid)
             angular_kernel(first_index)     = taylor_spline_n2(point(1), angular_grid(first_index))
             angular_derivative(first_index) = taylor_spline_n2_derivative(point(1), angular_grid(first_index))
         enddo
-        do second_index = 1, size(first_radial_grid)
+        do second_index=1, size(first_radial_grid)
             first_kernel(second_index) = reciprocal_power_n2_m6(point(2), first_radial_grid(second_index))
             first_derivative(second_index) = reciprocal_power_n2_m6_derivative(point(2), &
                 & first_radial_grid(second_index))
         enddo
-        do third_index = 1, size(second_radial_grid)
+        do third_index=1, size(second_radial_grid)
             second_kernel(third_index) = reciprocal_power_n2_m6(point(3), second_radial_grid(third_index))
             second_derivative(third_index) = reciprocal_power_n2_m6_derivative(point(3), &
                 & second_radial_grid(third_index))
         enddo
         partial = 0.0_wp; correction = 0.0_wp; coefficient_index = 0
-        do first_index = 1, size(angular_grid)
-            do second_index = 1, size(first_radial_grid)
-                do third_index = 1, size(second_radial_grid)
+        do first_index=1, size(angular_grid)
+            do second_index=1, size(first_radial_grid)
+                do third_index=1, size(second_radial_grid)
                     coefficient_index = coefficient_index+1
                     term(1) = coefficients(coefficient_index)*angular_kernel(first_index)* first_kernel(second_index)* &
                         & second_kernel(third_index)
@@ -142,4 +201,31 @@ module chempotpy_rkhs
             value = 4.0_wp*second/(9.0_wp*first**9)-1.0_wp/(2.0_wp*first**8)
         endif
     end function reciprocal_power_n2_m6_derivative
+
+    !> @brief Evaluate an n=2 reciprocal-power kernel with arbitrary nonnegative decay power.
+    pure elemental function reciprocal_power_n2( first, second, decay_power ) result(value)
+        real(wp), intent(in) :: first, second
+        integer, intent(in)  :: decay_power
+        real(wp)             :: value, first_factor, larger, second_factor, smaller
+        smaller       = min(first, second)
+        larger        = max(first, second)
+        first_factor  = 4.0_wp/real((decay_power+1)*(decay_power+2), wp)
+        second_factor = 4.0_wp/real((decay_power+2)*(decay_power+3), wp)
+        value         = first_factor/larger**(decay_power+1) - second_factor*smaller/larger**(decay_power+2)
+    end function reciprocal_power_n2
+
+    !> @brief Differentiate an n=2 reciprocal-power kernel by its first coordinate.
+    pure elemental function reciprocal_power_n2_derivative( first, second, decay_power ) result(value)
+        real(wp), intent(in) :: first, second
+        integer, intent(in)  :: decay_power
+        real(wp)             :: value, first_factor, second_factor
+        first_factor  = 4.0_wp/real((decay_power+1)*(decay_power+2), wp)
+        second_factor = 4.0_wp/real((decay_power+2)*(decay_power+3), wp)
+        if( first <= second )then
+            value = -second_factor/second**(decay_power+2)
+        else
+            value = -real(decay_power+1, wp)*first_factor/first**(decay_power+2) + real(decay_power+2, wp)* &
+                & second_factor*second/first**(decay_power+3)
+        endif
+    end function reciprocal_power_n2_derivative
 end module chempotpy_rkhs
