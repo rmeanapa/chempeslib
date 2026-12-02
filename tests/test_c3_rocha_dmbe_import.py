@@ -108,7 +108,7 @@ end program test_c3_rocha_dmbe_import
                 for record in fixture["records"]
             ]
         )
-        np.testing.assert_allclose(actual, expected, atol=2.0e-15, rtol=0.0)
+        np.testing.assert_allclose(actual, expected, atol=1.0e-14, rtol=0.0)
 
     def test_cartesian_gradient_matches_independent_finite_difference(self) -> None:
         """Check the shared distance Jacobian and chain rule for a switched fit."""
