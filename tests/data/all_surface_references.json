@@ -1878,7 +1878,7 @@
       "natoms": 3,
       "nstates": 1,
       "signature": "x,igrad,p,g,d",
-      "source_sha256": "e84269193f9b50d6d7710cbe035d1222c1038f282bc9c65bf9cabf9f81252acd",
+      "source_sha256": "5561a7642de097c0300b6e1c65a9b5b44f88fd70aac62bc4f43199b2afd16888",
       "values": [
         "-7.90292754977622280E+000",
         "-7.26428146537474717E+000",
@@ -1896,7 +1896,7 @@
       "natoms": 3,
       "nstates": 1,
       "signature": "x,igrad,p,g,d",
-      "source_sha256": "1f2e5d0f88eb0d5f4542f92cda94b1d1218b3281358f9e7529daa9405b32814c",
+      "source_sha256": "683163c8b0e1069028219fc0347bd6c45b0fd3ef491388aa81fab9ed2e893953",
       "values": [
         "-7.90292754977622280E+000",
         "-7.30422710415615217E+000",
