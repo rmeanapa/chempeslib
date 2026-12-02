@@ -992,6 +992,36 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C3",
+      "surface_name": "C3_1Ap_DMBE_ES_SS_BETA10_2018",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3",
+      "surface_name": "C3_1Ap_DMBE_ES_SS_BETA50_2018",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3",
+      "surface_name": "C3_1Ap_DMBEII_2018",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C3H7NO",
       "surface_name": "C3H7NO_PIP",
       "entry_point": "pes",

@@ -69,6 +69,8 @@ extension check, and a standalone-export check.
 | NH4m_CC_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 | CH4_MRCI_PIPNN_2015 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 | H4SiCl_CC_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| C3 singlet DMBE-II 2018 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| C3 DMBE/ES/SS beta 10 and beta 50 | Implemented with documented release repair | None; 18 release checkpoints, catalog, and standalone gates pass |
 
 ## CQPES PIP-NN batches
 
@@ -544,10 +546,10 @@ export.
 | Rocha | C3 triplet CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
 | Rocha | C3 triplet CHIPR two-body exponential | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
 | Rocha | SiC2 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
-| Rocha | C3 ground-state DMBE-II | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 ground-state DMBE-II | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
 | Rocha | C4 ground-state DMBE | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
-| Rocha | C3 ES-DMBE-II beta 10 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
-| Rocha | C3 ES-DMBE-II beta 50 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C3 ES-DMBE-II beta 10 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented with documented release repair |
+| Rocha | C3 ES-DMBE-II beta 50 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented with documented release repair |
 | Caracal | P + O2 CHIPR | `7f95ce9818b7f6d81d7cb3b634f360373c090820` | Implemented and independently compared |
 | Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
 | Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
@@ -576,6 +578,26 @@ network operations while embedding their surface-owned weights. QML models
 will not be presented as full Cartesian reactive surfaces when their published
 contract is a reduced coordinate Hamiltonian; those entries require an
 explicit reduced-coordinate adapter and metadata declaration.
+
+### Rocha--Varandas C3 DMBE batch
+
+The singlet `C3_1Ap_DMBEII_2018` evaluator and its beta-10 and beta-50
+energy-switched DMBE/ES/SS variants share one C3-owned numerical kernel while
+remaining independent public PES modules. Published coefficients are embedded;
+runtime evaluation performs no file I/O, initialization call, saved-state
+mutation, or diagnostic output. Cartesian distances, the distance Jacobian,
+unit conversion, and gradient chain rule use the common core adapter.
+
+All 27 release energies at nine geometries agree bit for bit with evaluators
+rebuilt from `PES_REPOSITORY` revision
+`ddbeb37666ba12e93c683b4a92fd78ec0544a141`. The modernization makes one
+documented release repair: the second C2v contribution declared local `ZERO`
+and `PHASE` variables but used them before assignment. Their intended values
+are zero, as in the neighboring first C2v branch; defining them explicitly
+removes compiler- and stack-dependent behavior while reproducing the released
+GNU Fortran results. The nine catalog geometries span the linear minimum, a
+distorted configuration inside the switching window, and controlled
+interpolations so the beta-10 and beta-50 variants remain numerically distinct.
 
 ### PO2_CHIPR_2023 independent evidence
 

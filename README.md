@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **444 callable surfaces** across **122 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **447 callable surfaces** across **123 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -133,6 +133,9 @@ The catalog currently exposes **444 callable surfaces** across **122 chemical sy
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>7</sub></strong></td><td><code>C2H7_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>N</strong></td><td><code>C2N_PIPNN_Ap</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>C2N_PIPNN_App</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>C<sub>3</sub></strong></td><td><code>C3_1Ap_DMBE_ES_SS_BETA10_2018</code></td><td>Energy-switched DMBE/spectroscopic potential</td><td align="center">1</td></tr>
+<tr><td><code>C3_1Ap_DMBE_ES_SS_BETA50_2018</code></td><td>Energy-switched DMBE/spectroscopic potential</td><td align="center">1</td></tr>
+<tr><td><code>C3_1Ap_DMBEII_2018</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H<sub>7</sub>NO</strong></td><td><code>C3H7NO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>5</sub>SH</strong></td><td><code>C6H5SH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C6H5SH_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
@@ -269,7 +272,7 @@ The catalog currently exposes **444 callable surfaces** across **122 chemical sy
 <tr><td><code>H3_GEN_BKMP3_1996</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_BKMP_1991</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_CCI_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
-<tr><td><code>H3_GEN_DMBE_1987</code></td><td>General analytic potential</td><td align="center">2</td></tr>
+<tr><td><code>H3_GEN_DMBE_1987</code></td><td>Double many-body expansion potential</td><td align="center">2</td></tr>
 <tr><td><code>H3_GEN_LSTH_1978</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_PK2_1964</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_TK_1984</code></td><td>General analytic potential</td><td align="center">1</td></tr>

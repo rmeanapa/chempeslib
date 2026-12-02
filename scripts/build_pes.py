@@ -25,6 +25,16 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    **{
+        ("C3", surface): (
+            "chempotpy_c3_rocha_dmbe_support.f90",
+        )
+        for surface in (
+            "C3_1Ap_DMBEII_2018",
+            "C3_1Ap_DMBE_ES_SS_BETA10_2018",
+            "C3_1Ap_DMBE_ES_SS_BETA50_2018",
+        )
+    },
     ("CH2p", "CH2p_3x3_DPEM_2025"): (
         "chempotpy_ch2p_long_range.f90",
     ),

@@ -35,6 +35,8 @@ MODEL_FAMILIES = (
     (re.compile(r"(?:^|_)EAM\d*(?:_|$)", re.IGNORECASE), "embedded-atom"),
     (re.compile(r"(?:^|_)VBO\d*(?:_|$)", re.IGNORECASE), "valence-bond-order"),
     (re.compile(r"RKHS", re.IGNORECASE), "RKHS-fitted"),
+    (re.compile(r"DMBE_ES_SS", re.IGNORECASE), "energy-switched DMBE/spectroscopic"),
+    (re.compile(r"DMBE", re.IGNORECASE), "double many-body expansion"),
     (re.compile(r"(?:^|_)MBP(?:_|$)", re.IGNORECASE), "many-body polynomial"),
     (re.compile(r"(?:^|_)ZV(?:_|$)", re.IGNORECASE), "ZV analytic"),
     (re.compile(r"(?:^|_)DIM(?:_|$)", re.IGNORECASE), "diatomics-in-molecules"),
