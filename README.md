@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **456 callable surfaces** across **129 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **460 callable surfaces** across **132 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -222,8 +222,9 @@ The catalog currently exposes **456 callable surfaces** across **129 chemical sy
 <tr><td><code>ClH2_LEPS_TTGI1_1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2_LEPS_TTGI2_1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>2</sub>O</strong></td><td><code>ClH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="2" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><code>ClH2p_Botschwina_CEPA1_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><code>ClH2p_Botschwina_CEPA1_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2p_Botschwina_CEPA1_Corrected_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
+<tr><td><code>ClH2p_CCSDT_F12_2023</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClNH<sub>3</sub></strong></td><td><code>ClNH3_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CNH</strong></td><td><code>CNH_Murrell_1982</code></td><td>Extended-Rydberg many-body potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>CNO</strong></td><td><code>CNO_2Ap_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -270,8 +271,10 @@ The catalog currently exposes **456 callable surfaces** across **129 chemical sy
 <tr><td rowspan="1" valign="top"><strong>GeH<sub>4</sub>OH</strong></td><td><code>GeH4OH_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>GeH<sub>5</sub></strong></td><td><code>GeH5_LEPS</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>CO</strong></td><td><code>H2CO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><code>H2NSi_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><code>H2O2_GEN_1998</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>OBr</strong></td><td><code>H2OBr_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><code>H2SiN_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="11" valign="top"><strong>H<sub>3</sub></strong></td><td><code>H3_GEN_A2_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_A3_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_A4_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
@@ -313,6 +316,7 @@ The catalog currently exposes **456 callable surfaces** across **129 chemical sy
 <tr><td rowspan="3" valign="top"><strong>HNi</strong></td><td><code>HNi_EAM5_1995</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
 <tr><td><code>HNi_EAM6_1996</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
 <tr><td><code>HNi_EAM7_1998</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HNNH<sup>+</sup></strong></td><td><code>HNNHp_CC5_2009</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HO<sub>3</sub></strong></td><td><code>HO3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOBr</strong></td><td><code>HOBr_3App_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOCO·Ar</strong></td><td><code>HOCO_Ar_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
@@ -371,8 +375,8 @@ The catalog currently exposes **456 callable surfaces** across **129 chemical sy
 <tr><td rowspan="3" valign="top"><strong>N<sub>3</sub></strong></td><td><code>N3_4App_RKHS_2024</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N3_4App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N3_MBP_2017</code></td><td>Many-body polynomial potential</td><td align="center">1</td></tr>
-<tr><td rowspan="4" valign="top"><strong>N<sub>3</sub><sup>+</sup></strong></td><td><code>N3p_CCSDT_F12b_aVQZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
-<tr><td><code>N3p_CCSDT_F12b_aVTZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="4" valign="top"><strong>N<sub>3</sub><sup>+</sup></strong></td><td><code>N3p_CCSDT_F12b_aVQZ_2020</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
+<tr><td><code>N3p_CCSDT_F12b_aVTZ_2020</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>N3p_MRCISD_aVTZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N3p_MRCISD_F12_aVTZ_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="6" valign="top"><strong>N<sub>4</sub></strong></td><td><code>N4_1A_MEG2_2020</code></td><td>Analytic potential</td><td align="center">1</td></tr>

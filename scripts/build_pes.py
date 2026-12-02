@@ -34,6 +34,18 @@ SUPPORT_SOURCES = {
             "ClH2p_Botschwina_CEPA1_Corrected_1988",
         )
     },
+    ("ClH2p", "ClH2p_CCSDT_F12_2023"): (
+        "chempotpy_clh2p_ccsdt_f12_parameters.f90",
+    ),
+    ("H2SiN", "H2SiN_RCCSDT_F12a_2011"): (
+        "chempotpy_h2sin_f12a_parameters.f90",
+    ),
+    ("H2NSi", "H2NSi_RCCSDT_F12a_2011"): (
+        "chempotpy_h2nsi_f12a_parameters.f90",
+    ),
+    ("HNNHp", "HNNHp_CC5_2009"): (
+        "chempotpy_hnnhp_cc5_parameters.f90",
+    ),
     **{
         ("C3", surface): (
             "chempotpy_c3_rocha_dmbe_support.f90",
@@ -470,6 +482,7 @@ CORE_MODULE_SOURCES = {
     "chempotpy_neural_network": (
         CORE_FORTRAN_ROOT / "chempotpy_neural_network.f90"
     ),
+    "chempotpy_polynomials": CORE_FORTRAN_ROOT / "chempotpy_polynomials.f90",
     "chempotpy_quadrature": CORE_FORTRAN_ROOT / "chempotpy_quadrature.f90",
     "chempotpy_rkhs": CORE_FORTRAN_ROOT / "chempotpy_rkhs.f90",
     "chempotpy_sgdml": CORE_FORTRAN_ROOT / "chempotpy_sgdml.f90",

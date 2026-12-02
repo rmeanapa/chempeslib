@@ -1,16 +1,73 @@
 !> @brief Adapt internal-coordinate PES kernels to Cartesian CHEMPOTPY interfaces.
 module chempotpy_internal_coordinates
-    use chempotpy_geometry, only: transform_internal_gradient_to_cartesian, triatomic_distance_jacobian
-    use chempotpy_kinds,    only: wp
-    use chempotpy_units,    only: bohr_to_angstrom, hartree_per_bohr_to_ev_per_angstrom, &
+    use chempotpy_geometry, only: cross_product_3d, transform_internal_gradient_to_cartesian, &
+        & triatomic_distance_jacobian
+    use chempotpy_kinds, only: wp
+    use chempotpy_units, only: bohr_to_angstrom, hartree_per_bohr_to_ev_per_angstrom, &
         & hartree_to_electronvolt
     implicit none
     private
+    public :: branched_tetratomic_coordinates
+    public :: chain_tetratomic_coordinates
     public :: finalize_legacy_triatomic_surface
     public :: prepare_legacy_triatomic_coordinates
     public :: rigid_diatom_jacobi_coordinates
 
     contains
+
+    !> @brief Build bond, stretch, angle, and torsion coordinates for X-A-B-X.
+    pure subroutine branched_tetratomic_coordinates( coordinates, center, terminal, first_substituent, &
+            & second_substituent, internal_coordinates )
+        use chempotpy_constants, only: PI
+        real(wp), intent(in)  :: coordinates(:,:)
+        integer, intent(in)   :: center, terminal, first_substituent, second_substituent
+        real(wp), intent(out) :: internal_coordinates(6)
+        real(wp)              :: axis(3), first_bond(3), first_normal(3), second_bond(3), second_normal(3)
+        real(wp)              :: cosine_torsion, sine_torsion
+        axis                    = coordinates(terminal,:)-coordinates(center,:)
+        first_bond              = coordinates(first_substituent,:)-coordinates(center,:)
+        second_bond             = coordinates(second_substituent,:)-coordinates(center,:)
+        internal_coordinates(1) = norm2(axis)
+        internal_coordinates(2) = norm2(first_bond)
+        internal_coordinates(3) = acos(max(-1.0_wp, min(1.0_wp, dot_product(first_bond, axis)/ &
+            & (internal_coordinates(2)*internal_coordinates(1)))))
+        internal_coordinates(4) = norm2(second_bond)
+        internal_coordinates(5) = acos(max(-1.0_wp, min(1.0_wp, dot_product(second_bond, axis)/ &
+            & (internal_coordinates(4)*internal_coordinates(1)))))
+        first_normal   = cross_product_3d(first_bond, axis)
+        second_normal  = cross_product_3d(second_bond, axis)
+        cosine_torsion = dot_product(second_normal, first_normal)
+        sine_torsion            = dot_product(second_normal, cross_product_3d(first_normal, axis))/ &
+            & internal_coordinates(1)
+        internal_coordinates(6) = modulo(atan2(sine_torsion, cosine_torsion), 2.0_wp*PI)
+    end subroutine branched_tetratomic_coordinates
+
+    !> @brief Build bond, terminal stretches, angles, and torsion for X-A-B-Y.
+    pure subroutine chain_tetratomic_coordinates( coordinates, first_center, second_center, first_terminal, &
+            & second_terminal, internal_coordinates )
+        use chempotpy_constants, only: PI
+        real(wp), intent(in)  :: coordinates(:,:)
+        integer, intent(in)   :: first_center, second_center, first_terminal, second_terminal
+        real(wp), intent(out) :: internal_coordinates(6)
+        real(wp)              :: axis(3), first_bond(3), first_normal(3), second_bond(3), second_normal(3)
+        real(wp)              :: cosine_torsion, sine_torsion
+        axis                    = coordinates(first_center,:)-coordinates(second_center,:)
+        first_bond              = coordinates(first_terminal,:)-coordinates(first_center,:)
+        second_bond             = coordinates(second_terminal,:)-coordinates(second_center,:)
+        internal_coordinates(1) = norm2(axis)
+        internal_coordinates(2) = norm2(first_bond)
+        internal_coordinates(3) = acos(max(-1.0_wp, min(1.0_wp, -dot_product(first_bond, axis)/ &
+            & (internal_coordinates(2)*internal_coordinates(1)))))
+        internal_coordinates(4) = norm2(second_bond)
+        internal_coordinates(5) = acos(max(-1.0_wp, min(1.0_wp, dot_product(second_bond, axis)/ &
+            & (internal_coordinates(4)*internal_coordinates(1)))))
+        first_normal   = cross_product_3d(second_bond, axis)
+        second_normal  = cross_product_3d(first_bond, axis)
+        cosine_torsion = dot_product(first_normal, second_normal)
+        sine_torsion            = dot_product(first_normal, cross_product_3d(second_normal, axis))/ &
+            & internal_coordinates(1)
+        internal_coordinates(6) = modulo(atan2(sine_torsion, cosine_torsion), 2.0_wp*PI)
+    end subroutine chain_tetratomic_coordinates
 
     !> @brief Build historical triatomic distances in bohr and their Cartesian Jacobian.
     pure subroutine prepare_legacy_triatomic_coordinates( coordinates_angstrom, distances_bohr, distance_jacobian )

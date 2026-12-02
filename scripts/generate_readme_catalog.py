@@ -24,6 +24,7 @@ END_MARKER = "<!-- END GENERATED PES CATALOG -->"
 MODEL_FAMILIES = (
     (re.compile(r"Botschwina", re.IGNORECASE), "spectroscopic polynomial"),
     (re.compile(r"Murrell", re.IGNORECASE), "extended-Rydberg many-body"),
+    (re.compile(r"R?CCSDT_F12|CC5", re.IGNORECASE), "coupled-cluster polynomial"),
     (re.compile(r"3x3_DPEM", re.IGNORECASE), "neural-network coupled"),
     (re.compile(r"sGDML", re.IGNORECASE), "symmetric gradient-domain machine-learning"),
     (re.compile(r"BMKP", re.IGNORECASE), "BMKP global analytic"),

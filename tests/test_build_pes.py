@@ -126,6 +126,15 @@ end subroutine pes
             ["chempotpy_kinds.f90", "chempotpy_geometry.f90"],
         )
 
+    def test_polynomial_dependencies_include_working_precision( self ) -> None:
+        dependencies = core_fortran_dependencies(
+            "use chempotpy_polynomials, only: evaluate_shifted_polynomial\n"
+        )
+        self.assertEqual(
+            [path.name for path in dependencies],
+            ["chempotpy_kinds.f90", "chempotpy_polynomials.f90"],
+        )
+
     def test_linear_algebra_dependencies_include_the_bundled_solver( self ) -> None:
         dependencies = core_fortran_dependencies(
             "use chempotpy_linear_algebra, only: symmetric_eigendecomposition\n"

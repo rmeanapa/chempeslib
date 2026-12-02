@@ -553,12 +553,12 @@ export.
 | Caracal | P + O2 CHIPR | `7f95ce9818b7f6d81d7cb3b634f360373c090820` | Implemented and independently compared |
 | Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
 | Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
-| QML | ClH2+ CCSD(T)-F12 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | ClH2+ CCSD(T)-F12 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; published example energy verified |
 | QML | ClH2+ Botschwina | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as CEPA-1 and corrected CEPA-1 surfaces; archived minima verified |
 | QML | CNH Murrell | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived full-dimensional energies verified |
-| QML | H2SiN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
-| QML | H2NSi | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
-| QML | HNNH+ | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | H2SiN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; F12a reference and displaced energies verified |
+| QML | H2NSi | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; F12a reference and displaced energies verified |
+| QML | HNNH+ | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; archived Cartesian energy verified |
 | QML | PH4 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
 | QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
 | QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived Table VII energies verified |
@@ -578,6 +578,11 @@ network operations while embedding their surface-owned weights. QML models
 will not be presented as full Cartesian reactive surfaces when their published
 contract is a reduced coordinate Hamiltonian; those entries require an
 explicit reduced-coordinate adapter and metadata declaration.
+
+The imported QML polynomial models embed their released coefficient tables in
+surface-owned Fortran parameter modules. `H2SiN`, `H2NSi`, and `HNNH+` share
+core Cartesian-to-valence-coordinate adapters, while the fit coefficients and
+reference geometries remain with each PES. No model performs runtime file I/O.
 
 ### Rocha--Varandas C3 DMBE batch
 
