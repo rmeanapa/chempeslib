@@ -1668,158 +1668,6 @@ module chempotpy_c3h_rocha_chipr_support
         v3ehf  = afunc
     end function v3ehf
 
-    ! C2 SIGMA G PLUS SINGLET POTENTIAL - AJCV CHEM. PHYS. LETT. 471, 315-321 (2009)
-    !> @brief Evaluate c2sigmaajcv.
-    subroutine c2sigmaajcv( w, vcc1 )
-        real(wp)            :: v11, v22, v12, r, pot_1, vehf_1
-        real(wp)            :: vdc_1, pot_2, vehf_2
-        real(wp)            :: vdc_2, v12_a, v12_b, coupling, vcc1
-        real(wp)            :: w
-        real(wp), parameter :: angs2bohr = 0.529177209097955e+00_wp
-        r = w*angs2bohr
-        call dpocc1(r, vehf_1, vdc_1, v11)
-        pot_1 = v11
-        call dpocc2(r, vehf_2, vdc_2, v22)
-        pot_2 = v22
-        call dcoupling(r, v12_a, v12_b, v12)
-        coupling = v12
-        vcc1     = (pot_1+pot_2)/2.00e+00_wp- sqrt(((pot_1-pot_2)/2.00e+00_wp)**2+coupling**2)
-    end subroutine c2sigmaajcv
-
-    !> @brief Evaluate dpocc1.
-    subroutine dpocc1( r, vehf_1, vdc_1, v11 )
-        implicit none
-        real(wp) :: a(4), b(4), damp(4), cn(4), dc(4)
-        integer  :: id(4)
-        real(wp) :: coef(6), poli(6)
-        integer  :: i
-        real(wp) :: r, re, x, r0, rho, rho_linha
-        real(wp) :: vdc_1, d, gamma, vehf_1, v11
-        id      = [5, 6, 8, 10]
-        re      = 1.2424e+00_wp
-        x       = r-re
-        d       = 0.267457e+00_wp
-        gamma   = 3.19584e+00_wp
-        coef(1) = 4.08283e+00_wp
-        coef(2) = 1.40751e+00_wp
-        coef(3) = -3.09673e+00_wp
-        coef(4) = -2.90848e+00_wp
-        coef(5) = 2.97621e+00_wp
-        coef(6) = -0.60801e+00_wp
-        do i=1, 6
-            poli(i) = coef(i)*x**i
-        enddo
-        vehf_1    = -(d/r)*(1.0e+00_wp+sum(poli))*exp(-gamma*x)
-        r0        = 4.17577394e+00_wp
-        rho       = (5.5e+00_wp*0.5291772192e+00_wp)+1.25e+00_wp*r0
-        rho_linha = r/rho
-        cn(1)     = -0.905048e+00_wp
-        cn(2)     = 1.73142e+00_wp
-        cn(3)     = cn(2)*r0**(1.54)
-        cn(4)     = cn(2)*1.31*r0**(2*1.54)
-        do i=1, 4
-            a(i) = an(id(i))
-        enddo
-        do i=1, 4
-            b(i) = bn(id(i))
-        enddo
-        do i=1, 4
-            damp(i) = (1.0e+00_wp-exp(-a(i)*rho_linha- b(i)*rho_linha**2))**int(id(i))
-        enddo
-        do i=1, 4
-            dc(i) = -cn(i)*damp(i)/r**int(id(i))
-        enddo
-        vdc_1 = sum(dc)
-        v11   = vehf_1+vdc_1
-    end subroutine dpocc1
-
-    !> @brief Evaluate dpocc2.
-    subroutine dpocc2( r, vehf_2, vdc_2, v22 )
-        implicit none
-        real(wp) :: a(4), b(4), damp(4), cn(4), dc(4)
-        integer  :: id(4)
-        real(wp) :: coef(7), poli(7)
-        integer  :: i
-        real(wp) :: r, re, x, r0, rho, rho_linha
-        real(wp) :: vdc_2, d, gamma, vehf_2, v22
-        id      = [5, 6, 8, 10]
-        re      = 1.3707e+00_wp
-        x       = r-re
-        d       = 0.14217e+00_wp
-        gamma   = 5.36985e+00_wp
-        coef(1) = 6.93459e+00_wp
-        coef(2) = 16.2156e+00_wp
-        coef(3) = 23.9559e+00_wp
-        coef(4) = 23.2267e+00_wp
-        coef(5) = -2.5254e+00_wp
-        coef(6) = -18.4952e+00_wp
-        coef(7) = 5.47728e+00_wp
-        do i=1, 7
-            poli(i) = coef(i)*x**i
-        enddo
-        vehf_2    = -(d/r)*(1.0e+00_wp+sum(poli))*exp(-gamma*x)
-        r0        = 4.17577394e+00_wp
-        rho       = (5.5e+00_wp*0.5291772192e+00_wp)+1.25e+00_wp*r0
-        rho_linha = r/rho
-        cn(1)     = 0.0e+00_wp
-        cn(2)     = 2.18932e+00_wp
-        cn(3)     = cn(2)*r0**(1.54)
-        cn(4)     = cn(2)*1.31*r0**(2*1.54)
-        do i=1, 4
-            a(i) = an(id(i))
-        enddo
-        do i=1, 4
-            b(i) = bn(id(i))
-        enddo
-        do i=1, 4
-            damp(i) = (1.0e+00_wp-exp(-a(i)*rho_linha- b(i)*rho_linha**2))**int(id(i))
-        enddo
-        do i=1, 4
-            dc(i) = -cn(i)*damp(i)/r**int(id(i))
-        enddo
-        vdc_2 = sum(dc)
-        v22   = vehf_2+vdc_2
-    end subroutine dpocc2
-
-    !> @brief Evaluate dcoupling.
-    subroutine dcoupling( r, v12_a, v12_b, v12 )
-        implicit none
-        real(wp) :: a_linha(5), poli_a(5)
-        real(wp) :: b_linha(7), poli_b(7)
-        real(wp) :: v12_a, v12_b, v12, rc, rm
-        real(wp) :: gamma_a, gamma_b, s_tilde, r, s_2_tilde
-        integer  :: i
-        integer  :: index_a(5) = (/0, 1, 2, 3, 4/)
-        integer  :: index_b(7) = (/0, 1, 2, 3, 4, 5, 6/)
-        a_linha(1) = -0.00307997e+00_wp
-        a_linha(2) = 0.0231469e+00_wp
-        a_linha(3) = 0.0204273e+00_wp
-        a_linha(4) = -0.0693208e+00_wp
-        a_linha(5) = 0.330466e+00_wp
-        rc         = 1.610505e+00_wp
-        gamma_a    = 5.36985e+00_wp
-        s_tilde    = (r-rc)
-        do i=1, 5
-            poli_a(i) = a_linha(i)*s_tilde**index_a(i)
-        enddo
-        v12_a      = sum(poli_a)/cosh(gamma_a*s_tilde)
-        b_linha(1) = -0.0000446415e+00_wp
-        b_linha(2) = 0.0675524e+00_wp
-        b_linha(3) = 0.114319e+00_wp
-        b_linha(4) = -0.433484e+00_wp
-        b_linha(5) = -0.360928e+00_wp
-        b_linha(6) = 1.22331e+00_wp
-        b_linha(7) = -0.710691e+00_wp
-        rm         = 1.2424e+00_wp
-        gamma_b    = 2.9832e+00_wp
-        s_2_tilde  = (r-rm)
-        do i=1, 7
-            poli_b(i) = b_linha(i)*s_2_tilde**index_b(i)
-        enddo
-        v12_b = sum(poli_b)*exp(-gamma_b*s_2_tilde**2)
-        v12   = v12_a + v12_b
-    end subroutine dcoupling
-
     ! FINDING THREE BODY ENERGIES FOR C3 SIGMA G PLUS SINGLET
     !> @brief Evaluate thrbodyspecc3.
     subroutine thrbodyspecc3( r, threebdspec )
@@ -3131,7 +2979,7 @@ module chempotpy_c3h_rocha_chipr_support
         do channel = 1, 3
             do n=6, 10, 2
                 jabobi_radius_exp = rjac(channel)**(-n)
-                damp_part         = damp(rjac(channel),r0_atom_diatom,n)
+                damp_part         = damp(rjac(channel), r0_atom_diatom, n)
                 swit_part         = swit(re(channel), rb(channel), rc(channel))
                 dc3 = dc3 &
                     !23456
@@ -3253,60 +3101,6 @@ module chempotpy_c3h_rocha_chipr_support
         vdc = sum(dc)
         vcc = vehf+vdc+dee
     end subroutine potc2piucmrr
-
-    !> @brief Evaluate pot2body.
-    subroutine pot2body( r, vehf, vdc, vcc )
-        implicit none
-        real(wp) :: a(4), b(4), qui(4), cn(4), dc(4)
-        integer  :: id(4) = (/5, 6, 8, 10/)
-        real(wp) :: coef(10), poli(10)
-        integer  :: i
-        real(wp) :: r, re, x, r0, rho, rho_linha
-        real(wp) :: vdc, d, gamma, vehf, g0, g1, g2, vcc, dee
-        re       = 2.47932e+00_wp
-        x        = r-re
-        d        = 0.467489e+00_wp
-        g0       = 0.286063e+00_wp
-        g1       = 15.5532e+00_wp
-        g2       = 0.0736335e+00_wp
-        dee      = 0.000000000e+00_wp
-        gamma    = g0*(1.0e+00_wp+g1*tanh(g2*x))
-        coef(1)  = 0.850571e+00_wp
-        coef(2)  = -1.07115e+00_wp
-        coef(3)  = 0.969122e+00_wp
-        coef(4)  = -0.612554e+00_wp
-        coef(5)  = 0.310833e+00_wp
-        coef(6)  = -0.0944244e+00_wp
-        coef(7)  = -0.00736976e+00_wp
-        coef(8)  = 0.0137852e+00_wp
-        coef(9)  = -0.00333289e+00_wp
-        coef(10) = 0.000257898e+00_wp
-        do i=1, 10
-            poli(i) = coef(i)*x**i
-        enddo
-        vehf      = -(d/r)*(1.0e+00_wp+sum(poli))*exp(-gamma*x)
-        r0        = 7.89107343775231e+00_wp
-        rho       = 5.5e+00_wp+1.25e+00_wp*r0
-        rho_linha = r/rho
-        cn(1)     = 14.5404e+00_wp
-        cn(2)     = 40.9e+00_wp
-        cn(3)     = cn(2)*r0**(1.54)
-        cn(4)     = cn(2)*1.31e+00_wp*r0**(2.0*1.54)
-        do i=1, 4
-            a(i) = an(id(i))
-        enddo
-        do i=1, 4
-            b(i) = bn(id(i))
-        enddo
-        do i=1, 4
-            qui(i) = (1.0e+00_wp-exp(-a(i)*rho_linha-b(i)*rho_linha**2))**(id(i))
-        enddo
-        do i=1, 4
-            dc(i) = -cn(i)*qui(i)/r**(id(i))
-        enddo
-        vdc = sum(dc)
-        vcc = vehf+vdc+dee
-    end subroutine pot2body
 
     !> @brief Evaluate es.
     real(wp) function es( beta, demin, deref, n )
@@ -4453,59 +4247,6 @@ module chempotpy_c3h_rocha_chipr_support
         enddo
         deallocate(bs)
     end subroutine chipr_c2sigps_exp
-
-    ! C2 PI U TRIPLET EXPERIMENTALLY-DETERMINED POTENTIAL ENERGY CURVE
-    !> @brief Evaluate chipr_c2piut_exp.
-    subroutine chipr_c2piut_exp( r, pot )
-        implicit none
-        integer, parameter    :: nc = 16
-        integer               :: i, j
-        integer               :: bsorder
-        integer               :: polorder
-        integer               :: ncbas, ncpol
-        real(wp)              :: z(2)
-        real(wp)              :: c(nc)
-        real(wp), allocatable :: bs(:)
-        real(wp)              :: y
-        real(wp)              :: r, pot
-        z( 1)    = 0.600000000000000000e+01_wp
-        z( 2)    = 0.600000000000000000e+01_wp
-        c( 1)    = 0.673199875363553191e-01_wp
-        c( 2)    = 0.354670818253029277e-01_wp
-        c( 3)    = 0.454530262577290817e-01_wp
-        c( 4)    = 0.896638948685439183e-02_wp
-        c( 5)    = -0.557192541182933640e-01_wp
-        c( 6)    = 0.396468034787315002e-01_wp
-        c( 7)    = 0.137634242346898183e+01_wp
-        c( 8)    = -0.644084104783897993e+00_wp
-        c( 9)    = 0.415028815178197785e-01_wp
-        c(10)    = -0.580664867995453619e+03_wp
-        c(11)    = 0.132718504668728920e+01_wp
-        c(12)    = 0.941815085429398735e+00_wp
-        c(13)    = 0.108834374997582084e+01_wp
-        c(14)    = 0.765033716358887284e+00_wp
-        c(15)    = 0.240379211673489301e+01_wp
-        c(16)    = 0.799892875462521968e+00_wp
-        bsorder  = 4
-        polorder = 6
-        ncbas    = 2*bsorder+2
-        ncpol    = polorder
-        allocate(bs(ncbas))
-        do i=1, ncbas
-            bs(i) = 0.00e+00_wp
-        enddo
-        do i=1, ncbas
-            j     = ncpol+i
-            bs(i) = c(j)
-        enddo
-        y   = 0.00e+00_wp
-        pot = 0.00e+00_wp
-        call basis_contract(1, bsorder, bs, r, y)
-        do i=1, polorder
-            pot = pot+(z(1)*z(2)/r)*c(i)*y**(real(i))
-        enddo
-        deallocate(bs)
-    end subroutine chipr_c2piut_exp
 
     !> @brief Evaluate basis_contract.
     subroutine basis_contract( deg, m, c, r, yval )
