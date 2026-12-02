@@ -35,6 +35,24 @@ SUPPORT_SOURCES = {
             "C3_1Ap_DMBE_ES_SS_BETA50_2018",
         )
     },
+    **{
+        ("C3", surface): (
+            "chempotpy_c3_rocha_chipr_support.f90",
+        )
+        for surface in (
+            "C3_3Ap_CHIPR_2019",
+            "C3_3Ap_CHIPR_2BD_EXP_2019",
+        )
+    },
+    ("SiC2", "SiC2_1Ap_CHIPR_2022"): (
+        "chempotpy_sic2_rocha_chipr_support.f90",
+    ),
+    ("C4", "C4_3Ag_DMBE_2018"): (
+        "chempotpy_c4_rocha_dmbe_support.f90",
+    ),
+    ("C3H", "C3H_2Ap_CHIPR_2019"): (
+        "chempotpy_c3h_rocha_chipr_support.f90",
+    ),
     ("CH2p", "CH2p_3x3_DPEM_2025"): (
         "chempotpy_ch2p_long_range.f90",
     ),

@@ -1022,10 +1022,50 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C3",
+      "surface_name": "C3_3Ap_CHIPR_2019",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3",
+      "surface_name": "C3_3Ap_CHIPR_2BD_EXP_2019",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3H",
+      "surface_name": "C3H_2Ap_CHIPR_2019",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C3H7NO",
       "surface_name": "C3H7NO_PIP",
       "entry_point": "pes",
       "atom_count": 12,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C4",
+      "surface_name": "C4_3Ag_DMBE_2018",
+      "entry_point": "pes",
+      "atom_count": 4,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
@@ -4404,6 +4444,16 @@
     {
       "system_name": "PO2",
       "surface_name": "PO2_CHIPR_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "SiC2",
+      "surface_name": "SiC2_1Ap_CHIPR_2022",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,

@@ -333,7 +333,8 @@ program test_fortran_core
     use chempotpy_geometry, only: all_pair_distance_jacobian, all_pair_distances, &
         all_pair_distances_and_jacobian, cartesian_distance, compute_cross_product_3d, compute_dot_product_3d, &
         cosine_between_vectors, cross_product_3d, dot_product_3d, fill_distance_matrix, &
-        flatten_cartesian_coordinates, ordered_pair_distance_jacobian, reshape_cartesian_coordinates, &
+        flatten_cartesian_coordinates, ordered_pair_distance_jacobian, ordered_pair_distances, &
+        reshape_cartesian_coordinates, &
         transform_internal_gradient_to_cartesian, triatomic_distance_jacobian
     use chempotpy_internal_coordinates, only: finalize_legacy_triatomic_surface, &
         prepare_legacy_triatomic_coordinates, rigid_diatom_jacobi_coordinates
@@ -602,6 +603,13 @@ program test_fortran_core
     call all_pair_distances(flat_four_atom_coordinates, six_distances)
     if( any(six_distances /= [3.0_wp, 4.0_wp, 12.0_wp, 5.0_wp, &
         sqrt(153.0_wp), sqrt(160.0_wp)]) ) error stop 'distance-only vector operation failed'
+    call ordered_pair_distances(four_atom_coordinates, [1, 1, 1, 3, 2, 2], [2, 3, 4, 4, 4, 3], six_distances)
+    if( any(six_distances /= [3.0_wp, 4.0_wp, 12.0_wp, sqrt(160.0_wp), &
+        sqrt(153.0_wp), 5.0_wp]) ) error stop 'ordered-pair matrix distances failed'
+    call ordered_pair_distances(flat_four_atom_coordinates, [1, 1, 1, 3, 2, 2], [2, 3, 4, 4, 4, 3], &
+        six_distances)
+    if( any(six_distances /= [3.0_wp, 4.0_wp, 12.0_wp, sqrt(160.0_wp), &
+        sqrt(153.0_wp), 5.0_wp]) ) error stop 'ordered-pair vector distances failed'
     call all_pair_distances_and_jacobian(four_atom_coordinates, six_distances, six_distance_jacobian)
     if( any(six_distances /= [3.0_wp, 4.0_wp, 12.0_wp, 5.0_wp,  &
         sqrt(153.0_wp), sqrt(160.0_wp)]) ) error stop 'all-pair matrix distances failed'

@@ -542,12 +542,12 @@ export.
 | MMunibas NO2 | NO2 2A-prime RKHS | `8bc127d4f01c7d7ab44960427dfb8c30fd95f369` | Implemented and independently compared |
 | MMunibas NO2 | NO2 2A-double-prime RKHS | `8bc127d4f01c7d7ab44960427dfb8c30fd95f369` | Implemented and independently compared |
 | MMunibas NO2 | NO2 4A-prime RKHS | `8bc127d4f01c7d7ab44960427dfb8c30fd95f369` | Implemented and independently compared |
-| Rocha | HC3 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
-| Rocha | C3 triplet CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
-| Rocha | C3 triplet CHIPR two-body exponential | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
-| Rocha | SiC2 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | HC3 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
+| Rocha | C3 triplet CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
+| Rocha | C3 triplet CHIPR two-body exponential | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
+| Rocha | SiC2 ground-state CHIPR | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
 | Rocha | C3 ground-state DMBE-II | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
-| Rocha | C4 ground-state DMBE | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Queued |
+| Rocha | C4 ground-state DMBE | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented and independently compared |
 | Rocha | C3 ES-DMBE-II beta 10 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented with documented release repair |
 | Rocha | C3 ES-DMBE-II beta 50 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented with documented release repair |
 | Caracal | P + O2 CHIPR | `7f95ce9818b7f6d81d7cb3b634f360373c090820` | Implemented and independently compared |
@@ -598,6 +598,28 @@ removes compiler- and stack-dependent behavior while reproducing the released
 GNU Fortran results. The nine catalog geometries span the linear minimum, a
 distorted configuration inside the switching window, and controlled
 interpolations so the beta-10 and beta-50 variants remain numerically distinct.
+
+### Remaining Rocha CHIPR and DMBE surfaces
+
+The C3 triplet CHIPR fits with ab initio and experimental two-body terms, the
+ground-state SiC2 CHIPR fit, the ground-state C4 DMBE fit, and the ground-state
+C3H CHIPR fit were imported from `PES_REPOSITORY` revision
+`ddbeb37666ba12e93c683b4a92fd78ec0544a141`. Each public PES is an independent
+module, while large fit kernels remain private to their owning chemical system.
+Published coefficients are embedded and evaluation is stateless: there is no
+setup routine, external data, saved first-call flag, common block, or global
+logical unit.
+
+The release programs were rebuilt separately and evaluated at nine internal
+geometries per surface. Both C3 variants, SiC2, and C4 reproduce all release
+values exactly; C3H differs by at most `2.22e-16` hartree. The C3H port replaces
+a 46 MB combinatorial scratch matrix with direct four-atom pair and triangle
+enumeration. Its historical two-state diagonalizer is now a core compatibility
+routine, including the released integer conversion that affects the last bits
+of the fitted energy. The C4 Cartesian adapter explicitly preserves the
+release's `12,13,14,34,24,23` edge order instead of assuming the core's usual
+lexicographic pair order. Strict warning builds and the independent 45-value
+regression fixture cover these compatibility decisions.
 
 ### PO2_CHIPR_2023 independent evidence
 

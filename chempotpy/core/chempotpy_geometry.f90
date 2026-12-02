@@ -15,6 +15,7 @@ module chempotpy_geometry
     public :: fill_distance_matrix
     public :: flatten_cartesian_coordinates
     public :: ordered_pair_distance_jacobian
+    public :: ordered_pair_distances
     public :: reshape_cartesian_coordinates
     public :: triatomic_distance_jacobian
     public :: transform_internal_gradient_to_cartesian
@@ -41,12 +42,45 @@ module chempotpy_geometry
         module procedure ordered_pair_jacobian_from_matrix
         module procedure ordered_pair_jacobian_from_vector
     end interface ordered_pair_distance_jacobian
+    interface ordered_pair_distances
+        module procedure ordered_pair_distances_from_matrix
+        module procedure ordered_pair_distances_from_vector
+    end interface ordered_pair_distances
     interface fill_distance_matrix
         module procedure fill_distance_matrix_from_components
         module procedure fill_distance_matrix_from_matrix
     end interface fill_distance_matrix
 
     contains
+
+    !> @brief Return distances for an explicitly ordered list of atom pairs.
+    pure subroutine ordered_pair_distances_from_matrix( coordinates, first_atoms, second_atoms, distances )
+        real(wp), intent(in)  :: coordinates(:,:)
+        integer, intent(in)   :: first_atoms(:), second_atoms(:)
+        real(wp), intent(out) :: distances(size(first_atoms))
+        real(wp)              :: displacement(3)
+        integer               :: pair
+        do pair=1, size(first_atoms)
+            displacement    = coordinates(first_atoms(pair),1:3)-coordinates(second_atoms(pair),1:3)
+            distances(pair) = sqrt(sum(displacement*displacement))
+        enddo
+    end subroutine ordered_pair_distances_from_matrix
+
+    !> @brief Return ordered-pair distances from atom-major vector coordinates.
+    pure subroutine ordered_pair_distances_from_vector( coordinates, first_atoms, second_atoms, distances )
+        real(wp), intent(in)  :: coordinates(:)
+        integer, intent(in)   :: first_atoms(:), second_atoms(:)
+        real(wp), intent(out) :: distances(size(first_atoms))
+        real(wp)              :: displacement(3)
+        integer               :: first_coordinate, pair, second_coordinate
+        do pair=1, size(first_atoms)
+            first_coordinate  = 3*first_atoms(pair)-2
+            second_coordinate = 3*second_atoms(pair)-2
+            displacement      = coordinates(first_coordinate:first_coordinate+2)- &
+                & coordinates(second_coordinate:second_coordinate+2)
+            distances(pair) = sqrt(sum(displacement*displacement))
+        enddo
+    end subroutine ordered_pair_distances_from_vector
 
     !> @brief Return a Cartesian Jacobian for an explicitly ordered list of atom pairs.
     pure subroutine ordered_pair_jacobian_from_matrix( coordinates, first_atoms, second_atoms, distances, jacobian )

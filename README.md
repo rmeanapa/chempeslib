@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **447 callable surfaces** across **123 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **452 callable surfaces** across **126 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -133,10 +133,14 @@ The catalog currently exposes **447 callable surfaces** across **123 chemical sy
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>7</sub></strong></td><td><code>C2H7_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>N</strong></td><td><code>C2N_PIPNN_Ap</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>C2N_PIPNN_App</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="3" valign="top"><strong>C<sub>3</sub></strong></td><td><code>C3_1Ap_DMBE_ES_SS_BETA10_2018</code></td><td>Energy-switched DMBE/spectroscopic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="5" valign="top"><strong>C<sub>3</sub></strong></td><td><code>C3_1Ap_DMBE_ES_SS_BETA10_2018</code></td><td>Energy-switched DMBE/spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>C3_1Ap_DMBE_ES_SS_BETA50_2018</code></td><td>Energy-switched DMBE/spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>C3_1Ap_DMBEII_2018</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
+<tr><td><code>C3_3Ap_CHIPR_2019</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>C3_3Ap_CHIPR_2BD_EXP_2019</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H</strong></td><td><code>C3H_2Ap_CHIPR_2019</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H<sub>7</sub>NO</strong></td><td><code>C3H7NO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>C<sub>4</sub></strong></td><td><code>C4_3Ag_DMBE_2018</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>5</sub>SH</strong></td><td><code>C6H5SH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C6H5SH_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>6</sub>O</strong></td><td><code>PHOH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
@@ -475,6 +479,7 @@ The catalog currently exposes **447 callable surfaces** across **123 chemical sy
 <tr><td><code>OH3_PIP_FFW2_2022</code></td><td>Permutationally invariant polynomial potential</td><td align="center">3</td></tr>
 <tr><td><code>OH3_PIP_FFW2_2022_DPEM</code></td><td>Permutationally invariant polynomial diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="1" valign="top"><strong>PO<sub>2</sub></strong></td><td><code>PO2_CHIPR_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>SiC<sub>2</sub></strong></td><td><code>SiC2_1Ap_CHIPR_2022</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>SiH<sub>4</sub>Cl</strong></td><td><code>SiH4Cl_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>SiH<sub>5</sub></strong></td><td><code>SiH5_LEP_1998v1</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>SiH5_LEP_1998v2</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
