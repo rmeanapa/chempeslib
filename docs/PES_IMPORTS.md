@@ -551,8 +551,8 @@ export.
 | Rocha | C3 ES-DMBE-II beta 10 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented with documented release repair |
 | Rocha | C3 ES-DMBE-II beta 50 | `ddbeb37666ba12e93c683b4a92fd78ec0544a141` | Implemented with documented release repair |
 | Caracal | P + O2 CHIPR | `7f95ce9818b7f6d81d7cb3b634f360373c090820` | Implemented and independently compared |
-| Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
-| Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
+| Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Implemented and independently compared |
+| Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Implemented and independently compared |
 | QML | ClH2+ CCSD(T)-F12 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; published example energy verified |
 | QML | ClH2+ Botschwina | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as CEPA-1 and corrected CEPA-1 surfaces; archived minima verified |
 | QML | CNH Murrell | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived full-dimensional energies verified |
@@ -583,6 +583,25 @@ The imported QML polynomial models embed their released coefficient tables in
 surface-owned Fortran parameter modules. `H2SiN`, `H2NSi`, and `HNNH+` share
 core Cartesian-to-valence-coordinate adapters, while the fit coefficients and
 reference geometries remain with each PES. No model performs runtime file I/O.
+
+### NH3--HCl hydrate FI-NN independent evidence
+
+The binary `NH3_HCl_FI_NN_2026` and monohydrated
+`NH3_HCl_H2O_FI_NN_2026` surfaces were imported from revision
+`8efa4988e288d12e4b54f0d9173c507726c4ad8f` of the authors' public
+`NH3-HCl_hydrate_PES` release. The 81- and 577-member fundamental-invariant
+bases and both 50-by-50 neural networks are immutable surface-owned source
+data. Pair distances, min--max scaling, neural-network evaluation, unit
+conversion, and numerical Cartesian differentiation use the shared core.
+Neither evaluator initializes mutable state or reads files at runtime.
+
+The authors' unmodified evaluators were compiled separately and exercised at
+nine configurations per surface: the released minimum plus eight configurations
+distributed through each training set. CHEMPOTPY deliberately applies its
+shared CODATA angstrom--bohr conversion instead of the release's rounded 2008
+factor. The largest resulting differences are `2.17e-9` hartree for the binary
+surface and `2.40e-9` hartree for the monohydrate. These comparisons are stored
+independently from the catalog regression fixture.
 
 ### Rocha--Varandas C3 DMBE batch
 

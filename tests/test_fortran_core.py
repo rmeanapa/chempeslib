@@ -127,12 +127,13 @@ program test_model_utilities
     use chempotpy_dispersion, only: evaluate_d3_bj_dispersion, tang_toennies_damping
     use chempotpy_kinds, only: wp
     use chempotpy_neural_network, only: activation_linear, activation_logistic, activation_tanh, &
-        apply_activation, evaluate_three_hidden_tanh_network, evaluate_two_hidden_network
+        apply_activation, evaluate_minmax_two_hidden_tanh_network, evaluate_three_hidden_tanh_network, &
+        evaluate_two_hidden_network
     use chempotpy_sgdml, only: evaluate_matern52_sgdml
     implicit none
     integer  :: atomic_numbers(2)
     real(wp) :: c6(1), distance(1), derivative(1), energy, energy_minus, energy_plus
-    real(wp) :: inputs(2), averages(2), deltas(2), weights_1(2,2), biases_1(2)
+    real(wp) :: inputs(2), averages(2), deltas(2), maxima(2), minima(2), weights_1(2,2), biases_1(2)
     real(wp) :: weights_2(2,1), biases_2(1), weights_3(1), output
     real(wp) :: three_weights_1(2,2), three_weights_2(2,2), three_weights_3(2,2), three_weights_4(2,1)
     real(wp) :: three_biases_1(2), three_biases_2(2), three_biases_3(2), three_biases_4(1)
@@ -154,6 +155,10 @@ program test_model_utilities
     call evaluate_two_hidden_network(inputs, averages, deltas, weights_1, biases_1, weights_2, biases_2, weights_3, &
         & 2.0_wp, activation_tanh, 3.0_wp, 4.0_wp, output)
     if( output /= 11.0_wp ) error stop 'dense network output scaling failed'
+    minima = [0.0_wp, -4.0_wp]; maxima = [2.0_wp, 0.0_wp]
+    call evaluate_minmax_two_hidden_tanh_network(inputs, minima, maxima, weights_1, biases_1, weights_2, biases_2, &
+        & weights_3, 0.0_wp, -1.0_wp, 3.0_wp, output)
+    if( output /= 1.0_wp ) error stop 'min--max network output scaling failed'
     three_weights_1 = reshape([0.20_wp, -0.10_wp, 0.30_wp, 0.25_wp], [2,2])
     three_weights_2 = reshape([0.15_wp, 0.35_wp, -0.20_wp, 0.10_wp], [2,2])
     three_weights_3 = reshape([0.40_wp, -0.30_wp, 0.05_wp, 0.20_wp], [2,2])

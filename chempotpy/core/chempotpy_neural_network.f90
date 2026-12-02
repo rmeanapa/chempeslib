@@ -7,6 +7,7 @@ module chempotpy_neural_network
     public :: activation_logistic
     public :: activation_tanh
     public :: apply_activation
+    public :: evaluate_minmax_two_hidden_tanh_network
     public :: evaluate_three_hidden_tanh_network
     public :: evaluate_two_hidden_network
     integer, parameter :: activation_tanh     = 1
@@ -66,6 +67,47 @@ module chempotpy_neural_network
         combined_3      = matmul(jacobian_3, combined_2)
         output_jacobian = matmul(output_layer_jacobian, combined_3)
     end subroutine evaluate_three_hidden_tanh_network
+
+    !> @brief Evaluate a two-hidden-layer tanh network using released min--max scaling.
+    subroutine evaluate_minmax_two_hidden_tanh_network( inputs, input_minima, input_maxima, &
+            & input_hidden_weights, hidden_1_biases, hidden_hidden_weights, hidden_2_biases, &
+            & hidden_output_weights, output_bias, output_minimum, output_maximum, output )
+        real(wp), intent(in)  :: inputs(:), input_minima(:), input_maxima(:)
+        real(wp), intent(in)  :: input_hidden_weights(:,:), hidden_1_biases(:)
+        real(wp), intent(in)  :: hidden_hidden_weights(:,:), hidden_2_biases(:)
+        real(wp), intent(in)  :: hidden_output_weights(:), output_bias
+        real(wp), intent(in)  :: output_minimum, output_maximum
+        real(wp), intent(out) :: output
+        real(wp)              :: hidden_1_values(size(hidden_1_biases))
+        real(wp)              :: hidden_2_values(size(hidden_2_biases))
+        real(wp)              :: normalized_inputs(size(inputs)), normalized_output
+        integer               :: input_index, node_index, previous_index
+        do input_index=1, size(inputs)
+            normalized_inputs(input_index) = 2.0_wp*(inputs(input_index)-input_minima(input_index))/ &
+                & (input_maxima(input_index)-input_minima(input_index))-1.0_wp
+        enddo
+        do node_index=1, size(hidden_1_biases)
+            hidden_1_values(node_index) = hidden_1_biases(node_index)
+            do previous_index=1, size(inputs)
+                hidden_1_values(node_index) = hidden_1_values(node_index) + normalized_inputs(previous_index)* &
+                    & input_hidden_weights(previous_index,node_index)
+            enddo
+            hidden_1_values(node_index) = tanh(hidden_1_values(node_index))
+        enddo
+        do node_index=1, size(hidden_2_biases)
+            hidden_2_values(node_index) = hidden_2_biases(node_index)
+            do previous_index=1, size(hidden_1_biases)
+                hidden_2_values(node_index) = hidden_2_values(node_index) + hidden_1_values(previous_index)* &
+                    & hidden_hidden_weights(previous_index,node_index)
+            enddo
+            hidden_2_values(node_index) = tanh(hidden_2_values(node_index))
+        enddo
+        normalized_output = output_bias
+        do previous_index=1, size(hidden_2_biases)
+            normalized_output = normalized_output+hidden_2_values(previous_index)*hidden_output_weights(previous_index)
+        enddo
+        output = (normalized_output+1.0_wp)*(output_maximum-output_minimum)/2.0_wp+output_minimum
+    end subroutine evaluate_minmax_two_hidden_tanh_network
 
     !> @brief Evaluate a scaled dense network with two hidden layers and one linear output.
     subroutine evaluate_two_hidden_network( inputs, input_averages, input_deltas, input_hidden_weights, &

@@ -202,6 +202,14 @@ SUPPORT_SOURCES = {
         "chempotpy_nh4m_cc_pipnn_2022_parameters.f90",
         "chempotpy_nh4m_cc_pipnn_2022_basis.f90",
     ),
+    ("ClH4N", "NH3_HCl_FI_NN_2026"): (
+        "chempotpy_nh3_hcl_fi_nn_parameters.f90",
+        "chempotpy_nh3_hcl_fi_basis.f90",
+    ),
+    ("ClH6NO", "NH3_HCl_H2O_FI_NN_2026"): (
+        "chempotpy_nh3_hcl_h2o_fi_nn_parameters.f90",
+        "chempotpy_nh3_hcl_h2o_fi_basis.f90",
+    ),
     ("ArNO", "ArNO_Ap_PIPNN"): (
         "chempotpy_arno_spline_parameters.f90",
     ),

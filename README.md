@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **460 callable surfaces** across **132 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **462 callable surfaces** across **134 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -225,6 +225,8 @@ The catalog currently exposes **460 callable surfaces** across **132 chemical sy
 <tr><td rowspan="3" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><code>ClH2p_Botschwina_CEPA1_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2p_Botschwina_CEPA1_Corrected_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2p_CCSDT_F12_2023</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>ClH<sub>4</sub>N</strong></td><td><code>NH3_HCl_FI_NN_2026</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>ClH<sub>6</sub>NO</strong></td><td><code>NH3_HCl_H2O_FI_NN_2026</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClNH<sub>3</sub></strong></td><td><code>ClNH3_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CNH</strong></td><td><code>CNH_Murrell_1982</code></td><td>Extended-Rydberg many-body potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>CNO</strong></td><td><code>CNO_2Ap_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>

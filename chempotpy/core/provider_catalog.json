@@ -1912,6 +1912,26 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ClH4N",
+      "surface_name": "NH3_HCl_FI_NN_2026",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ClH6NO",
+      "surface_name": "NH3_HCl_H2O_FI_NN_2026",
+      "entry_point": "pes",
+      "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ClNH3",
       "surface_name": "ClNH3_VBMM",
       "entry_point": "pes",
