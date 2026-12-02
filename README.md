@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **452 callable surfaces** across **126 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **456 callable surfaces** across **129 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -222,7 +222,10 @@ The catalog currently exposes **452 callable surfaces** across **126 chemical sy
 <tr><td><code>ClH2_LEPS_TTGI1_1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2_LEPS_TTGI2_1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>2</sub>O</strong></td><td><code>ClH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>ClH<sub>2</sub><sup>+</sup></strong></td><td><code>ClH2p_Botschwina_CEPA1_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
+<tr><td><code>ClH2p_Botschwina_CEPA1_Corrected_1988</code></td><td>Spectroscopic polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClNH<sub>3</sub></strong></td><td><code>ClNH3_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CNH</strong></td><td><code>CNH_Murrell_1982</code></td><td>Extended-Rydberg many-body potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>CNO</strong></td><td><code>CNO_2Ap_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CNO_2App_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CNO_4App_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -313,6 +316,7 @@ The catalog currently exposes **452 callable surfaces** across **126 chemical sy
 <tr><td rowspan="1" valign="top"><strong>HO<sub>3</sub></strong></td><td><code>HO3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOBr</strong></td><td><code>HOBr_3App_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOCO·Ar</strong></td><td><code>HOCO_Ar_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HOO</strong></td><td><code>HOO_DMBE_IV_1990</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOPO</strong></td><td><code>HOPO_Tew</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>I<sub>2</sub>H</strong></td><td><code>I2H_LEPS_KK_1981</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>I2H_LEPS_PT1_1971</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>

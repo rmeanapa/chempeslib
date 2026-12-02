@@ -554,14 +554,14 @@ export.
 | Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
 | Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Domain validation queued |
 | QML | ClH2+ CCSD(T)-F12 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
-| QML | ClH2+ Botschwina | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
-| QML | CNH Murrell | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | ClH2+ Botschwina | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as CEPA-1 and corrected CEPA-1 surfaces; archived minima verified |
+| QML | CNH Murrell | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived full-dimensional energies verified |
 | QML | H2SiN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
 | QML | H2NSi | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
 | QML | HNNH+ | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
 | QML | PH4 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
 | QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
-| QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived Table VII energies verified |
 | QML | Formic acid | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | HONO | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | Phenol | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |

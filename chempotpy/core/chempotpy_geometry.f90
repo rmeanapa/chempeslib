@@ -6,6 +6,7 @@ module chempotpy_geometry
     public :: all_pair_distance_jacobian
     public :: all_pair_distances
     public :: all_pair_distances_and_jacobian
+    public :: bond_angle
     public :: cartesian_distance
     public :: cosine_between_vectors
     public :: compute_cross_product_3d
@@ -52,6 +53,16 @@ module chempotpy_geometry
     end interface fill_distance_matrix
 
     contains
+
+    !> @brief Return the angle formed by first--center--third in radians.
+    pure function bond_angle( first, center, third ) result( angle )
+        real(wp), intent(in) :: first(3), center(3), third(3)
+        real(wp)             :: angle, cosine_angle, first_vector(3), third_vector(3)
+        first_vector = first-center
+        third_vector = third-center
+        cosine_angle = dot_product(first_vector, third_vector)/(norm2(first_vector)*norm2(third_vector))
+        angle        = acos(max(-1.0_wp, min(1.0_wp, cosine_angle)))
+    end function bond_angle
 
     !> @brief Return distances for an explicitly ordered list of atom pairs.
     pure subroutine ordered_pair_distances_from_matrix( coordinates, first_atoms, second_atoms, distances )

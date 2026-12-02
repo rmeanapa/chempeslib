@@ -1882,10 +1882,40 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "ClH2p",
+      "surface_name": "ClH2p_Botschwina_CEPA1_1988",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ClH2p",
+      "surface_name": "ClH2p_Botschwina_CEPA1_Corrected_1988",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ClNH3",
       "surface_name": "ClNH3_VBMM",
       "entry_point": "pes",
       "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CNH",
+      "surface_name": "CNH_Murrell_1982",
+      "entry_point": "pes",
+      "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
@@ -2788,6 +2818,16 @@
       "atom_count": 5,
       "state_count": 1,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HOO",
+      "surface_name": "HOO_DMBE_IV_1990",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

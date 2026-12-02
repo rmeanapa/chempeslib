@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "source_repository": "https://github.com/lauvergn/QuantumModelLib",
+    "source_revision": "64d14d724dc5c5fc6350c837d93c3b2c35bca4ee",
+    "reference_outputs": "Tests/RES_old",
+    "hoo_note": "The archived QML regression values and published Table VII use one three-body term; a duplicated call in the pinned source is not part of the released reference behavior."
+  },
+  "botschwina": [
+    [2.4605557069458905, 2.4605557069458905, 1.6448681002495360, false, 0.0],
+    [2.4623131522502590, 2.4623131522502590, 1.6448681002495360, true, 0.0]
+  ],
+  "cnh": [
+    [[2.0136534037875670, 2.1792600000000000, 4.1929134037875680], -0.49946585108839336],
+    [[4.0782739149486710, 2.2006100000000002, 1.8776639149486707], -0.48164571394287287],
+    [[2.1176489917773518, 2.1531600000000002, 2.8251695811729640], -0.44402402260226831]
+  ],
+  "hoo": [
+    [[5.663, 3.821, 1.842], -0.17377457141367120],
+    [[2.282, 7.547, 9.829], -0.19161687399125407],
+    [[2.806, 2.271, 2.271], -0.21408012394237774]
+  ]
+}

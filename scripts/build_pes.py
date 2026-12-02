@@ -26,6 +26,15 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 SUPPORT_SOURCES = {
     **{
+        ("ClH2p", surface): (
+            "chempotpy_clh2p_botschwina_support.f90",
+        )
+        for surface in (
+            "ClH2p_Botschwina_CEPA1_1988",
+            "ClH2p_Botschwina_CEPA1_Corrected_1988",
+        )
+    },
+    **{
         ("C3", surface): (
             "chempotpy_c3_rocha_dmbe_support.f90",
         )
