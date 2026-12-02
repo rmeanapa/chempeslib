@@ -503,11 +503,15 @@ export.
 
 | Batch | Surface | Source revision | Status |
 | --- | --- | --- | --- |
-| CQPES | CH3CN-CC-2025 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | H4O-CC-MRCI-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | H4S2-CC-2024 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | H5CO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | NH4-anion-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | CH3CN-CC-2025 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
+| CQPES | H4O-CC-MRCI-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
+| CQPES | H4S2-CC-2024 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented with documented release repair |
+| CQPES | H5CO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
+| CQPES | NH4-anion-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
+| CQPES | CH4-MRCI-2015 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | H4CClO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | H4CFO-CC-2019 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | H4SiCl-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
 | MMunibas CNO | CNO 2A-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
 | MMunibas CNO | CNO 2A-double-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
 | MMunibas CNO | CNO 4A-double-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
