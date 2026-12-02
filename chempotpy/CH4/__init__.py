@@ -1,107 +1,41 @@
-'''
-CH4
-'''
-import numpy as np
-import sys
+"""Geometry ordering helpers for the CH4 system."""
+
+from chempotpy.core.python.geometry import (
+    reorder_geometry,
+    reverse_order,
+    reverse_order_dpem,
+)
+
+
+SURFACE_ATOM_SYMBOLS = {
+    "CH4_GEN_SP_2001": ("C", "H", "H", "H", "H"),
+    "CH4_MRCI_PIPNN_2015": ("H", "H", "H", "H", "C"),
+}
+SURFACES = tuple(SURFACE_ATOM_SYMBOLS)
+
 
 def intro():
+    """Print the surfaces currently registered for this system."""
 
-    print("""
-    SHORT List of potential energy surfaces for CH4:
-    P: potential energy, G: Gradient, D: Nonadiabatic coupling vector 
-    This is listed at the end of description to show the availability.
-    For example: P/G means both potential energy and gradient are available. 
+    print("CH4 potential energy surfaces: {}".format(", ".join(SURFACES)))
 
-    Single-State Surfaces:
-    1.  CH4_GEN_SP_2001:      single-state surface of CH4, ground state,      P
-
-        """)
-
-    return
 
 def intro_detail():
+    """Print the detailed surface list for this system."""
 
-    print("""
-    DETAILED List of potential energy surfaces for CH4Cl:
-    LEPS: London–Eyring–Polanyi-Sato function
-    VBMM: valence bond molecular mechanics
-    PIP: permutationally invariant polynomials
-    PIP-NN: permutationally invariant polynomials followed by neural network 
-    DDNN: diabatization by deep neural network 
-
-    Single-State Surfaces:
-    1.  CH4_GEN_SP_2001:      single-state surface of CH4, ground state,
-                              availability: potential energy,
-                              functional form: GEN
-                              corresponding legacy source: ch4_t8.f90
-                              ref: D. W. Schwenke, and H. Partridge,
-                                   "Vibrational energy levels for CH4 from 
-                                   an ab initio potential",
-                                   Spectrochim. Acta A 57, 887-895 (2001).
+    print(
+        "CH4_GEN_SP_2001: methane ground-state GEN surface by Schwenke and "
+        "Partridge, Spectrochim. Acta A 57, 887-895 (2001).\n"
+        "CH4_MRCI_PIPNN_2015: full-dimensional MRCI-F12 PIP-NN methane "
+        "surface by Majumder et al., Mol. Phys. 113, 1823-1833 (2015), "
+        "doi:10.1080/00268976.2015.1015642."
+    )
 
 
-        """)
+def check(system, surface, geometry):
+    """Validate and reorder one geometry for the requested CH4 surface."""
 
-    return
-
-def check(system, surface, geom):
-
-    n_hydrogen=0
-    n_carbon=0
-    natoms=len(geom)
-
-    if natoms!=5:
-        print("number of atoms not equal 5 for CH4 system")
-        sys.exit()
-    else:
-        for iatom in range(natoms):
-            if (geom[iatom][0]=='C'):
-                 n_carbon=n_carbon+1
-            elif (geom[iatom][0]=='H'):
-                 n_hydrogen=n_hydrogen+1
-        if n_carbon!=1:
-            print("number of Carbon atoms not equal 1 for CH4 system")
-            sys.exit()
-        if n_hydrogen!=4:
-            print("number of Hydrogen atoms not equal 4 for CH4 system")
-            sys.exit()
-
-    xyz=np.zeros((natoms,3))
-
-    rank=np.copy(geom)
-    for iatom in range(natoms):
-        rank[iatom][1]=int(iatom)
-
-    #for CH4_GEN_SP_2001: input Cartesian should in order of CHHHH
-    if surface=='CH4_GEN_SP_2001':
-        geom_ordered=sorted(geom, key=lambda x: ("C", "H").index(x[0]))
-        rank_ordered=sorted(rank, key=lambda x: ("C", "H").index(x[0]))
-        for iatom in range(natoms):
-            for idir in range(3):
-                xyz[iatom][idir]=geom_ordered[iatom][idir+1]
-
-    return xyz, rank_ordered
-
-
-def reverse_order(v, g, d, geom, rank_ordered):
-
-    natoms=len(geom)
-    nstates=len(v)
-    v_ro=np.zeros((nstates))
-    g_ro=np.zeros((nstates,natoms,3))
-    d_ro=np.zeros((nstates,nstates,natoms,3))
-
-    v_ro = v
-    for istate in range(nstates):
-        for iatom in range(natoms):
-            for idir in range(3):
-                g_ro[istate][int(rank_ordered[iatom][1])][idir]=g[istate][iatom][idir]
-
-    for istate in range(nstates):
-        for jstate in range(nstates):
-            for iatom in range(natoms):
-                for idir in range(3):
-                    d_ro[istate][jstate][int(rank_ordered[iatom][1])][idir]=d[istate][jstate][iatom][idir]
-
-
-    return v_ro, g_ro, d_ro
+    del system
+    if surface not in SURFACE_ATOM_SYMBOLS:
+        raise ValueError("unknown CH4 surface: {}".format(surface))
+    return reorder_geometry(geometry, SURFACE_ATOM_SYMBOLS[surface], "CH4")

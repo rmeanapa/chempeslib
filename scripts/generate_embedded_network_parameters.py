@@ -759,6 +759,29 @@ def generated_documents() -> dict[Path, str]:
             "integer, parameter :: ndim = 21",
         ),
         (),
+        large_array_chunk_size=400,
+    )
+    ch4_mrci_root = SOURCE_ROOT / "CH4_MRCI_2015"
+    ch4_mrci_weights = ch4_mrci_root / "weights.txt"
+    ch4_mrci_biases = ch4_mrci_root / "biases.txt"
+    ch4_mrci_networks = attach_biases(
+        ch4_mrci_biases,
+        parse_weight_file(ch4_mrci_weights, input_count=82),
+    )
+    ch4_mrci = render_module(
+        "chempotpy_ch4_mrci_pipnn_2015_parameters",
+        ch4_mrci_networks,
+        ch4_mrci_weights,
+        ch4_mrci_biases,
+        (
+            "real(wp), parameter :: alpha = 1.0_wp",
+            "real(wp), parameter :: vpesmin = 0.0_wp",
+            "integer, parameter :: natom = 5",
+            "integer, parameter :: nbasis = 83",
+            "integer, parameter :: ndim = 10",
+        ),
+        (),
+        large_array_chunk_size=400,
     )
     single_network_configurations = (
         (
@@ -874,6 +897,16 @@ def generated_documents() -> dict[Path, str]:
                 "integer, parameter :: ndim = 10",
             ),
         ),
+        (
+            "H4SiCl", "chempotpy_h4sicl_cc_pipnn_2022_parameters", 1052,
+            (
+                "real(wp), parameter :: alpha = 4.0_wp",
+                "real(wp), parameter :: vpesmin = -751.1475284_wp",
+                "integer, parameter :: natom = 6",
+                "integer, parameter :: nbasis = 1053",
+                "integer, parameter :: ndim = 15",
+            ),
+        ),
     )
     additional_single_networks = {}
     for system, module_name, input_count, declarations in single_network_configurations:
@@ -902,7 +935,10 @@ def generated_documents() -> dict[Path, str]:
             declarations,
             (),
             large_array_chunk_size=(
-                400 if system in {"CH3CN", "H4O", "H4S2", "CH5O", "NH4m"}
+                400 if system in {
+                    "CH3CN", "H4O", "H4S2", "CH5O", "NH4m", "H4SiCl",
+                    "CH4OCl",
+                }
                 else None
             ),
         )
@@ -1152,6 +1188,8 @@ def generated_documents() -> dict[Path, str]:
         "chempotpy_c2n_pipnn_app_parameters.f90": c2n_dprime,
         REPOSITORY_ROOT / "chempotpy" / "CH4OF" /
         "chempotpy_ch4of_pipnn_parameters.f90": ch4of,
+        REPOSITORY_ROOT / "chempotpy" / "CH4" /
+        "chempotpy_ch4_mrci_pipnn_2015_parameters.f90": ch4_mrci,
     }
     documents.update(additional_single_networks)
     documents.update(additional_ensembles)

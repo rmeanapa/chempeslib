@@ -67,10 +67,12 @@ extension check, and a standalone-export check.
 | H4S2_CC_PIPNN_2024 | Implemented with documented release repair | None; nine corrected release checkpoints, catalog, and standalone gates pass |
 | CH5O_CC_PIPNN_2020 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 | NH4m_CC_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| CH4_MRCI_PIPNN_2015 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| H4SiCl_CC_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 
-## CQPES PIP-NN batch
+## CQPES PIP-NN batches
 
-Five full-dimensional PIP-NN surfaces were rebuilt from CQPES Model-Zoo
+Seven full-dimensional PIP-NN surfaces were rebuilt from CQPES Model-Zoo
 revision `40bfcc3c4a72d763dc77f4081e1de60980a44af7`. Their released network
 files and generated PIP bases are compiled into immutable, PES-owned Fortran
 modules. The installed evaluators perform no setup call or runtime file I/O;
@@ -89,6 +91,15 @@ literal and therefore retains the published decimal value. H4S2's neural
 network output is in inverse centimeters, unlike the electronvolt outputs of
 the other four fits; its wrapper preserves the published fitted conversion
 contract explicitly.
+
+The second batch adds the three-network methane MRCI-F12 fit and the reactive
+Cl + SiH4 CC fit. Both agree with independently compiled author evaluators at
+nine geometries: methane to roundoff and H4SiCl within `3.64e-12` eV. The
+H4CClO-CC-2020 and H4CFO-CC-2019 Model-Zoo releases were also evaluated at
+nine geometries each. Their bases and network parameters are the models
+already exposed as `CH4OCl_PIPNN` and `CH4OF_PIPNN`; the public evaluators
+agree within `1.41e-12` and `2.88e-13` eV, respectively. Duplicate callable
+aliases and duplicate parameter modules were therefore not added.
 
 ## Import boundary notes
 
@@ -508,10 +519,10 @@ export.
 | CQPES | H4S2-CC-2024 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented with documented release repair |
 | CQPES | H5CO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
 | CQPES | NH4-anion-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
-| CQPES | CH4-MRCI-2015 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | H4CClO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | H4CFO-CC-2019 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
-| CQPES | H4SiCl-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Queued |
+| CQPES | CH4-MRCI-2015 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
+| CQPES | H4CClO-CC-2020 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Existing `CH4OCl_PIPNN` implementation independently audited; duplicate alias not added |
+| CQPES | H4CFO-CC-2019 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Existing `CH4OF_PIPNN` implementation independently audited; duplicate alias not added |
+| CQPES | H4SiCl-CC-2022 | `40bfcc3c4a72d763dc77f4081e1de60980a44af7` | Implemented and independently compared |
 | MMunibas CNO | CNO 2A-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
 | MMunibas CNO | CNO 2A-double-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |
 | MMunibas CNO | CNO 4A-double-prime RKHS | `8f01c6a3c8eb5ce14cae329bbbf27d5ba83987a4` | Implemented and independently compared |

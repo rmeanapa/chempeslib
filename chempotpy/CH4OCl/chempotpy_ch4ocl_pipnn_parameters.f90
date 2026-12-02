@@ -1,5 +1,4 @@
 !> @brief Store immutable neural-network parameters for the ch4ocl_pipnn model.
-!
 ! Generated from released model data; do not edit numeric values by hand.
 ! Weights 1 SHA-256: 067c0c2d555c710562179c437b93c780f13d8437d5d3045b38753166de88f075
 ! Biases 1 SHA-256: 13e6ca59cd8356d1df022e4020be879b630e89fe663a0ae6d56f671f3ec0f551
@@ -12,22 +11,22 @@ module chempotpy_ch4ocl_pipnn_parameters
         & nlayer, nodemax, nodes, noutput, nscale, &
         & output_biases, scale_averages, scale_deltas, alpha, vpesmin, &
         & natom, nbasis, ndim
-    integer, parameter :: network_count       = 1
-    integer, parameter :: ninput              = 1104
-    integer, parameter :: hidden_1_count      = 5
-    integer, parameter :: hidden_2_count      = 100
-    integer, parameter :: noutput             = 1
-    integer, parameter :: nlayer              = 4
-    integer, parameter :: nscale              = ninput+noutput
-    integer, parameter :: nodemax             = 1104
-    integer, parameter :: activation_function = 1
-    integer, parameter :: nodes(nlayer) = [1104, 5, 100, 1]
-    real(wp), parameter :: alpha = 1.0_wp
-    real(wp), parameter :: vpesmin = -575.2960146494_wp
-    integer, parameter :: natom = 7
-    integer, parameter :: nbasis = 1105
-    integer, parameter :: ndim = 21
-    real(wp), parameter :: scale_deltas(nscale,network_count) = reshape([ &
+    integer, parameter           :: network_count              = 1
+    integer, parameter           :: ninput                     = 1104
+    integer, parameter           :: hidden_1_count             = 5
+    integer, parameter           :: hidden_2_count             = 100
+    integer, parameter           :: noutput                    = 1
+    integer, parameter           :: nlayer                     = 4
+    integer, parameter           :: nscale                     = ninput+noutput
+    integer, parameter           :: nodemax                    = 1104
+    integer, parameter           :: activation_function        = 1
+    integer, parameter           :: nodes(nlayer)              = [1104, 5, 100, 1]
+    real(wp), parameter          :: alpha                      = 1.0_wp
+    real(wp), parameter          :: vpesmin                    = -575.2960146494_wp
+    integer, parameter           :: natom                      = 7
+    integer, parameter           :: nbasis                     = 1105
+    integer, parameter           :: ndim                       = 21
+    real(wp), parameter, private :: scale_deltas_chunk_01(400) = [ &
         0.0983555139142889_wp, 0.1349996980000000_wp, &
         0.0740033789963738_wp, 0.4028436799999999_wp, &
         0.3291841256503061_wp, 0.4462358200000000_wp, &
@@ -227,7 +226,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.0039772536500000_wp, 0.0082626804003960_wp, &
         0.0114834583961649_wp, 0.0239713565714500_wp, &
         0.0077652729040153_wp, 0.0056118365000000_wp, &
-        0.0127702419021516_wp, 0.0037555186000000_wp, &
+        0.0127702419021516_wp, 0.0037555186000000_wp ]
+    real(wp), parameter, private :: scale_deltas_chunk_02(400) = [ &
         0.0115796014285335_wp, 0.0077059314430815_wp, &
         0.0164844544393500_wp, 0.0042270462473848_wp, &
         0.0096486689234051_wp, 0.0198826547950000_wp, &
@@ -427,7 +427,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.0442832558000000_wp, 0.0180759597771851_wp, &
         0.0380690634810000_wp, 0.0130013775000000_wp, &
         0.0256046682330727_wp, 0.0102048910000000_wp, &
-        0.0362208684974104_wp, 0.0125445600000000_wp, &
+        0.0362208684974104_wp, 0.0125445600000000_wp ]
+    real(wp), parameter, private :: scale_deltas_chunk_03(305) = [ &
         0.0236802258194072_wp, 0.0321872831803980_wp, &
         0.0633255055000000_wp, 0.0242634677045614_wp, &
         0.1315048336050000_wp, 0.0730343744290808_wp, &
@@ -580,9 +581,12 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.0068362855800000_wp, 0.0002399364600000_wp, &
         0.0307149885300000_wp, 0.0121192015000000_wp, &
         0.0400582799000000_wp, 0.0396394741120000_wp, &
-        2.3288855499999999_wp &
-        ], [nscale,network_count])
-    real(wp), parameter :: scale_averages(nscale,network_count) = reshape([ &
+        2.3288855499999999_wp ]
+    real(wp), parameter :: scale_deltas(nscale,network_count) = reshape([ &
+        scale_deltas_chunk_01, scale_deltas_chunk_02, &
+        scale_deltas_chunk_03 ], &
+        & [nscale, network_count])
+    real(wp), parameter, private :: scale_averages_chunk_01(400) = [ &
         0.0983555160857111_wp, 0.2071192820000000_wp, &
         0.0740033810036262_wp, 0.6215193200000000_wp, &
         0.3291841343496940_wp, 1.0008781800000000_wp, &
@@ -782,7 +786,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.0039772536500000_wp, 0.0082626805996040_wp, &
         0.0114834586038351_wp, 0.0239766444285500_wp, &
         0.0077652730959847_wp, 0.0056118365000000_wp, &
-        0.0127702420978484_wp, 0.0037555186000000_wp, &
+        0.0127702420978484_wp, 0.0037555186000000_wp ]
+    real(wp), parameter, private :: scale_averages_chunk_02(400) = [ &
         0.0115796015714665_wp, 0.0077059315569185_wp, &
         0.0164871005606500_wp, 0.0042270463526152_wp, &
         0.0096486690765949_wp, 0.0200244372050000_wp, &
@@ -982,7 +987,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.0494841392000000_wp, 0.0180759602228149_wp, &
         0.0380997035190000_wp, 0.0130013775000000_wp, &
         0.0256046687669273_wp, 0.0102048910000000_wp, &
-        0.0362208695025896_wp, 0.0125445600000000_wp, &
+        0.0362208695025896_wp, 0.0125445600000000_wp ]
+    real(wp), parameter, private :: scale_averages_chunk_03(305) = [ &
         0.0236802261805928_wp, 0.0321872838196020_wp, &
         0.0752423845000000_wp, 0.0242634682954386_wp, &
         0.1316445463950000_wp, 0.0730343755709192_wp, &
@@ -1135,9 +1141,12 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.0068633384200000_wp, 0.0002399364600000_wp, &
         0.0308694934700000_wp, 0.0121192015000000_wp, &
         0.0461198911000000_wp, 0.0396844848880000_wp, &
-        2.0020714499999999_wp &
-        ], [nscale,network_count])
-    real(wp), parameter :: input_hidden_weights(ninput,hidden_1_count,network_count) = reshape([ &
+        2.0020714499999999_wp ]
+    real(wp), parameter :: scale_averages(nscale,network_count) = reshape([ &
+        scale_averages_chunk_01, scale_averages_chunk_02, &
+        scale_averages_chunk_03 ], &
+        & [nscale, network_count])
+    real(wp), parameter, private :: input_hidden_weights_chunk_01(400) = [ &
         -0.16414580655476729287_wp, -0.09336129057085915117_wp, &
         -0.28097354748031627691_wp, -0.48702041194348355546_wp, &
         0.57183280611074926991_wp, -0.65466183026684454660_wp, &
@@ -1337,7 +1346,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -0.18880780864572488387_wp, -0.45200894857071399757_wp, &
         0.37558257249320387006_wp, 0.03568685772866389549_wp, &
         -0.19995229274240433615_wp, -0.04740128185182448245_wp, &
-        0.26887856435808810129_wp, 0.02417485551908030508_wp, &
+        0.26887856435808810129_wp, 0.02417485551908030508_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_02(400) = [ &
         0.00509275731574120559_wp, 0.07648726510603100215_wp, &
         -0.58980001017952976561_wp, 0.22630736446456523048_wp, &
         0.21617863556645791623_wp, 0.26725160839371076005_wp, &
@@ -1537,7 +1547,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -0.46633489226499003077_wp, -0.08265661151776820814_wp, &
         0.25334142564409861675_wp, -0.09228691889988932529_wp, &
         -0.32441583173523325101_wp, 0.07843167653670782280_wp, &
-        0.25693761275511955988_wp, 0.23701709410140012202_wp, &
+        0.25693761275511955988_wp, 0.23701709410140012202_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_03(400) = [ &
         0.02028054084704471530_wp, -0.21979272308889857834_wp, &
         -0.37535092921263751853_wp, 0.06690248241984410316_wp, &
         -0.18415849352739832590_wp, -0.70579571472039326352_wp, &
@@ -1737,7 +1748,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.49623509165952867095_wp, -1.22886629346412212804_wp, &
         0.15498962343517372342_wp, 0.31249019801341770819_wp, &
         -0.40290415941886503770_wp, -0.10748567708954523403_wp, &
-        -0.06960194611949495347_wp, -0.24623265564242891035_wp, &
+        -0.06960194611949495347_wp, -0.24623265564242891035_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_04(400) = [ &
         0.18625955758434789566_wp, -0.56785541937627048714_wp, &
         0.12139111250956788335_wp, 0.38467890650552294396_wp, &
         -0.23044970261450248294_wp, -0.16997922938096385326_wp, &
@@ -1937,7 +1949,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.04093913758880328435_wp, 0.19554143681421429224_wp, &
         0.10631546028680056992_wp, -0.01205529054714844089_wp, &
         0.32362819514542295884_wp, 0.24113562373829114382_wp, &
-        -0.13827663569993425829_wp, -0.01328925387708158358_wp, &
+        -0.13827663569993425829_wp, -0.01328925387708158358_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_05(400) = [ &
         -0.17288158854252305696_wp, -0.30600076065251768931_wp, &
         0.28505998069551807816_wp, 0.35116888832647724650_wp, &
         0.24134169459008220082_wp, 0.71834963028580933742_wp, &
@@ -2137,7 +2150,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.04268112884636819648_wp, -0.04217177760572318745_wp, &
         0.00124768470936780168_wp, 0.23647169989440758320_wp, &
         -0.00659576219697160376_wp, -0.16414259631625027769_wp, &
-        0.07092058391413429141_wp, 0.12093340743241245971_wp, &
+        0.07092058391413429141_wp, 0.12093340743241245971_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_06(400) = [ &
         -0.25648221769980167339_wp, -1.06009808660517834689_wp, &
         -0.21343421728483152888_wp, 0.56425902765597513167_wp, &
         0.43290109856173741854_wp, -0.40180095631019613345_wp, &
@@ -2337,7 +2351,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.04114260085198967465_wp, 0.11911155840823227370_wp, &
         -0.36570239172511770365_wp, -0.23048054852376370638_wp, &
         0.35529400723861526146_wp, 0.04801811622462358320_wp, &
-        -0.23730851919945389339_wp, -0.00765328682354630800_wp, &
+        -0.23730851919945389339_wp, -0.00765328682354630800_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_07(400) = [ &
         0.25535411833225585276_wp, -0.23536499492234136399_wp, &
         -0.06155768375591263303_wp, -0.06393452572142037382_wp, &
         0.58374965748751628247_wp, 0.30517531328784197608_wp, &
@@ -2537,7 +2552,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.30855171355381166842_wp, -0.09557509427366203680_wp, &
         0.07005709205542808016_wp, 0.32042979086015133117_wp, &
         -0.17397852871507954453_wp, -0.09550088470746409541_wp, &
-        0.18040193025345213629_wp, -0.32274877676255103731_wp, &
+        0.18040193025345213629_wp, -0.32274877676255103731_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_08(400) = [ &
         -0.05654928980392175814_wp, 0.00991757785378143478_wp, &
         0.03884803834858720217_wp, -0.00569191173642508760_wp, &
         -0.03381325065473003016_wp, 0.22378962529046853014_wp, &
@@ -2737,7 +2753,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -0.26266748271008732996_wp, -0.09536702537698189819_wp, &
         -0.19477847703897846476_wp, -0.33528755644294105931_wp, &
         -0.66903760098900477704_wp, 0.34515077852131204050_wp, &
-        -0.01453197297372604488_wp, 0.09150224837091659735_wp, &
+        -0.01453197297372604488_wp, 0.09150224837091659735_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_09(400) = [ &
         -0.53479492280346341282_wp, 0.16149847194538033412_wp, &
         -0.38606602324618655153_wp, -0.60447382655196990608_wp, &
         0.17889711470985850128_wp, 0.36361070475142809322_wp, &
@@ -2937,7 +2954,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.30712729356577533890_wp, -0.24144918863541212084_wp, &
         -0.57857282881985694356_wp, -0.15157727417326841146_wp, &
         -0.16695672093023106175_wp, 0.24248136617321466857_wp, &
-        0.13759943592148304869_wp, 0.01449895210347903508_wp, &
+        0.13759943592148304869_wp, 0.01449895210347903508_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_10(400) = [ &
         -0.13860082452597513591_wp, -0.29711155781759035488_wp, &
         0.93862498852825948514_wp, -0.04677367038064365184_wp, &
         -0.62075616346240747312_wp, 0.05135810633325815083_wp, &
@@ -3137,7 +3155,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.51353842731044285763_wp, -0.51588238819803922119_wp, &
         0.68259509155229403099_wp, -0.16253579284915772862_wp, &
         -0.07745675426450324141_wp, 0.14083083612283134323_wp, &
-        0.48813588307254673904_wp, 0.56447400914332390709_wp, &
+        0.48813588307254673904_wp, 0.56447400914332390709_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_11(400) = [ &
         -0.83747153476042235365_wp, 0.16301346365479585376_wp, &
         -0.37997396806291094951_wp, -0.57366926211930968638_wp, &
         0.07637555863037724657_wp, 0.66168572045938334192_wp, &
@@ -3337,7 +3356,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -0.13292463283123487350_wp, -0.27734097487552528127_wp, &
         0.07467462912587255475_wp, 0.29418521623111193453_wp, &
         0.14253155205516820914_wp, 0.30497474816585168345_wp, &
-        0.03203987746381550122_wp, 0.36181201179758143427_wp, &
+        0.03203987746381550122_wp, 0.36181201179758143427_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_12(400) = [ &
         -0.01326059264513848590_wp, -0.35803719776806092190_wp, &
         -0.11141678789904127522_wp, 0.46480989334666455992_wp, &
         -0.18532585372032103765_wp, -0.42557878195051968007_wp, &
@@ -3537,7 +3557,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         0.12877417836150278907_wp, 0.34051132976798975660_wp, &
         0.12190278426768715037_wp, -0.32883570713153470466_wp, &
         -0.07789952213512330026_wp, -0.05571191580073122512_wp, &
-        -0.09177486339908516588_wp, 0.05915679704125268584_wp, &
+        -0.09177486339908516588_wp, 0.05915679704125268584_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_13(400) = [ &
         0.05338820987398800594_wp, -0.03974053053903828236_wp, &
         -0.11493815527919645780_wp, -0.21964422771528915868_wp, &
         0.02694660144939486218_wp, 0.15388170335341044836_wp, &
@@ -3737,7 +3758,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -0.03856895018615114773_wp, -0.24088812846448992566_wp, &
         0.03808517901957060581_wp, 0.06363919789333605248_wp, &
         -0.14702127764980540969_wp, 0.01175242333731150134_wp, &
-        -0.09178869704378113392_wp, 0.44765141611570125058_wp, &
+        -0.09178869704378113392_wp, 0.44765141611570125058_wp ]
+    real(wp), parameter, private :: input_hidden_weights_chunk_14(320) = [ &
         -0.07101056782593756500_wp, -0.17819303479922063427_wp, &
         -0.16343328364721063095_wp, 0.06751321637977758527_wp, &
         0.03298255714981140202_wp, -0.03641344660546010775_wp, &
@@ -3897,9 +3919,17 @@ module chempotpy_ch4ocl_pipnn_parameters
         -0.03089089338468462703_wp, 0.34818376953971125198_wp, &
         -0.04192681845599551677_wp, 0.14676468284350477345_wp, &
         -0.50226251054111681338_wp, -0.27403385046025802163_wp, &
-        -0.52475927892775409145_wp, -0.20032969055474725284_wp &
-        ], [ninput,hidden_1_count,network_count])
-    real(wp), parameter :: hidden_hidden_weights(hidden_1_count,hidden_2_count,network_count) = reshape([ &
+        -0.52475927892775409145_wp, -0.20032969055474725284_wp ]
+    real(wp), parameter :: input_hidden_weights(ninput,hidden_1_count,network_count) = reshape([ &
+        input_hidden_weights_chunk_01, input_hidden_weights_chunk_02, &
+        input_hidden_weights_chunk_03, input_hidden_weights_chunk_04, &
+        input_hidden_weights_chunk_05, input_hidden_weights_chunk_06, &
+        input_hidden_weights_chunk_07, input_hidden_weights_chunk_08, &
+        input_hidden_weights_chunk_09, input_hidden_weights_chunk_10, &
+        input_hidden_weights_chunk_11, input_hidden_weights_chunk_12, &
+        input_hidden_weights_chunk_13, input_hidden_weights_chunk_14 ], &
+        & [ninput, hidden_1_count, network_count])
+    real(wp), parameter, private :: hidden_hidden_weights_chunk_01(400) = [ &
         -2.13299861350545150174_wp, -0.24215439775580391291_wp, &
         1.50216822691912033072_wp, -2.16599627153734974883_wp, &
         0.17772444649293259178_wp, -0.96829094794237846600_wp, &
@@ -4099,7 +4129,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -1.98965747217264521396_wp, 2.25629755012783927981_wp, &
         -1.75782912561662252315_wp, -1.45047109777012650511_wp, &
         -1.69542778414737171921_wp, 2.50312206868100872725_wp, &
-        -0.68990133311455570375_wp, 0.53942393477460193196_wp, &
+        -0.68990133311455570375_wp, 0.53942393477460193196_wp ]
+    real(wp), parameter, private :: hidden_hidden_weights_chunk_02(100) = [ &
         -1.57222707962649055347_wp, 0.62734570789224530785_wp, &
         0.83370210027924973595_wp, 2.60901956549720592804_wp, &
         1.40885832762542495544_wp, -0.60590178327203769726_wp, &
@@ -4149,8 +4180,10 @@ module chempotpy_ch4ocl_pipnn_parameters
         -1.43677308190275021538_wp, -0.50691997444088299218_wp, &
         -1.53132704101370609173_wp, -2.62813099014179041291_wp, &
         0.02469485498644654123_wp, -1.13070331288307501794_wp, &
-        -2.21138429254846524685_wp, 1.48125932394094572686_wp &
-        ], [hidden_1_count,hidden_2_count,network_count])
+        -2.21138429254846524685_wp, 1.48125932394094572686_wp ]
+    real(wp), parameter :: hidden_hidden_weights(hidden_1_count,hidden_2_count,network_count) = reshape([ &
+        hidden_hidden_weights_chunk_01, hidden_hidden_weights_chunk_02 ], &
+        & [hidden_1_count, hidden_2_count, network_count])
     real(wp), parameter :: hidden_output_weights(hidden_2_count,noutput,network_count) = reshape([ &
         0.48005323058265553238_wp, 0.69547816678819429637_wp, &
         1.27784484700425271519_wp, -1.79940774861035390764_wp, &
@@ -4202,12 +4235,12 @@ module chempotpy_ch4ocl_pipnn_parameters
         3.34649672006002374403_wp, 2.91523855816202637214_wp, &
         1.28278636299845572033_wp, 4.19317888123095627861_wp, &
         0.48318707056346116291_wp, 0.33283423183404459156_wp &
-        ], [hidden_2_count,noutput,network_count])
+        ], [hidden_2_count, noutput, network_count])
     real(wp), parameter :: hidden_1_biases(hidden_1_count,network_count) = reshape([ &
         1.27478586795660975284_wp, 1.75772981354988533376_wp, &
         0.74496423897528618596_wp, -1.70756095336669599938_wp, &
         -0.37264056559266389712_wp &
-        ], [hidden_1_count,network_count])
+        ], [hidden_1_count, network_count])
     real(wp), parameter :: hidden_2_biases(hidden_2_count,network_count) = reshape([ &
         3.65970157287787367650_wp, 3.75203755324619203648_wp, &
         3.56249917596956988675_wp, -3.69507968333365344193_wp, &
@@ -4259,8 +4292,8 @@ module chempotpy_ch4ocl_pipnn_parameters
         -3.03949800394518154789_wp, -0.14045612621440475842_wp, &
         3.37317599636722009748_wp, -1.91670503367699174291_wp, &
         3.44291375058029114342_wp, -3.21935361676459397273_wp &
-        ], [hidden_2_count,network_count])
+        ], [hidden_2_count, network_count])
     real(wp), parameter :: output_biases(noutput,network_count) = reshape([ &
         1.08821509302546037823_wp &
-        ], [noutput,network_count])
+        ], [noutput, network_count])
 end module chempotpy_ch4ocl_pipnn_parameters

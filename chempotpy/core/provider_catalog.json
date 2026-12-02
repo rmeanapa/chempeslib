@@ -1342,6 +1342,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH4",
+      "surface_name": "CH4_MRCI_PIPNN_2015",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH4_H2O_H2O",
       "surface_name": "CH4_H2O_H2O_PIP",
       "entry_point": "pes",
@@ -2504,6 +2514,16 @@
     {
       "system_name": "H4S2",
       "surface_name": "H4S2_CC_PIPNN_2024",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4SiCl",
+      "surface_name": "H4SiCl_CC_PIPNN_2022",
       "entry_point": "pes",
       "atom_count": 6,
       "state_count": 1,

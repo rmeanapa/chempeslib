@@ -170,6 +170,10 @@ SUPPORT_SOURCES = {
         "chempotpy_ch4_t8_parameters.f90",
         "ch4_t8.f90",
     ),
+    ("CH4", "CH4_MRCI_PIPNN_2015"): (
+        "chempotpy_ch4_mrci_pipnn_2015_parameters.f90",
+        "chempotpy_ch4_mrci_pipnn_2015_basis.f90",
+    ),
     ("CH4", "ch4_t8"): (
         "chempotpy_ch4_t8_parameters.f90",
     ),
@@ -187,6 +191,10 @@ SUPPORT_SOURCES = {
     ),
     ("CH4OF", "CH4OF_PIPNN"): (
         "chempotpy_ch4of_pipnn_parameters.f90",
+    ),
+    ("H4SiCl", "H4SiCl_CC_PIPNN_2022"): (
+        "chempotpy_h4sicl_cc_pipnn_2022_parameters.f90",
+        "chempotpy_h4sicl_cc_pipnn_2022_basis.f90",
     ),
     ("C2N", "C2N_PIPNN_Ap"): (
         "chempotpy_c2n_pipnn_ap_parameters.f90",
