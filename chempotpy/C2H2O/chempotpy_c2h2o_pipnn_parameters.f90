@@ -7949,16 +7949,26 @@ module chempotpy_c2h2o_pipnn_parameters
         -0.02914114246792093299_wp, 0.52504070936818325599_wp, &
         0.19612063452349046133_wp, 0.46213041762060236284_wp ]
     real(wp), parameter :: input_hidden_weights(ninput,hidden_1_count,network_count) = reshape([ &
-        input_hidden_weights_chunk_01, input_hidden_weights_chunk_02, input_hidden_weights_chunk_03, input_hidden_weights_chunk_04, &
-        input_hidden_weights_chunk_05, input_hidden_weights_chunk_06, input_hidden_weights_chunk_07, input_hidden_weights_chunk_08, &
-        input_hidden_weights_chunk_09, input_hidden_weights_chunk_10, input_hidden_weights_chunk_11, input_hidden_weights_chunk_12, &
-        input_hidden_weights_chunk_13, input_hidden_weights_chunk_14, input_hidden_weights_chunk_15, input_hidden_weights_chunk_16, &
-        input_hidden_weights_chunk_17, input_hidden_weights_chunk_18, input_hidden_weights_chunk_19, input_hidden_weights_chunk_20, &
-        input_hidden_weights_chunk_21, input_hidden_weights_chunk_22, input_hidden_weights_chunk_23, input_hidden_weights_chunk_24, &
-        input_hidden_weights_chunk_25, input_hidden_weights_chunk_26, input_hidden_weights_chunk_27, input_hidden_weights_chunk_28, &
-        input_hidden_weights_chunk_29, input_hidden_weights_chunk_30, input_hidden_weights_chunk_31, input_hidden_weights_chunk_32, &
-        input_hidden_weights_chunk_33, input_hidden_weights_chunk_34, input_hidden_weights_chunk_35, input_hidden_weights_chunk_36, &
-        input_hidden_weights_chunk_37, input_hidden_weights_chunk_38 ], [ninput, hidden_1_count, network_count])
+        input_hidden_weights_chunk_01, input_hidden_weights_chunk_02, &
+        input_hidden_weights_chunk_03, input_hidden_weights_chunk_04, &
+        input_hidden_weights_chunk_05, input_hidden_weights_chunk_06, &
+        input_hidden_weights_chunk_07, input_hidden_weights_chunk_08, &
+        input_hidden_weights_chunk_09, input_hidden_weights_chunk_10, &
+        input_hidden_weights_chunk_11, input_hidden_weights_chunk_12, &
+        input_hidden_weights_chunk_13, input_hidden_weights_chunk_14, &
+        input_hidden_weights_chunk_15, input_hidden_weights_chunk_16, &
+        input_hidden_weights_chunk_17, input_hidden_weights_chunk_18, &
+        input_hidden_weights_chunk_19, input_hidden_weights_chunk_20, &
+        input_hidden_weights_chunk_21, input_hidden_weights_chunk_22, &
+        input_hidden_weights_chunk_23, input_hidden_weights_chunk_24, &
+        input_hidden_weights_chunk_25, input_hidden_weights_chunk_26, &
+        input_hidden_weights_chunk_27, input_hidden_weights_chunk_28, &
+        input_hidden_weights_chunk_29, input_hidden_weights_chunk_30, &
+        input_hidden_weights_chunk_31, input_hidden_weights_chunk_32, &
+        input_hidden_weights_chunk_33, input_hidden_weights_chunk_34, &
+        input_hidden_weights_chunk_35, input_hidden_weights_chunk_36, &
+        input_hidden_weights_chunk_37, input_hidden_weights_chunk_38 ], &
+        & [ninput, hidden_1_count, network_count])
     real(wp), parameter, private :: hidden_hidden_weights_chunk_01(400) = [ &
         0.24225667905705650096_wp, -0.38855667588086351127_wp, &
         -0.87898300341201174302_wp, 0.37314051705518985758_wp, &
@@ -13990,14 +14000,22 @@ module chempotpy_c2h2o_pipnn_parameters
         -0.05716722332991022032_wp, 0.37856087889172790328_wp, &
         0.30640332395878089322_wp, -0.14911216434891644278_wp ]
     real(wp), parameter :: hidden_hidden_weights(hidden_1_count,hidden_2_count,network_count) = reshape([ &
-        hidden_hidden_weights_chunk_01, hidden_hidden_weights_chunk_02, hidden_hidden_weights_chunk_03, hidden_hidden_weights_chunk_04, &
-        hidden_hidden_weights_chunk_05, hidden_hidden_weights_chunk_06, hidden_hidden_weights_chunk_07, hidden_hidden_weights_chunk_08, &
-        hidden_hidden_weights_chunk_09, hidden_hidden_weights_chunk_10, hidden_hidden_weights_chunk_11, hidden_hidden_weights_chunk_12, &
-        hidden_hidden_weights_chunk_13, hidden_hidden_weights_chunk_14, hidden_hidden_weights_chunk_15, hidden_hidden_weights_chunk_16, &
-        hidden_hidden_weights_chunk_17, hidden_hidden_weights_chunk_18, hidden_hidden_weights_chunk_19, hidden_hidden_weights_chunk_20, &
-        hidden_hidden_weights_chunk_21, hidden_hidden_weights_chunk_22, hidden_hidden_weights_chunk_23, hidden_hidden_weights_chunk_24, &
-        hidden_hidden_weights_chunk_25, hidden_hidden_weights_chunk_26, hidden_hidden_weights_chunk_27, hidden_hidden_weights_chunk_28, &
-        hidden_hidden_weights_chunk_29, hidden_hidden_weights_chunk_30 ], [hidden_1_count, hidden_2_count, network_count])
+        hidden_hidden_weights_chunk_01, hidden_hidden_weights_chunk_02, &
+        hidden_hidden_weights_chunk_03, hidden_hidden_weights_chunk_04, &
+        hidden_hidden_weights_chunk_05, hidden_hidden_weights_chunk_06, &
+        hidden_hidden_weights_chunk_07, hidden_hidden_weights_chunk_08, &
+        hidden_hidden_weights_chunk_09, hidden_hidden_weights_chunk_10, &
+        hidden_hidden_weights_chunk_11, hidden_hidden_weights_chunk_12, &
+        hidden_hidden_weights_chunk_13, hidden_hidden_weights_chunk_14, &
+        hidden_hidden_weights_chunk_15, hidden_hidden_weights_chunk_16, &
+        hidden_hidden_weights_chunk_17, hidden_hidden_weights_chunk_18, &
+        hidden_hidden_weights_chunk_19, hidden_hidden_weights_chunk_20, &
+        hidden_hidden_weights_chunk_21, hidden_hidden_weights_chunk_22, &
+        hidden_hidden_weights_chunk_23, hidden_hidden_weights_chunk_24, &
+        hidden_hidden_weights_chunk_25, hidden_hidden_weights_chunk_26, &
+        hidden_hidden_weights_chunk_27, hidden_hidden_weights_chunk_28, &
+        hidden_hidden_weights_chunk_29, hidden_hidden_weights_chunk_30 ], &
+        & [hidden_1_count, hidden_2_count, network_count])
     real(wp), parameter :: hidden_output_weights(hidden_2_count,noutput,network_count) = reshape([ &
         2.72860695984524337376_wp, 2.32760185595162294447_wp, &
         -0.45906900626250995989_wp, -0.59017397652880865255_wp, &

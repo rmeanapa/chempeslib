@@ -133,6 +133,26 @@ SUPPORT_SOURCES = {
     ("C2H2O", "C2H2O_PIPNN"): (
         "chempotpy_c2h2o_pipnn_parameters.f90",
     ),
+    ("CH3CN", "CH3CN_CC_PIPNN_2025"): (
+        "chempotpy_ch3cn_cc_pipnn_2025_parameters.f90",
+        "chempotpy_ch3cn_cc_pipnn_2025_basis.f90",
+    ),
+    ("H4O", "H4O_CC_MRCI_PIPNN_2022"): (
+        "chempotpy_h4o_cc_mrci_pipnn_2022_parameters.f90",
+        "chempotpy_h4o_cc_mrci_pipnn_2022_basis.f90",
+    ),
+    ("H4S2", "H4S2_CC_PIPNN_2024"): (
+        "chempotpy_h4s2_cc_pipnn_2024_parameters.f90",
+        "chempotpy_h4s2_cc_pipnn_2024_basis.f90",
+    ),
+    ("CH5O", "CH5O_CC_PIPNN_2020"): (
+        "chempotpy_ch5o_cc_pipnn_2020_parameters.f90",
+        "chempotpy_ch5o_cc_pipnn_2020_basis.f90",
+    ),
+    ("NH4m", "NH4m_CC_PIPNN_2022"): (
+        "chempotpy_nh4m_cc_pipnn_2022_parameters.f90",
+        "chempotpy_nh4m_cc_pipnn_2022_basis.f90",
+    ),
     ("ArNO", "ArNO_Ap_PIPNN"): (
         "chempotpy_arno_spline_parameters.f90",
     ),
@@ -194,6 +214,11 @@ SUPPORT_SOURCES = {
         "chempotpy_n3_4app_rkhs_3_parameters.f90",
         "chempotpy_n3_4app_rkhs_runtime.f90",
     ),
+    ("N3", "chempotpy_n3_4app_rkhs_runtime"): (
+        "chempotpy_n3_4app_rkhs_1_parameters.f90",
+        "chempotpy_n3_4app_rkhs_2_parameters.f90",
+        "chempotpy_n3_4app_rkhs_3_parameters.f90",
+    ),
     **{
         ("N2O", surface): (
             "chempotpy_n2o_3ap_n2_parameters.f90",
@@ -204,6 +229,12 @@ SUPPORT_SOURCES = {
         )
         for surface in ("N2O_3Ap_RKHS_2020", "N2O_3App_RKHS_2020")
     },
+    ("N2O", "chempotpy_n2o_rkhs_runtime"): (
+        "chempotpy_n2o_3ap_n2_parameters.f90",
+        "chempotpy_n2o_3ap_no_parameters.f90",
+        "chempotpy_n2o_3app_n2_parameters.f90",
+        "chempotpy_n2o_3app_no_parameters.f90",
+    ),
     **{
         ("NO2", surface): (
             "chempotpy_no2_2ap_o2_parameters.f90",
@@ -220,6 +251,14 @@ SUPPORT_SOURCES = {
             "NO2_2App_RKHS_2020",
         )
     },
+    ("NO2", "chempotpy_no2_rkhs_runtime"): (
+        "chempotpy_no2_2ap_o2_parameters.f90",
+        "chempotpy_no2_2ap_no_parameters.f90",
+        "chempotpy_no2_4ap_o2_parameters.f90",
+        "chempotpy_no2_4ap_no_parameters.f90",
+        "chempotpy_no2_2app_o2_parameters.f90",
+        "chempotpy_no2_2app_no_parameters.f90",
+    ),
     **{
         ("CNO", surface): (
             "chempotpy_cno_2ap_cn_parameters.f90",
@@ -239,6 +278,17 @@ SUPPORT_SOURCES = {
             "CNO_4App_RKHS_2018",
         )
     },
+    ("CNO", "chempotpy_cno_rkhs_runtime"): (
+        "chempotpy_cno_2ap_cn_parameters.f90",
+        "chempotpy_cno_2ap_no_parameters.f90",
+        "chempotpy_cno_2ap_co_parameters.f90",
+        "chempotpy_cno_2app_cn_parameters.f90",
+        "chempotpy_cno_2app_no_parameters.f90",
+        "chempotpy_cno_2app_co_parameters.f90",
+        "chempotpy_cno_4app_cn_parameters.f90",
+        "chempotpy_cno_4app_no_parameters.f90",
+        "chempotpy_cno_4app_co_parameters.f90",
+    ),
     **{
         ("HeH2p", surface): (
             "chempotpy_heh2p_fci_rkhs_parameters.f90",
@@ -252,9 +302,17 @@ SUPPORT_SOURCES = {
             "HeH2p_MP2_RKHS_2023",
         )
     },
+    ("HeH2p", "chempotpy_heh2p_rkhs_runtime"): (
+        "chempotpy_heh2p_fci_rkhs_parameters.f90",
+        "chempotpy_heh2p_mrciq_lr_rkhs_parameters.f90",
+        "chempotpy_heh2p_mp2_rkhs_parameters.f90",
+    ),
     ("NeH2p", "NeH2p_CCSDT_RKHS_2023"): (
         "chempotpy_neh2p_ccsdt_rkhs_parameters.f90",
         "chempotpy_neh2p_rkhs_runtime.f90",
+    ),
+    ("NeH2p", "chempotpy_neh2p_rkhs_runtime"): (
+        "chempotpy_neh2p_ccsdt_rkhs_parameters.f90",
     ),
     ("N3p", "N3p_CCSDT_F12b_aVQZ_2020"): (
         "chempotpy_n3p_ccsdt_f12b_avqz_parameters.f90",

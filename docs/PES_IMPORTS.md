@@ -62,6 +62,35 @@ extension check, and a standalone-export check.
 | CNO three-surface RKHS family | Implemented and independently compared | None; 27 release checkpoints, catalog, and standalone gates pass |
 | HeH2p FCI, MRCI+Q+LR, and MP2 RKHS family | Implemented and independently compared | None; 27 release checkpoints, catalog, and standalone gates pass |
 | NeH2p CCSD(T) RKHS | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| CH3CN_CC_PIPNN_2025 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| H4O_CC_MRCI_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| H4S2_CC_PIPNN_2024 | Implemented with documented release repair | None; nine corrected release checkpoints, catalog, and standalone gates pass |
+| CH5O_CC_PIPNN_2020 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| NH4m_CC_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+
+## CQPES PIP-NN batch
+
+Five full-dimensional PIP-NN surfaces were rebuilt from CQPES Model-Zoo
+revision `40bfcc3c4a72d763dc77f4081e1de60980a44af7`. Their released network
+files and generated PIP bases are compiled into immutable, PES-owned Fortran
+modules. The installed evaluators perform no setup call or runtime file I/O;
+all pair distances, neural-network evaluation, finite differences, kinds,
+status handling, and public unit conversions use shared core facilities.
+
+The modern implementations were compared with independently compiled author
+evaluators at nine physical geometries per surface. Maximum absolute energy
+differences are `2.72e-9` hartree for CH3CN, `5.57e-8` hartree for H4O,
+`1.30e-8` hartree for CH5O, and `4.41e-9` hartree for NH4-. H4S2 agrees to
+`6.83e-13` hartree after one documented release repair: the author wrapper
+assigns its `-797.91758610` hartree energy zero from an unsuffixed default-real
+literal, shifting every result by `-1.6439062505924085e-5` hartree before
+promotion to binary64. The modern source uses an explicit working-precision
+literal and therefore retains the published decimal value. H4S2's neural
+network output is in inverse centimeters, unlike the electronvolt outputs of
+the other four fits; its wrapper preserves the published fitted conversion
+contract explicitly.
+
+## Import boundary notes
 
 The fully variable Ni surface/cluster models still require a separate
 variable-atom/environment contract and are not disguised as fixed-size

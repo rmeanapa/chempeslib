@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **437 callable surfaces** across **116 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **442 callable surfaces** across **121 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -163,6 +163,7 @@ The catalog currently exposes **437 callable surfaces** across **116 chemical sy
 <tr><td><code>CH2OH_Surfgen_3state_2017</code></td><td>Surfgen multistate potential</td><td align="center">3</td></tr>
 <tr><td><code>CH2OH_Surfgen_3state_2017_DPEM</code></td><td>Surfgen multistate diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>2</sub><sup>+</sup></strong></td><td><code>CH2p_3x3_DPEM_2025</code></td><td>Neural-network coupled diabatic representation</td><td align="center">3</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub>CN</strong></td><td><code>CH3CN_CC_PIPNN_2025</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>CH<sub>3</sub>NH<sub>2</sub></strong></td><td><code>CH3NH2_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>CH3NH2_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub>OH</strong></td><td><code>CH3OH_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
@@ -190,6 +191,7 @@ The catalog currently exposes **437 callable surfaces** across **116 chemical sy
 <tr><td><code>CH5_LEPS_JG_1995</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>CH5_LEPS_JJ_2002</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>CH5_VBMM_CBG_2009</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>5</sub>O</strong></td><td><code>CH5O_CC_PIPNN_2020</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>5</sub>O<sub>2</sub></strong></td><td><code>CH5O2_VBMM_2023</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>5</sub><sup>+</sup></strong></td><td><code>CH5p_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="4" valign="top"><strong>Cl<sub>2</sub>H</strong></td><td><code>Cl2H_LEPS_BCMR_1983</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
@@ -280,7 +282,9 @@ The catalog currently exposes **437 callable surfaces** across **116 chemical sy
 <tr><td><code>H3p_UNO_2001</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>S</strong></td><td><code>H3S_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub></strong></td><td><code>H4_BMKP_2002</code></td><td>BMKP global analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O</strong></td><td><code>H4O_CC_MRCI_PIPNN_2022</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><code>H4O2_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><code>H4S2_CC_PIPNN_2024</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>5</sub>O<sub>2</sub><sup>+</sup></strong></td><td><code>H5O2p_PIP_2005</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><code>H7p_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HClOH</strong></td><td><code>HClOH_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
@@ -397,6 +401,7 @@ The catalog currently exposes **437 callable surfaces** across **116 chemical sy
 <tr><td rowspan="1" valign="top"><strong>NH<sub>3</sub>OH</strong></td><td><code>NH3OH_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NH<sub>4</sub></strong></td><td><code>NH4_VBMM_1997</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td><code>NH4_VBMM_2010</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>NH<sub>4</sub><sup>−</sup></strong></td><td><code>NH4m_CC_PIPNN_2022</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="9" valign="top"><strong>NO<sub>2</sub></strong></td><td><code>NO2_2Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_2Ap_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_2Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>

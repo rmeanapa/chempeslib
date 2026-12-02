@@ -1292,6 +1292,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH3CN",
+      "surface_name": "CH3CN_CC_PIPNN_2025",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH3NH2",
       "surface_name": "CH3NH2_APRP",
       "entry_point": "pes",
@@ -1558,6 +1568,16 @@
       "atom_count": 6,
       "state_count": 1,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CH5O",
+      "surface_name": "CH5O_CC_PIPNN_2020",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -2462,12 +2482,32 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H4O",
+      "surface_name": "H4O_CC_MRCI_PIPNN_2022",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H4O2",
       "surface_name": "H4O2_PIP",
       "entry_point": "pes",
       "atom_count": 6,
       "state_count": 1,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4S2",
+      "surface_name": "H4S2_CC_PIPNN_2024",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -3624,6 +3664,16 @@
     {
       "system_name": "NH4",
       "surface_name": "NH4_VBMM_2010",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NH4m",
+      "surface_name": "NH4m_CC_PIPNN_2022",
       "entry_point": "pes",
       "atom_count": 5,
       "state_count": 1,

@@ -160,14 +160,17 @@ def parse_unlabeled_network(path: Path, input_count: int) -> Network:
         except ValueError:
             index += 1
             continue
-        if len(header) == 2:
+        if len(header) in (2, 3):
             break
         index += 1
     if index == len(lines):
         raise ValueError("network header was not found")
-    hidden_layer_count, output_count = (
-        value for value in header
-    )
+    if len(header) == 2:
+        hidden_layer_count, output_count = header
+    else:
+        file_input_count, hidden_layer_count, output_count = header
+        if file_input_count != input_count:
+            raise ValueError("network input count does not match the PES")
     index += 1
     hidden_nodes = tuple(int(value) for value in lines[index].split())
     index += 1
@@ -410,12 +413,13 @@ def chunked_array_declaration(
             name, dimensions
         )
     )
-    for index in range(0, len(names), 4):
-        group = ", ".join(names[index:index+4])
-        if index+4 < len(names):
+    for index in range(0, len(names), 2):
+        group = ", ".join(names[index:index+2])
+        if index+2 < len(names):
             output.append("        "+group+", &")
         else:
-            output.append("        "+group+" ], [{}])".format(dimensions))
+            output.append("        "+group+" ], &")
+            output.append("        & [{}])".format(dimensions))
     return "\n".join(output)
 
 
@@ -507,14 +511,18 @@ def render_module(
     scale_average = tuple(
         value for network in networks for value in network.scale_average
     )
-    output.append(array_declaration(
-        "scale_deltas", "nscale,network_count", scale_delta,
-        "nscale,network_count"
-    ))
-    output.append(array_declaration(
-        "scale_averages", "nscale,network_count", scale_average,
-        "nscale,network_count"
-    ))
+    for name, values in (
+        ("scale_deltas", scale_delta),
+        ("scale_averages", scale_average),
+    ):
+        if large_array_chunk_size is not None and len(values) > large_array_chunk_size:
+            output.append(chunked_array_declaration(
+                name, "nscale,network_count", values, large_array_chunk_size
+            ))
+        else:
+            output.append(array_declaration(
+                name, "nscale,network_count", values, "nscale,network_count"
+            ))
     layer_names = (
         ("input_hidden_weights", "ninput,hidden_1_count,network_count"),
         ("hidden_hidden_weights", "hidden_1_count,hidden_2_count,network_count"),
@@ -816,6 +824,56 @@ def generated_documents() -> dict[Path, str]:
                 "integer, parameter :: nbond = 21",
             ),
         ),
+        (
+            "CH3CN", "chempotpy_ch3cn_cc_pipnn_2025_parameters", 1826,
+            (
+                "real(wp), parameter :: alpha = 1.0_wp",
+                "real(wp), parameter :: vpesmin = -132.578846545877_wp",
+                "integer, parameter :: natom = 6",
+                "integer, parameter :: nbasis = 1827",
+                "integer, parameter :: ndim = 15",
+            ),
+        ),
+        (
+            "H4O", "chempotpy_h4o_cc_mrci_pipnn_2022_parameters", 82,
+            (
+                "real(wp), parameter :: alpha = 1.0_wp",
+                "real(wp), parameter :: vpesmin = -77.537092350_wp",
+                "integer, parameter :: natom = 5",
+                "integer, parameter :: nbasis = 83",
+                "integer, parameter :: ndim = 10",
+            ),
+        ),
+        (
+            "H4S2", "chempotpy_h4s2_cc_pipnn_2024_parameters", 1809,
+            (
+                "real(wp), parameter :: alpha = 4.2_wp",
+                "real(wp), parameter :: vpesmin = -797.91758610_wp",
+                "integer, parameter :: natom = 6",
+                "integer, parameter :: nbasis = 1810",
+                "integer, parameter :: ndim = 15",
+            ),
+        ),
+        (
+            "CH5O", "chempotpy_ch5o_cc_pipnn_2020_parameters", 1331,
+            (
+                "real(wp), parameter :: alpha = 1.0_wp",
+                "real(wp), parameter :: vpesmin = -116.1036487912_wp",
+                "integer, parameter :: natom = 7",
+                "integer, parameter :: nbasis = 1332",
+                "integer, parameter :: ndim = 21",
+            ),
+        ),
+        (
+            "NH4m", "chempotpy_nh4m_cc_pipnn_2022_parameters", 207,
+            (
+                "real(wp), parameter :: alpha = 4.0_wp",
+                "real(wp), parameter :: vpesmin = -56.99791534_wp",
+                "integer, parameter :: natom = 5",
+                "integer, parameter :: nbasis = 208",
+                "integer, parameter :: ndim = 10",
+            ),
+        ),
     )
     additional_single_networks = {}
     for system, module_name, input_count, declarations in single_network_configurations:
@@ -837,7 +895,16 @@ def generated_documents() -> dict[Path, str]:
             REPOSITORY_ROOT / "chempotpy" / system /
             (module_name+".f90")
         ] = render_module(
-            module_name, networks, weights, biases, declarations, ()
+            module_name,
+            networks,
+            weights,
+            biases,
+            declarations,
+            (),
+            large_array_chunk_size=(
+                400 if system in {"CH3CN", "H4O", "H4S2", "CH5O", "NH4m"}
+                else None
+            ),
         )
     ch2o2_local_root = SOURCE_ROOT / "CH2O2_local"
     ch2o2_local_weights = ch2o2_local_root / "weights.txt"

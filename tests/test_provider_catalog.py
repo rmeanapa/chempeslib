@@ -1,6 +1,8 @@
 """Tests for the installed catalog used by all external bridges."""
 
+import json
 import unittest
+from pathlib import Path
 
 from chempotpy.core.catalog import resolve_atom_symbols, surface_catalog
 
@@ -8,8 +10,15 @@ from chempotpy.core.catalog import resolve_atom_symbols, surface_catalog
 class ProviderCatalogTests(unittest.TestCase):
     def test_catalog_covers_every_callable_surface(self) -> None:
         records = surface_catalog()
-        self.assertEqual(len(records), 419)
-        self.assertEqual(len({record.key for record in records}), 419)
+        fixture = json.loads(
+            (
+                Path(__file__).resolve().parent
+                / "data"
+                / "all_surface_references.json"
+            ).read_text()
+        )["surfaces"]
+        self.assertEqual(len(records), len(fixture))
+        self.assertEqual(len({record.key for record in records}), len(fixture))
 
     def test_every_fixed_system_resolves_its_atom_symbols(self) -> None:
         for record in surface_catalog():

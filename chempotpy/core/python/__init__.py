@@ -22,6 +22,7 @@ from .catalog import (
     surface_catalog,
 )
 from .ipi import IPIDriver, IPIProtocolError
+from .geometry import reorder_geometry, reverse_order, reverse_order_dpem
 from .mdi import MDIBridgeError, MDIEngine, initialize_mdi
 from .providers import (
     CatalogPotentialEnergySurface,
@@ -59,6 +60,9 @@ __all__ = [
     "evaluate_with_numerical_hessian",
     "get_surface_record",
     "initialize_mdi",
+    "reorder_geometry",
     "resolve_atom_symbols",
+    "reverse_order",
+    "reverse_order_dpem",
     "surface_catalog",
 ]
