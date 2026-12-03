@@ -25,6 +25,12 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("HNO2", "HNO2_Richter_2004"): (
+        "chempotpy_hono_polynomial.f90",
+    ),
+    ("NO3", "NO3_2Epp_Viel_2017_DPEM"): (
+        "chempotpy_no3_jcp2017_kernel.f90",
+    ),
     **{
         ("ClH2p", surface): (
             "chempotpy_clh2p_botschwina_support.f90",

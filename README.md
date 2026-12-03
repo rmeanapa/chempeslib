@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **462 callable surfaces** across **134 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **464 callable surfaces** across **136 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -319,6 +319,7 @@ The catalog currently exposes **462 callable surfaces** across **134 chemical sy
 <tr><td><code>HNi_EAM6_1996</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
 <tr><td><code>HNi_EAM7_1998</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HNNH<sup>+</sup></strong></td><td><code>HNNHp_CC5_2009</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HNO<sub>2</sub></strong></td><td><code>HNO2_Richter_2004</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HO<sub>3</sub></strong></td><td><code>HO3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOBr</strong></td><td><code>HOBr_3App_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HOCO·Ar</strong></td><td><code>HOCO_Ar_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
@@ -430,6 +431,7 @@ The catalog currently exposes **462 callable surfaces** across **134 chemical sy
 <tr><td><code>NO2_4Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_6Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>NO2_6Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>NO<sub>3</sub></strong></td><td><code>NO3_2Epp_Viel_2017_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>O<sub>2</sub>H</strong></td><td><code>O2H_GEN</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>O<sub>2</sub>H<sub>3</sub></strong></td><td><code>O2H3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="35" valign="top"><strong>O<sub>3</sub></strong></td><td><code>O3_14_3Ap_2022</code></td><td>Analytic potential</td><td align="center">14</td></tr>

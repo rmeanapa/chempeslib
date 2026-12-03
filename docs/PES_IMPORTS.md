@@ -559,11 +559,12 @@ export.
 | QML | H2SiN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; F12a reference and displaced energies verified |
 | QML | H2NSi | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; F12a reference and displaced energies verified |
 | QML | HNNH+ | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; archived Cartesian energy verified |
-| QML | PH4 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
-| QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Queued |
+| QML | PH4 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reaction-path Hamiltonian; not a general Cartesian PES |
+| QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reaction-path Hamiltonian; not a general Cartesian PES |
 | QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived Table VII energies verified |
 | QML | Formic acid | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
-| QML | HONO | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | HONO Richter | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; trans and cis references verified |
+| QML | NO3 2E-double-prime | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a two-state DPEM; two archived matrices verified |
 | QML | Phenol | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | Fulvene | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | PSB3 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
@@ -582,7 +583,10 @@ explicit reduced-coordinate adapter and metadata declaration.
 The imported QML polynomial models embed their released coefficient tables in
 surface-owned Fortran parameter modules. `H2SiN`, `H2NSi`, and `HNNH+` share
 core Cartesian-to-valence-coordinate adapters, while the fit coefficients and
-reference geometries remain with each PES. No model performs runtime file I/O.
+reference geometries remain with each PES. The HONO import uses the shared
+tetratomic valence-coordinate adapter, and the NO3 import uses shared
+diagonalization while retaining its surface-specific symmetrized coordinates.
+No model performs runtime file I/O or mutable first-call initialization.
 
 ### NH3--HCl hydrate FI-NN independent evidence
 

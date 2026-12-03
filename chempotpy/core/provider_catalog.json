@@ -2852,6 +2852,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "HNO2",
+      "surface_name": "HNO2_Richter_2004",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "HO3",
       "surface_name": "HO3_PIPNN",
       "entry_point": "pes",
@@ -3957,6 +3967,16 @@
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NO3",
+      "surface_name": "NO3_2Epp_Viel_2017_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 4,
+      "state_count": 2,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
