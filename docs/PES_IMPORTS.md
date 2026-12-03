@@ -78,7 +78,37 @@ extension check, and a standalone-export check.
 | C3 DMBE/ES/SS beta 10 and beta 50 | Implemented with documented release repair | None; 18 release checkpoints, catalog, and standalone gates pass |
 | CO2-CO FI-NN 2025 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 | OH3-CXZ 2013 | Implemented and independently compared | None; released 160-point reaction path and embedded-network gates pass |
+| NaH2p_3D_RKHS_2008 | Implemented and independently compared | None; released well and grid checkpoints, catalog, and standalone gates pass |
+| AgAuHm_NN_2024 | Implemented and independently compared | None; rebuilt-release network checkpoints, catalog, and standalone gates pass |
+| N2O_Ames1_2023 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
+| CS2_Ames1_2024 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
 | CN2 RKHS 2021 | Blocked: authoritative repository omits two of three arrangement fits | Obtain the six missing RKHS data and weight files from the authors |
+
+## NaH2p, AgAuHm, N2O Ames-1, and CS2 Ames-1 batch
+
+`NaH2p_3D_RKHS_2008` was rebuilt from Zenodo record `17459032`. The
+released 1,847-point Jacobi grid, RKHS coefficients, and 42-point H2 spline
+are immutable Fortran parameters. The evaluator reuses the core Jacobi
+adapter, reciprocal-power kernel, associated Legendre polynomials, cubic
+spline, finite differences, and CODATA unit conversions. At the published
+well geometry the released program returns `-1184.3224411793703` inverse
+centimeters. The modern evaluator returns `-1184.3220587398243` inverse
+centimeters after replacing the release's rounded bohr and wavenumber
+conversions with the canonical library values.
+
+`AgAuHm_NN_2024` was rebuilt from authoritative repository revision
+`bc10ef45597146a8b7decf284c333835e9bdb90e`. Its released 3-30-30-1
+min--max network is embedded beside the PES and evaluated by the shared neural
+network core. Rebuilt-release and modern energies agree within `1.4e-12` eV
+at both independently selected triangular geometries.
+
+`N2O_Ames1_2023` and `CS2_Ames1_2024` were rebuilt from Zenodo records
+`7888194` and `14957138`. Their coefficients remain PES-owned while the shared
+Ames polynomial, damping, and dissociation-continuation algebra lives in the
+core. At distorted checkpoints the modern and released energies differ by
+less than `2.5e-11` hartree; the difference is the canonical CODATA
+inverse-centimeter conversion. Both surfaces provide numerical Cartesian
+gradients through the shared finite-difference implementation.
 
 ## CQPES PIP-NN batches
 

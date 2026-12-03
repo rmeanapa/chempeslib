@@ -483,9 +483,24 @@ SUPPORT_SOURCES = {
     ("O2H3", "O2H3_PIPNN"): (
         "chempotpy_o2h3_pipnn_parameters.f90",
     ),
+    ("NaH2p", "NaH2p_3D_RKHS_2008"): (
+        "chempotpy_nah2p_3d_2008_parameters.f90",
+    ),
+    ("AgAuHm", "AgAuHm_NN_2024"): (
+        "chempotpy_agauhm_nn_parameters.f90",
+    ),
+    ("N2O", "N2O_Ames1_2023"): (
+        "chempotpy_n2o_ames1_parameters.f90",
+    ),
+    ("CS2", "CS2_Ames1_2024"): (
+        "chempotpy_cs2_ames1_parameters.f90",
+    ),
 }
 CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "chempotpy" / "core"
 CORE_MODULE_SOURCES = {
+    "chempotpy_ames_spectroscopic": (
+        CORE_FORTRAN_ROOT / "chempotpy_ames_spectroscopic.f90"
+    ),
     "chempotpy_atomic_elements": (
         CORE_FORTRAN_ROOT / "chempotpy_atomic_elements.f90"
     ),

@@ -2,6 +2,16 @@
   "schema_version": 1,
   "surfaces": [
     {
+      "system_name": "AgAuHm",
+      "surface_name": "AgAuHm_NN_2024",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ALC",
       "surface_name": "ALC5m0_LEPS_ModelSurface",
       "entry_point": "pes",
@@ -2092,6 +2102,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CS2",
+      "surface_name": "CS2_Ames1_2024",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "F2H",
       "surface_name": "F2H_LEPS_JOT_1972",
       "entry_point": "pes",
@@ -3482,6 +3502,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "N2O",
+      "surface_name": "N2O_Ames1_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "N2O2",
       "surface_name": "N2O2_3A_PIP",
       "entry_point": "pes",
@@ -3834,6 +3864,16 @@
     {
       "system_name": "NaH2",
       "surface_name": "NaH2_NN_2024",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NaH2p",
+      "surface_name": "NaH2p_3D_RKHS_2008",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,

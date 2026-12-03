@@ -27,13 +27,14 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **476 callable surfaces** across **142 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **480 callable surfaces** across **145 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
 <tr><th>System composition</th><th>Surface name</th><th>Surface description</th><th>Electronic surfaces</th></tr>
 </thead>
 <tbody>
+<tr><td rowspan="1" valign="top"><strong>AgAuH<sup>−</sup></strong></td><td><code>AgAuHm_NN_2024</code></td><td>Neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="12" valign="top"><strong>ALC</strong></td><td><code>ALC5m0_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ALC6m0_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ALC7m0_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
@@ -243,6 +244,7 @@ The catalog currently exposes **476 callable surfaces** across **142 chemical sy
 <tr><td><code>CO2_3App_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CO<sub>2</sub>CO</strong></td><td><code>CO2CO_FINN_2025</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>O<sub>2</sub></strong></td><td><code>COCO_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CS<sub>2</sub></strong></td><td><code>CS2_Ames1_2024</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>F<sub>2</sub>H</strong></td><td><code>F2H_LEPS_JOT_1972</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>F2H_LEPS_KNPRY_1966</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>F<sub>2</sub>H<sub>2</sub></strong></td><td><code>F2H2_GEN_JBKKL_1990</code></td><td>General analytic potential</td><td align="center">1</td></tr>
@@ -370,7 +372,7 @@ The catalog currently exposes **476 callable surfaces** across **142 chemical sy
 <tr><td><code>MXHWL_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>MXHWL_LEPS_ModelSurface_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>N<sub>2</sub>HOC<sup>+</sup></strong></td><td><code>N2HOCp_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="12" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_11_1App_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
+<tr><td rowspan="13" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_11_1App_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
 <tr><td><code>N2O_11_1App_AE_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
 <tr><td><code>N2O_13_1Ap_2025</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_13_1Ap_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
@@ -382,6 +384,7 @@ The catalog currently exposes **476 callable surfaces** across **142 chemical sy
 <tr><td><code>N2O_3App_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3App_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_Ames1_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>N<sub>2</sub>O<sub>2</sub></strong></td><td><code>N2O2_3A_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O2_3A_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>N<sub>3</sub></strong></td><td><code>N3_4App_RKHS_2024</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -418,6 +421,7 @@ The catalog currently exposes **476 callable surfaces** across **142 chemical sy
 <tr><td><code>NaH2_LEPS_7SD_2000</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_7SD_2000_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_NN_2024</code></td><td>Neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>NaH<sub>2</sub><sup>+</sup></strong></td><td><code>NaH2p_3D_RKHS_2008</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NeH<sub>2</sub><sup>+</sup></strong></td><td><code>NeH2p_CCSDT_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NeNO</strong></td><td><code>NeNO_Klos_2016_v0</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NeNO_Klos_2016_v2</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>

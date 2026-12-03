@@ -1,0 +1,62 @@
+{
+  "NaH2p_3D_RKHS_2008": {
+    "points": [
+      {
+        "diatomic_distance_bohr": 1.4097,
+        "jacobi_distance_bohr": 4.5505,
+        "angle_degrees": 90.0,
+        "energy_inverse_centimeter_release": -1184.3224411793703
+      },
+      {
+        "diatomic_distance_bohr": 1.215,
+        "jacobi_distance_bohr": 4.0,
+        "angle_degrees": 0.0,
+        "energy_inverse_centimeter_release": 3091.77358205
+      }
+    ],
+    "provenance": "Rebuilt Zenodo 17459032 Fortran evaluator with gfortran"
+  },
+  "AgAuHm_NN_2024": {
+    "points": [
+      {
+        "distances_angstrom": [2.0, 2.5, 3.0],
+        "energy_electronvolt_release": 1.6667705060959823
+      },
+      {
+        "distances_angstrom": [2.35, 2.75, 2.15],
+        "energy_electronvolt_release": 1.2264555528515064
+      }
+    ],
+    "provenance": "Rebuilt revision bc10ef45597146a8b7decf284c333835e9bdb90e with gfortran and BLAS"
+  },
+  "N2O_Ames1_2023": {
+    "points": [
+      {
+        "distances_angstrom": [1.1297527688, 1.1836642108],
+        "angle_degrees": 180.0,
+        "energy_hartree_release": 5.7766026136535596e-6
+      },
+      {
+        "distances_angstrom": [1.16, 1.21],
+        "angle_degrees": 165.0,
+        "energy_hartree_release": 7.5929888324811146e-3
+      }
+    ],
+    "provenance": "Rebuilt Zenodo 7888194 Ames-1 evaluator with gfortran"
+  },
+  "CS2_Ames1_2024": {
+    "points": [
+      {
+        "distances_angstrom": [1.5521, 1.5521],
+        "angle_degrees": 180.0,
+        "energy_hartree_release": 8.3838950432220999e-7
+      },
+      {
+        "distances_angstrom": [1.59, 1.53],
+        "angle_degrees": 162.0,
+        "energy_hartree_release": 7.9451625328632366e-3
+      }
+    ],
+    "provenance": "Rebuilt Zenodo 14957138 Ames-1 evaluator with gfortran"
+  }
+}

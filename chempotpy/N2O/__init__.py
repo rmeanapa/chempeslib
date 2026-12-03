@@ -22,6 +22,7 @@ def intro():
     2.  N2O_3App_PIP:        single-state surface of N2O, triplet, A'' symmetry ground state,     P/G
     3.  N2O_3Ap_RKHS_2020:   global triplet A' RKHS surface,                                      P/G
     4.  N2O_3App_RKHS_2020:  global triplet A'' RKHS surface,                                     P/G
+    5.  N2O_Ames1_2023:      ground-state Ames-1 spectroscopic surface,                            P/G
 
     Multi-State Surfaces:
     M1. N2O_13_1Ap_2025      multi-state surface of N2O, singlet, A' symmetry 1-13 state,         P/G
@@ -98,6 +99,10 @@ def intro_detail():
                              availability: potential energy, gradient,
                              functional form: PM-CDNN
                              corresponding surface in POTLIB: N/A
+
+    4.  N2O_Ames1_2023:      ground-state damped-polynomial spectroscopic surface,
+                             availability: potential energy, numerical gradient
+                             ref: X. Huang, D. W. Schwenke, and T. J. Lee, Mol. Phys. (2023)
                              ref: Q. Meng, Y. Shu, Z. Varga, D. Zhang, D. G. Truhlar,
                                   "Automated Learning of a Dense Manifold of Electronic States
                                   and Electronic Energy Transfer and Reactions in Singlet O
