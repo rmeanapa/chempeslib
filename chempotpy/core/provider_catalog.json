@@ -2392,6 +2392,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H2_H2O20",
+      "surface_name": "H2_H2O20_SPCE_2005",
+      "entry_point": "pes",
+      "atom_count": 2,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H2CO",
       "surface_name": "H2CO_PIP",
       "entry_point": "pes",

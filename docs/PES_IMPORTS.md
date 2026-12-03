@@ -25,6 +25,7 @@ extension check, and a standalone-export check.
 | H3O2m_sGDML_2024 | Implemented and independently compared | None; all 50 released checkpoints, catalog, and standalone gates pass |
 | H2O_PJT_1996 | Implemented and independently compared | None; released checkpoint, catalog, and standalone gates pass |
 | C4H4N2O2_Uracil_VCM_2015_DPEM | Implemented and independently compared | None; four-state Cartesian vibronic model passes |
+| H2_H2O20_SPCE_2005 | Implemented and independently compared | None; fixed-cage Cartesian adapter and standalone gates pass |
 | H5O2p_PIP_2005 | Implemented and independently compared | None; released energy/gradient, catalog, and standalone gates pass |
 | H7p_PIP | Implemented and independently compared | None; catalog and standalone gates pass |
 | HNi_EAM5_1995 Ni(111) adapter | Implemented and independently compared | None; canonical fixed-slab catalog and standalone gates pass |
@@ -565,6 +566,7 @@ export.
 | QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reaction-path Hamiltonian; not a general Cartesian PES |
 | QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived Table VII energies verified |
 | QML | H2O Polyansky-Jensen-Tennyson | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; released energy checkpoint verified |
+| QML | H2@(H2O)20 SPC/E | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with two-active-atom fixed-cage contract |
 | QML | Formic acid | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | HONO Richter | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; trans and cis references verified |
 | QML | NO3 2E-double-prime | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a two-state DPEM; two archived matrices verified |
@@ -610,6 +612,15 @@ the published equations agrees with the modern Fortran matrix at the reference
 geometry and two displaced Cartesian geometries within `2e-12` eV. The focused
 test also verifies deterministic atom ordering and regenerates the immutable
 Fortran module from the three retained provenance files.
+
+`H2_H2O20_SPCE_2005` exposes the two Cartesian H2 atoms as its active public
+geometry and embeds the released 20-water small sII clathrate cage as immutable
+surface-owned data. The cage is intentionally fixed, matching the published QML
+contract; it is not presented as a general 62-atom water-cluster surface.
+Electrostatic and Lennard--Jones energy conversions use the shared CODATA core,
+while the released cage, charges, sigma, and epsilon remain PES-specific.
+An independent Python reconstruction agrees with the Fortran evaluator at
+centered, translated, and rotated H2 geometries within `2e-13` eV.
 
 ### NH3--HCl hydrate FI-NN independent evidence
 

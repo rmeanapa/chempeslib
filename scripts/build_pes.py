@@ -25,6 +25,9 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("H2_H2O20", "H2_H2O20_SPCE_2005"): (
+        "chempotpy_h2_h2o20_parameters.f90",
+    ),
     ("C4H4N2O2", "C4H4N2O2_Uracil_VCM_2015_DPEM"): (
         "chempotpy_uracil_vcm_parameters.f90",
     ),
