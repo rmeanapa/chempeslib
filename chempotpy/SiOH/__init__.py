@@ -14,6 +14,7 @@ def intro():
 
     Single-State Surfaces:
     1.   SiOH_GEN_1988:     single-state surface of SiOH, ground state,    P/G
+    2.   HOSi_MBE_2024:     global H + OSi <-> OH + Si surface,            P/G
 
         """)
 
@@ -43,6 +44,11 @@ def intro_detail():
                                  "Modeling of hydrophilic wafer bonding by molecular 
                                  dynamics simulations",
                                  J. Appl. Phys. 89, 6013-6023 (2001).
+    ============================================================================================
+    2.   HOSi_MBE_2024:     global ground-state reactive surface,
+                            availability: potential energy and numerical gradient
+                            functional form: many-body expansion/CBS fit
+                            ref: J. Phys. Chem. A 128, 10837-10850 (2024).
 
         """)
 
@@ -71,6 +77,13 @@ def check(system, surface, geom):
     if surface=='SiOH_GEN_1988':
         geom_ordered=sorted(geom, key=lambda x: ("Si", "O", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("Si", "O", "H").index(x[0]))
+        for iatom in range(natoms):
+            for idir in range(3):
+                xyz[iatom][idir]=geom_ordered[iatom][idir+1]
+
+    elif surface=='HOSi_MBE_2024':
+        geom_ordered=sorted(geom, key=lambda x: ("H", "O", "Si").index(x[0]))
+        rank_ordered=sorted(rank, key=lambda x: ("H", "O", "Si").index(x[0]))
         for iatom in range(natoms):
             for idir in range(3):
                 xyz[iatom][idir]=geom_ordered[iatom][idir+1]

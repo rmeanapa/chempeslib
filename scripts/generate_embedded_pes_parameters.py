@@ -6,11 +6,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 from pathlib import Path
+import re
 import sys
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from scripts.format_fortran import format_source_text
 
 PROVENANCE_ROOT = REPOSITORY_ROOT / "tests/data/external_parameters"
 
@@ -100,6 +103,39 @@ def real_shaped_array(
         suffix = ", &" if index+3 < len(literals) else " &"
         lines.append("        "+chunk+suffix)
     lines.extend(["        ], [{}])".format(dimensions)])
+    return lines
+
+
+def chunked_real_shaped_array(
+    name: str, dimensions: str, values: list[str], chunk_size: int = 600
+) -> list[str]:
+    """Render a large shaped array without exceeding Fortran continuation limits."""
+
+    chunks = [
+        values[index:index+chunk_size]
+        for index in range(0, len(values), chunk_size)
+    ]
+    names = [
+        "{}_chunk_{:02d}".format(name, index)
+        for index in range(1, len(chunks)+1)
+    ]
+    lines = []
+    for chunk_name, chunk in zip(names, chunks):
+        declaration = real_array(chunk_name, chunk)
+        declaration[0] = declaration[0].replace(
+            "real(wp), parameter ::", "real(wp), parameter, private ::"
+        )
+        lines.extend(declaration)
+    lines.append(
+        "    real(wp), parameter :: {}({}) = reshape([ &".format(
+            name, dimensions
+        )
+    )
+    for index in range(0, len(names), 4):
+        group = ", ".join(names[index:index+4])
+        suffix = ", &" if index+4 < len(names) else " ], &"
+        lines.append("        "+group+suffix)
+    lines.append("        & [{}])".format(dimensions))
     return lines
 
 
@@ -645,6 +681,174 @@ def n4_bdtc_module() -> str:
     return stable_format("\n".join(lines)+"\n")
 
 
+def h2sp_nn_module() -> str:
+    """Render the released H2S+ two-state diabatic neural network."""
+
+    source = (
+        REPOSITORY_ROOT / "tests/data/neural_network_parameters" /
+        "H2Sp_2QApp_NN_2025/shhion-wb.txt"
+    )
+    values = source.read_text().split()
+    if len(values) != 2388:
+        raise ValueError("H2S+ neural-network parameter count is inconsistent")
+    for value in values:
+        float(value.replace("D", "E").replace("d", "e"))
+    offset = 0
+
+    def take(count: int) -> list[str]:
+        nonlocal offset
+        result = values[offset:offset+count]
+        offset += count
+        return result
+
+    arrays = (
+        ("input_hidden_weights", "45,3", take(45*3)),
+        ("hidden_1_biases", "45", take(45)),
+        ("hidden_weights", "45,45", take(45*45)),
+        ("hidden_2_biases", "45", take(45)),
+        ("hidden_output_weights", "3,45", take(3*45)),
+        ("output_biases", "3", take(3)),
+    )
+    if offset != len(values):
+        raise ValueError("H2S+ neural-network parameters contain trailing values")
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    lines = [
+        "!> @brief Store immutable neural-network parameters for the 2025 H2S+ diabatic model.",
+        "!",
+        "! Extracted from ACS supporting-information PDF SHA-256:",
+        "! 2ef7f2641628796bcd7bced4423648a1a384585c993e198fc3ad3ab476680bff",
+        "! Extracted parameter SHA-256: {}".format(digest),
+        "module chempotpy_h2sp_2qapp_nn_2025_parameters",
+        "    use chempotpy_kinds, only: wp",
+        "    implicit none",
+        "    private",
+        "    public :: hidden_1_biases, hidden_2_biases, hidden_output_weights, &",
+        "        & hidden_weights, input_hidden_weights, output_biases",
+        "    integer, parameter :: input_count = 3, hidden_count = 45, output_count = 3",
+    ]
+    for name, dimensions, array in arrays:
+        if "," in dimensions:
+            if len(array) > 600:
+                lines.extend(chunked_real_shaped_array(name, dimensions, array))
+            else:
+                lines.extend(real_shaped_array(name, dimensions, array))
+        else:
+            lines.extend(real_array(name, array))
+    lines.append("end module chempotpy_h2sp_2qapp_nn_2025_parameters")
+    return format_source_text("\n".join(lines)+"\n")
+
+
+def nah2_nn_module() -> str:
+    """Render the released 2024 NaH2 neural-network parameters."""
+
+    source = PROVENANCE_ROOT / "NaH2_NN_2024/NaH2.f"
+    text = source.read_text()
+
+    def indexed_values(name: str, dimensions: tuple[int, ...]) -> list[str]:
+        pattern = re.compile(
+            r"data\s+"+re.escape(name)+r"\(([^)]*)\)\s*/\s*([^/]+)\s*/",
+            re.IGNORECASE,
+        )
+        records = {}
+        for indices, value in pattern.findall(text):
+            key = tuple(int(index) for index in indices.split(","))
+            records[key] = value.strip()
+        expected = 1
+        for dimension in dimensions:
+            expected *= dimension
+        if len(records) != expected:
+            raise ValueError("{} has an unexpected parameter count".format(name))
+        if len(dimensions) == 1:
+            return [records[(i,)] for i in range(1, dimensions[0]+1)]
+        if len(dimensions) == 2:
+            return [
+                records[(i, j)]
+                for j in range(1, dimensions[1]+1)
+                for i in range(1, dimensions[0]+1)
+            ]
+        raise ValueError("unsupported NaH2 parameter rank")
+
+    def scalar(name: str) -> str:
+        match = re.search(
+            r"(?:data\s+|,\s*)"+re.escape(name)+r"\s*/\s*([^/]+)\s*/",
+            text,
+            re.IGNORECASE,
+        )
+        if match is None:
+            raise ValueError("missing NaH2 scalar {}".format(name))
+        return match.group(1).strip()
+
+    arrays = (
+        ("input_hidden_weights", "15,3", indexed_values("wi", (15, 3))),
+        ("hidden_1_biases", "15", indexed_values("bbi", (15,))),
+        ("hidden_weights", "15,15", indexed_values("wl1", (15, 15))),
+        ("hidden_2_biases", "15", indexed_values("b1", (15,))),
+        ("hidden_output_weights", "15", indexed_values("wl2", (15,))),
+        ("input_minima", "3", indexed_values("xmin", (3,))),
+        ("input_maxima", "3", indexed_values("xmax", (3,))),
+    )
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    lines = [
+        "!> @brief Store immutable neural-network parameters for NaH2_NN_2024.",
+        "!",
+        "! Generated from the released NaH2.f evaluator.",
+        "! Source SHA-256: {}".format(digest),
+        "module chempotpy_nah2_nn_2024_parameters",
+        "    use chempotpy_kinds, only: wp",
+        "    implicit none",
+        "    private",
+        "    public :: hidden_1_biases, hidden_2_biases, hidden_output_weights, &",
+        "        & hidden_weights, input_hidden_weights, input_maxima, input_minima, &",
+        "        & output_bias, output_maximum, output_minimum",
+        "    real(wp), parameter :: output_bias = {}".format(real_literal(scalar("b2"))),
+        "    real(wp), parameter :: output_minimum = {}".format(real_literal(scalar("ymini"))),
+        "    real(wp), parameter :: output_maximum = {}".format(real_literal(scalar("ymaxi"))),
+    ]
+    for name, dimensions, array in arrays:
+        if "," in dimensions:
+            lines.extend(real_shaped_array(name, dimensions, array))
+        else:
+            lines.extend(real_array(name, array))
+    lines.append("end module chempotpy_nah2_nn_2024_parameters")
+    return stable_format("\n".join(lines)+"\n")
+
+
+def hosi_mbe_module() -> str:
+    """Render the released 2024 HOSi MBE coefficients."""
+
+    source = PROVENANCE_ROOT / "HOSi_MBE_2024/coefficients.txt"
+    values = source.read_text().split()
+    if len(values) != 12+14+12+255:
+        raise ValueError("HOSi MBE coefficient count is inconsistent")
+    for value in values:
+        float(value.replace("D", "E").replace("d", "e"))
+    offsets = (0, 12, 26, 38, 293)
+    arrays = (
+        ("oh_coefficients", values[offsets[0]:offsets[1]]),
+        ("osi_coefficients", values[offsets[1]:offsets[2]]),
+        ("hsi_coefficients", values[offsets[2]:offsets[3]]),
+        ("three_body_coefficients", values[offsets[3]:offsets[4]]),
+    )
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    lines = [
+        "!> @brief Store immutable coefficients for the 2024 HOSi MBE/CBS surface.",
+        "!",
+        "! Extracted from ACS supporting-information PDF SHA-256:",
+        "! cbf4d606b45713356b5dc6d9fd7d20e84b03f7b73491663cb8b38faa2c1d3b03",
+        "! Extracted coefficient SHA-256: {}".format(digest),
+        "module chempotpy_hosi_mbe_2024_parameters",
+        "    use chempotpy_kinds, only: wp",
+        "    implicit none",
+        "    private",
+        "    public :: hsi_coefficients, oh_coefficients, osi_coefficients, &",
+        "        & three_body_coefficients",
+    ]
+    for name, array in arrays:
+        lines.extend(real_array(name, array))
+    lines.append("end module chempotpy_hosi_mbe_2024_parameters")
+    return format_source_text("\n".join(lines)+"\n")
+
+
 def generated_documents() -> dict[Path, str]:
     """Return every generated miscellaneous PES parameter module."""
 
@@ -675,6 +879,15 @@ def generated_documents() -> dict[Path, str]:
         ),
         REPOSITORY_ROOT / "chempotpy/N4/chempotpy_n4_bdtc_parameters.f90": (
             n4_bdtc_module()
+        ),
+        REPOSITORY_ROOT / "chempotpy/H2Sp/chempotpy_h2sp_2qapp_nn_2025_parameters.f90": (
+            h2sp_nn_module()
+        ),
+        REPOSITORY_ROOT / "chempotpy/NaH2/chempotpy_nah2_nn_2024_parameters.f90": (
+            nah2_nn_module()
+        ),
+        REPOSITORY_ROOT / "chempotpy/SiOH/chempotpy_hosi_mbe_2024_parameters.f90": (
+            hosi_mbe_module()
         ),
     }
 

@@ -1020,6 +1020,29 @@ def generated_documents() -> dict[Path, str]:
             (),
             large_array_chunk_size=400 if system == "C2H2O" else None,
         )
+    h4_2024_root = SOURCE_ROOT / "H4_PIPNN_2024"
+    h4_2024_weights = h4_2024_root / "weights.txt"
+    h4_2024_biases = h4_2024_root / "biases.txt"
+    h4_2024_networks = attach_unlabeled_bias_ensemble(
+        h4_2024_biases, parse_weight_file(h4_2024_weights, 39)
+    )
+    additional_ensembles[
+        REPOSITORY_ROOT / "chempotpy" / "H4" /
+        "chempotpy_h4_pipnn_2024_parameters.f90"
+    ] = render_module(
+        "chempotpy_h4_pipnn_2024_parameters",
+        h4_2024_networks,
+        h4_2024_weights,
+        h4_2024_biases,
+        (
+            "real(wp), parameter :: alpha = 5.0_wp",
+            "integer, parameter :: natom = 4",
+            "integer, parameter :: nbond = 6",
+            "integer, parameter :: nmorse = 63",
+        ),
+        (),
+        large_array_chunk_size=400,
+    )
     clh2o_root = SOURCE_ROOT / "ClH2O"
     clh2o_weights = tuple(
         clh2o_root / "weights{}.txt".format(label) for label in "abc"

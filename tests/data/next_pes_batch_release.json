@@ -1,0 +1,39 @@
+{
+  "H2Sp_2QApp_NN_2025_DPEM": {
+    "coordinates_angstrom": [
+      [0.18, 1.02, 0.11],
+      [-0.78, -0.06, 0.0],
+      [0.76, 0.04, -0.05]
+    ],
+    "matrix_electronvolt": [
+      [2.2980119959092082, -0.7757038781068210],
+      [-0.7757038781068210, 1.7096858246639475]
+    ],
+    "provenance": "Independent NumPy reconstruction of the released 3-45-45-3 network"
+  },
+  "H4_PIPNN_2024": {
+    "coordinates_bohr": [
+      [3.34675442, 0.0, 0.0],
+      [4.77823348, 0.0, 0.0],
+      [0.04322915, 0.0, 0.0],
+      [8.08175792, 0.0, 0.0]
+    ],
+    "energy_hartree": 0.17739426893812343,
+    "provenance": "Value printed at full precision by the released Fortran evaluator"
+  },
+  "HOSi_MBE_2024": {
+    "coordinates_angstrom": [
+      [0.0, 0.0, 0.0],
+      [0.97, 0.0, 0.0],
+      [2.5, 0.0, 0.0]
+    ],
+    "energy_electronvolt": -8.555808793850098,
+    "provenance": "Independent contraction of the released two- and three-body coefficients"
+  },
+  "NaH2_NN_2024": {
+    "distances_bohr": [3.968424, 1.400285, 5.368709],
+    "energy_hartree_modern_precision": -0.1634180674643117,
+    "energy_hartree_release_default_real": -0.16341810721757738,
+    "provenance": "Independent reconstruction and separately rebuilt released Fortran evaluator"
+  }
+}

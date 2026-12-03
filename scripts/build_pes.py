@@ -115,6 +115,18 @@ SUPPORT_SOURCES = {
     ("H3O2m", "H3O2m_sGDML_2024"): (
         "chempotpy_h3o2m_sgdml_parameters.f90",
     ),
+    ("H2Sp", "H2Sp_2QApp_NN_2025_DPEM"): (
+        "chempotpy_h2sp_2qapp_nn_2025_parameters.f90",
+    ),
+    ("H4", "H4_PIPNN_2024"): (
+        "chempotpy_h4_pipnn_2024_parameters.f90",
+    ),
+    ("NaH2", "NaH2_NN_2024"): (
+        "chempotpy_nah2_nn_2024_parameters.f90",
+    ),
+    ("SiOH", "HOSi_MBE_2024"): (
+        "chempotpy_hosi_mbe_2024_parameters.f90",
+    ),
     ("CH4Ni", "CH4Ni_EAM6_J1_1996"): (
         "chempotpy_ch4ni_ni111_parameters.f90",
         "chempotpy_ch4ni_runtime.f90",

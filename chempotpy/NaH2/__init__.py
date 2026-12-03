@@ -29,6 +29,7 @@ def intro():
     12.  NaH2_LEPS_6_2000_DPEM:    multi-state surface of NaH2, 1-2 states,    U/UG
     13.  NaH2_LEPS_5G_1992_DPEM:   multi-state surface of NaH2, 1-2 states,    U
     14.  NaH2_LEPS_5F_1992_DPEM:   multi-state surface of NaH2, 1-2 states,    U
+    15.  NaH2_NN_2024:              single-state global reactive surface,       P/G
 
 
         """)
@@ -114,6 +115,11 @@ def intro_detail():
                                         "A new diabatic representation of the coupled potential energy surfaces 
                                         for Na(3p 2P) + H2 → Na(3s 2S) + H2 or NaH + H",
                                         J. Chem. Phys. 96, 2895-2909 (1992); E 100, 4718 (1994).
+    ============================================================================================
+    15.  NaH2_NN_2024:             global ground-state Na + H2 reactive surface,
+                                   availability: potential energy and numerical gradient
+                                   functional form: symmetry-adapted neural network
+                                   ref: Molecules 29, 4871 (2024).
 
         """)
 
@@ -148,7 +154,7 @@ def check(system, surface, geom):
     for iatom in range(natoms):
         rank[iatom][1]=int(iatom)
 
-    if surface=='NaH2_LEPS_7S_2000' or surface=='NaH2_LEPS_7SD_2000' or surface=='NaH2_LEPS_7L_2000' or surface=='NaH2_LEPS_7LD_2000' or surface=='NaH2_LEPS_6_2000' or surface=='NaH2_LEPS_5G_1992' or surface=='NaH2_LEPS_5F_1992':
+    if surface=='NaH2_LEPS_7S_2000' or surface=='NaH2_LEPS_7SD_2000' or surface=='NaH2_LEPS_7L_2000' or surface=='NaH2_LEPS_7LD_2000' or surface=='NaH2_LEPS_6_2000' or surface=='NaH2_LEPS_5G_1992' or surface=='NaH2_LEPS_5F_1992' or surface=='NaH2_NN_2024':
         geom_ordered=sorted(geom, key=lambda x: ("Na", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("Na", "H").index(x[0]))
         for iatom in range(natoms):

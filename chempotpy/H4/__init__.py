@@ -6,13 +6,13 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("H", "H", "H", "H")
-SURFACES = ("H4_BMKP_2002",)
+SURFACES = ("H4_BMKP_2002", "H4_PIPNN_2024")
 
 
 def intro():
     """Print the available H4 potential energy surfaces."""
 
-    print("H4 potential energy surfaces: H4_BMKP_2002 (energy and gradient)")
+    print("H4 potential energy surfaces: H4_BMKP_2002 and H4_PIPNN_2024 (P/G)")
 
 
 def intro_detail():
@@ -21,7 +21,9 @@ def intro_detail():
     print(
         "H4_BMKP_2002: global ground-state H4 surface for H2 + H2 dynamics, "
         "with analytic Cartesian gradients. A. I. Boothroyd, P. G. Martin, "
-        "W. J. Keogh, and M. R. Peterson, J. Chem. Phys. 116, 666 (2002)."
+        "W. J. Keogh, and M. R. Peterson, J. Chem. Phys. 116, 666 (2002). "
+        "H4_PIPNN_2024: global PIP-NN surface with a numerical gradient, "
+        "doi:10.1021/acs.jctc.3c01379."
     )
 
 

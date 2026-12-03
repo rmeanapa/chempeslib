@@ -818,3 +818,24 @@ respectively. The MP2 difference, about `0.023` kcal/mol, reflects direct
 portable coefficient contraction versus the release's presummed fast cache.
 All 36 comparisons, strict warning builds, Python extensions, standalone
 exports, and catalog regressions pass.
+
+### H4, H2S+, NaH2, and HOSi 2024--2025 batch
+
+Four self-contained reactive models were added from their authors' releases:
+the 2024 H4 PIP-NN ensemble, the 2025 two-state H2S+ diabatic neural
+network, the 2024 NaH2 symmetry-adapted neural network, and the 2024 HOSi
+MBE/CBS fit. Released weights, biases, and published fit coefficients are
+generated into immutable PES-owned modules. Evaluation performs no setup,
+file access, saved-state mutation, or output. Cartesian geometry, finite
+differences, numerical kinds, and CODATA 2022 conversions remain core-owned.
+
+The H4 evaluator reproduces the release's distributed transition-state value
+within `1.0e-10` hartree after the canonical inverse-centimeter conversion.
+The H2S+ matrix agrees with an independent contraction of all 2388 released
+network parameters to roundoff. NaH2 agrees with an independent `wp`
+reconstruction; the retained release checkpoint also records the
+`3.98e-8`-hartree shift removed by replacing its unsuffixed default-real
+constants. HOSi agrees with an independent contraction of its 293 published
+two- and three-body coefficients. Each surface additionally has nine
+end-to-end regression geometries, strict warning compilation, isolated
+Python-extension coverage, and standalone-export validation.

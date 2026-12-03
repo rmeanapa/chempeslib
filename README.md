@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **470 callable surfaces** across **140 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **474 callable surfaces** across **141 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -283,6 +283,7 @@ The catalog currently exposes **470 callable surfaces** across **140 chemical sy
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><code>H2O2_GEN_1998</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>OBr</strong></td><td><code>H2OBr_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><code>H2SiN_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>S<sup>+</sup></strong></td><td><code>H2Sp_2QApp_NN_2025_DPEM</code></td><td>Neural-network diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="11" valign="top"><strong>H<sub>3</sub></strong></td><td><code>H3_GEN_A2_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_A3_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>H3_GEN_A4_2002</code></td><td>General analytic potential</td><td align="center">1</td></tr>
@@ -303,7 +304,8 @@ The catalog currently exposes **470 callable surfaces** across **140 chemical sy
 <tr><td rowspan="2" valign="top"><strong>H<sub>3</sub><sup>+</sup></strong></td><td><code>H3p_KBNN_2002</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td><code>H3p_UNO_2001</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>S</strong></td><td><code>H3S_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="1" valign="top"><strong>H<sub>4</sub></strong></td><td><code>H4_BMKP_2002</code></td><td>BMKP global analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>H<sub>4</sub></strong></td><td><code>H4_BMKP_2002</code></td><td>BMKP global analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>H4_PIPNN_2024</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O</strong></td><td><code>H4O_CC_MRCI_PIPNN_2022</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><code>H4O2_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><code>H4S2_CC_PIPNN_2024</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
@@ -400,7 +402,7 @@ The catalog currently exposes **470 callable surfaces** across **140 chemical sy
 <tr><td><code>NaFH_LEPS_TTYPP1_1998_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NaFH_LEPS_TTYPP2_1998</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>NaFH_LEPS_TTYPP2_1998_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
-<tr><td rowspan="14" valign="top"><strong>NaH<sub>2</sub></strong></td><td><code>NaH2_LEPS_5F_1992</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
+<tr><td rowspan="15" valign="top"><strong>NaH<sub>2</sub></strong></td><td><code>NaH2_LEPS_5F_1992</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_5F_1992_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_5G_1992</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_5G_1992_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
@@ -414,6 +416,7 @@ The catalog currently exposes **470 callable surfaces** across **140 chemical sy
 <tr><td><code>NaH2_LEPS_7S_2000_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_7SD_2000</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>NaH2_LEPS_7SD_2000_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
+<tr><td><code>NaH2_NN_2024</code></td><td>Neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NeH<sub>2</sub><sup>+</sup></strong></td><td><code>NeH2p_CCSDT_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NeNO</strong></td><td><code>NeNO_Klos_2016_v0</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NeNO_Klos_2016_v2</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
@@ -501,7 +504,8 @@ The catalog currently exposes **470 callable surfaces** across **140 chemical sy
 <tr><td rowspan="1" valign="top"><strong>SiH<sub>4</sub>Cl</strong></td><td><code>SiH4Cl_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>SiH<sub>5</sub></strong></td><td><code>SiH5_LEP_1998v1</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>SiH5_LEP_1998v2</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
-<tr><td rowspan="1" valign="top"><strong>SiOH</strong></td><td><code>SiOH_GEN_1988</code></td><td>General analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>SiOH</strong></td><td><code>HOSi_MBE_2024</code></td><td>Many-body expansion potential</td><td align="center">1</td></tr>
+<tr><td><code>SiOH_GEN_1988</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>YRH</strong></td><td><code>YRH_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>YRH_LEPS_ModelSurface_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 </tbody>

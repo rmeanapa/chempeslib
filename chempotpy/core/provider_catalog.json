@@ -2492,6 +2492,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H2Sp",
+      "surface_name": "H2Sp_2QApp_NN_2025_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H3",
       "surface_name": "H3_GEN_A2_2002",
       "entry_point": "pes",
@@ -2694,6 +2704,16 @@
     {
       "system_name": "H4",
       "surface_name": "H4_BMKP_2002",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H4",
+      "surface_name": "H4_PIPNN_2024",
       "entry_point": "pes",
       "atom_count": 4,
       "state_count": 1,
@@ -3802,6 +3822,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "NaH2",
+      "surface_name": "NaH2_NN_2024",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "NeH2p",
       "surface_name": "NeH2p_CCSDT_RKHS_2023",
       "entry_point": "pes",
@@ -4670,6 +4700,16 @@
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
+    },
+    {
+      "system_name": "SiOH",
+      "surface_name": "HOSi_MBE_2024",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": true
     },
     {
       "system_name": "SiOH",
