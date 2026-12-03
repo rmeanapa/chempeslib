@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **464 callable surfaces** across **136 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **466 callable surfaces** across **138 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -141,6 +141,7 @@ The catalog currently exposes **464 callable surfaces** across **136 chemical sy
 <tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H</strong></td><td><code>C3H_2Ap_CHIPR_2019</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H<sub>7</sub>NO</strong></td><td><code>C3H7NO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>4</sub></strong></td><td><code>C4_3Ag_DMBE_2018</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></strong></td><td><code>C4H4N2O2_Uracil_VCM_2015_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">4</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>5</sub>SH</strong></td><td><code>C6H5SH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C6H5SH_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>6</sub>O</strong></td><td><code>PHOH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
@@ -274,6 +275,7 @@ The catalog currently exposes **464 callable surfaces** across **136 chemical sy
 <tr><td rowspan="1" valign="top"><strong>GeH<sub>5</sub></strong></td><td><code>GeH5_LEPS</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>CO</strong></td><td><code>H2CO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><code>H2NSi_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>O</strong></td><td><code>H2O_PJT_1996</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><code>H2O2_GEN_1998</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>OBr</strong></td><td><code>H2OBr_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><code>H2SiN_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>

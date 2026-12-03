@@ -23,6 +23,8 @@ extension check, and a standalone-export check.
 | Surface | Status | Main remaining work |
 | --- | --- | --- |
 | H3O2m_sGDML_2024 | Implemented and independently compared | None; all 50 released checkpoints, catalog, and standalone gates pass |
+| H2O_PJT_1996 | Implemented and independently compared | None; released checkpoint, catalog, and standalone gates pass |
+| C4H4N2O2_Uracil_VCM_2015_DPEM | Implemented and independently compared | None; four-state Cartesian vibronic model passes |
 | H5O2p_PIP_2005 | Implemented and independently compared | None; released energy/gradient, catalog, and standalone gates pass |
 | H7p_PIP | Implemented and independently compared | None; catalog and standalone gates pass |
 | HNi_EAM5_1995 Ni(111) adapter | Implemented and independently compared | None; canonical fixed-slab catalog and standalone gates pass |
@@ -562,6 +564,7 @@ export.
 | QML | PH4 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reaction-path Hamiltonian; not a general Cartesian PES |
 | QML | PH4 Jo | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reaction-path Hamiltonian; not a general Cartesian PES |
 | QML | HOO DMBE | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived Table VII energies verified |
+| QML | H2O Polyansky-Jensen-Tennyson | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; released energy checkpoint verified |
 | QML | Formic acid | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | HONO Richter | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; trans and cis references verified |
 | QML | NO3 2E-double-prime | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a two-state DPEM; two archived matrices verified |
@@ -569,7 +572,7 @@ export.
 | QML | Fulvene | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | PSB3 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | Retinal JPCB 2000 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
-| QML | Uracil | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Uracil | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a four-state Cartesian DPEM; released transformation and fit verified |
 | QML | DMABN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 
 The MMunibas RKHS family shares one core kernel evaluator, but each PES
@@ -587,6 +590,26 @@ reference geometries remain with each PES. The HONO import uses the shared
 tetratomic valence-coordinate adapter, and the NO3 import uses shared
 diagonalization while retaining its surface-specific symmetrized coordinates.
 No model performs runtime file I/O or mutable first-call initialization.
+
+### QML water and uracil Cartesian batch
+
+`H2O_PJT_1996` embeds the Polyansky--Jensen--Tennyson spectroscopic fit and
+maps the public `O,H,H` Cartesian geometry to its two O--H stretches and H--O--H
+angle with shared geometry and CODATA unit utilities. At the QML checkpoint
+`(1.8, 1.7, 1.8)` in bohr, bohr, and radians, the released evaluator returns
+`3.9241223130162426e-3` hartree. The modern evaluator differs only because the
+released `219474.624 cm-1/hartree` conversion is replaced by the shared CODATA
+2022 value; the underlying fitted wavenumber energy agrees within
+`4e-12 cm-1`.
+
+`C4H4N2O2_Uracil_VCM_2015_DPEM` embeds the released reference geometry,
+coordinate masses, 36-by-36 Cartesian-to-normal-mode transformation, and all
+four-state vibronic-coupling parameters. The installed evaluator performs no
+parameter-file access or setup call. An independent Python implementation of
+the published equations agrees with the modern Fortran matrix at the reference
+geometry and two displaced Cartesian geometries within `2e-12` eV. The focused
+test also verifies deterministic atom ordering and regenerates the immutable
+Fortran module from the three retained provenance files.
 
 ### NH3--HCl hydrate FI-NN independent evidence
 

@@ -590,10 +590,11 @@ program chempotpy_standalone_example
         integer, intent(in)                    :: geometry_index
         real(wp), intent(in)                   :: coordinates(natoms,3)
         real(wp)                               :: base(nvalues)
-        real(wp)                               :: numerical_gradient(nvalues,3*natoms)
-        real(wp)                               :: numerical_hessian(nvalues,3*natoms,3*natoms)
+        real(wp), allocatable                  :: numerical_gradient(:,:)
+        real(wp), allocatable                  :: numerical_hessian(:,:,:)
         type(chempotpy_status_t)               :: status
         integer                                :: coordinate_i, coordinate_j, value_index
+        allocate(numerical_gradient(nvalues,3*natoms), numerical_hessian(nvalues,3*natoms,3*natoms))
         call central_finite_difference(evaluate_values, coordinates, difference_step, base, numerical_gradient, &
             numerical_hessian, status)
         if( status%failed() )then

@@ -1072,6 +1072,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "C4H4N2O2",
+      "surface_name": "C4H4N2O2_Uracil_VCM_2015_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 12,
+      "state_count": 4,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "C6H5SH",
       "surface_name": "C6H5SH_APRP",
       "entry_point": "pes",
@@ -2396,6 +2406,16 @@
       "surface_name": "H2NSi_RCCSDT_F12a_2011",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O",
+      "surface_name": "H2O_PJT_1996",
+      "entry_point": "pes",
+      "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
