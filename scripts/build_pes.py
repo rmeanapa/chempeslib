@@ -175,6 +175,12 @@ SUPPORT_SOURCES = {
     ("CO2", "chempotpy_co2_rkhs_runtime"): (
         "chempotpy_co2_asymptotic_parameters.f90",
     ),
+    ("CO2CO", "CO2CO_FINN_2025"): (
+        "chempotpy_co2co_finn_2025_parameters.f90",
+    ),
+    ("OH3", "OH3_CXZ_2013"): (
+        "chempotpy_oh3_cxz_2013_parameters.f90",
+    ),
     ("CH2OH", "CH2OH_Surfgen_2state_2018"): (
         "chempotpy_ch2oh_surfgen_basis.f90",
         "chempotpy_ch2oh_2state_parameters.f90",

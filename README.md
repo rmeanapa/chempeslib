@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **474 callable surfaces** across **141 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **476 callable surfaces** across **142 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -241,6 +241,7 @@ The catalog currently exposes **474 callable surfaces** across **141 chemical sy
 <tr><td><code>CO2_21Ap_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CO2_3Ap_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CO2_3App_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CO<sub>2</sub>CO</strong></td><td><code>CO2CO_FINN_2025</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>O<sub>2</sub></strong></td><td><code>COCO_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>F<sub>2</sub>H</strong></td><td><code>F2H_LEPS_JOT_1972</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>F2H_LEPS_KNPRY_1966</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
@@ -494,7 +495,8 @@ The catalog currently exposes **474 callable surfaces** across **141 chemical sy
 <tr><td><code>OH2_GEN_SL1979</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>OH2_LEPS_JW1977</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>OH2_LEPS_JWS1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
-<tr><td rowspan="5" valign="top"><strong>OH<sub>3</sub></strong></td><td><code>OH3_LEPS_SE_1986</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
+<tr><td rowspan="6" valign="top"><strong>OH<sub>3</sub></strong></td><td><code>OH3_CXZ_2013</code></td><td>Segmented neural-network potential</td><td align="center">1</td></tr>
+<tr><td><code>OH3_LEPS_SE_1986</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>OH3_PIP_FFW1_2019</code></td><td>Permutationally invariant polynomial potential</td><td align="center">3</td></tr>
 <tr><td><code>OH3_PIP_FFW1_2019_DPEM</code></td><td>Permutationally invariant polynomial diabatic representation</td><td align="center">3</td></tr>
 <tr><td><code>OH3_PIP_FFW2_2022</code></td><td>Permutationally invariant polynomial potential</td><td align="center">3</td></tr>

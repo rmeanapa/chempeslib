@@ -76,6 +76,9 @@ extension check, and a standalone-export check.
 | H4SiCl_CC_PIPNN_2022 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 | C3 singlet DMBE-II 2018 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
 | C3 DMBE/ES/SS beta 10 and beta 50 | Implemented with documented release repair | None; 18 release checkpoints, catalog, and standalone gates pass |
+| CO2-CO FI-NN 2025 | Implemented and independently compared | None; nine release checkpoints, catalog, and standalone gates pass |
+| OH3-CXZ 2013 | Implemented and independently compared | None; released 160-point reaction path and embedded-network gates pass |
+| CN2 RKHS 2021 | Blocked: authoritative repository omits two of three arrangement fits | Obtain the six missing RKHS data and weight files from the authors |
 
 ## CQPES PIP-NN batches
 
@@ -109,6 +112,38 @@ agree within `1.41e-12` and `2.88e-13` eV, respectively. Duplicate callable
 aliases and duplicate parameter modules were therefore not added.
 
 ## Import boundary notes
+
+### CO2-CO, OH3-CXZ, and CN2 candidate audit
+
+`CO2CO_FINN_2025` was rebuilt from authoritative repository revision
+`e6c89403c45f811abb2839df338af841103761d7`. Its two released neural-network
+parameter files are generated into immutable PES-owned Fortran parameters,
+while pair distances, the neural-network kernel, gradient chain rule, kinds,
+status handling, and public unit conversions come from the core. The modern
+evaluator was compared with the rebuilt release at nine geometries drawn from
+the distributed ab-initio batches. The largest differences are below
+`2.6e-6` eV for energy and `3.1e-5` eV/angstrom for gradients; these small
+changes are caused by replacing the release's rounded conversion constants
+with the library's canonical CODATA values.
+
+`OH3_CXZ_2013` was rebuilt from authoritative repository revision
+`b2d27eae98deb051a897de7a1f783f3a965a64eb`. All four segmented-network files
+are immutable PES-owned parameters. The structured evaluator replaces the
+released permutation `GOTO` flow and uses the shared finite-difference and
+unit facilities. Its energy kernel agrees with the rebuilt release at all 160
+distributed reaction-path geometries to within `5.2e-14` eV when both are
+compared using the release's legacy `27.2116` hartree-to-eV multiplier. The
+public evaluator returns the same model through the library's canonical
+CODATA conversion.
+
+The requested global CN + N RKHS release was audited at authoritative
+repository revision `def652395d6f02c74374d0bf5c76cc5a437c0a00`. The source
+unconditionally reads three arrangement fits. Only `data1.txt`, `w_tot1.dat`,
+and `w_r1.dat` are published; `data2.txt`, `w_tot2.dat`, `w_r2.dat`,
+`data3.txt`, `w_tot3.dat`, and `w_r3.dat` are absent from every published
+revision and branch. An arrangement-1-only evaluator is not the published
+global PES, so no callable surface or invented coefficients are included.
+The regression fixture records this blocked state explicitly.
 
 The fully variable Ni surface/cluster models still require a separate
 variable-atom/environment contract and are not disguised as fixed-size

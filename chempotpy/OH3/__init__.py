@@ -16,6 +16,7 @@ def intro():
 
     Single-State Surfaces: 
     1.   OH3_LEPS_SE_1986:        single-state surface of OH3, ground state,   P/G
+    2.   OH3_CXZ_2013:            single-state global reactive surface,        P/G
 
     Multi-State Surfaces:
     1.   OH3_PIP_FFW1_2019:       multi-state surface of OH3, 1-3 state,       P/G/D
@@ -48,6 +49,12 @@ def intro_detail():
                                     "A quasi-classical trajectory study of product vibrational 
                                     distributions in the OH + H2 → H2O + H reaction", 
                                     Chem. Phys. Lett. 73, 21-25 (1980).
+
+    2.   OH3_CXZ_2013:         single-state global OH + H2 <-> H2O + H surface,
+                               availability: potential energy, numerical gradient
+                               functional form: segmented neural network
+                               ref: J. Chen, X. Xu, X. Xu, and D. H. Zhang,
+                                    J. Chem. Phys. 138, 154301 (2013).
 
     Multi-State Surfaces:
     1.   OH3_PIP_FFW1_2019:    multi-state surface of OH3, 1-3 state,
@@ -107,7 +114,7 @@ def check(system, surface, geom):
     for iatom in range(natoms):
         rank[iatom][1]=int(iatom)
 
-    if surface=='OH3_LEPS_SE_1986':
+    if surface=='OH3_LEPS_SE_1986' or surface=='OH3_CXZ_2013':
         geom_ordered=sorted(geom, key=lambda x: ("O", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("O", "H").index(x[0]))
         for iatom in range(natoms):

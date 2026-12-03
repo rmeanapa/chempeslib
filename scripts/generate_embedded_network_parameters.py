@@ -31,6 +31,24 @@ class Network:
     layer_biases: tuple[tuple[str, ...], ...]
 
 
+@dataclass(frozen=True)
+class MinmaxNetwork:
+    """Store one released list-directed min--max neural network."""
+
+    name: str
+    input_count: int
+    hidden_1_count: int
+    hidden_2_count: int
+    input_hidden_weights: tuple[str, ...]
+    hidden_1_biases: tuple[str, ...]
+    hidden_hidden_weights: tuple[str, ...]
+    hidden_2_biases: tuple[str, ...]
+    hidden_output_weights: tuple[str, ...]
+    output_bias: tuple[str, ...]
+    input_ranges: tuple[str, ...]
+    output_range: tuple[str, ...]
+
+
 def sha256(path: Path) -> str:
     """Return the SHA-256 digest of one provenance file."""
 
@@ -297,6 +315,40 @@ def leading_numeric_values(path: Path, count: int) -> tuple[str, ...]:
         "{} contains {} leading values; expected {}".format(
             path, len(values), count
         )
+    )
+
+
+def parse_minmax_network(
+    path: Path,
+    name: str,
+    input_count: int,
+    hidden_1_count: int,
+    hidden_2_count: int,
+) -> MinmaxNetwork:
+    """Parse one released ``w1,b1,w2,b2,w3,b3,rg,vg`` parameter stream."""
+
+    counts = (
+        input_count*hidden_1_count,
+        hidden_1_count,
+        hidden_1_count*hidden_2_count,
+        hidden_2_count,
+        hidden_2_count,
+        1,
+        2*input_count,
+        2,
+    )
+    values = leading_numeric_values(path, sum(counts))
+    records = []
+    offset = 0
+    for count in counts:
+        records.append(values[offset:offset+count])
+        offset += count
+    return MinmaxNetwork(
+        name,
+        input_count,
+        hidden_1_count,
+        hidden_2_count,
+        *records,
     )
 
 
@@ -649,6 +701,107 @@ def render_c2n_module(
         output.append(array_declaration(name, dimensions, values, dimensions))
     output.append("end module {}".format(module_name))
     return "\n".join(output)+"\n"
+
+
+def render_minmax_network_module(
+    module_name: str,
+    networks: Sequence[MinmaxNetwork],
+    parameter_paths: Sequence[Path],
+) -> str:
+    """Render immutable parameters for differently sized min--max networks."""
+
+    if len(networks) != len(parameter_paths):
+        raise ValueError("each min--max network requires one provenance file")
+    public_names = []
+    output = [
+        "!> @brief Store immutable neural-network parameters for {}.".format(
+            module_name.removeprefix("chempotpy_").removesuffix("_parameters")
+        ),
+        "!",
+        "! Generated from released model data; do not edit numeric values by hand.",
+    ]
+    output.extend(
+        "! {} SHA-256: {}".format(network.name, sha256(path))
+        for network, path in zip(networks, parameter_paths)
+    )
+    output.extend([
+        "module {}".format(module_name),
+        "    use chempotpy_kinds, only: wp",
+        "    implicit none",
+        "    private",
+    ])
+    for network in networks:
+        public_names.extend([
+            "{}_hidden_1_biases".format(network.name),
+            "{}_hidden_2_biases".format(network.name),
+            "{}_hidden_hidden_weights".format(network.name),
+            "{}_hidden_output_weights".format(network.name),
+            "{}_input_hidden_weights".format(network.name),
+            "{}_input_ranges".format(network.name),
+            "{}_output_bias".format(network.name),
+            "{}_output_range".format(network.name),
+        ])
+    for index, name in enumerate(public_names):
+        prefix = "    public :: " if index == 0 else "        & "
+        suffix = ", &" if index+1 < len(public_names) else ""
+        output.append(prefix+name+suffix)
+    for network in networks:
+        declarations = (
+            (
+                "{}_input_hidden_weights".format(network.name),
+                "{},{}".format(network.input_count, network.hidden_1_count),
+                network.input_hidden_weights,
+            ),
+            (
+                "{}_hidden_1_biases".format(network.name),
+                str(network.hidden_1_count),
+                network.hidden_1_biases,
+            ),
+            (
+                "{}_hidden_hidden_weights".format(network.name),
+                "{},{}".format(network.hidden_1_count, network.hidden_2_count),
+                network.hidden_hidden_weights,
+            ),
+            (
+                "{}_hidden_2_biases".format(network.name),
+                str(network.hidden_2_count),
+                network.hidden_2_biases,
+            ),
+            (
+                "{}_hidden_output_weights".format(network.name),
+                str(network.hidden_2_count),
+                network.hidden_output_weights,
+            ),
+            (
+                "{}_output_bias".format(network.name),
+                "1",
+                network.output_bias,
+            ),
+            (
+                "{}_input_ranges".format(network.name),
+                "2,{}".format(network.input_count),
+                network.input_ranges,
+            ),
+            (
+                "{}_output_range".format(network.name),
+                "2",
+                network.output_range,
+            ),
+        )
+        for name, dimensions, values in declarations:
+            if len(values) > 400:
+                output.append(chunked_array_declaration(
+                    name, dimensions, values, 400
+                ))
+            else:
+                output.append(array_declaration(
+                    name,
+                    dimensions,
+                    values,
+                    dimensions if "," in dimensions else None,
+                ))
+    output.append("end module {}".format(module_name))
+    return format_source_text("\n".join(output)+"\n")
 
 
 def generated_documents() -> dict[Path, str]:
@@ -1216,6 +1369,44 @@ def generated_documents() -> dict[Path, str]:
     }
     documents.update(additional_single_networks)
     documents.update(additional_ensembles)
+    co2co_root = SOURCE_ROOT / "CO2CO"
+    co2co_paths = (
+        co2co_root / "pes_co2co_w05.dat",
+        co2co_root / "pes_co2_w36.dat",
+    )
+    co2co_networks = (
+        parse_minmax_network(co2co_paths[0], "interaction", 13, 45, 45),
+        parse_minmax_network(co2co_paths[1], "co2", 3, 15, 15),
+    )
+    documents[
+        REPOSITORY_ROOT / "chempotpy" / "CO2CO" /
+        "chempotpy_co2co_finn_2025_parameters.f90"
+    ] = render_minmax_network_module(
+        "chempotpy_co2co_finn_2025_parameters",
+        co2co_networks,
+        co2co_paths,
+    )
+    oh3_cxz_root = SOURCE_ROOT / "OH3_CXZ"
+    oh3_cxz_paths = (
+        oh3_cxz_root / "n13-l.txt",
+        oh3_cxz_root / "n22-r.txt",
+        oh3_cxz_root / "n40-2w.txt",
+        oh3_cxz_root / "nh2o_2_6.txt",
+    )
+    oh3_cxz_networks = (
+        parse_minmax_network(oh3_cxz_paths[0], "channel_13", 6, 20, 20),
+        parse_minmax_network(oh3_cxz_paths[1], "channel_22", 6, 25, 25),
+        parse_minmax_network(oh3_cxz_paths[2], "channel_40", 6, 50, 50),
+        parse_minmax_network(oh3_cxz_paths[3], "water", 3, 30, 30),
+    )
+    documents[
+        REPOSITORY_ROOT / "chempotpy" / "OH3" /
+        "chempotpy_oh3_cxz_2013_parameters.f90"
+    ] = render_minmax_network_module(
+        "chempotpy_oh3_cxz_2013_parameters",
+        oh3_cxz_networks,
+        oh3_cxz_paths,
+    )
     return documents
 
 

@@ -2072,6 +2072,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CO2CO",
+      "surface_name": "CO2CO_FINN_2025",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "COCO",
       "surface_name": "COCO_PIPNN",
       "entry_point": "pes",
@@ -4596,6 +4606,16 @@
       "surface_name": "OH2_LEPS_JWS1985",
       "entry_point": "pes",
       "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "OH3",
+      "surface_name": "OH3_CXZ_2013",
+      "entry_point": "pes",
+      "atom_count": 4,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
