@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **469 callable surfaces** across **139 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **470 callable surfaces** across **140 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -107,6 +107,7 @@ The catalog currently exposes **469 callable surfaces** across **139 chemical sy
 <tr><td><code>Aln_reSutC</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>Aln_StrM</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>Aln_SutC</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>Ar<sub>2</sub></strong></td><td><code>Ar2_Buckingham_1938</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ArN<sub>2</sub></strong></td><td><code>ArN2_Klos_2019</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>ArNO</strong></td><td><code>ArNO_Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>ArNO_App_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>

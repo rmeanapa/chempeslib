@@ -27,6 +27,7 @@ extension check, and a standalone-export check.
 | C4H4N2O2_Uracil_VCM_2015_DPEM | Implemented and independently compared | None; four-state Cartesian vibronic model passes |
 | H2_H2O20_SPCE_2005 | Implemented and independently compared | None; fixed-cage Cartesian adapter and standalone gates pass |
 | C6H6O_Phenol_Lan_2005 | Implemented and independently compared | None; reduced two-coordinate PES and DPEM adapters pass |
+| Ar2_Buckingham_1938 | Implemented and independently compared | None; released energy and radial derivative checkpoints pass |
 | H5O2p_PIP_2005 | Implemented and independently compared | None; released energy/gradient, catalog, and standalone gates pass |
 | H7p_PIP | Implemented and independently compared | None; catalog and standalone gates pass |
 | HNi_EAM5_1995 Ni(111) adapter | Implemented and independently compared | None; canonical fixed-slab catalog and standalone gates pass |
@@ -558,6 +559,7 @@ export.
 | Proton transfer | NH3-HCl FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Implemented and independently compared |
 | Proton transfer | NH3-HCl-H2O FI-NN | `8efa4988e288d12e4b54f0d9173c507726c4ad8f` | Implemented and independently compared |
 | QML | ClH2+ CCSD(T)-F12 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; published example energy verified |
+| QML | Ar2 Buckingham | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with an analytic two-atom Cartesian gradient |
 | QML | ClH2+ Botschwina | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as CEPA-1 and corrected CEPA-1 surfaces; archived minima verified |
 | QML | CNH Murrell | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; three archived full-dimensional energies verified |
 | QML | H2SiN | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported; F12a reference and displaced energies verified |

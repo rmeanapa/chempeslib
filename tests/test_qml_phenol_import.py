@@ -57,9 +57,9 @@ class QuantumModelLibPhenolImportTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         driver_source = """
 program test_qml_phenol_import
-    use chempotpy_c6h6o_phenol_lan_2005_dpem, only: evaluate_diabatic => evaluate
-    use chempotpy_c6h6o_phenol_lan_2005_pes,  only: evaluate_adiabatic => evaluate
-    use chempotpy_kinds,                       only: wp
+    use chempotpy_c6h6o_phenol_lan_2005_dpem_pes, only: evaluate_diabatic => evaluate
+    use chempotpy_c6h6o_phenol_lan_2005_pes,      only: evaluate_adiabatic => evaluate
+    use chempotpy_kinds,                           only: wp
     implicit none
     real(wp) :: coupling(3,3,13,3), coordinates(13,3), diabatic_gradient(3,3,13,3)
     real(wp) :: energies(3), gradient(3,13,3), matrix(3,3)

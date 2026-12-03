@@ -732,6 +732,16 @@
       "variable_atom_count": true
     },
     {
+      "system_name": "Ar2",
+      "surface_name": "Ar2_Buckingham_1938",
+      "entry_point": "pes",
+      "atom_count": 2,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "ArN2",
       "surface_name": "ArN2_Klos_2019",
       "entry_point": "pes",

@@ -50,7 +50,7 @@ module chempotpy_c6h6o_phenol_lan_2005_pes
     end subroutine evaluate
 end module chempotpy_c6h6o_phenol_lan_2005_pes
 
-!> @brief Provide the Python-facing adiabatic entry point.
+!> @brief Provide the Python-facing phenol PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempotpy_c6h6o_phenol_lan_2005_pes, only: evaluate
     use chempotpy_kinds,                     only: wp

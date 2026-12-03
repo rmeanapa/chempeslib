@@ -1,0 +1,10 @@
+{
+    "source_repository": "https://github.com/lauvergn/QuantumModelLib",
+    "source_revision": "64d14d724dc5c5fc6350c837d93c3b2c35bca4ee",
+    "source_file": "SRC/QML/Buck_m.f90",
+    "reference": "R. A. Buckingham, Proc. R. Soc. A 168, 264--283 (1938), doi:10.1098/rspa.1938.0173",
+    "distance_bohr": 7.0,
+    "energy_hartree": -0.00040943819112303800,
+    "derivative_hartree_per_bohr": -0.00018553806270932315,
+    "second_derivative_hartree_per_bohr2": 0.0010880517621509414
+}

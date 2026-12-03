@@ -10,7 +10,7 @@
 ! Notes:                         Depends on O--H distance and C--C--O--H dihedral only
 
 !> @brief Expose the three-state diabatic phenol Hamiltonian and its Cartesian gradient.
-module chempotpy_c6h6o_phenol_lan_2005_dpem
+module chempotpy_c6h6o_phenol_lan_2005_dpem_pes
     use chempotpy_kinds, only: wp
     implicit none
     private
@@ -54,12 +54,12 @@ module chempotpy_c6h6o_phenol_lan_2005_dpem
             endif
         endif
     end subroutine evaluate
-end module chempotpy_c6h6o_phenol_lan_2005_dpem
+end module chempotpy_c6h6o_phenol_lan_2005_dpem_pes
 
-!> @brief Provide the Python-facing diabatic entry point.
+!> @brief Provide the Python-facing phenol DPEM entry point.
 subroutine dpem( x, igrad, u, ug )
-    use chempotpy_c6h6o_phenol_lan_2005_dpem, only: evaluate
-    use chempotpy_kinds,                      only: wp
+    use chempotpy_c6h6o_phenol_lan_2005_dpem_pes, only: evaluate
+    use chempotpy_kinds,                          only: wp
     implicit none
     integer, parameter    :: natoms = 13, nstates = 3
     integer, intent(in)   :: igrad
