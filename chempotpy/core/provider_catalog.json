@@ -1103,6 +1103,26 @@
     },
     {
       "system_name": "C6H6O",
+      "surface_name": "C6H6O_Phenol_Lan_2005",
+      "entry_point": "pes",
+      "atom_count": 13,
+      "state_count": 3,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C6H6O",
+      "surface_name": "C6H6O_Phenol_Lan_2005_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 13,
+      "state_count": 3,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C6H6O",
       "surface_name": "PHOH_APRP",
       "entry_point": "pes",
       "atom_count": 13,

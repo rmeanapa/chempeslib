@@ -25,6 +25,15 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    **{
+        ("C6H6O", surface): (
+            "chempotpy_phenol_lan_2005.f90",
+        )
+        for surface in (
+            "C6H6O_Phenol_Lan_2005",
+            "C6H6O_Phenol_Lan_2005_DPEM",
+        )
+    },
     ("H2_H2O20", "H2_H2O20_SPCE_2005"): (
         "chempotpy_h2_h2o20_parameters.f90",
     ),

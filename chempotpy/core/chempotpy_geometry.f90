@@ -18,6 +18,7 @@ module chempotpy_geometry
     public :: ordered_pair_distance_jacobian
     public :: ordered_pair_distances
     public :: reshape_cartesian_coordinates
+    public :: signed_dihedral_angle
     public :: triatomic_distance_jacobian
     public :: transform_internal_gradient_to_cartesian
     interface transform_internal_gradient_to_cartesian
@@ -63,6 +64,23 @@ module chempotpy_geometry
         cosine_angle = dot_product(first_vector, third_vector)/(norm2(first_vector)*norm2(third_vector))
         angle        = acos(max(-1.0_wp, min(1.0_wp, cosine_angle)))
     end function bond_angle
+
+    !> @brief Return the signed first--second--third--fourth dihedral angle in radians.
+    pure function signed_dihedral_angle( first, second, third, fourth ) result( angle )
+        real(wp), intent(in) :: first(3), second(3), third(3), fourth(3)
+        real(wp)             :: angle, axis(3), first_normal(3), second_normal(3)
+        real(wp)             :: first_vector(3), second_vector(3), third_vector(3)
+        first_vector  = second-first
+        second_vector = third-second
+        third_vector  = fourth-third
+        axis          = second_vector/norm2(second_vector)
+        first_normal  = cross_product_3d(first_vector, second_vector)
+        second_normal = cross_product_3d(second_vector, third_vector)
+        first_normal  = first_normal/norm2(first_normal)
+        second_normal = second_normal/norm2(second_normal)
+        angle = atan2(dot_product(cross_product_3d(first_normal, second_normal), axis), dot_product(first_normal, &
+            & second_normal))
+    end function signed_dihedral_angle
 
     !> @brief Return distances for an explicitly ordered list of atom pairs.
     pure subroutine ordered_pair_distances_from_matrix( coordinates, first_atoms, second_atoms, distances )

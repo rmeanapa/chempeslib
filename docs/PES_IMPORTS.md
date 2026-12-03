@@ -26,6 +26,7 @@ extension check, and a standalone-export check.
 | H2O_PJT_1996 | Implemented and independently compared | None; released checkpoint, catalog, and standalone gates pass |
 | C4H4N2O2_Uracil_VCM_2015_DPEM | Implemented and independently compared | None; four-state Cartesian vibronic model passes |
 | H2_H2O20_SPCE_2005 | Implemented and independently compared | None; fixed-cage Cartesian adapter and standalone gates pass |
+| C6H6O_Phenol_Lan_2005 | Implemented and independently compared | None; reduced two-coordinate PES and DPEM adapters pass |
 | H5O2p_PIP_2005 | Implemented and independently compared | None; released energy/gradient, catalog, and standalone gates pass |
 | H7p_PIP | Implemented and independently compared | None; catalog and standalone gates pass |
 | HNi_EAM5_1995 Ni(111) adapter | Implemented and independently compared | None; canonical fixed-slab catalog and standalone gates pass |
@@ -570,7 +571,7 @@ export.
 | QML | Formic acid | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | HONO Richter | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported with Cartesian adapter; trans and cis references verified |
 | QML | NO3 2E-double-prime | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as a two-state DPEM; two archived matrices verified |
-| QML | Phenol | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
+| QML | Phenol | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Imported as three-state PES and DPEM with an explicit reduced-coordinate Cartesian adapter |
 | QML | Fulvene | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | PSB3 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
 | QML | Retinal JPCB 2000 | `64d14d724dc5c5fc6350c837d93c3b2c35bca4ee` | Reduced-dimensional review queued |
@@ -621,6 +622,18 @@ Electrostatic and Lennard--Jones energy conversions use the shared CODATA core,
 while the released cage, charges, sigma, and epsilon remain PES-specific.
 An independent Python reconstruction agrees with the Fortran evaluator at
 centered, translated, and rotated H2 geometries within `2e-13` eV.
+
+### QML phenol reduced-coordinate batch
+
+`C6H6O_Phenol_Lan_2005` and `C6H6O_Phenol_Lan_2005_DPEM` expose the published
+three-state Hamiltonian through the existing ordered 13-atom Cartesian
+boundary. The adapter extracts only the two coordinates owned by the model:
+the O--H distance and C--C--O--H dihedral. It does not imply dependence on the
+remaining phenol modes. The distance and signed periodic dihedral operations
+are shared core geometry utilities; all Hamiltonian constants remain with the
+surface. At `R = 1.2` angstrom and `theta = 0.2` radians, the modern evaluator
+reproduces the six-decimal diabatic matrix and adiabatic energies printed by
+the pinned QuantumModelLib release.
 
 ### NH3--HCl hydrate FI-NN independent evidence
 

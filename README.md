@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **467 callable surfaces** across **139 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **469 callable surfaces** across **139 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -144,7 +144,9 @@ The catalog currently exposes **467 callable surfaces** across **139 chemical sy
 <tr><td rowspan="1" valign="top"><strong>C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></strong></td><td><code>C4H4N2O2_Uracil_VCM_2015_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">4</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>5</sub>SH</strong></td><td><code>C6H5SH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C6H5SH_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
-<tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>6</sub>O</strong></td><td><code>PHOH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
+<tr><td rowspan="4" valign="top"><strong>C<sub>6</sub>H<sub>6</sub>O</strong></td><td><code>C6H6O_Phenol_Lan_2005</code></td><td>Analytic potential</td><td align="center">3</td></tr>
+<tr><td><code>C6H6O_Phenol_Lan_2005_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">3</td></tr>
+<tr><td><code>PHOH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>PHOH_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="16" valign="top"><strong>C<sub>7</sub>H<sub>8</sub>S</strong></td><td><code>C7H8S_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C7H8S_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>

@@ -111,7 +111,12 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for PHOH_APRP: input Cartesian should in order of CCCCCCOHHHHHH
-    if surface=='PHOH_APRP' or surface=='PHOH_APRP_DPEM':
+    if surface in (
+        'PHOH_APRP',
+        'PHOH_APRP_DPEM',
+        'C6H6O_Phenol_Lan_2005',
+        'C6H6O_Phenol_Lan_2005_DPEM',
+    ):
         for iatom in range(natoms):
             for idir in range(3):
                 xyz[iatom][idir]=geom[iatom][idir+1]

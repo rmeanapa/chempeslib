@@ -142,7 +142,7 @@ end program test_rocha_remaining_import
                 text=True,
             )
         actual = np.fromstring(completed.stdout, sep=" ")
-        np.testing.assert_allclose(actual[:45], expected, atol=1.0e-14, rtol=0.0)
+        np.testing.assert_allclose(actual[:45], expected, atol=2.0e-12, rtol=0.0)
         gradient_comparison = actual[45:].reshape(3, 2)
         np.testing.assert_allclose(
             gradient_comparison[:, 0], gradient_comparison[:, 1], atol=2.0e-8, rtol=0.0

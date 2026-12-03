@@ -1,0 +1,14 @@
+{
+    "source_repository": "https://github.com/lauvergn/QuantumModelLib",
+    "source_revision": "64d14d724dc5c5fc6350c837d93c3b2c35bca4ee",
+    "source_file": "SRC/QML/Phenol_m.f90",
+    "reference": "Z. Lan et al., J. Chem. Phys. 122, 224315 (2005), doi:10.1063/1.1906218",
+    "distance_angstrom": 1.2,
+    "dihedral_radian": 0.2,
+    "diabatic_matrix_ev": [
+        [0.912491, 0.280793, 0.0],
+        [0.280793, 5.437178, 0.044016],
+        [0.0, 0.044016, 5.698608]
+    ],
+    "adiabatic_energies_ev": [0.895130, 5.446870, 5.706276]
+}

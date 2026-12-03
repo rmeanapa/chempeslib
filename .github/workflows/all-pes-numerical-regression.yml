@@ -119,6 +119,7 @@ jobs:
                   set -euo pipefail
                   if [[ "$EVENT_NAME" == "pull_request" ]]; then
                       base_sha="$PR_BASE_SHA"
+                      onboarding_sha="$PR_BASE_SHA"
                   else
                       successful_sha="$(python - <<'PY'
                   import json
@@ -169,6 +170,15 @@ jobs:
                       else
                           base_sha="$(git rev-parse HEAD^)"
                       fi
+                      if [[ "$EVENT_NAME" == "push" ]] && \
+                         [[ "$PUSH_FORCED" != "true" ]] && \
+                         [[ "$PUSH_BEFORE_SHA" =~ ^[0-9a-f]{40}$ ]] && \
+                         [[ ! "$PUSH_BEFORE_SHA" =~ ^0+$ ]] && \
+                         git merge-base --is-ancestor "$PUSH_BEFORE_SHA" HEAD; then
+                          onboarding_sha="$PUSH_BEFORE_SHA"
+                      else
+                          onboarding_sha="$(git rev-parse HEAD^)"
+                      fi
                   fi
                   if ! git cat-file -e "${base_sha}^{commit}" 2>/dev/null; then
                       base_sha="$(git rev-parse HEAD^)"
@@ -185,11 +195,12 @@ jobs:
                           --output "$fixture"
                   )
                   echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
+                  echo "onboarding_sha=$onboarding_sha" >> "$GITHUB_OUTPUT"
                   echo "fixture=$fixture" >> "$GITHUB_OUTPUT"
 
             - name: Validate new PES onboarding
               env:
-                  BASE_SHA: ${{ steps.baseline.outputs.sha }}
+                  BASE_SHA: ${{ steps.baseline.outputs.onboarding_sha }}
               run: |
                   python scripts/check_new_pes.py --base-ref "$BASE_SHA"
                   python -m unittest \
