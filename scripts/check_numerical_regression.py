@@ -31,6 +31,10 @@ METADATA_FIELDS = ("entry_point", "natoms", "nstates", "signature")
 RELATIVE_TOLERANCE = 1.0e-11
 ABSOLUTE_TOLERANCE = 5.0e-10
 SURFACE_ABSOLUTE_TOLERANCES = {
+    # The rebuilt CH2O fit contracts coefficients from an ill-conditioned
+    # DGELSS problem. Compensated accumulation limits the observed supported-
+    # compiler spread to 1.5e-8 eV across the 3,200-term expansion.
+    "CH2O/CH2O_RKHS": 5.0e-8,
     # Intel and ARM GNU Fortran reduce the 36,000 sGDML kernel terms in a
     # different order. The largest observed difference is 3.862e-9 eV.
     "H3O2m/H3O2m_sGDML_2024": 5.0e-9,

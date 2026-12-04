@@ -81,6 +81,11 @@ extension check, and a standalone-export check.
 | NaH2p_3D_RKHS_2008 | Implemented and independently compared | None; released well and grid checkpoints, catalog, and standalone gates pass |
 | AgAuHm_NN_2024 | Implemented and independently compared | None; rebuilt-release network checkpoints, catalog, and standalone gates pass |
 | N2O_Ames1_2023 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
+| N2O_Ames_B1b_2025 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
+| N2O_D2n_2026 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
+| N2O_D2nB_2026 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
+| O3_1Ap_RKHS | Implemented and independently compared | None; released fast-RKHS checkpoint, catalog, and standalone gates pass |
+| CH2O_RKHS | Implemented and independently compared | None; rebuilt-release energy and analytic-gradient checkpoint, catalog, and standalone gates pass |
 | CS2_Ames1_2024 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
 | CN2 RKHS 2021 | Blocked: authoritative repository omits two of three arrangement fits | Obtain the six missing RKHS data and weight files from the authors |
 
@@ -109,6 +114,29 @@ core. At distorted checkpoints the modern and released energies differ by
 less than `2.5e-11` hartree; the difference is the canonical CODATA
 inverse-centimeter conversion. Both surfaces provide numerical Cartesian
 gradients through the shared finite-difference implementation.
+
+## N2O refined, O3, and CH2O RKHS batch
+
+The three refined N2O surfaces share the Ames spectroscopic functional form
+with `N2O_Ames1_2023`, but retain independent released polynomial,
+dissociation, and damping parameters. Their immutable generators preserve the
+release-file digests, and the public evaluators provide canonical eV energies
+and numerical Cartesian gradients. The nine regression geometries include
+near-linear and bent structures that distinguish the B1b, D2n, and D2nB fits.
+
+`O3_1Ap_RKHS` embeds the released three-arrangement fast lookup representation
+and its asymptotic diatomic curves. Reusing that representation is numerically
+important because directly contracting the ill-conditioned released RKHS
+coefficients loses several microelectronvolts. The modern equilateral
+checkpoint differs from the independently rebuilt release by less than
+`4e-11` eV.
+
+`CH2O_RKHS` embeds all 3,200 released training geometries and coefficients,
+uses the core reciprocal-power kernel, all-pair distance Jacobian, and gradient
+chain rule, and preserves the released C--O--H--H atom order. At the distributed
+example geometry, rebuilt-release and modern energies agree within `5e-7` eV
+and Cartesian gradients within `2e-7` eV/angstrom. The difference is bounded
+floating-point cancellation in the rebuilt least-squares coefficients.
 
 ## CQPES PIP-NN batches
 

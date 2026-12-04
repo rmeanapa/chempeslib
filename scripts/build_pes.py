@@ -492,8 +492,26 @@ SUPPORT_SOURCES = {
     ("N2O", "N2O_Ames1_2023"): (
         "chempotpy_n2o_ames1_parameters.f90",
     ),
+    ("N2O", "N2O_Ames_B1b_2025"): (
+        "chempotpy_n2o_ames_b1b_2025_parameters.f90",
+        "chempotpy_n2o_refined_runtime.f90",
+    ),
+    ("N2O", "N2O_D2n_2026"): (
+        "chempotpy_n2o_d2n_2026_parameters.f90",
+        "chempotpy_n2o_refined_runtime.f90",
+    ),
+    ("N2O", "N2O_D2nB_2026"): (
+        "chempotpy_n2o_d2nb_2026_parameters.f90",
+        "chempotpy_n2o_refined_runtime.f90",
+    ),
     ("CS2", "CS2_Ames1_2024"): (
         "chempotpy_cs2_ames1_parameters.f90",
+    ),
+    ("O3", "O3_1Ap_RKHS"): (
+        "chempotpy_o3_1ap_rkhs_parameters.f90",
+    ),
+    ("CH2O", "CH2O_RKHS"): (
+        "chempotpy_ch2o_rkhs_parameters.f90",
     ),
 }
 CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "chempotpy" / "core"

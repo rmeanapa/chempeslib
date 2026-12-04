@@ -4,6 +4,7 @@ module chempotpy_ames_spectroscopic
     implicit none
     private
     public :: ames_triatomic_energy_hartree
+    public :: ames_refined_n2o_energy_hartree
 
     contains
 
@@ -64,4 +65,42 @@ module chempotpy_ames_spectroscopic
             & first_morse**4 + dissociation_parameters(3)*second_morse**2 + dissociation_parameters(4)*second_morse** &
             & 4 + bend_energy)/hartree_to_inverse_centimeter - minimum_hartree
     end function ames_triatomic_energy_hartree
+
+    !> @brief Evaluate the Ames B1b/D2n refined N2O polynomial and dissociation continuation.
+    pure function ames_refined_n2o_energy_hartree( nn_distance_angstrom, no_distance_angstrom, angle_radians, &
+            & minimum_hartree, reference_lengths_angstrom, alpha, dissociation_parameters, damping_parameters, &
+            & exponents, coefficients ) result(energy)
+        use chempotpy_constants, only: PI
+        use chempotpy_units,     only: hartree_to_inverse_centimeter
+        real(wp), intent(in) :: nn_distance_angstrom, no_distance_angstrom, angle_radians
+        real(wp), intent(in) :: minimum_hartree, reference_lengths_angstrom(2), alpha(2)
+        real(wp), intent(in) :: dissociation_parameters(6), damping_parameters(6)
+        integer, intent(in)  :: exponents(:,:)
+        real(wp), intent(in) :: coefficients(:)
+        real(wp)             :: angular_coordinate, angular_displacement, bend_coordinate, bend_energy
+        real(wp)             :: damping, energy, first_coordinate, first_morse, polynomial
+        real(wp)             :: second_coordinate, second_morse, stretch_fourth, stretch_squared
+        integer              :: coefficient_index
+        first_coordinate   = nn_distance_angstrom-reference_lengths_angstrom(1)
+        second_coordinate  = no_distance_angstrom-reference_lengths_angstrom(2)
+        angular_coordinate = sin(angle_radians)**2
+        polynomial         = 0.0_wp
+        do coefficient_index=1, size(coefficients)
+            polynomial = polynomial+coefficients(coefficient_index)* first_coordinate**exponents(coefficient_index,1)* &
+                & second_coordinate**exponents(coefficient_index,2)* angular_coordinate**exponents(coefficient_index,3)
+        enddo
+        stretch_squared      = (1.5_wp*first_coordinate)**2+second_coordinate**2
+        stretch_fourth       = (1.5_wp*first_coordinate)**4+second_coordinate**4
+        angular_displacement = PI-angle_radians
+        damping = exp(damping_parameters(1)*stretch_squared+damping_parameters(2)*stretch_fourth + &
+            & damping_parameters(3)*angular_displacement**2+damping_parameters(4)*angular_displacement**4)
+        first_morse     = 1.0_wp-exp(-alpha(1)*first_coordinate)
+        second_morse    = 1.0_wp-exp(-alpha(2)*second_coordinate)
+        bend_coordinate = 1.0_wp+cos(angle_radians)
+        bend_energy = (dissociation_parameters(5)*bend_coordinate**2 + dissociation_parameters(6)*bend_coordinate**4)* &
+            & exp(damping_parameters(5)*stretch_squared+damping_parameters(6)*stretch_fourth)
+        energy = (polynomial*damping+dissociation_parameters(1)*first_morse**2 + dissociation_parameters(2)* &
+            & first_morse**4+dissociation_parameters(3)*second_morse**2 + dissociation_parameters(4)*second_morse**4+ &
+            & bend_energy)/hartree_to_inverse_centimeter-minimum_hartree
+    end function ames_refined_n2o_energy_hartree
 end module chempotpy_ames_spectroscopic

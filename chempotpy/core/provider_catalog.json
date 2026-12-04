@@ -1332,6 +1332,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH2O",
+      "surface_name": "CH2O_RKHS",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH2O2",
       "surface_name": "CH2O2_LOCAL_PIPNN",
       "entry_point": "pes",
@@ -3512,6 +3522,36 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "N2O",
+      "surface_name": "N2O_Ames_B1b_2025",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "N2O",
+      "surface_name": "N2O_D2n_2026",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "N2O",
+      "surface_name": "N2O_D2nB_2026",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "N2O2",
       "surface_name": "N2O2_3A_PIP",
       "entry_point": "pes",
@@ -4354,6 +4394,16 @@
     {
       "system_name": "O3",
       "surface_name": "O3_1_5App_ZV",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "O3",
+      "surface_name": "O3_1Ap_RKHS",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,

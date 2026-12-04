@@ -14,6 +14,7 @@ def intro():
 
     Single-State Surfaces:
     1.  CH2O_PIPNN:           single-state surface of CH2O, ground state,      P
+    2.  CH2O_RKHS:            gradient-trained ground-state RKHS surface,      P/G
 
 
 
@@ -42,6 +43,10 @@ def intro_detail():
                                    on a full-dimensional accurate triplet state 
                                    potential energy surface", 
                                    Phys. Chem. Chem. Phys. 19, 23280-23288 (2017).
+    2.  CH2O_RKHS:            gradient-trained ground-state surface,
+                              availability: potential energy, analytic gradient
+                              functional form: symmetric RKHS
+                              ref: D. Koner and M. Meuwly, MMunibas RKHS_CH2O release
 
 
 
@@ -87,6 +92,13 @@ def check(system, surface, geom):
     if surface=='CH2O_PIPNN':
         geom_ordered=sorted(geom, key=lambda x: ("H", "C", "O").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("H", "C", "O").index(x[0]))
+        for iatom in range(natoms):
+            for idir in range(3):
+                xyz[iatom][idir]=geom_ordered[iatom][idir+1]
+
+    if surface=='CH2O_RKHS':
+        geom_ordered=sorted(geom, key=lambda x: ("C", "O", "H").index(x[0]))
+        rank_ordered=sorted(rank, key=lambda x: ("C", "O", "H").index(x[0]))
         for iatom in range(natoms):
             for idir in range(3):
                 xyz[iatom][idir]=geom_ordered[iatom][idir+1]

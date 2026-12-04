@@ -23,6 +23,9 @@ def intro():
     3.  N2O_3Ap_RKHS_2020:   global triplet A' RKHS surface,                                      P/G
     4.  N2O_3App_RKHS_2020:  global triplet A'' RKHS surface,                                     P/G
     5.  N2O_Ames1_2023:      ground-state Ames-1 spectroscopic surface,                            P/G
+    6.  N2O_Ames_B1b_2025:   ground-state Ames-B1b spectroscopic surface,                          P/G
+    7.  N2O_D2n_2026:        0.002 cm-1-accuracy Ames-D2n spectroscopic surface,                   P/G
+    8.  N2O_D2nB_2026:       rotationally refined Ames-D2nB spectroscopic surface,                 P/G
 
     Multi-State Surfaces:
     M1. N2O_13_1Ap_2025      multi-state surface of N2O, singlet, A' symmetry 1-13 state,         P/G
@@ -103,6 +106,13 @@ def intro_detail():
     4.  N2O_Ames1_2023:      ground-state damped-polynomial spectroscopic surface,
                              availability: potential energy, numerical gradient
                              ref: X. Huang, D. W. Schwenke, and T. J. Lee, Mol. Phys. (2023)
+    5.  N2O_Ames_B1b_2025:   refined ground-state damped-polynomial spectroscopic surface,
+                             availability: potential energy, numerical gradient
+                             ref: X. Huang, D. W. Schwenke, and S. Tashkun, JQSRT (2025)
+    6.  N2O_D2n_2026 and N2O_D2nB_2026:
+                             0.002 cm-1-accuracy ground-state spectroscopic surfaces,
+                             availability: potential energy, numerical gradient
+                             ref: X. Huang and D. W. Schwenke, PCCP (2026)
                              ref: Q. Meng, Y. Shu, Z. Varga, D. Zhang, D. G. Truhlar,
                                   "Automated Learning of a Dense Manifold of Electronic States
                                   and Electronic Energy Transfer and Reactions in Singlet O
@@ -174,7 +184,13 @@ def check(system, surface, geom):
                 xyz[iatom][idir]=geom_ordered[iatom][idir+1]
 
     #for N2O_13_1Ap_2025: input Cartesian should in order of NNO
-    if surface=='N2O_13_1Ap_2025' or 'N2O_13_1Ap_2025_AE' or 'N2O_11_1App_2025' or 'N2O_11_1App_AE_2025_AE' or 'N2O_13_1Ap_2026' or 'N2O_13_1Ap_2026_AE':
+    if surface in {
+        'N2O_13_1Ap_2025', 'N2O_13_1Ap_2025_AE', 'N2O_11_1App_2025',
+        'N2O_11_1App_AE_2025_AE', 'N2O_13_1Ap_2026',
+        'N2O_13_1Ap_2026_AE', 'N2O_Ames1_2023', 'N2O_Ames_B1b_2025',
+        'N2O_D2n_2026', 'N2O_D2nB_2026', 'N2O_3Ap_RKHS_2020',
+        'N2O_3App_RKHS_2020',
+    }:
         geom_ordered=sorted(geom, key=lambda x: ("N", "O").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("N", "O").index(x[0]))
         for iatom in range(natoms):

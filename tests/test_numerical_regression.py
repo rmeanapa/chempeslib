@@ -59,6 +59,20 @@ class NumericalRegressionTests(unittest.TestCase):
         )
         self.assertEqual(diagnostics, [])
 
+    def test_ch2o_rkhs_compensated_roundoff_passes(self) -> None:
+        diagnostics, _ = compare_records(
+            "CH2O/CH2O_RKHS",
+            record(["-15.9803215302526951"]),
+            record(["-15.9803215153515339"]),
+        )
+        self.assertEqual(diagnostics, [])
+
+    def test_ch2o_rkhs_material_change_fails(self) -> None:
+        diagnostics, _ = compare_records(
+            "CH2O/CH2O_RKHS", record(["-15.980320"]), record(["-15.980321"])
+        )
+        self.assertEqual(len(diagnostics), 1)
+
     def test_sgdml_tolerance_does_not_apply_to_other_surfaces(self) -> None:
         diagnostics, _ = compare_records(
             "H3/example",

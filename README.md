@@ -27,7 +27,7 @@ surfaces.
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog currently exposes **480 callable surfaces** across **145 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog currently exposes **485 callable surfaces** across **145 chemical systems**. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -166,7 +166,8 @@ The catalog currently exposes **480 callable surfaces** across **145 chemical sy
 <tr><td><code>C7H8S_S22_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
 <tr><td><code>C7H8S_S25_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>
 <tr><td><code>C7H8S_S25_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">3</td></tr>
-<tr><td rowspan="1" valign="top"><strong>CH<sub>2</sub>O</strong></td><td><code>CH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>CH<sub>2</sub>O</strong></td><td><code>CH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td><code>CH2O_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>CH<sub>2</sub>O<sub>2</sub></strong></td><td><code>CH2O2_LOCAL_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>CH2O2_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>CH2O2_Tew_2016</code></td><td>Analytic potential</td><td align="center">1</td></tr>
@@ -372,7 +373,7 @@ The catalog currently exposes **480 callable surfaces** across **145 chemical sy
 <tr><td><code>MXHWL_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>MXHWL_LEPS_ModelSurface_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>N<sub>2</sub>HOC<sup>+</sup></strong></td><td><code>N2HOCp_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="13" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_11_1App_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
+<tr><td rowspan="16" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_11_1App_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
 <tr><td><code>N2O_11_1App_AE_2025</code></td><td>Analytic potential</td><td align="center">11</td></tr>
 <tr><td><code>N2O_13_1Ap_2025</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_13_1Ap_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
@@ -385,6 +386,9 @@ The catalog currently exposes **480 callable surfaces** across **145 chemical sy
 <tr><td><code>N2O_3App_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_Ames1_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_Ames_B1b_2025</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_D2n_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_D2nB_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>N<sub>2</sub>O<sub>2</sub></strong></td><td><code>N2O2_3A_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O2_3A_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>N<sub>3</sub></strong></td><td><code>N3_4App_RKHS_2024</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -448,7 +452,7 @@ The catalog currently exposes **480 callable surfaces** across **145 chemical sy
 <tr><td rowspan="1" valign="top"><strong>NO<sub>3</sub></strong></td><td><code>NO3_2Epp_Viel_2017_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>O<sub>2</sub>H</strong></td><td><code>O2H_GEN</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>O<sub>2</sub>H<sub>3</sub></strong></td><td><code>O2H3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="35" valign="top"><strong>O<sub>3</sub></strong></td><td><code>O3_14_3Ap_2022</code></td><td>Analytic potential</td><td align="center">14</td></tr>
+<tr><td rowspan="36" valign="top"><strong>O<sub>3</sub></strong></td><td><code>O3_14_3Ap_2022</code></td><td>Analytic potential</td><td align="center">14</td></tr>
 <tr><td><code>O3_14_3Ap_2022_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">14</td></tr>
 <tr><td><code>O3_14_3Ap_2023</code></td><td>Analytic potential</td><td align="center">14</td></tr>
 <tr><td><code>O3_14_3Ap_2023_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">14</td></tr>
@@ -470,6 +474,7 @@ The catalog currently exposes **480 callable surfaces** across **145 chemical sy
 <tr><td><code>O3_1_5Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>O3_1_5App</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>O3_1_5App_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>O3_1Ap_RKHS</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>O3_2_1Ap</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>O3_2_1Ap_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>O3_2_3Ap</code></td><td>Analytic potential</td><td align="center">1</td></tr>

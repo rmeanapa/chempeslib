@@ -53,6 +53,7 @@ def intro():
     S8.  O3_2_3Ap:         single-state surface of O3, triplet, A' symmetry 1st excited state, P/G
     S9.  O3_2_5Ap:         single-state surface of O3, quintet, A' symmetry 1st excited state, P/G
     S10. O3_MBP_2017:      single-state surface of O3, ground state,                           P
+    S11. O3_1Ap_RKHS:      high-energy ground-singlet RKHS surface,                            P/G
 
 
     Multi-State Surfaces:
@@ -173,6 +174,11 @@ def intro_detail():
 
 
     Single-State Surfaces:
+    0.  O3_1Ap_RKHS:      high-energy ground-singlet RKHS surface,
+                          availability: potential energy, numerical gradient
+                          functional form: three-arrangement RKHS
+                          ref: M. Meuwly and co-workers, High-Energy Reaction Dynamics of O3
+
     1.  O3_1_1Ap:         single-state surface of O3, singlet, A' symmetry ground state,
                           availability: potential energy, gradient 
                           functional form: PIP

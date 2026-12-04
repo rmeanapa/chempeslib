@@ -6,10 +6,158 @@ module chempotpy_rkhs
     public :: evaluate_ts2_rp25_2d
     public :: evaluate_ts2_rp2_3d
     public :: evaluate_ts2_rp26_3d
+    public :: evaluate_ts2_rp24_rp26_fast_3d
+    public :: add_compensated
+    public :: rkhs_lookup_index_3d
     public :: reciprocal_power_n2
     public :: reciprocal_power_n2_m5
+    public :: reciprocal_power_n3
+    public :: reciprocal_power_n3_derivative
 
     contains
+
+    !> @brief Evaluate a 3D TS2/RP2-m4/RP2-m6 RKHS from immutable fast lookup sums.
+    pure subroutine evaluate_ts2_rp24_rp26_fast_3d( point, lookup_sums, value )
+        real(wp), intent(in)  :: point(3), lookup_sums(:)
+        real(wp), intent(out) :: value
+        real(wp)              :: gamma_new(size(lookup_sums)), gamma_old(size(lookup_sums))
+        integer               :: first_index, first_mode, new_index, old_index
+        integer               :: second_index, second_mode, third_index
+        gamma_old = lookup_sums
+        gamma_new = gamma_old
+        do first_index=1, 3
+            do second_index=1, 2
+                do first_mode=0, 1
+                    do second_mode=0, 1
+                        new_index            = sigma_index_2d(first_index, second_index, first_mode, second_mode)
+                        gamma_new(new_index) = 0.0_wp
+                        do third_index=1, 2
+                            old_index = sigma_index_3d(first_index, second_index, third_index, first_mode, &
+                                & second_mode, 0)
+                            gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f3(point(3), &
+                                & third_index, 6)
+                            old_index = sigma_index_3d(first_index, second_index, third_index, first_mode, &
+                                & second_mode, 1)
+                            gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f2(point(3), &
+                                & third_index)
+                        enddo
+                    enddo
+                enddo
+            enddo
+        enddo
+        gamma_old(1:24) = gamma_new(1:24)
+        do first_index=1, 3
+            do first_mode=0, 1
+                new_index            = sigma_index_1d(first_index, first_mode)
+                gamma_new(new_index) = 0.0_wp
+                do second_index=1, 2
+                    old_index = sigma_index_2d(first_index, second_index, first_mode, 0)
+                    gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f3(point(2), &
+                        & second_index, 4)
+                    old_index = sigma_index_2d(first_index, second_index, first_mode, 1)
+                    gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f2(point(2), &
+                        & second_index)
+                enddo
+            enddo
+        enddo
+        value = 0.0_wp
+        do first_index=1, 3
+            value = value+gamma_new(sigma_index_1d(first_index, 0))*taylor_f3(point(1), first_index) + &
+                & gamma_new(sigma_index_1d(first_index, 1))*taylor_f2(point(1), first_index)
+        enddo
+    end subroutine evaluate_ts2_rp24_rp26_fast_3d
+
+    !> @brief Return the flattened fast-RKHS lookup column for a three-dimensional point.
+    pure integer function rkhs_lookup_index_3d( point, first_grid, second_grid, third_grid ) result(index)
+        real(wp), intent(in) :: point(3), first_grid(:), second_grid(:), third_grid(:)
+        integer              :: z(3)
+        z(1)  = lower_grid_index(first_grid, point(1))
+        z(2)  = lower_grid_index(second_grid, point(2))
+        z(3)  = lower_grid_index(third_grid, point(3))
+        index = z(3)+1+z(2)*(size(third_grid)+1) + z(1)*(size(third_grid)+1)*(size(second_grid)+1)
+    end function rkhs_lookup_index_3d
+
+    !> @brief Return the lower bracketing grid index, including zero and upper sentinels.
+    pure integer function lower_grid_index( grid, value ) result(index)
+        real(wp), intent(in) :: grid(:), value
+        integer              :: left, middle, right
+        if( value < grid(1) )then
+            index = 0
+            return
+        elseif( value > grid(size(grid)) )then
+            index = size(grid)
+            return
+        endif
+        left = 1; right = size(grid)
+        do while( left <= right )
+            middle = (left+right)/2
+            if( grid(middle) > value )then
+                right = middle-1
+            else
+                left = middle+1
+            endif
+        enddo
+        index = (left+right)/2
+    end function lower_grid_index
+
+    !> @brief Map one fixed fast-RKHS mode and kernel index to its lookup row.
+    pure integer function sigma_index_1d( first_index, first_mode ) result(index)
+        integer, intent(in) :: first_index, first_mode
+        index = 2*first_index-first_mode
+    end function sigma_index_1d
+
+    !> @brief Map two fixed fast-RKHS dimensions to their lookup row.
+    pure integer function sigma_index_2d( first_index, second_index, first_mode, second_mode ) result(index)
+        integer, intent(in) :: first_index, second_index, first_mode, second_mode
+        index = sigma_index_1d(first_index, first_mode)+(2*second_index-second_mode-1)*6
+    end function sigma_index_2d
+
+    !> @brief Map three fixed fast-RKHS dimensions to their lookup row.
+    pure integer function sigma_index_3d( first_index, second_index, third_index, first_mode, second_mode, &
+            & third_mode ) result(index)
+        integer, intent(in) :: first_index, second_index, third_index, first_mode, second_mode, third_mode
+        index = sigma_index_2d(first_index, second_index, first_mode, second_mode) + (2*third_index-third_mode-1)*24
+    end function sigma_index_3d
+
+    !> @brief Return an n=2 reciprocal-power f2 basis value.
+    pure real(wp) function reciprocal_f2( value, index ) result(basis)
+        real(wp), intent(in) :: value
+        integer, intent(in)  :: index
+        if( index == 1 )then
+            basis = 1.0_wp
+        else
+            basis = value
+        endif
+    end function reciprocal_f2
+
+    !> @brief Return an n=2 reciprocal-power f3 basis value.
+    pure real(wp) function reciprocal_f3( value, index, decay_power ) result(basis)
+        real(wp), intent(in) :: value
+        integer, intent(in)  :: index, decay_power
+        basis = value**(-decay_power-index)
+    end function reciprocal_f3
+
+    !> @brief Return a Taylor-spline n=2 f2 basis value.
+    pure real(wp) function taylor_f2( value, index ) result(basis)
+        real(wp), intent(in) :: value
+        integer, intent(in)  :: index
+        select case( index )
+        case( 1 ); basis = value**3-1.5_wp
+        case( 2 ); basis = value
+        case default; basis = value**2
+        end select
+    end function taylor_f2
+
+    !> @brief Return a Taylor-spline n=2 f3 basis value.
+    pure real(wp) function taylor_f3( value, index ) result(basis)
+        real(wp), intent(in) :: value
+        integer, intent(in)  :: index
+        if( index == 1 )then
+            basis = 1.0_wp
+        else
+            basis = value
+        endif
+    end function taylor_f3
 
     !> @brief Evaluate a 2D order-two Taylor-spline/reciprocal-power RKHS.
     pure subroutine evaluate_ts2_rp25_2d( point, angular_grid, radial_grid, coefficients, value )
@@ -213,6 +361,54 @@ module chempotpy_rkhs
         second_factor = 4.0_wp/real((decay_power+2)*(decay_power+3), wp)
         value         = first_factor/larger**(decay_power+1) - second_factor*smaller/larger**(decay_power+2)
     end function reciprocal_power_n2
+
+    !> @brief Evaluate the released n=3 reciprocal-power kernels used by symmetric molecular RKHS fits.
+    pure elemental function reciprocal_power_n3( first, second, decay_power ) result(value)
+        real(wp), intent(in) :: first, second
+        integer, intent(in)  :: decay_power
+        real(wp)             :: value, larger, smaller
+        smaller = min(first, second)
+        larger  = max(first, second)
+        select case( decay_power )
+        case( 0 )
+            value = 3.0_wp/larger-3.0_wp/2.0_wp*smaller/larger**2 + 3.0_wp/10.0_wp*smaller**2/larger**3
+        case( 1 )
+            value = 3.0_wp/(4.0_wp*larger**2)-3.0_wp/5.0_wp*smaller/larger**3 + 3.0_wp/20.0_wp*smaller**2/larger**4
+        case( 5 )
+            value = 3.0_wp/(56.0_wp*larger**6)-1.0_wp/14.0_wp*smaller/larger**7 + 1.0_wp/40.0_wp*smaller**2/ larger**8
+        case default
+            value = 0.0_wp
+        end select
+    end function reciprocal_power_n3
+
+    !> @brief Differentiate the released n=3 reciprocal-power kernels by their first coordinate.
+    pure elemental function reciprocal_power_n3_derivative( first, second, decay_power ) result(value)
+        real(wp), intent(in) :: first, second
+        integer, intent(in)  :: decay_power
+        real(wp)             :: value
+        select case( decay_power )
+        case( 0 )
+            if( first <= second )then
+                value = 3.0_wp/5.0_wp*first/second**3-3.0_wp/(2.0_wp*second**2)
+            else
+                value = -3.0_wp/first**2+3.0_wp*second/first**3-9.0_wp/10.0_wp*second**2/first**4
+            endif
+        case( 1 )
+            if( first <= second )then
+                value = 3.0_wp/10.0_wp*first/second**4-3.0_wp/(5.0_wp*second**3)
+            else
+                value = -3.0_wp/(2.0_wp*first**3)+9.0_wp/5.0_wp*second/first**4 - 3.0_wp/5.0_wp*second**2/first**5
+            endif
+        case( 5 )
+            if( first <= second )then
+                value = 1.0_wp/20.0_wp*first/second**8-1.0_wp/(14.0_wp*second**7)
+            else
+                value = -1.0_wp/5.0_wp*second**2/first**9+0.5_wp*second/first**8 - 9.0_wp/(28.0_wp*first**7)
+            endif
+        case default
+            value = 0.0_wp
+        end select
+    end function reciprocal_power_n3_derivative
 
     !> @brief Differentiate an n=2 reciprocal-power kernel by its first coordinate.
     pure elemental function reciprocal_power_n2_derivative( first, second, decay_power ) result(value)

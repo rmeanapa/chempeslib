@@ -23,6 +23,7 @@ sys.path.insert(0, str(REPOSITORY_ROOT))
 from chempotpy.core.registry import discover_surface_sources  # noqa: E402
 from scripts.capture_library_references import (  # noqa: E402
     REGRESSION_GEOMETRY_COUNT,
+    SURFACE_GEOMETRY_SYSTEMS,
     coordinates,
 )
 from scripts.check_numerical_regression import (  # noqa: E402
@@ -70,6 +71,7 @@ def call_surface(
     system_name: str,
     geometry_index: int,
     data_root: Path,
+    surface_name: Optional[str] = None,
 ) -> Sequence[float]:
     """Evaluate one fixture geometry through its historical Python wrapper."""
 
@@ -78,6 +80,9 @@ def call_surface(
     atom_count = int(record["natoms"])
     state_count = int(record["nstates"])
     geometry_variant = "torsion" if system_name == "C6H6O" else ""
+    geometry_system = SURFACE_GEOMETRY_SYSTEMS.get(
+        (system_name, surface_name), system_name
+    ) if surface_name is not None else system_name
     if entry_point == "pes" and len(arguments) == 6 and arguments[2] != "path":
         atom_count = 5
     elif entry_point == "pes" and len(arguments) in (8, 9):
@@ -87,7 +92,7 @@ def call_surface(
             atom_count,
             geometry_index,
             geometry_variant,
-            system_name,
+            geometry_system,
         ),
         dtype=np.float64,
     )
@@ -188,6 +193,7 @@ def validate_one(output_root: Path, key: str, record: dict) -> dict:
             system_name,
             geometry_index,
             output_root,
+            surface_name,
         ))
     return {"key": key, "values": actual}
 
