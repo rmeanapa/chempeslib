@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the system-level PES summary table in the project README."""
+"""Generate the compact system index and detailed PES catalog in README."""
 
 from __future__ import annotations
 
@@ -19,8 +19,14 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 README = REPOSITORY_ROOT / "README.md"
 FIXTURE = REPOSITORY_ROOT / "tests" / "data" / "all_surface_references.json"
-START_MARKER = "<!-- BEGIN GENERATED PES CATALOG -->"
-END_MARKER = "<!-- END GENERATED PES CATALOG -->"
+SYSTEM_HEADING = "## Supported systems"
+DETAIL_HEADING = "## Detailed potential energy surface catalog"
+LEGACY_HEADING = "## Potential energy surface catalog"
+SYSTEM_START_MARKER = "<!-- BEGIN GENERATED SYSTEM CATALOG -->"
+SYSTEM_END_MARKER = "<!-- END GENERATED SYSTEM CATALOG -->"
+DETAIL_START_MARKER = "<!-- BEGIN GENERATED PES CATALOG -->"
+DETAIL_END_MARKER = "<!-- END GENERATED PES CATALOG -->"
+SYSTEM_COLUMNS = 4
 MODEL_FAMILIES = (
     (re.compile(r"Botschwina", re.IGNORECASE), "spectroscopic polynomial"),
     (re.compile(r"Murrell", re.IGNORECASE), "extended-Rydberg many-body"),
@@ -107,18 +113,29 @@ def surface_description(source: SurfaceSource) -> str:
     return "{} {}".format(initial_capital(family), representation)
 
 
-def generated_catalog() -> str:
-    """Render the grouped Markdown surface table."""
+def surface_year(surface_name: str):
+    """Return the newest four-digit year encoded in a surface name."""
 
-    sources = tuple(sorted(
-        (
-            source for source in discover_surface_sources()
-            if source.is_surface
-        ),
-        key=lambda source: (
-            source.system_name.casefold(), source.surface_name.casefold()
-        ),
-    ))
+    years = tuple(
+        int(match.group(0))
+        for match in re.finditer(r"(?<!\d)(?:19|20)\d{2}(?!\d)", surface_name)
+    )
+    return max(years) if years else None
+
+
+def surface_sort_key(source: SurfaceSource):
+    """Sort dated surfaces newest-first, then use a stable name fallback."""
+
+    year = surface_year(source.surface_name)
+    return (year is None, -(year or 0), source.surface_name.casefold())
+
+
+def catalog_sources():
+    """Return the callable catalog and its matching numerical records."""
+
+    sources = tuple(
+        source for source in discover_surface_sources() if source.is_surface
+    )
     records = json.loads(FIXTURE.read_text())["surfaces"]
     keys = {
         "{}/{}".format(source.system_name, source.surface_name)
@@ -126,15 +143,55 @@ def generated_catalog() -> str:
     }
     if keys != set(records):
         raise ValueError("README catalog and numerical fixture differ")
+    return sources, records
+
+
+def generated_system_catalog() -> str:
+    """Render a compact grid containing only the supported systems."""
+
+    sources, _ = catalog_sources()
+    system_names = sorted(
+        {source.system_name for source in sources}, key=str.casefold
+    )
+    lines = [
+        "ChemPotPy currently covers **{} chemical systems**. Each entry gives "
+        "the exact Python system key and its chemical composition.".format(
+            len(system_names)
+        ),
+        "",
+        "<table>",
+        "<thead>",
+        "<tr>{}</tr>".format("<th>System</th>"*SYSTEM_COLUMNS),
+        "</thead>",
+        "<tbody>",
+    ]
+    for offset in range(0, len(system_names), SYSTEM_COLUMNS):
+        row = system_names[offset:offset+SYSTEM_COLUMNS]
+        cells = [
+            "<td><code>{}</code> — {}</td>".format(
+                system_name, chemical_composition(system_name)
+            )
+            for system_name in row
+        ]
+        cells.extend("<td></td>" for _ in range(SYSTEM_COLUMNS-len(cells)))
+        lines.append("<tr>{}</tr>".format("".join(cells)))
+    lines.extend(("</tbody>", "</table>"))
+    return "\n".join(lines)
+
+
+def generated_catalog() -> str:
+    """Render the grouped detailed surface table."""
+
+    sources, records = catalog_sources()
     systems = defaultdict(list)
     for source in sources:
         systems[source.system_name].append(source)
     lines = [
-        "The catalog currently exposes **{} callable surfaces** across "
-        "**{} chemical systems**. The final column gives the number of "
-        "electronic surfaces represented by each callable PES or DPEM entry.".format(
-            len(sources), len(systems)
-        ),
+        "The catalog exposes **{} callable surfaces**. Within each system, "
+        "surface names containing a four-digit year are listed newest to "
+        "oldest; entries without a year follow in alphabetical order. The "
+        "final column gives the number of electronic surfaces represented by "
+        "each callable PES or DPEM entry.".format(len(sources)),
         "",
         "<table>",
         "<thead>",
@@ -144,7 +201,9 @@ def generated_catalog() -> str:
         "<tbody>",
     ]
     for system_name in sorted(systems, key=str.casefold):
-        system_sources = systems[system_name]
+        system_sources = sorted(
+            systems[system_name], key=surface_sort_key
+        )
         for source_index, source in enumerate(system_sources):
             key = "{}/{}".format(source.system_name, source.surface_name)
             cells = []
@@ -164,26 +223,73 @@ def generated_catalog() -> str:
     return "\n".join(lines)
 
 
-def updated_readme(original: str) -> str:
-    """Return README text with the generated catalog replaced."""
+def section_bounds(text: str, heading: str):
+    """Return the half-open bounds of a top-level README section."""
 
-    if original.count(START_MARKER) != 1 or original.count(END_MARKER) != 1:
-        raise ValueError("README must contain one PES catalog marker pair")
-    start = original.index(START_MARKER)+len(START_MARKER)
-    end = original.index(END_MARKER)
-    if start > end:
-        raise ValueError("README PES catalog markers are reversed")
-    return (
-        original[:start]
-        + "\n\n"
-        + generated_catalog()
-        + "\n\n"
-        + original[end:]
+    start = text.index(heading)
+    next_heading = text.find("\n## ", start+len(heading))
+    return start, len(text) if next_heading < 0 else next_heading+1
+
+
+def generated_system_section() -> str:
+    """Return the complete compact supported-systems section."""
+
+    return "\n".join(
+        (
+            SYSTEM_HEADING,
+            "",
+            "This compact index shows the chemical systems available in the "
+            "library. The complete surface-level catalog appears at the end "
+            "of this README.",
+            "",
+            SYSTEM_START_MARKER,
+            "",
+            generated_system_catalog(),
+            "",
+            SYSTEM_END_MARKER,
+        )
     )
 
 
+def generated_detail_section() -> str:
+    """Return the complete detailed surface-catalog section."""
+
+    return "\n".join(
+        (
+            DETAIL_HEADING,
+            "",
+            "This table groups every callable PES and DPEM entry by chemical "
+            "composition. Each row gives the exact surface name used by the "
+            "Python and standalone-export interfaces.",
+            "",
+            DETAIL_START_MARKER,
+            "",
+            generated_catalog(),
+            "",
+            DETAIL_END_MARKER,
+        )
+    )
+
+
+def updated_readme(original: str) -> str:
+    """Return README text with both generated catalog sections normalized."""
+
+    text = original
+    if SYSTEM_HEADING in text:
+        start, end = section_bounds(text, SYSTEM_HEADING)
+    elif LEGACY_HEADING in text:
+        start, end = section_bounds(text, LEGACY_HEADING)
+    else:
+        raise ValueError("README must contain a supported-systems section")
+    text = text[:start]+generated_system_section()+"\n\n"+text[end:]
+    if DETAIL_HEADING in text:
+        start, end = section_bounds(text, DETAIL_HEADING)
+        text = text[:start]+text[end:]
+    return text.rstrip()+"\n\n"+generated_detail_section()+"\n"
+
+
 def main() -> int:
-    """Write or verify the README PES catalog."""
+    """Write or verify the README system and PES catalogs."""
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -192,7 +298,7 @@ def main() -> int:
     updated = updated_readme(original)
     if arguments.check:
         if original != updated:
-            print("outdated: README.md PES catalog")
+            print("outdated: README.md system or PES catalog")
             return 1
     else:
         README.write_text(updated)
