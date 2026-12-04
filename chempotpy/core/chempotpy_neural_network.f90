@@ -71,17 +71,18 @@ module chempotpy_neural_network
     !> @brief Evaluate a two-hidden-layer tanh network using released min--max scaling.
     subroutine evaluate_minmax_two_hidden_tanh_network( inputs, input_minima, input_maxima, &
             & input_hidden_weights, hidden_1_biases, hidden_hidden_weights, hidden_2_biases, &
-            & hidden_output_weights, output_bias, output_minimum, output_maximum, output )
-        real(wp), intent(in)  :: inputs(:), input_minima(:), input_maxima(:)
-        real(wp), intent(in)  :: input_hidden_weights(:,:), hidden_1_biases(:)
-        real(wp), intent(in)  :: hidden_hidden_weights(:,:), hidden_2_biases(:)
-        real(wp), intent(in)  :: hidden_output_weights(:), output_bias
-        real(wp), intent(in)  :: output_minimum, output_maximum
-        real(wp), intent(out) :: output
-        real(wp)              :: hidden_1_values(size(hidden_1_biases))
-        real(wp)              :: hidden_2_values(size(hidden_2_biases))
-        real(wp)              :: normalized_inputs(size(inputs)), normalized_output
-        integer               :: input_index, node_index, previous_index
+            & hidden_output_weights, output_bias, output_minimum, output_maximum, output, activate_output )
+        real(wp), intent(in)          :: inputs(:), input_minima(:), input_maxima(:)
+        real(wp), intent(in)          :: input_hidden_weights(:,:), hidden_1_biases(:)
+        real(wp), intent(in)          :: hidden_hidden_weights(:,:), hidden_2_biases(:)
+        real(wp), intent(in)          :: hidden_output_weights(:), output_bias
+        real(wp), intent(in)          :: output_minimum, output_maximum
+        real(wp), intent(out)         :: output
+        logical, intent(in), optional :: activate_output
+        real(wp)                      :: hidden_1_values(size(hidden_1_biases))
+        real(wp)                      :: hidden_2_values(size(hidden_2_biases))
+        real(wp)                      :: normalized_inputs(size(inputs)), normalized_output
+        integer                       :: input_index, node_index, previous_index
         do input_index=1, size(inputs)
             normalized_inputs(input_index) = 2.0_wp*(inputs(input_index)-input_minima(input_index))/ &
                 & (input_maxima(input_index)-input_minima(input_index))-1.0_wp
@@ -106,6 +107,9 @@ module chempotpy_neural_network
         do previous_index=1, size(hidden_2_biases)
             normalized_output = normalized_output+hidden_2_values(previous_index)*hidden_output_weights(previous_index)
         enddo
+        if( present(activate_output) )then
+            if( activate_output ) normalized_output = tanh(normalized_output)
+        endif
         output = (normalized_output+1.0_wp)*(output_maximum-output_minimum)/2.0_wp+output_minimum
     end subroutine evaluate_minmax_two_hidden_tanh_network
 

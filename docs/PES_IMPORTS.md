@@ -932,3 +932,36 @@ constants. HOSi agrees with an independent contraction of its 293 published
 two- and three-body coefficients. Each surface additionally has nine
 end-to-end regression geometries, strict warning compilation, isolated
 Python-extension coverage, and standalone-export validation.
+
+### SO2, rare-gas, alkali, surface, and transferable-alkane batch
+
+Nine callable surfaces were added from their authors' public releases. The
+three SO2 spline surfaces come from Zenodo record `4382280`; the Rb2 triplet
+and Rb3 quartet RP-RKHS models from record `5379475`; the rigid C2O--He RANGE
+surface from record `15505121`; and the rigid NO+--H2 RKHS surface from record
+`3928184`. The transferable n-alkane MB-PIP is from revision
+`68bee96eb79b07c6927b8cfe5648c9e1a3ea42a9` of
+`szquchen/alkane_PES`, and the ortho-site H2/BN PIP-NN is from revision
+`c52c631f3c8693515da0a6bb902afb6e3cfad2f5` of
+`Kuravax/pes_bnplush2_sitespecific`.
+
+All released grids, spline coefficients, RKHS expansions, polynomial
+coefficients, and neural-network parameters are immutable PES-owned module
+data. Evaluation performs no setup call or file access. Shared geometry,
+coordinate flattening, units, and neural-network evaluation remain in the
+core library. The H2/BN public coordinates deliberately retain the release's
+canonical periodic lattice frame: the first two atoms are H, while the B and
+N Cartesian z coordinates supply the two local surface heights.
+
+The SO2 reference examples reproduce their released values within
+`1.0e-17` eV, and the NO+--H2 angular grid agrees at the printed precision.
+The H2/BN checkpoint is `5.99749847486702` eV in both implementations. The
+n-C14H30 example gives `-551.570797215026` hartree in the released and modern
+energy evaluators. The Rb3 release equilibrium checkpoint is
+`-1137.96231553957 cm-1`. In addition, every surface has nine end-to-end
+catalog points spanning endpoint, interpolated, and locally distorted
+geometries, and every source passes strict Fortran 2018 warning compilation.
+
+The formic-acid dimer requested with this batch was not duplicated. The
+existing `C2H4O4_FAD_PIP` is already the self-contained Qu--Bowman FAD model;
+its complete 13,475-geometry release comparison is documented above.

@@ -25,6 +25,44 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("H2BN", "H2BN_Ortho_PIPNN_2025"): (
+        "chempotpy_h2bn_ortho_parameters.f90",
+        "chempotpy_h2bn_ortho_runtime.f90",
+    ),
+    ("nAlkane", "nAlkane_MB_PIP_2024"): (
+        "chempotpy_nalkane_bemsa2.f90",
+        "chempotpy_nalkane_bemsa3.f90",
+        "chempotpy_nalkane_bemsa21.f90",
+        "chempotpy_nalkane_bemsa4.f90",
+        "chempotpy_nalkane_bemsa31.f90",
+        "chempotpy_nalkane_bemsa22.f90",
+        "chempotpy_nalkane_parameters.f90",
+        "chempotpy_nalkane_runtime.f90",
+    ),
+    ("NOH2p", "NOH2p_4D_RKHS_2020"): (
+        "chempotpy_noh2p_4d_rkhs_parameters.f90",
+    ),
+    ("SO2", "SO2_X_CCSDTF12_2016"): (
+        "chempotpy_so2_spline_runtime.f90",
+        "chempotpy_so2_x_ccsdtf12_parameters.f90",
+    ),
+    ("SO2", "SO2_X_MRCIF12_2016"): (
+        "chempotpy_so2_spline_runtime.f90",
+        "chempotpy_so2_x_mrcif12_parameters.f90",
+    ),
+    ("SO2", "SO2_C_MRCIF12_2016"): (
+        "chempotpy_so2_spline_runtime.f90",
+        "chempotpy_so2_c_mrcif12_parameters.f90",
+    ),
+    ("C2OHe", "C2OHe_RANGE_2025"): (
+        "chempotpy_c2ohe_range_parameters.f90",
+    ),
+    ("Rb2", "Rb2_3Su_RPRKHS_2021"): (
+        "chempotpy_rb2_rprkhs_parameters.f90",
+    ),
+    ("Rb3", "Rb3_4A2p_RPRKHS_2021"): (
+        "chempotpy_rb3_rprkhs_parameters.f90",
+    ),
     **{
         ("C6H6O", surface): (
             "chempotpy_phenol_lan_2005.f90",

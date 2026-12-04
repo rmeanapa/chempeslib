@@ -30,7 +30,7 @@ AVAILABILITY_PATTERN = re.compile(
 DERIVATIVE_PATTERN = re.compile(
     r"(?im)^!\s*Number of derivatives\s*:\s*(\d+)"
 )
-VARIABLE_ATOM_SYSTEMS = {"AlmHn", "Aln", "SiOH"}
+VARIABLE_ATOM_SYSTEMS = {"AlmHn", "Aln", "SiOH", "nAlkane"}
 
 
 def availability_map() -> dict[str, str]:

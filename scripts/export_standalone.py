@@ -18,6 +18,7 @@ from chempotpy.core.catalog import (
 from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 from scripts.capture_library_references import (
     REGRESSION_GEOMETRY_COUNT,
+    VARIABLE_ATOM_COUNTS,
     assignments,
     compile_dependencies,
     first_integer_parameter,
@@ -60,7 +61,7 @@ def surface_interface(source: SurfaceSource) -> tuple[str, str, int, int]:
     if len(arguments) in {8, 9}:
         atom_count = 3
     elif entry_point == "pes" and len(arguments) == 6 and arguments[2] != "path":
-        atom_count = 5
+        atom_count = VARIABLE_ATOM_COUNTS.get(source.system_name, 5)
     else:
         atom_count = first_integer_parameter(source_text, "natoms", "atom_count")
     state_count = first_integer_parameter(source_text, "nstates", "state_count")

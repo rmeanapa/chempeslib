@@ -102,15 +102,25 @@ def resolve_atom_symbols(
                 )
             )
         return resolved
-    if record.variable_atom_count:
-        raise SurfaceCatalogError(
-            "{} has a variable composition; atom_symbols are required".format(
-                record.key
-            )
-        )
     system_module = importlib.import_module(
         "chempotpy.{}".format(record.system_name)
     )
+    if record.variable_atom_count:
+        default_symbols = getattr(system_module, "DEFAULT_ATOM_SYMBOLS", None)
+        if default_symbols is None:
+            raise SurfaceCatalogError(
+                "{} has a variable composition; atom_symbols are required".format(
+                    record.key
+                )
+            )
+        resolved = tuple(str(symbol) for symbol in default_symbols)
+        if len(resolved) != record.atom_count:
+            raise SurfaceCatalogError(
+                "default composition for {} has {} atoms; expected {}".format(
+                    record.key, len(resolved), record.atom_count
+                )
+            )
+        return resolved
     module_symbols = getattr(system_module, "ATOM_SYMBOLS", None)
     if module_symbols is not None:
         resolved = tuple(str(symbol) for symbol in module_symbols)
