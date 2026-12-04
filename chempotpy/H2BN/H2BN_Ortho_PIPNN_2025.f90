@@ -1,4 +1,4 @@
-! System:                        H2 over a deformable BN ortho site
+! System:                        H2BN
 ! Functional form:               Symmetry-adapted Fourier/PIP neural network
 ! Common name:                   H2/BN ortho-site PIP-NN
 ! Reference:                     Kuravax/pes_bnplush2_sitespecific release (2025)

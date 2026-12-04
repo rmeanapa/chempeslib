@@ -1,11 +1,11 @@
-! System:                        CnH(2n+2), n = 4 to 30
+! System:                        nAlkane
 ! Functional form:               Transferable many-body permutationally invariant polynomial
 ! Common name:                   Transferable n-alkane MB-PIP
 ! Reference:                     C. Qu et al., J. Chem. Theory Comput. 20, 9339 (2024)
 ! Number of derivatives:         0
 ! Number of bodies:              4
 ! Number of electronic surfaces: 1
-! Interface:                     variable-atom PES
+! Interface:                     PES
 ! Data file:                     none; immutable released coefficients are embedded
 ! Notes:                         Trained on n-C14H30 and tested from n-C4H10 through n-C30H62.
 
