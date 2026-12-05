@@ -38,6 +38,10 @@ SURFACE_ABSOLUTE_TOLERANCES = {
     # Intel and ARM GNU Fortran reduce the 36,000 sGDML kernel terms in a
     # different order. The largest observed difference is 3.862e-9 eV.
     "H3O2m/H3O2m_sGDML_2024": 5.0e-9,
+    # x86 and ARM round a center distance one ULP apart before this
+    # cancellation-sensitive 8,075-term RKHS contraction. The largest
+    # observed output difference is 8.574e-10 eV.
+    "H6/H6_paraH2_3B_RKHS_2022": 1.0e-9,
 }
 MAX_WORKFLOW_ANNOTATIONS = 50
 

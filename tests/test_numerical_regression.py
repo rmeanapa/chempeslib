@@ -73,6 +73,22 @@ class NumericalRegressionTests(unittest.TestCase):
         )
         self.assertEqual(len(diagnostics), 1)
 
+    def test_h6_rkhs_x86_roundoff_passes(self) -> None:
+        diagnostics, _ = compare_records(
+            "H6/H6_paraH2_3B_RKHS_2022",
+            record(["-1.07438818079164090E-003"]),
+            record(["-1.07438732343370690E-003"]),
+        )
+        self.assertEqual(diagnostics, [])
+
+    def test_h6_rkhs_material_change_fails(self) -> None:
+        diagnostics, _ = compare_records(
+            "H6/H6_paraH2_3B_RKHS_2022",
+            record(["-1.07438932343370690E-003"]),
+            record(["-1.07438732343370690E-003"]),
+        )
+        self.assertEqual(len(diagnostics), 1)
+
     def test_sgdml_tolerance_does_not_apply_to_other_surfaces(self) -> None:
         diagnostics, _ = compare_records(
             "H3/example",
