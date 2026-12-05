@@ -25,6 +25,22 @@ from chempotpy.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("He4", "He4_4B_NA_GP_2023"): (
+        "chempotpy_he4_classifier.f90",
+        "chempotpy_he4_gp_parameters.f90",
+    ),
+    ("H6", "H6_paraH2_3B_RKHS_2022"): (
+        "chempotpy_h6_parah2_parameters.f90",
+    ),
+    ("H8", "H8_paraH2_4B_NN_2024"): (
+        "chempotpy_h8_parah2_parameters.f90",
+    ),
+    ("HDCO_H2", "HDCO_H2_VLM_2026"): (
+        "chempotpy_hdco_h2_parameters.f90",
+    ),
+    ("D2CO_H2", "D2CO_H2_VLM_2026"): (
+        "chempotpy_d2co_h2_parameters.f90",
+    ),
     ("H2BN", "H2BN_Ortho_PIPNN_2025"): (
         "chempotpy_h2bn_ortho_parameters.f90",
         "chempotpy_h2bn_ortho_runtime.f90",
@@ -38,6 +54,15 @@ SUPPORT_SOURCES = {
         "chempotpy_nalkane_bemsa22.f90",
         "chempotpy_nalkane_parameters.f90",
         "chempotpy_nalkane_runtime.f90",
+    ),
+    ("nAlkane", "chempotpy_nalkane_runtime"): (
+        "chempotpy_nalkane_bemsa2.f90",
+        "chempotpy_nalkane_bemsa3.f90",
+        "chempotpy_nalkane_bemsa21.f90",
+        "chempotpy_nalkane_bemsa4.f90",
+        "chempotpy_nalkane_bemsa31.f90",
+        "chempotpy_nalkane_bemsa22.f90",
+        "chempotpy_nalkane_parameters.f90",
     ),
     ("NOH2p", "NOH2p_4D_RKHS_2020"): (
         "chempotpy_noh2p_4d_rkhs_parameters.f90",
@@ -603,6 +628,9 @@ CORE_MODULE_SOURCES = {
     "chempotpy_polynomials": CORE_FORTRAN_ROOT / "chempotpy_polynomials.f90",
     "chempotpy_quadrature": CORE_FORTRAN_ROOT / "chempotpy_quadrature.f90",
     "chempotpy_rkhs": CORE_FORTRAN_ROOT / "chempotpy_rkhs.f90",
+    "chempotpy_rigid_rotor_expansion": (
+        CORE_FORTRAN_ROOT / "chempotpy_rigid_rotor_expansion.f90"
+    ),
     "chempotpy_sgdml": CORE_FORTRAN_ROOT / "chempotpy_sgdml.f90",
     "chempotpy_special_functions": (
         CORE_FORTRAN_ROOT / "chempotpy_special_functions.f90"

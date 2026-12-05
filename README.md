@@ -24,51 +24,170 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-ChemPotPy currently covers **152 chemical systems**. Each entry gives the exact Python system key and its chemical composition.
+ChemPotPy currently covers **157 chemical systems**. The index keeps only the composition and number of callable surfaces; exact Python keys and surface names are listed in the detailed catalog below.
 
 <table>
 <thead>
-<tr><th>System</th><th>System</th><th>System</th><th>System</th></tr>
+<tr><th>System composition</th><th>Available surfaces</th></tr>
 </thead>
 <tbody>
-<tr><td><code>AgAuHm</code> — AgAuH<sup>−</sup></td><td><code>ALC</code> — ALC</td><td><code>AlmHn</code> — Al<sub>m</sub>H<sub>n</sub></td><td><code>Aln</code> — Al<sub>n</sub></td></tr>
-<tr><td><code>Ar2</code> — Ar<sub>2</sub></td><td><code>ArN2</code> — ArN<sub>2</sub></td><td><code>ArNO</code> — ArNO</td><td><code>BrH2</code> — BrH<sub>2</sub></td></tr>
-<tr><td><code>BrHCl</code> — BrHCl</td><td><code>BrNH3</code> — BrNH<sub>3</sub></td><td><code>C2H2N2O</code> — C<sub>2</sub>H<sub>2</sub>N<sub>2</sub>O</td><td><code>C2H2O</code> — C<sub>2</sub>H<sub>2</sub>O</td></tr>
-<tr><td><code>C2H4O4</code> — C<sub>2</sub>H<sub>4</sub>O<sub>4</sub></td><td><code>C2H6Cl</code> — C<sub>2</sub>H<sub>6</sub>Cl</td><td><code>C2H6F</code> — C<sub>2</sub>H<sub>6</sub>F</td><td><code>C2H6H</code> — C<sub>2</sub>H<sub>6</sub>H</td></tr>
-<tr><td><code>C2H6O</code> — C<sub>2</sub>H<sub>6</sub>O</td><td><code>C2H6OH</code> — C<sub>2</sub>H<sub>6</sub>OH</td><td><code>C2H7</code> — C<sub>2</sub>H<sub>7</sub></td><td><code>C2N</code> — C<sub>2</sub>N</td></tr>
-<tr><td><code>C2OHe</code> — C<sub>2</sub>OHe</td><td><code>C3</code> — C<sub>3</sub></td><td><code>C3H</code> — C<sub>3</sub>H</td><td><code>C3H7NO</code> — C<sub>3</sub>H<sub>7</sub>NO</td></tr>
-<tr><td><code>C4</code> — C<sub>4</sub></td><td><code>C4H4N2O2</code> — C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></td><td><code>C6H5SH</code> — C<sub>6</sub>H<sub>5</sub>SH</td><td><code>C6H6O</code> — C<sub>6</sub>H<sub>6</sub>O</td></tr>
-<tr><td><code>C7H8S</code> — C<sub>7</sub>H<sub>8</sub>S</td><td><code>CH2O</code> — CH<sub>2</sub>O</td><td><code>CH2O2</code> — CH<sub>2</sub>O<sub>2</sub></td><td><code>CH2OH</code> — CH<sub>2</sub>OH</td></tr>
-<tr><td><code>CH2p</code> — CH<sub>2</sub><sup>+</sup></td><td><code>CH3CN</code> — CH<sub>3</sub>CN</td><td><code>CH3NH2</code> — CH<sub>3</sub>NH<sub>2</sub></td><td><code>CH3OH</code> — CH<sub>3</sub>OH</td></tr>
-<tr><td><code>CH4</code> — CH<sub>4</sub></td><td><code>CH4_H2O_H2O</code> — CH<sub>4</sub>·(H<sub>2</sub>O)<sub>2</sub></td><td><code>CH4Br</code> — CH<sub>4</sub>Br</td><td><code>CH4Cl</code> — CH<sub>4</sub>Cl</td></tr>
-<tr><td><code>CH4CN</code> — CH<sub>4</sub>CN</td><td><code>CH4F</code> — CH<sub>4</sub>F</td><td><code>CH4Ni</code> — CH<sub>4</sub>Ni</td><td><code>CH4O</code> — CH<sub>4</sub>O</td></tr>
-<tr><td><code>CH4OCl</code> — CH<sub>4</sub>OCl</td><td><code>CH4OF</code> — CH<sub>4</sub>OF</td><td><code>CH4OH</code> — CH<sub>4</sub>OH</td><td><code>CH5</code> — CH<sub>5</sub></td></tr>
-<tr><td><code>CH5O</code> — CH<sub>5</sub>O</td><td><code>CH5O2</code> — CH<sub>5</sub>O<sub>2</sub></td><td><code>CH5p</code> — CH<sub>5</sub><sup>+</sup></td><td><code>Cl2H</code> — Cl<sub>2</sub>H</td></tr>
-<tr><td><code>ClH2</code> — ClH<sub>2</sub></td><td><code>ClH2O</code> — ClH<sub>2</sub>O</td><td><code>ClH2p</code> — ClH<sub>2</sub><sup>+</sup></td><td><code>ClH4N</code> — ClH<sub>4</sub>N</td></tr>
-<tr><td><code>ClH6NO</code> — ClH<sub>6</sub>NO</td><td><code>ClNH3</code> — ClNH<sub>3</sub></td><td><code>CNH</code> — CNH</td><td><code>CNO</code> — CNO</td></tr>
-<tr><td><code>CO2</code> — CO<sub>2</sub></td><td><code>CO2CO</code> — CO<sub>2</sub>CO</td><td><code>COCO</code> — C<sub>2</sub>O<sub>2</sub></td><td><code>CS2</code> — CS<sub>2</sub></td></tr>
-<tr><td><code>F2H</code> — F<sub>2</sub>H</td><td><code>F2H2</code> — F<sub>2</sub>H<sub>2</sub></td><td><code>FH2</code> — FH<sub>2</sub></td><td><code>FH2O</code> — FH<sub>2</sub>O</td></tr>
-<tr><td><code>GeH4OH</code> — GeH<sub>4</sub>OH</td><td><code>GeH5</code> — GeH<sub>5</sub></td><td><code>H2_H2O20</code> — H2_H2O20</td><td><code>H2BN</code> — H<sub>2</sub>BN</td></tr>
-<tr><td><code>H2CO</code> — H<sub>2</sub>CO</td><td><code>H2NSi</code> — H<sub>2</sub>NSi</td><td><code>H2O</code> — H<sub>2</sub>O</td><td><code>H2O2</code> — H<sub>2</sub>O<sub>2</sub></td></tr>
-<tr><td><code>H2OBr</code> — H<sub>2</sub>OBr</td><td><code>H2SiN</code> — H<sub>2</sub>SiN</td><td><code>H2Sp</code> — H<sub>2</sub>S<sup>+</sup></td><td><code>H3</code> — H<sub>3</sub></td></tr>
-<tr><td><code>H3Cl</code> — H<sub>3</sub>Cl</td><td><code>H3ClO</code> — H<sub>3</sub>ClO</td><td><code>H3FO</code> — H<sub>3</sub>FO</td><td><code>H3m</code> — H<sub>3</sub><sup>−</sup></td></tr>
-<tr><td><code>H3O2m</code> — H<sub>3</sub>O<sub>2</sub><sup>−</sup></td><td><code>H3p</code> — H<sub>3</sub><sup>+</sup></td><td><code>H3S</code> — H<sub>3</sub>S</td><td><code>H4</code> — H<sub>4</sub></td></tr>
-<tr><td><code>H4O</code> — H<sub>4</sub>O</td><td><code>H4O2</code> — H<sub>4</sub>O<sub>2</sub></td><td><code>H4S2</code> — H<sub>4</sub>S<sub>2</sub></td><td><code>H4SiCl</code> — H<sub>4</sub>SiCl</td></tr>
-<tr><td><code>H5O2p</code> — H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td><code>H7p</code> — H<sub>7</sub><sup>+</sup></td><td><code>HClOH</code> — HClOH</td><td><code>HeBeO</code> — HeBeO</td></tr>
-<tr><td><code>HeCH</code> — HeCH</td><td><code>HeCrH</code> — HeCrH</td><td><code>HeH2p</code> — HeH<sub>2</sub><sup>+</sup></td><td><code>HeNO</code> — HeNO</td></tr>
-<tr><td><code>HNi</code> — HNi</td><td><code>HNNHp</code> — HNNH<sup>+</sup></td><td><code>HNO2</code> — HNO<sub>2</sub></td><td><code>HO3</code> — HO<sub>3</sub></td></tr>
-<tr><td><code>HOBr</code> — HOBr</td><td><code>HOCO_Ar</code> — HOCO·Ar</td><td><code>HOO</code> — HOO</td><td><code>HOPO</code> — HOPO</td></tr>
-<tr><td><code>I2H</code> — I<sub>2</sub>H</td><td><code>IH2</code> — IH<sub>2</sub></td><td><code>K2Rb2</code> — K<sub>2</sub>Rb<sub>2</sub></td><td><code>KrNO</code> — KrNO</td></tr>
-<tr><td><code>LiFH</code> — LiFH</td><td><code>LiH2p</code> — LiH<sub>2</sub><sup>+</sup></td><td><code>malonaldehyde</code> — C<sub>3</sub>H<sub>4</sub>O<sub>2</sub> (malonaldehyde)</td><td><code>MCH</code> — MCH</td></tr>
-<tr><td><code>MXH</code> — MXH</td><td><code>N2HOCp</code> — N<sub>2</sub>HOC<sup>+</sup></td><td><code>N2O</code> — N<sub>2</sub>O</td><td><code>N2O2</code> — N<sub>2</sub>O<sub>2</sub></td></tr>
-<tr><td><code>N3</code> — N<sub>3</sub></td><td><code>N3p</code> — N<sub>3</sub><sup>+</sup></td><td><code>N4</code> — N<sub>4</sub></td><td><code>NaFH</code> — NaFH</td></tr>
-<tr><td><code>NaH2</code> — NaH<sub>2</sub></td><td><code>NaH2p</code> — NaH<sub>2</sub><sup>+</sup></td><td><code>nAlkane</code> — nAlkane</td><td><code>NeH2p</code> — NeH<sub>2</sub><sup>+</sup></td></tr>
-<tr><td><code>NeNO</code> — NeNO</td><td><code>NH3</code> — NH<sub>3</sub></td><td><code>NH3CN</code> — NH<sub>3</sub>CN</td><td><code>NH3OH</code> — NH<sub>3</sub>OH</td></tr>
-<tr><td><code>NH4</code> — NH<sub>4</sub></td><td><code>NH4m</code> — NH<sub>4</sub><sup>−</sup></td><td><code>NO2</code> — NO<sub>2</sub></td><td><code>NO3</code> — NO<sub>3</sub></td></tr>
-<tr><td><code>NOH2p</code> — NOH<sub>2</sub><sup>+</sup></td><td><code>O2H</code> — O<sub>2</sub>H</td><td><code>O2H3</code> — O<sub>2</sub>H<sub>3</sub></td><td><code>O3</code> — O<sub>3</sub></td></tr>
-<tr><td><code>O4</code> — O<sub>4</sub></td><td><code>OH2</code> — OH<sub>2</sub></td><td><code>OH3</code> — OH<sub>3</sub></td><td><code>PO2</code> — PO<sub>2</sub></td></tr>
-<tr><td><code>Rb2</code> — Rb<sub>2</sub></td><td><code>Rb3</code> — Rb<sub>3</sub></td><td><code>SiC2</code> — SiC<sub>2</sub></td><td><code>SiH4Cl</code> — SiH<sub>4</sub>Cl</td></tr>
-<tr><td><code>SiH5</code> — SiH<sub>5</sub></td><td><code>SiOH</code> — SiOH</td><td><code>SO2</code> — SO<sub>2</sub></td><td><code>YRH</code> — YRH</td></tr>
+<tr><td>AgAuH<sup>−</sup></td><td>1</td></tr>
+<tr><td>ALC</td><td>12</td></tr>
+<tr><td>Al<sub>m</sub>H<sub>n</sub></td><td>2</td></tr>
+<tr><td>Al<sub>n</sub></td><td>59</td></tr>
+<tr><td>Ar<sub>2</sub></td><td>1</td></tr>
+<tr><td>ArN<sub>2</sub></td><td>1</td></tr>
+<tr><td>ArNO</td><td>2</td></tr>
+<tr><td>BrH<sub>2</sub></td><td>7</td></tr>
+<tr><td>BrHCl</td><td>4</td></tr>
+<tr><td>BrNH<sub>3</sub></td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>2</sub>N<sub>2</sub>O</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>2</sub>O</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>4</sub>O<sub>4</sub></td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub>Cl</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub>F</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub>H</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub>O</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub>OH</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>7</sub></td><td>1</td></tr>
+<tr><td>C<sub>2</sub>N</td><td>2</td></tr>
+<tr><td>C<sub>2</sub>OHe</td><td>1</td></tr>
+<tr><td>C<sub>3</sub></td><td>5</td></tr>
+<tr><td>C<sub>3</sub>H</td><td>1</td></tr>
+<tr><td>C<sub>3</sub>H<sub>7</sub>NO</td><td>1</td></tr>
+<tr><td>C<sub>4</sub></td><td>1</td></tr>
+<tr><td>C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></td><td>1</td></tr>
+<tr><td>C<sub>6</sub>H<sub>5</sub>SH</td><td>2</td></tr>
+<tr><td>C<sub>6</sub>H<sub>6</sub>O</td><td>4</td></tr>
+<tr><td>C<sub>7</sub>H<sub>8</sub>S</td><td>16</td></tr>
+<tr><td>CH<sub>2</sub>O</td><td>2</td></tr>
+<tr><td>CH<sub>2</sub>O<sub>2</sub></td><td>3</td></tr>
+<tr><td>CH<sub>2</sub>OH</td><td>4</td></tr>
+<tr><td>CH<sub>2</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>CH<sub>3</sub>CN</td><td>1</td></tr>
+<tr><td>CH<sub>3</sub>NH<sub>2</sub></td><td>2</td></tr>
+<tr><td>CH<sub>3</sub>OH</td><td>1</td></tr>
+<tr><td>CH<sub>4</sub></td><td>2</td></tr>
+<tr><td>CH<sub>4</sub>·(H<sub>2</sub>O)<sub>2</sub></td><td>1</td></tr>
+<tr><td>CH<sub>4</sub>Br</td><td>1</td></tr>
+<tr><td>CH<sub>4</sub>Cl</td><td>2</td></tr>
+<tr><td>CH<sub>4</sub>CN</td><td>1</td></tr>
+<tr><td>CH<sub>4</sub>F</td><td>3</td></tr>
+<tr><td>CH<sub>4</sub>Ni</td><td>1</td></tr>
+<tr><td>CH<sub>4</sub>O</td><td>4</td></tr>
+<tr><td>CH<sub>4</sub>OCl</td><td>2</td></tr>
+<tr><td>CH<sub>4</sub>OF</td><td>1</td></tr>
+<tr><td>CH<sub>4</sub>OH</td><td>2</td></tr>
+<tr><td>CH<sub>5</sub></td><td>5</td></tr>
+<tr><td>CH<sub>5</sub>O</td><td>1</td></tr>
+<tr><td>CH<sub>5</sub>O<sub>2</sub></td><td>1</td></tr>
+<tr><td>CH<sub>5</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>Cl<sub>2</sub>H</td><td>4</td></tr>
+<tr><td>ClH<sub>2</sub></td><td>15</td></tr>
+<tr><td>ClH<sub>2</sub>O</td><td>1</td></tr>
+<tr><td>ClH<sub>2</sub><sup>+</sup></td><td>3</td></tr>
+<tr><td>ClH<sub>4</sub>N</td><td>1</td></tr>
+<tr><td>ClH<sub>6</sub>NO</td><td>1</td></tr>
+<tr><td>ClNH<sub>3</sub></td><td>1</td></tr>
+<tr><td>CNH</td><td>1</td></tr>
+<tr><td>CNO</td><td>3</td></tr>
+<tr><td>CO<sub>2</sub></td><td>5</td></tr>
+<tr><td>CO<sub>2</sub>CO</td><td>1</td></tr>
+<tr><td>C<sub>2</sub>O<sub>2</sub></td><td>1</td></tr>
+<tr><td>CS<sub>2</sub></td><td>1</td></tr>
+<tr><td>D2CO_H2</td><td>1</td></tr>
+<tr><td>F<sub>2</sub>H</td><td>2</td></tr>
+<tr><td>F<sub>2</sub>H<sub>2</sub></td><td>3</td></tr>
+<tr><td>FH<sub>2</sub></td><td>25</td></tr>
+<tr><td>FH<sub>2</sub>O</td><td>2</td></tr>
+<tr><td>GeH<sub>4</sub>OH</td><td>1</td></tr>
+<tr><td>GeH<sub>5</sub></td><td>1</td></tr>
+<tr><td>H2_H2O20</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>BN</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>CO</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>NSi</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>O</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>O<sub>2</sub></td><td>1</td></tr>
+<tr><td>H<sub>2</sub>OBr</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>SiN</td><td>1</td></tr>
+<tr><td>H<sub>2</sub>S<sup>+</sup></td><td>1</td></tr>
+<tr><td>H<sub>3</sub></td><td>11</td></tr>
+<tr><td>H<sub>3</sub>Cl</td><td>1</td></tr>
+<tr><td>H<sub>3</sub>ClO</td><td>2</td></tr>
+<tr><td>H<sub>3</sub>FO</td><td>1</td></tr>
+<tr><td>H<sub>3</sub><sup>−</sup></td><td>1</td></tr>
+<tr><td>H<sub>3</sub>O<sub>2</sub><sup>−</sup></td><td>1</td></tr>
+<tr><td>H<sub>3</sub><sup>+</sup></td><td>2</td></tr>
+<tr><td>H<sub>3</sub>S</td><td>1</td></tr>
+<tr><td>H<sub>4</sub></td><td>2</td></tr>
+<tr><td>H<sub>4</sub>O</td><td>1</td></tr>
+<tr><td>H<sub>4</sub>O<sub>2</sub></td><td>1</td></tr>
+<tr><td>H<sub>4</sub>S<sub>2</sub></td><td>1</td></tr>
+<tr><td>H<sub>4</sub>SiCl</td><td>1</td></tr>
+<tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>H<sub>6</sub></td><td>1</td></tr>
+<tr><td>H<sub>7</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>H<sub>8</sub></td><td>1</td></tr>
+<tr><td>HClOH</td><td>1</td></tr>
+<tr><td>HDCO_H2</td><td>1</td></tr>
+<tr><td>He<sub>4</sub></td><td>1</td></tr>
+<tr><td>HeBeO</td><td>1</td></tr>
+<tr><td>HeCH</td><td>1</td></tr>
+<tr><td>HeCrH</td><td>2</td></tr>
+<tr><td>HeH<sub>2</sub><sup>+</sup></td><td>5</td></tr>
+<tr><td>HeNO</td><td>1</td></tr>
+<tr><td>HNi</td><td>3</td></tr>
+<tr><td>HNNH<sup>+</sup></td><td>1</td></tr>
+<tr><td>HNO<sub>2</sub></td><td>1</td></tr>
+<tr><td>HO<sub>3</sub></td><td>1</td></tr>
+<tr><td>HOBr</td><td>1</td></tr>
+<tr><td>HOCO·Ar</td><td>1</td></tr>
+<tr><td>HOO</td><td>1</td></tr>
+<tr><td>HOPO</td><td>1</td></tr>
+<tr><td>I<sub>2</sub>H</td><td>3</td></tr>
+<tr><td>IH<sub>2</sub></td><td>5</td></tr>
+<tr><td>K<sub>2</sub>Rb<sub>2</sub></td><td>1</td></tr>
+<tr><td>KrNO</td><td>1</td></tr>
+<tr><td>LiFH</td><td>6</td></tr>
+<tr><td>LiH<sub>2</sub><sup>+</sup></td><td>2</td></tr>
+<tr><td>C<sub>3</sub>H<sub>4</sub>O<sub>2</sub> (malonaldehyde)</td><td>1</td></tr>
+<tr><td>MCH</td><td>10</td></tr>
+<tr><td>MXH</td><td>6</td></tr>
+<tr><td>N<sub>2</sub>HOC<sup>+</sup></td><td>1</td></tr>
+<tr><td>N<sub>2</sub>O</td><td>16</td></tr>
+<tr><td>N<sub>2</sub>O<sub>2</sub></td><td>2</td></tr>
+<tr><td>N<sub>3</sub></td><td>3</td></tr>
+<tr><td>N<sub>3</sub><sup>+</sup></td><td>4</td></tr>
+<tr><td>N<sub>4</sub></td><td>6</td></tr>
+<tr><td>NaFH</td><td>6</td></tr>
+<tr><td>NaH<sub>2</sub></td><td>15</td></tr>
+<tr><td>NaH<sub>2</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>nAlkane</td><td>1</td></tr>
+<tr><td>NeH<sub>2</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>NeNO</td><td>2</td></tr>
+<tr><td>NH<sub>3</sub></td><td>6</td></tr>
+<tr><td>NH<sub>3</sub>CN</td><td>1</td></tr>
+<tr><td>NH<sub>3</sub>OH</td><td>1</td></tr>
+<tr><td>NH<sub>4</sub></td><td>2</td></tr>
+<tr><td>NH<sub>4</sub><sup>−</sup></td><td>1</td></tr>
+<tr><td>NO<sub>2</sub></td><td>9</td></tr>
+<tr><td>NO<sub>3</sub></td><td>1</td></tr>
+<tr><td>NOH<sub>2</sub><sup>+</sup></td><td>1</td></tr>
+<tr><td>O<sub>2</sub>H</td><td>1</td></tr>
+<tr><td>O<sub>2</sub>H<sub>3</sub></td><td>1</td></tr>
+<tr><td>O<sub>3</sub></td><td>36</td></tr>
+<tr><td>O<sub>4</sub></td><td>7</td></tr>
+<tr><td>OH<sub>2</sub></td><td>9</td></tr>
+<tr><td>OH<sub>3</sub></td><td>6</td></tr>
+<tr><td>PO<sub>2</sub></td><td>1</td></tr>
+<tr><td>Rb<sub>2</sub></td><td>1</td></tr>
+<tr><td>Rb<sub>3</sub></td><td>1</td></tr>
+<tr><td>SiC<sub>2</sub></td><td>1</td></tr>
+<tr><td>SiH<sub>4</sub>Cl</td><td>1</td></tr>
+<tr><td>SiH<sub>5</sub></td><td>2</td></tr>
+<tr><td>SiOH</td><td>2</td></tr>
+<tr><td>SO<sub>2</sub></td><td>3</td></tr>
+<tr><td>YRH</td><td>2</td></tr>
 </tbody>
 </table>
 
@@ -438,7 +557,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **494 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **499 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -658,6 +777,7 @@ The catalog exposes **494 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>CO<sub>2</sub>CO</strong></td><td><code>CO2CO_FINN_2025</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>O<sub>2</sub></strong></td><td><code>COCO_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CS<sub>2</sub></strong></td><td><code>CS2_Ames1_2024</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>D2CO_H2</strong></td><td><code>D2CO_H2_VLM_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>F<sub>2</sub>H</strong></td><td><code>F2H_LEPS_JOT_1972</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>F2H_LEPS_KNPRY_1966</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>F<sub>2</sub>H<sub>2</sub></strong></td><td><code>F2H2_GEN_S2_1996</code></td><td>General analytic potential</td><td align="center">1</td></tr>
@@ -728,8 +848,12 @@ The catalog exposes **494 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><code>H4S2_CC_PIPNN_2024</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>SiCl</strong></td><td><code>H4SiCl_CC_PIPNN_2022</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>5</sub>O<sub>2</sub><sup>+</sup></strong></td><td><code>H5O2p_PIP_2005</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>6</sub></strong></td><td><code>H6_paraH2_3B_RKHS_2022</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><code>H7p_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>8</sub></strong></td><td><code>H8_paraH2_4B_NN_2024</code></td><td>Neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HClOH</strong></td><td><code>HClOH_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HDCO_H2</strong></td><td><code>HDCO_H2_VLM_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>He<sub>4</sub></strong></td><td><code>He4_4B_NA_GP_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeBeO</strong></td><td><code>HeBeO_Klos_2013</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeCH</strong></td><td><code>HeCH_Klos_2015</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td rowspan="2" valign="top"><strong>HeCrH</strong></td><td><code>HeCrH_Klos_2016_MRCISDQ</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>

@@ -26,7 +26,6 @@ SYSTEM_START_MARKER = "<!-- BEGIN GENERATED SYSTEM CATALOG -->"
 SYSTEM_END_MARKER = "<!-- END GENERATED SYSTEM CATALOG -->"
 DETAIL_START_MARKER = "<!-- BEGIN GENERATED PES CATALOG -->"
 DETAIL_END_MARKER = "<!-- END GENERATED PES CATALOG -->"
-SYSTEM_COLUMNS = 4
 MODEL_FAMILIES = (
     (re.compile(r"Botschwina", re.IGNORECASE), "spectroscopic polynomial"),
     (re.compile(r"Murrell", re.IGNORECASE), "extended-Rydberg many-body"),
@@ -147,34 +146,32 @@ def catalog_sources():
 
 
 def generated_system_catalog() -> str:
-    """Render a compact grid containing only the supported systems."""
+    """Render a readable two-column index of the supported systems."""
 
     sources, _ = catalog_sources()
-    system_names = sorted(
-        {source.system_name for source in sources}, key=str.casefold
-    )
+    surface_counts = defaultdict(int)
+    for source in sources:
+        surface_counts[source.system_name] += 1
+    system_names = sorted(surface_counts, key=str.casefold)
     lines = [
-        "ChemPotPy currently covers **{} chemical systems**. Each entry gives "
-        "the exact Python system key and its chemical composition.".format(
+        "ChemPotPy currently covers **{} chemical systems**. The index keeps "
+        "only the composition and number of callable surfaces; exact Python "
+        "keys and surface names are listed in the detailed catalog below.".format(
             len(system_names)
         ),
         "",
         "<table>",
         "<thead>",
-        "<tr>{}</tr>".format("<th>System</th>"*SYSTEM_COLUMNS),
+        "<tr><th>System composition</th><th>Available surfaces</th></tr>",
         "</thead>",
         "<tbody>",
     ]
-    for offset in range(0, len(system_names), SYSTEM_COLUMNS):
-        row = system_names[offset:offset+SYSTEM_COLUMNS]
-        cells = [
-            "<td><code>{}</code> — {}</td>".format(
-                system_name, chemical_composition(system_name)
+    for system_name in system_names:
+        lines.append(
+            "<tr><td>{}</td><td>{}</td></tr>".format(
+                chemical_composition(system_name), surface_counts[system_name]
             )
-            for system_name in row
-        ]
-        cells.extend("<td></td>" for _ in range(SYSTEM_COLUMNS-len(cells)))
-        lines.append("<tr>{}</tr>".format("".join(cells)))
+        )
     lines.extend(("</tbody>", "</table>"))
     return "\n".join(lines)
 

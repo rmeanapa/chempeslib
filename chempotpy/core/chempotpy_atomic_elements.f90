@@ -4,6 +4,8 @@ module chempotpy_atomic_elements
     implicit none
     private
     integer, parameter, public  :: element_count                  = 118
+    real(wp), parameter, public :: deuterium_mass_u               = 2.01410177812_wp
+    real(wp), parameter, public :: tritium_mass_u                 = 3.01604928199_wp
     character(len=2), parameter :: element_symbols(element_count) = [ &
         & 'H ', 'He', &
         & 'Li', 'Be', 'B ', 'C ', 'N ', 'O ', 'F ', 'Ne', &
@@ -116,7 +118,11 @@ module chempotpy_atomic_elements
     pure function atomic_mass_u_from_symbol( symbol ) result(mass)
         character(len=*), intent(in) :: symbol
         real(wp)                     :: mass
-        mass = atomic_mass_u_from_number(atomic_number(symbol))
+        select case( lowercase_symbol(symbol) )
+        case( 'd ' ); mass = deuterium_mass_u
+        case( 't ' ); mass = tritium_mass_u
+        case default; mass = atomic_mass_u_from_number(atomic_number(symbol))
+        end select
     end function atomic_mass_u_from_symbol
 
     !> @brief Normalize a one- or two-letter element symbol to lowercase ASCII.

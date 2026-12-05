@@ -35,13 +35,15 @@ class ReadmeCatalogTests(unittest.TestCase):
             ["PES_2025", "PES_2019", "PES_LEGACY"],
         )
 
-    def test_system_catalog_contains_only_compact_system_cells(self) -> None:
-        """Keep surface-level columns out of the upper README table."""
+    def test_system_catalog_has_composition_and_count_columns(self) -> None:
+        """Keep the upper catalog readable and free of surface-level detail."""
 
         catalog = generated_system_catalog()
-        self.assertEqual(catalog.count("<th>System</th>"), 4)
+        self.assertIn("<th>System composition</th>", catalog)
+        self.assertIn("<th>Available surfaces</th>", catalog)
+        self.assertNotIn("<th>System</th><th>System</th>", catalog)
         self.assertNotIn("Surface name", catalog)
-        self.assertIn("<code>H3</code>", catalog)
+        self.assertIn("H<sub>3</sub>", catalog)
 
     def test_committed_readme_matches_the_generator(self) -> None:
         """Require both generated sections to be current and normalized."""
