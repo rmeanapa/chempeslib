@@ -26,6 +26,15 @@ SYSTEM_START_MARKER = "<!-- BEGIN GENERATED SYSTEM CATALOG -->"
 SYSTEM_END_MARKER = "<!-- END GENERATED SYSTEM CATALOG -->"
 DETAIL_START_MARKER = "<!-- BEGIN GENERATED PES CATALOG -->"
 DETAIL_END_MARKER = "<!-- END GENERATED PES CATALOG -->"
+SYSTEM_INDEX_GROUPS = (
+    ("A–B", "AB"),
+    ("C", "C"),
+    ("D–G", "DEFG"),
+    ("H", "H"),
+    ("I–M", "IJKLM"),
+    ("N", "N"),
+    ("O–Z", "OPQRSTUVWXYZ"),
+)
 MODEL_FAMILIES = (
     (re.compile(r"Botschwina", re.IGNORECASE), "spectroscopic polynomial"),
     (re.compile(r"Murrell", re.IGNORECASE), "extended-Rydberg many-body"),
@@ -59,6 +68,9 @@ SPECIAL_COMPOSITIONS = {
     "AlmHn": "Al<sub>m</sub>H<sub>n</sub>",
     "CH4_H2O_H2O": "CH<sub>4</sub>·(H<sub>2</sub>O)<sub>2</sub>",
     "COCO": "C<sub>2</sub>O<sub>2</sub>",
+    "D2CO_H2": "D<sub>2</sub>CO–H<sub>2</sub>",
+    "H2_H2O20": "H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub>",
+    "HDCO_H2": "HDCO–H<sub>2</sub>",
     "HOCO_Ar": "HOCO·Ar",
     "malonaldehyde": "C<sub>3</sub>H<sub>4</sub>O<sub>2</sub> (malonaldehyde)",
 }
@@ -146,33 +158,67 @@ def catalog_sources():
 
 
 def generated_system_catalog() -> str:
-    """Render a readable two-column index of the supported systems."""
+    """Render a compact, grouped index of the supported compositions."""
 
     sources, _ = catalog_sources()
     surface_counts = defaultdict(int)
     for source in sources:
         surface_counts[source.system_name] += 1
-    system_names = sorted(surface_counts, key=str.casefold)
-    lines = [
-        "ChemPotPy currently covers **{} chemical systems**. The index keeps "
-        "only the composition and number of callable surfaces; exact Python "
-        "keys and surface names are listed in the detailed catalog below.".format(
-            len(system_names)
+    compositions = {
+        system_name: chemical_composition(system_name)
+        for system_name in surface_counts
+    }
+    plain_compositions = {
+        system_name: re.sub(r"<[^>]+>", "", composition)
+        for system_name, composition in compositions.items()
+    }
+    system_names = sorted(
+        surface_counts,
+        key=lambda system_name: (
+            plain_compositions[system_name].casefold(),
+            system_name.casefold(),
         ),
-        "",
-        "<table>",
-        "<thead>",
-        "<tr><th>System composition</th><th>Available surfaces</th></tr>",
-        "</thead>",
-        "<tbody>",
+    )
+    lines = [
+        "**{} supported systems · {} callable surfaces.** Each row shows a "
+        "system composition and its surface count; exact Python "
+        "keys and surface names are listed in the detailed catalog below.".format(
+            len(system_names), len(sources)
+        ),
     ]
-    for system_name in system_names:
-        lines.append(
-            "<tr><td>{}</td><td>{}</td></tr>".format(
-                chemical_composition(system_name), surface_counts[system_name]
+    assigned_systems = []
+    for label, initials in SYSTEM_INDEX_GROUPS:
+        grouped_systems = [
+            system_name
+            for system_name in system_names
+            if plain_compositions[system_name][:1].upper() in initials
+        ]
+        assigned_systems.extend(grouped_systems)
+        lines.extend((
+            "",
+            "<details>",
+            "<summary><strong>{}</strong> — {} systems</summary>".format(
+                label, len(grouped_systems)
+            ),
+            "",
+            "<table>",
+            "<thead>",
+            "<tr><th>System composition</th><th>Surfaces</th></tr>",
+            "</thead>",
+            "<tbody>",
+        ))
+        for system_name in grouped_systems:
+            lines.append(
+                '<tr><td>{}</td><td align="center">{}</td></tr>'.format(
+                    compositions[system_name], surface_counts[system_name]
+                )
             )
-        )
-    lines.extend(("</tbody>", "</table>"))
+        lines.extend(("</tbody>", "</table>", "", "</details>"))
+    if (
+        len(assigned_systems) != len(system_names)
+        or set(assigned_systems) != set(system_names)
+    ):
+        raise ValueError("system index groups do not cover each system exactly once")
     return "\n".join(lines)
 
 
