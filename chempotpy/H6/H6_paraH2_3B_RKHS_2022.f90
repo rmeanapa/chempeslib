@@ -12,6 +12,7 @@
 !> @brief Evaluate the isotropic nonadditive three-body para-hydrogen interaction.
 module chempotpy_h6_parah2_3b_rkhs_2022_pes
     use chempotpy_constants,            only: PI
+    use chempotpy_geometry,             only: cartesian_distance
     use chempotpy_h6_parah2_parameters, only: angular_grid, copy_rkhs_coefficients, radial_grid, shape_grid
     use chempotpy_kinds,                only: wp
     implicit none
@@ -233,8 +234,8 @@ module chempotpy_h6_parah2_3b_rkhs_2022_pes
         centers(1,:) = 0.5_wp*(x(1,:)+x(2,:))
         centers(2,:) = 0.5_wp*(x(3,:)+x(4,:))
         centers(3,:) = 0.5_wp*(x(5,:)+x(6,:))
-        distances = [norm2(centers(1,:)-centers(2,:)), norm2(centers(2,:)-centers(3,:)), norm2(centers(1,:)-centers(3, &
-            & :))]
+        distances = [cartesian_distance(centers(1,:), centers(2,:)), cartesian_distance(centers(2,:), centers(3,:)), &
+            & cartesian_distance(centers(1,:), centers(3,:))]
         do first=1, 2
             do second=first+1, 3
                 if( distances(second) < distances(first) )then
