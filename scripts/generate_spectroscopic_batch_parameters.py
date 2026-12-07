@@ -260,6 +260,9 @@ def generated_files() -> dict[Path, str]:
         ROOT / "chempotpy/CS2/chempotpy_cs2_ames1_parameters.f90": ames_module(
             "CS2", "cs2peslongrange.coeff.dat", "cs2potlongrange.f90"
         ),
+        ROOT / "chempotpy/OCS/chempotpy_ocs_ames1_parameters.f90": ames_module(
+            "OCS", "ocspeslongrange.coeff.dat", "ocspotlongrange.f90"
+        ),
     }
 
 

@@ -555,6 +555,9 @@ SUPPORT_SOURCES = {
     ("N2O", "N2O_Ames1_2023"): (
         "chempotpy_n2o_ames1_parameters.f90",
     ),
+    ("N2O", "N2O_1Ap_RKHS_2020"): (
+        "chempotpy_n2o_1ap_rkhs_2020_parameters.f90",
+    ),
     ("N2O", "N2O_Ames_B1b_2025"): (
         "chempotpy_n2o_ames_b1b_2025_parameters.f90",
         "chempotpy_n2o_refined_runtime.f90",
@@ -569,6 +572,12 @@ SUPPORT_SOURCES = {
     ),
     ("CS2", "CS2_Ames1_2024"): (
         "chempotpy_cs2_ames1_parameters.f90",
+    ),
+    ("OCS", "OCS_Ames1_2025"): (
+        "chempotpy_ocs_ames1_parameters.f90",
+    ),
+    ("HeCO2", "HeCO2_MB_PIP_2026"): (
+        "chempotpy_heco2_mb_pip_2026_parameters.f90",
     ),
     ("O3", "O3_1Ap_RKHS"): (
         "chempotpy_o3_1ap_rkhs_parameters.f90",

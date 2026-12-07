@@ -11,24 +11,34 @@ module chempotpy_ames_spectroscopic
     !> @brief Evaluate an asymmetric or exchange-symmetric Ames polynomial with its dissociation continuation.
     pure function ames_triatomic_energy_hartree( first_distance_angstrom, second_distance_angstrom, angle_radians, &
             & exchange_symmetric, minimum_hartree, reference_lengths_angstrom, alpha, dissociation_parameters, &
-            & damping_parameters, exponents, coefficients ) result(energy)
+            & damping_parameters, exponents, coefficients, first_stretch_scale, bend_fourth_damping_scale, &
+            & half_angle_polynomial, angular_damping_threshold ) &
+            & result(energy)
         use chempotpy_constants, only: PI
         use chempotpy_units,     only: hartree_to_inverse_centimeter
-        real(wp), intent(in) :: first_distance_angstrom, second_distance_angstrom, angle_radians
-        logical, intent(in)  :: exchange_symmetric
-        real(wp), intent(in) :: minimum_hartree, reference_lengths_angstrom(2), alpha(2)
-        real(wp), intent(in) :: dissociation_parameters(6), damping_parameters(6)
-        integer, intent(in)  :: exponents(:,:)
-        real(wp), intent(in) :: coefficients(:)
-        real(wp)             :: angular_coordinate, angular_displacement, angular_reference
-        real(wp)             :: bend_coordinate, bend_energy, damping, energy, first_coordinate
-        real(wp)             :: first_morse, polynomial, second_coordinate, second_morse
-        real(wp)             :: stretch_squared, stretch_fourth, term
-        integer              :: coefficient_index
-        first_coordinate  = first_distance_angstrom-reference_lengths_angstrom(1)
-        second_coordinate = second_distance_angstrom-reference_lengths_angstrom(2)
+        real(wp), intent(in)           :: first_distance_angstrom, second_distance_angstrom, angle_radians
+        logical, intent(in)            :: exchange_symmetric
+        real(wp), intent(in)           :: minimum_hartree, reference_lengths_angstrom(2), alpha(2)
+        real(wp), intent(in)           :: dissociation_parameters(6), damping_parameters(6)
+        integer, intent(in)            :: exponents(:,:)
+        real(wp), intent(in)           :: coefficients(:)
+        real(wp), intent(in), optional :: first_stretch_scale, bend_fourth_damping_scale
+        real(wp), intent(in), optional :: angular_damping_threshold
+        logical, intent(in), optional  :: half_angle_polynomial
+        real(wp)                       :: angular_coordinate, angular_displacement, angular_reference
+        real(wp)                       :: bend_coordinate, bend_energy, damping, energy, first_coordinate
+        real(wp)                       :: bend_fourth_scale, first_morse, first_scale, polynomial, second_coordinate, second_morse
+        real(wp)                       :: stretch_squared, stretch_fourth, term
+        logical                        :: use_half_angle_polynomial
+        integer                        :: coefficient_index
+        first_coordinate          = first_distance_angstrom-reference_lengths_angstrom(1)
+        second_coordinate         = second_distance_angstrom-reference_lengths_angstrom(2)
+        use_half_angle_polynomial = .false.
+        if( present(half_angle_polynomial) ) use_half_angle_polynomial = half_angle_polynomial
         if( exchange_symmetric )then
             angular_coordinate = 1.0_wp+cos(angle_radians)
+        elseif( use_half_angle_polynomial )then
+            angular_coordinate = sin(0.5_wp*(PI-angle_radians))**2
         else
             angular_coordinate = sin(angle_radians)**2
         endif
@@ -43,12 +53,18 @@ module chempotpy_ames_spectroscopic
                     & angular_coordinate**exponents(coefficient_index,3)
             endif
         enddo
-        stretch_squared      = first_coordinate**2+second_coordinate**2
-        stretch_fourth       = first_coordinate**4+second_coordinate**4
+        first_scale = 1.0_wp
+        if( present(first_stretch_scale) ) first_scale = first_stretch_scale
+        bend_fourth_scale = 0.0_wp
+        if( present(bend_fourth_damping_scale) ) bend_fourth_scale = bend_fourth_damping_scale
+        stretch_squared      = (first_scale*first_coordinate)**2+second_coordinate**2
+        stretch_fourth       = (first_scale*first_coordinate)**4+second_coordinate**4
         angular_displacement = PI-angle_radians
         if( exchange_symmetric )then
             angular_reference    = -PI/6.0_wp
             angular_displacement = min(-abs(angular_displacement)-angular_reference, 0.0_wp)
+        elseif( present(angular_damping_threshold) )then
+            angular_displacement = min(angular_damping_threshold-abs(angular_displacement), 0.0_wp)
         endif
         damping = exp(damping_parameters(1)*stretch_squared+damping_parameters(2)*stretch_fourth + &
             & damping_parameters(3)*angular_displacement**2+damping_parameters(4)*angular_displacement**4)
@@ -59,7 +75,8 @@ module chempotpy_ames_spectroscopic
         if( exchange_symmetric )then
             bend_energy = bend_energy*exp(damping_parameters(5)*stretch_squared + damping_parameters(6)*stretch_fourth)
         else
-            bend_energy = bend_energy*exp(damping_parameters(5)*stretch_squared)
+            bend_energy = bend_energy*exp(damping_parameters(5)*stretch_squared + bend_fourth_scale* &
+                & damping_parameters(6)*stretch_fourth)
         endif
         energy = (polynomial*damping + dissociation_parameters(1)*first_morse**2 + dissociation_parameters(2)* &
             & first_morse**4 + dissociation_parameters(3)*second_morse**2 + dissociation_parameters(4)*second_morse** &

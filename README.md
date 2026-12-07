@@ -24,7 +24,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**157 supported systems · 499 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**159 supported systems · 502 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 10 systems</summary>
@@ -138,7 +138,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 42 systems</summary>
+<summary><strong>H</strong> — 43 systems</summary>
 
 <table>
 <thead>
@@ -176,6 +176,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>He<sub>4</sub></td><td align="center">1</td></tr>
 <tr><td>HeBeO</td><td align="center">1</td></tr>
 <tr><td>HeCH</td><td align="center">1</td></tr>
+<tr><td>HeCO<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>HeCrH</td><td align="center">2</td></tr>
 <tr><td>HeH<sub>2</sub><sup>+</sup></td><td align="center">5</td></tr>
 <tr><td>HeNO</td><td align="center">1</td></tr>
@@ -222,7 +223,7 @@ This compact index shows the chemical systems available in the library. The comp
 </thead>
 <tbody>
 <tr><td>N<sub>2</sub>HOC<sup>+</sup></td><td align="center">1</td></tr>
-<tr><td>N<sub>2</sub>O</td><td align="center">16</td></tr>
+<tr><td>N<sub>2</sub>O</td><td align="center">17</td></tr>
 <tr><td>N<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>N<sub>3</sub></td><td align="center">3</td></tr>
 <tr><td>N<sub>3</sub><sup>+</sup></td><td align="center">4</td></tr>
@@ -247,7 +248,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>O–Z</strong> — 15 systems</summary>
+<summary><strong>O–Z</strong> — 16 systems</summary>
 
 <table>
 <thead>
@@ -258,6 +259,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>O<sub>2</sub>H<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>O<sub>3</sub></td><td align="center">36</td></tr>
 <tr><td>O<sub>4</sub></td><td align="center">7</td></tr>
+<tr><td>OCS</td><td align="center">1</td></tr>
 <tr><td>OH<sub>2</sub></td><td align="center">9</td></tr>
 <tr><td>OH<sub>3</sub></td><td align="center">6</td></tr>
 <tr><td>PO<sub>2</sub></td><td align="center">1</td></tr>
@@ -640,7 +642,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **499 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **502 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -939,6 +941,7 @@ The catalog exposes **499 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>He<sub>4</sub></strong></td><td><code>He4_4B_NA_GP_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeBeO</strong></td><td><code>HeBeO_Klos_2013</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeCH</strong></td><td><code>HeCH_Klos_2015</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HeCO<sub>2</sub></strong></td><td><code>HeCO2_MB_PIP_2026</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>HeCrH</strong></td><td><code>HeCrH_Klos_2016_MRCISDQ</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>HeCrH_Klos_2016_RCCSDT</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="5" valign="top"><strong>HeH<sub>2</sub><sup>+</sup></strong></td><td><code>HeH2p_MP2_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -993,7 +996,7 @@ The catalog exposes **499 callable surfaces**. Within each system, surface names
 <tr><td><code>MXHWL_LEPS_ModelSurface</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>MXHWL_LEPS_ModelSurface_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>N<sub>2</sub>HOC<sup>+</sup></strong></td><td><code>N2HOCp_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="16" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_13_1Ap_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
+<tr><td rowspan="17" valign="top"><strong>N<sub>2</sub>O</strong></td><td><code>N2O_13_1Ap_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_13_1Ap_AE_2026</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_D2n_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_D2nB_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
@@ -1003,6 +1006,7 @@ The catalog exposes **499 callable surfaces**. Within each system, surface names
 <tr><td><code>N2O_13_1Ap_AE_2025</code></td><td>Analytic potential</td><td align="center">13</td></tr>
 <tr><td><code>N2O_Ames_B1b_2025</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_Ames1_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td><code>N2O_1Ap_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3Ap_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3App_RKHS_2020</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>N2O_3Ap_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
@@ -1117,6 +1121,7 @@ The catalog exposes **499 callable surfaces**. Within each system, surface names
 <tr><td><code>O4_singlet_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>O4_triplet_v2</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>O4_triplet_ZV</code></td><td>ZV analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>OCS</strong></td><td><code>OCS_Ames1_2025</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="9" valign="top"><strong>OH<sub>2</sub></strong></td><td><code>OH2_App_GEN_M3n1988</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>OH2_App_GEN_M3na1988</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>OH2_LEPS_JWS1985</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>

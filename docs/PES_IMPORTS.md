@@ -87,6 +87,9 @@ extension check, and a standalone-export check.
 | O3_1Ap_RKHS | Implemented and independently compared | None; released fast-RKHS checkpoint, catalog, and standalone gates pass |
 | CH2O_RKHS | Implemented and independently compared | None; rebuilt-release energy and analytic-gradient checkpoint, catalog, and standalone gates pass |
 | CS2_Ames1_2024 | Implemented and independently compared | None; rebuilt-release spectroscopic checkpoints, catalog, and standalone gates pass |
+| N2O_1Ap_RKHS_2020 | Implemented and independently compared | None; nine released-evaluator checkpoints, catalog, extension, and standalone gates pass |
+| OCS_Ames1_2025 | Implemented and independently compared | None; both published checkpoints, catalog, extension, and standalone gates pass |
+| HeCO2_MB_PIP_2026 | Implemented and independently compared | None; nine released test-set checkpoints, catalog, extension, and standalone gates pass |
 | CN2 RKHS 2021 | Blocked: authoritative repository omits two of three arrangement fits | Obtain the six missing RKHS data and weight files from the authors |
 
 ## NaH2p, AgAuHm, N2O Ames-1, and CS2 Ames-1 batch
@@ -137,6 +140,30 @@ chain rule, and preserves the released C--O--H--H atom order. At the distributed
 example geometry, rebuilt-release and modern energies agree within `5e-7` eV
 and Cartesian gradients within `2e-7` eV/angstrom. The difference is bounded
 floating-point cancellation in the rebuilt least-squares coefficients.
+
+## N2O singlet, OCS, and He--CO2 batch
+
+`N2O_1Ap_RKHS_2020` embeds the released fast RKHS lookup tensor from the
+MMunibas N2O release and reuses the generalized core TS2/RP2 fast evaluator.
+The public Cartesian adapter preserves the released N--N--O Jacobi convention.
+Nine independently evaluated release points agree within `4.3e-6` eV. The
+authors' fast contraction combines large cancelling lookup sums; even its
+GNU Fortran `-O0` and `-O2` builds differ by about `2e-6` eV, so the focused
+test uses a measured `6e-6` eV cross-optimization tolerance.
+
+`OCS_Ames1_2025` was rebuilt from Zenodo record `14957224`. Its immutable
+coefficients remain PES-owned, while the generalized Ames core supplies the
+half-angle polynomial, asymmetric stretch damping, bend damping, and
+dissociation continuation. The modern evaluator reproduces the release
+checkpoints `35.34484` and `10638.97459` inverse centimeters.
+
+`HeCO2_MB_PIP_2026` was rebuilt from Zenodo record `22911016`. The released
+one-body and two-body PIP coefficients and generated bases are immutable
+PES-owned parameters; pair distances and unit conversions use the core.
+Direct evaluation of the released C++ expressions at the first nine author
+test-set geometries agrees with the modern evaluator within `2e-12` eV.
+All three installed evaluators perform no runtime file I/O and provide
+numerical Cartesian gradients through the shared finite-difference core.
 
 ## CQPES PIP-NN batches
 

@@ -62,6 +62,7 @@ check-embedded-parameters:
 	$(PYTHON) scripts/generate_h3o2m_sgdml_parameters.py --check
 	$(PYTHON) scripts/generate_nh3_surfgen_parameters.py --check
 	$(PYTHON) scripts/generate_2026_n2o_o3_ch2o_parameters.py --check
+	$(PYTHON) scripts/generate_candidate_batch_parameters.py --check
 
 check-generated: check-embedded-parameters
 	$(PYTHON) scripts/generate_constants.py --check

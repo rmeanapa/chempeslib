@@ -22,10 +22,11 @@ def intro():
     2.  N2O_3App_PIP:        single-state surface of N2O, triplet, A'' symmetry ground state,     P/G
     3.  N2O_3Ap_RKHS_2020:   global triplet A' RKHS surface,                                      P/G
     4.  N2O_3App_RKHS_2020:  global triplet A'' RKHS surface,                                     P/G
-    5.  N2O_Ames1_2023:      ground-state Ames-1 spectroscopic surface,                            P/G
-    6.  N2O_Ames_B1b_2025:   ground-state Ames-B1b spectroscopic surface,                          P/G
-    7.  N2O_D2n_2026:        0.002 cm-1-accuracy Ames-D2n spectroscopic surface,                   P/G
-    8.  N2O_D2nB_2026:       rotationally refined Ames-D2nB spectroscopic surface,                 P/G
+    5.  N2O_1Ap_RKHS_2020:   equilibrium-region singlet A' RKHS surface,                           P/G
+    6.  N2O_Ames1_2023:      ground-state Ames-1 spectroscopic surface,                            P/G
+    7.  N2O_Ames_B1b_2025:   ground-state Ames-B1b spectroscopic surface,                          P/G
+    8.  N2O_D2n_2026:        0.002 cm-1-accuracy Ames-D2n spectroscopic surface,                   P/G
+    9.  N2O_D2nB_2026:       rotationally refined Ames-D2nB spectroscopic surface,                 P/G
 
     Multi-State Surfaces:
     M1. N2O_13_1Ap_2025      multi-state surface of N2O, singlet, A' symmetry 1-13 state,         P/G
@@ -92,6 +93,12 @@ def intro_detail():
 
     3.  N2O_3Ap_RKHS_2020 and N2O_3App_RKHS_2020:
                              global triplet A' and A'' RKHS surfaces,
+                             availability: potential energy, numerical gradient
+                             ref: D. Koner, J. C. San Vicente Veliz, R. J. Bemish,
+                                  and M. Meuwly, Phys. Chem. Chem. Phys. 22,
+                                  18488-18498 (2020).
+
+    4.  N2O_1Ap_RKHS_2020:   equilibrium-region singlet A' RKHS surface,
                              availability: potential energy, numerical gradient
                              ref: D. Koner, J. C. San Vicente Veliz, R. J. Bemish,
                                   and M. Meuwly, Phys. Chem. Chem. Phys. 22,
@@ -189,7 +196,7 @@ def check(system, surface, geom):
         'N2O_11_1App_AE_2025_AE', 'N2O_13_1Ap_2026',
         'N2O_13_1Ap_2026_AE', 'N2O_Ames1_2023', 'N2O_Ames_B1b_2025',
         'N2O_D2n_2026', 'N2O_D2nB_2026', 'N2O_3Ap_RKHS_2020',
-        'N2O_3App_RKHS_2020',
+        'N2O_3App_RKHS_2020', 'N2O_1Ap_RKHS_2020',
     }:
         geom_ordered=sorted(geom, key=lambda x: ("N", "O").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("N", "O").index(x[0]))

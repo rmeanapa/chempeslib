@@ -5,6 +5,7 @@ module chempotpy_rkhs
     private
     public :: evaluate_ts2_rp25_2d
     public :: evaluate_ts2_rp2_3d
+    public :: evaluate_ts2_rp2_fast_3d
     public :: evaluate_ts2_rp26_3d
     public :: evaluate_ts2_rp24_rp26_fast_3d
     public :: add_compensated
@@ -16,9 +17,10 @@ module chempotpy_rkhs
 
     contains
 
-    !> @brief Evaluate a 3D TS2/RP2-m4/RP2-m6 RKHS from immutable fast lookup sums.
-    pure subroutine evaluate_ts2_rp24_rp26_fast_3d( point, lookup_sums, value )
+    !> @brief Evaluate a 3D TS2/RP2 RKHS with selectable radial decay powers from immutable fast lookup sums.
+    pure subroutine evaluate_ts2_rp2_fast_3d( point, lookup_sums, first_decay_power, second_decay_power, value )
         real(wp), intent(in)  :: point(3), lookup_sums(:)
+        integer, intent(in)   :: first_decay_power, second_decay_power
         real(wp), intent(out) :: value
         real(wp)              :: gamma_new(size(lookup_sums)), gamma_old(size(lookup_sums))
         integer               :: first_index, first_mode, new_index, old_index
@@ -35,7 +37,7 @@ module chempotpy_rkhs
                             old_index = sigma_index_3d(first_index, second_index, third_index, first_mode, &
                                 & second_mode, 0)
                             gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f3(point(3), &
-                                & third_index, 6)
+                                & third_index, second_decay_power)
                             old_index = sigma_index_3d(first_index, second_index, third_index, first_mode, &
                                 & second_mode, 1)
                             gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f2(point(3), &
@@ -53,7 +55,7 @@ module chempotpy_rkhs
                 do second_index=1, 2
                     old_index = sigma_index_2d(first_index, second_index, first_mode, 0)
                     gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f3(point(2), &
-                        & second_index, 4)
+                        & second_index, first_decay_power)
                     old_index = sigma_index_2d(first_index, second_index, first_mode, 1)
                     gamma_new(new_index) = gamma_new(new_index)+gamma_old(old_index)* reciprocal_f2(point(2), &
                         & second_index)
@@ -65,6 +67,13 @@ module chempotpy_rkhs
             value = value+gamma_new(sigma_index_1d(first_index, 0))*taylor_f3(point(1), first_index) + &
                 & gamma_new(sigma_index_1d(first_index, 1))*taylor_f2(point(1), first_index)
         enddo
+    end subroutine evaluate_ts2_rp2_fast_3d
+
+    !> @brief Evaluate the historical TS2/RP2-m4/RP2-m6 fast RKHS specialization.
+    pure subroutine evaluate_ts2_rp24_rp26_fast_3d( point, lookup_sums, value )
+        real(wp), intent(in)  :: point(3), lookup_sums(:)
+        real(wp), intent(out) :: value
+        call evaluate_ts2_rp2_fast_3d(point, lookup_sums, 4, 6, value)
     end subroutine evaluate_ts2_rp24_rp26_fast_3d
 
     !> @brief Return the flattened fast-RKHS lookup column for a three-dimensional point.

@@ -2922,6 +2922,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "HeCO2",
+      "surface_name": "HeCO2_MB_PIP_2026",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "HeCrH",
       "surface_name": "HeCrH_Klos_2016_MRCISDQ",
       "entry_point": "pes",
@@ -3518,6 +3528,16 @@
       "atom_count": 3,
       "state_count": 13,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "N2O",
+      "surface_name": "N2O_1Ap_RKHS_2020",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
@@ -4696,6 +4716,16 @@
       "surface_name": "O4_triplet_ZV",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "OCS",
+      "surface_name": "OCS_Ames1_2025",
+      "entry_point": "pes",
+      "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
