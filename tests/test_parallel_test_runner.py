@@ -1,5 +1,7 @@
 """Tests for concurrent unittest-module orchestration."""
 
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import subprocess
 import threading
 import time
@@ -8,8 +10,10 @@ from unittest.mock import patch
 
 from scripts.run_parallel_tests import (
     DEFAULT_TEST_DIRECTORY,
+    TestModuleResult,
     discover_test_modules,
     is_compiler_test_module,
+    main,
     run_modules,
     run_test_module,
 )
@@ -29,6 +33,49 @@ class ParallelTestRunnerTests( unittest.TestCase ):
             "tests.test_parallel_test_runner"
         ))
 
+    @patch("scripts.run_parallel_tests.is_compiler_test_module",
+           side_effect=lambda name: name.startswith("compiler"))
+    @patch("scripts.run_parallel_tests.run_test_module",
+           side_effect=lambda name: TestModuleResult(name, True, 0.0, ""))
+    def test_cli_shards_cover_each_lane_once( self, run, classify ) -> None:
+        modules = ["compiler_d", "regular_b", "compiler_a", "regular_c",
+                   "compiler_c", "regular_e", "compiler_b", "regular_a", "regular_d"]
+        expected = (
+            ["compiler_a", "compiler_d", "regular_a", "regular_d"],
+            ["compiler_b", "regular_b", "regular_e"],
+            ["compiler_c", "regular_c"],
+        )
+        for index, selected in enumerate(expected):
+            with self.subTest(index=index), redirect_stdout(io.StringIO()):
+                args = ["--jobs", "1", "--shard-count", "3", "--shard-index", str(index)]
+                self.assertEqual(main(args + modules), 0)
+                self.assertEqual([call.args[0] for call in run.call_args_list], selected)
+                self.assertEqual(classify.call_count, len(modules))
+                run.reset_mock()
+                classify.reset_mock()
+
+    @patch("scripts.run_parallel_tests.run_test_module",
+           side_effect=lambda name: TestModuleResult(name, True, 0.0, ""))
+    def test_unsharded_run_keeps_explicit_module_order( self, run ) -> None:
+        modules = ["tests.test_parallel_test_runner", "tests.test_all_surfaces"]
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--jobs", "1"] + modules), 0)
+        self.assertEqual([call.args[0] for call in run.call_args_list], modules)
+
+    def test_cli_rejects_invalid_and_empty_shards( self ) -> None:
+        cases = (
+            (["--shard-count", "0"], "--shard-count must be positive"),
+            (["--shard-index", "-1"], "--shard-index must be"),
+            (["--shard-count", "2", "--shard-index", "2"], "--shard-index must be"),
+            (["--shard-count", "2", "--shard-index", "1"], "no unittest modules selected"),
+        )
+        for args, message in cases:
+            with self.subTest(args=args), redirect_stderr(io.StringIO()) as errors:
+                with self.assertRaises(SystemExit) as raised:
+                    main(args + ["tests.test_parallel_test_runner"])
+                self.assertEqual(raised.exception.code, 2)
+                self.assertIn(message, errors.getvalue())
+
     @patch("scripts.run_parallel_tests.subprocess.run")
     def test_module_process_uses_current_python( self, run ) -> None:
         run.return_value = subprocess.CompletedProcess(
@@ -46,8 +93,6 @@ class ParallelTestRunnerTests( unittest.TestCase ):
 
     @patch("scripts.run_parallel_tests.run_test_module")
     def test_parallel_result_propagates_failure( self, run ) -> None:
-        from scripts.run_parallel_tests import TestModuleResult
-
         run.side_effect = (
             TestModuleResult("tests.test_a", True, 0.1, ""),
             TestModuleResult("tests.test_b", False, 0.2, "failure"),
@@ -60,8 +105,6 @@ class ParallelTestRunnerTests( unittest.TestCase ):
         self.assertFalse(results[1].passed)
 
     def test_compiler_modules_use_the_bounded_lane( self ) -> None:
-        from scripts.run_parallel_tests import TestModuleResult
-
         active_compilers = 0
         maximum_compilers = 0
         lock = threading.Lock()

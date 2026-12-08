@@ -101,19 +101,26 @@ def run_modules(
     module_names: Sequence[str],
     jobs: int,
     compiler_jobs: int = 1,
+    *,
+    shard: Optional[slice] = None,
 ) -> Tuple[TestModuleResult, ...]:
-    """Run test modules while bounding compiler-driving module concurrency."""
+    """Run the requested slice of each lane, bounding compiler concurrency."""
 
     if jobs < 1:
         raise ValueError("jobs must be positive")
     if compiler_jobs < 1 or compiler_jobs > jobs:
         raise ValueError("compiler_jobs must be between one and jobs")
-    compiler_modules = tuple(
-        module for module in module_names if is_compiler_test_module(module)
-    )
-    regular_modules = tuple(
-        module for module in module_names if module not in compiler_modules
-    )
+    compiler_modules = []
+    regular_modules = []
+    for module in module_names:
+        if is_compiler_test_module(module):
+            compiler_modules.append(module)
+        else:
+            regular_modules.append(module)
+    if shard is not None:
+        compiler_modules = sorted(compiler_modules)[shard]
+        regular_modules = sorted(regular_modules)[shard]
+        module_names = compiler_modules + regular_modules
     results = []
     with ExitStack() as stack:
         futures = {}
@@ -177,6 +184,18 @@ def main( argv: Optional[Sequence[str]] = None ) -> int:
         default="test_*.py",
         help="discovery pattern used when no modules are listed",
     )
+    parser.add_argument(
+        "--shard-count",
+        type=int,
+        default=1,
+        help="number of shards across which to divide each test lane",
+    )
+    parser.add_argument(
+        "--shard-index",
+        type=int,
+        default=0,
+        help="zero-based index of the shard to run",
+    )
     arguments = parser.parse_args(argv)
     if arguments.jobs < 1:
         parser.error("--jobs must be positive")
@@ -184,17 +203,29 @@ def main( argv: Optional[Sequence[str]] = None ) -> int:
         parser.error("--compiler-jobs must be positive")
     if arguments.compiler_jobs > arguments.jobs:
         parser.error("--compiler-jobs cannot exceed --jobs")
+    if arguments.shard_count < 1:
+        parser.error("--shard-count must be positive")
+    if not 0 <= arguments.shard_index < arguments.shard_count:
+        parser.error("--shard-index must be at least zero and less than --shard-count")
     module_names = tuple(arguments.modules) or discover_test_modules(
         pattern=arguments.pattern
     )
     if not module_names:
         parser.error("no unittest modules matched the requested scope")
+    shard = None
+    if arguments.shard_count > 1:
+        shard = slice(arguments.shard_index, None, arguments.shard_count)
     started = time.monotonic()
     results = run_modules(
         module_names,
         arguments.jobs,
         arguments.compiler_jobs,
+        shard=shard,
     )
+    if not results:
+        parser.error("no unittest modules selected for shard {} of {} (zero-based)".format(
+            arguments.shard_index, arguments.shard_count
+        ))
     failures = tuple(result for result in results if not result.passed)
     print("test_modules_run: {}".format(len(results)))
     print("test_modules_failed: {}".format(len(failures)))
