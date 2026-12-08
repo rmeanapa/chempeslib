@@ -1,0 +1,21 @@
+Supporting Data and Reproducibility Materials for "Anharmonic Vibrational Structure and
+Bound States of the He–CO₂ van der Waals Complex"
+
+Deposit creators: Olaseni Sode.
+
+Source: https://doi.org/10.5281/zenodo.22911016
+
+The CC BY 4.0 deposit supplies the fitted data. Its archive credits Larry Rodriguez,
+Michael Natalizio, John Oliver Lobo, Angel Vasquez and Olaseni Sode. ChemPESLib embedded
+the fit coefficients from x1b.h and x2b.h and converted polynomial basis code in
+poly-1b.cpp and poly-2b.cpp into Fortran. The archive includes the following MIT
+copyright for its software.
+
+Copyright (c) 2026 sodelab
+
+Source: https://github.com/sodelab/SI_HeCO2
+
+Data license: https://creativecommons.org/licenses/by/4.0/
+
+License-File: LICENSES/MIT.txt
+License-File: LICENSES/CC-BY-4.0.txt

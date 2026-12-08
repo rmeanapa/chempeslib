@@ -102,6 +102,38 @@ def standalone_sources(
     return tuple(unique)
 
 
+def export_notices(source_paths: Sequence[Path]) -> str:
+    """Render the project notices and the records accompanying the selected sources."""
+
+    notice = (REPOSITORY_ROOT / "NOTICE").read_text(encoding="utf-8")
+    documents = {notice: [Path("NOTICE")]}
+    licenses = [Path("LICENSE"), Path("LICENSES/Apache-2.0.txt")]
+    records = (path.with_suffix(".license") for path in source_paths)
+    for record in dict.fromkeys(records):
+        if not record.is_file():
+            continue
+        content = record.read_text(encoding="utf-8")
+        documents.setdefault(content, []).append(record.relative_to(REPOSITORY_ROOT))
+        for line in content.splitlines():
+            if line.startswith("License-File:"):
+                reference = Path(line.partition(":")[2].strip())
+                if reference.parent != Path("LICENSES") or reference.suffix != ".txt":
+                    raise ValueError("invalid license file in {}: {}".format(record, line))
+                if not (REPOSITORY_ROOT / reference).is_file():
+                    raise ValueError("{} references missing {}".format(record, reference))
+                licenses.append(reference)
+    for relative in dict.fromkeys(licenses):
+        content = (REPOSITORY_ROOT / relative).read_text(encoding="utf-8")
+        documents.setdefault(content, []).append(relative)
+
+    sections = []
+    for content, paths in documents.items():
+        lines = ["! Notice from {}".format(path.as_posix()) for path in paths]
+        lines.extend("! " + line if line else "!" for line in content.splitlines())
+        sections.append("\n".join(lines))
+    return "\n\n".join(sections)
+
+
 def combined_source(
     source: SurfaceSource,
     include_validation: bool = False,
@@ -110,15 +142,24 @@ def combined_source(
 ) -> str:
     """Return one dependency-first free-form source file for a PES."""
 
-    sections = []
-    for path in standalone_sources(
+    paths = standalone_sources(
         source,
         include_validation,
         include_socket_server,
-    ):
+    )
+    header = "! ChemPESLib standalone source for {}/{}.".format(
+        source.system_name, source.surface_name
+    )
+    if not source.path.with_suffix(".license").is_file():
+        header += (
+            "\n! No separate license record is on file for this evaluator."
+            "\n! See the source attribution and any component notices below."
+        )
+    sections = [header, export_notices(paths)]
+    for path in paths:
         relative = path.relative_to(REPOSITORY_ROOT)
         sections.append("! Standalone source: {}\n{}".format(
-            relative, path.read_text(errors="strict").rstrip()
+            relative, path.read_text(encoding="utf-8").rstrip()
         ))
     if include_socket_server:
         sections.append(native_provider_registry(source, atom_symbols).rstrip())
@@ -564,6 +605,11 @@ def example_driver(
 """
     value_label = "energy" if entry_point == "pes" else "diabatic_matrix_element"
     return """\
+! ChemPESLib example for {system}/{surface}.
+! The companion {surface}_standalone.f90 includes the PES and dependency notices.
+
+{notices}
+
 program chempeslib_standalone_example
     use chempeslib_finite_difference, only: central_finite_difference
     use chempeslib_kinds,             only: wp
@@ -617,6 +663,9 @@ program chempeslib_standalone_example
     end subroutine report_geometry
 end program chempeslib_standalone_example
 """.format(
+        system=source.system_name,
+        surface=source.surface_name,
+        notices=export_notices((source.path,)),
         atom_count=atom_count,
         state_count=state_count,
         value_count=value_count,
@@ -648,13 +697,13 @@ def export_surface(
         include_validation=with_driver,
         include_socket_server=with_socket_server,
         atom_symbols=atom_symbols,
-    ))
+    ), encoding="utf-8")
     outputs = [source_output]
     if with_driver:
         driver_output = output_directory / (source.surface_name + "_example.f90")
         driver_output.write_text(example_driver(
             source, geometry_count, difference_step
-        ))
+        ), encoding="utf-8")
         outputs.append(driver_output)
     return tuple(outputs)
 

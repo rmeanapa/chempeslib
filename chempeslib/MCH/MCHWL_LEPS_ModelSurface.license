@@ -1,0 +1,8 @@
+Source: https://github.com/shuyinan/chempotpy/tree/4716d22e87ae01770cad9ec995c4a02a8e479296
+Original file: chempotpy/MCH/MCHWL_LEPS_ModelSurface.f
+Scope: ADIFOR-generated derivatives in the upstream source.
+Generation dates recorded by the release: 07/21/99.
+ADIFOR compilation date recorded by the release: June, 1998.
+The original warranty notice accompanies the adapted material. It does
+not specify a separate license for the surface or its fitted parameters.
+License-File: LICENSES/ADIFOR-NOTICE.txt

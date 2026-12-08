@@ -1,0 +1,14 @@
+D2CO-H2 angular expansion coefficients for D2CO_H2_VLM_2026
+
+Dataset creators: Paul Pirlot Jankowiak, Takahiro Oyama, Alberto Macario Farto,
+Chinmai Sai Jureddy, Alexandre Faure, Ian Sims, and Nami Sakai (2026).
+Dataset: Rotational excitation of singly and doubly deuterated formaldehyde
+induced by collisions with molecular hydrogen: Rate coefficients and pressure
+broadening. Zenodo, version 1. https://doi.org/10.5281/zenodo.21211294
+Source files: HDCO_D2CO_H2_vlm.zip, D2CO-H2_FIT146/fit.*.dat
+
+The deposit licenses the coefficient data under Creative Commons Attribution
+4.0 International (CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/.
+ChemPESLib transcribed the tabulated expansion indices, intermolecular
+distances and radial coefficients into Fortran arrays for D2CO_H2_VLM_2026.
+License-File: LICENSES/CC-BY-4.0.txt

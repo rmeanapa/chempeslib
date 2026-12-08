@@ -1,0 +1,10 @@
+O3_1Ap_RKHS uses the evaluator and fitted data in the O3-1AP-PES directory of
+MMunibas/NN-STD-O3. ChemPESLib embedded the released lookup and asymptotic coefficients
+and adapted the evaluator. The repository includes the GNU General Public License,
+version 3. The full text accompanies ChemPESLib in LICENSE. The RKHS.f90 implementation
+in the same release has its own MIT notice.
+
+Source: https://github.com/MMunibas/NN-STD-O3/tree/550dc9a6b848c1d8818e69a7fa7a4c9e82510a22/O3-1AP-PES
+
+Repository license:
+https://github.com/MMunibas/NN-STD-O3/blob/550dc9a6b848c1d8818e69a7fa7a4c9e82510a22/LICENSE

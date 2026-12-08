@@ -1,0 +1,8 @@
+PO2_CHIPR_2023 — Caracal distribution of the PO2 evaluator
+Source: https://github.com/Trebonius91/Caracal/tree/7f95ce9818b7f6d81d7cb3b634f360373c090820/examples/calc_rate/po2_custom
+Terms: https://github.com/Trebonius91/Caracal/blob/7f95ce9818b7f6d81d7cb3b634f360373c090820/README.md#license
+Caracal distributes the source release under the accompanying MIT notice.
+The surface header identifies the original scientific authors. ChemPESLib
+adapted the Fortran evaluator and its interface. No separate grant for the
+underlying fit from its scientific authors was identified in the source file.
+License-File: LICENSES/Caracal-MIT.txt

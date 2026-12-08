@@ -1,0 +1,14 @@
+The data for "A 0.002 cm⁻¹ accurate PES for ¹⁴N₂¹⁶O"
+
+Deposit creators: David Schwenkel, XINCHUAN HUANG.
+
+Source: https://doi.org/10.5281/zenodo.20498857
+
+ChemPESLib converted the D2n coefficient table into immutable Fortran parameters. The
+release credits Xinchuan Huang and David W. Schwenke and cites the Ames-B1b evaluator
+(https://doi.org/10.5281/zenodo.15687077). The source fixtures are in
+tests/data/external_parameters/N2O_D2n.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

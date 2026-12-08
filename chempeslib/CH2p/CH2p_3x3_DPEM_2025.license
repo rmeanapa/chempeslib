@@ -1,0 +1,14 @@
+Supplementary data of "The destruction of CH$^+$ with atomic hydrogen at low temperature
+understood:  a  non-adiabatic dynamical study"
+
+Deposit creators: Octavio Roncero, Pablo del Mazo Sevillano.
+
+Source: https://doi.org/10.5281/zenodo.15356500
+
+ChemPESLib adapted the authors’ modules.f90 and potxyz.f90, including the long-range
+terms in chempeslib_ch2p_long_range.f90. The three-state fit uses the released
+neural-network parameters.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

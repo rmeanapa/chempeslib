@@ -1,0 +1,13 @@
+Phys. Chem. Chem. Phys. 17, 21583 (2015): Supplementary download of He-CH(X) PES Fortran
+Routine
+
+Deposit creators: Sarantos Marinakis, Indigo Lily Dean, Jacek Klos, Francois Lique.
+
+Source: https://doi.org/10.5281/zenodo.232332
+
+ChemPESLib adapted the released two-component rigid-CH interaction fit and embedded its
+fitted parameters.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

@@ -1,0 +1,14 @@
+Ames-296K and Ames-2000K (Part 1) IR line lists for OCS as reported in "Accurate
+Potential Energy Surface, Dipole Moment Surface, and IR Line Lists for OCS Isotopologues
+up to 2000 K"
+
+Deposit creators: Xinchuan Huang.
+
+Source: https://doi.org/10.5281/zenodo.14957224
+
+ChemPESLib transcribed the OCS Ames-1 fit into immutable Fortran tables. Source fixtures
+are in tests/data/external_parameters/OCS_Ames1.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

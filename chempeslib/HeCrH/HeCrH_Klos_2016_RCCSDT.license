@@ -1,0 +1,14 @@
+J. Chem. Phys.: Supplementary Download of He-CrH(X) RCCSD(T) and MRCISD+Q Potential
+Energy Surfaces
+
+Deposit creators: Jacek Klos, Michal Hapka, Grzegorz Chalasinski, Philippe Halvick,
+Thierry Stoecklin.
+
+Source: https://doi.org/10.5281/zenodo.55474
+
+ChemPESLib adapted the deposited crhhe_rccsdt_fit_export.f interaction fit to Cartesian
+input and embedded its parameters.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

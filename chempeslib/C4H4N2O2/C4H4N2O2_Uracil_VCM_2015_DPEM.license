@@ -1,0 +1,38 @@
+QuantumModelLib’s SRC/QML/Uracil_m.f90 supplies the implementation adapted here. This
+file carries LGPL-3.0-or-later. Its author is Evaristo Villaseco Arribas. The numerical
+fit and modes were obtained from InternalData/Uracil in the same release. The full GPLv3
+text incorporated by LGPLv3 accompanies ChemPESLib in LICENSE.
+
+Source: https://github.com/lauvergn/QuantumModelLib/blob/64d14d724dc5c5fc6350c837d93c3b2c35bca4ee/SRC/QML/Uracil_m.f90
+
+This file is part of ModelLib.
+
+    ModelLib is a free software: you can redistribute it and/or modify
+    it under the terms of the GNU Lesser General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    ModelLib is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public License
+    along with ModelLib.  If not, see <http://www.gnu.org/licenses/>.
+
+Copyright 2016 David Lauvergnat [1]
+      with contributions of:
+        Félix MOUHAT [2]
+        Liang LIANG [3]
+        Emanuele MARSILI [1,4]
+        Evaristo Villaseco Arribas [5]
+
+[1]: Institut de Chimie Physique, UMR 8000, CNRS-Université Paris-Saclay, France
+[2]: Laboratoire PASTEUR, ENS-PSL-Sorbonne Université-CNRS, France
+[3]: Maison de la Simulation, CEA-CNRS-Université Paris-Saclay,France
+[4]: Durham University, Durham, UK
+[5]: Department of Physics, Rutgers University, Newark, New Jersey 07102, USA
+* Originally, it has been developed during the Quantum-Dynamics E-CAM project :
+     https://www.e-cam2020.eu/quantum-dynamics
+
+License-File: LICENSES/LGPL-3.0.txt

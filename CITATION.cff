@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: >-
   If you use ChemPESLib, cite this software, the original ChemPotPy paper,
   and the original publication for every potential energy surface used in
-  your work.
+  your work. The project license below covers original project contributions
+  made under that grant. See NOTICE and the accompanying license files for
+  inherited code, individual surfaces and data.
 title: ChemPESLib
 abstract: >-
   An independently maintained, self-contained Python and modern Fortran
@@ -25,7 +27,7 @@ version: 3.0.0
 date-released: 2026-12-07
 repository-code: https://github.com/rmeanapa/chempeslib
 url: https://github.com/rmeanapa/chempeslib
-license: Apache-2.0
+license: GPL-3.0-or-later
 keywords:
   - potential energy surfaces
   - computational chemistry

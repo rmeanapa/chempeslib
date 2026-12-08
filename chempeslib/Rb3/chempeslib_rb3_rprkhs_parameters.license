@@ -1,0 +1,13 @@
+RP-RKHS-based interpolation to generate rubidium dimer and trimer potential energy
+surfaces
+
+Deposit creators: Jan Schnabel, Andreas Köhn.
+
+Source: https://doi.org/10.5281/zenodo.5379475
+
+ChemPESLib converted the deposited Rb3 quartet RP-RKHS expansion into Fortran
+parameters.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

@@ -1,0 +1,16 @@
+J. Chem. Phys.: Supplementary Download of Ne-NO(X) Potential Energy Surfaces
+
+Deposit creators: Jacek Klos, Henning Meyer, Susannah Zhang.
+
+Source: https://doi.org/10.5281/zenodo.46119
+
+The release is distributed under the MIT License. ChemPESLib transcribed the v=0 and v=2
+parameters and adapted their evaluation from pot_nenox_v0_klos.f and
+pot_nenox_v2_klos.f. Both source files give these credits:
+
+original author of PES Hibridon routine:  Millard alexander
+revised for RCCSD(T) Ne-NO PES:  by Jacek Klos
+CALCULATIONS BY Dr Jacek Klos
+FIT AND EXPANSION IN z^k BY Dr JACEK KLOS
+
+License-File: LICENSES/MIT.txt

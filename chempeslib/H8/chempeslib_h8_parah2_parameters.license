@@ -1,0 +1,8 @@
+ChemPESLib transcribed the released four-body para-H2 network weights and adapted the
+shifted-softplus model.
+
+Source: https://github.com/AlexanderIbrahim1/nn_fourbody_potential/tree/a6c8355d93797059ef9a204cb01866f5b6efc25a
+
+Copyright (c) 2024 Alexander Ibrahim
+
+License-File: LICENSES/MIT.txt

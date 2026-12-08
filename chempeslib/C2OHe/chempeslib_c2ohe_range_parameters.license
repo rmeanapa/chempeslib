@@ -1,0 +1,12 @@
+Potential Energy Surface for C2O+He system
+
+Deposit creators: Anzhela Veselinova.
+
+Source: https://doi.org/10.5281/zenodo.15505121
+
+ChemPESLib converted the deposited C2O–He interaction coefficients into Fortran
+parameters.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

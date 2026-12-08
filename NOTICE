@@ -1,0 +1,37 @@
+ChemPESLib licensing and third-party notices
+
+ChemPESLib contributors license their original contributions to this project
+under the GNU General Public License, version 3 or (at your option) any later
+version (GPL-3.0-or-later). See LICENSE for the full GPLv3 text. Earlier
+grants, including Apache-2.0 grants on previously distributed versions,
+continue to apply to the material received under those grants.
+
+ChemPESLib incorporates and modifies software from ChemPotPy by Yinan Shu,
+Zoltan Varga, Dayou Zhang and Donald G. Truhlar. The original distribution
+includes the Apache License, Version 2.0, reproduced in LICENSES/Apache-2.0.txt.
+The project history records changes made to the inherited implementation.
+Original authors retain their rights in their contributions.
+
+Individual potential energy surfaces, diabatic matrices, implementations,
+coefficients, neural-network weights, reference data and support routines
+may have their own authors and terms. The project GPL grant covers only
+material its contributors have authority to license. Keep each applicable
+copyright, license, attribution, change notice and disclaimer with the
+material when sharing the library or an export. Apply the terms for code
+and fitted or reference data separately where their sources distinguish them.
+
+Look beside a Fortran source for a file with the same stem and the extension
+.license. It identifies the relevant material, its source and any recorded
+terms. License-File entries refer to full texts distributed in LICENSES/.
+The standalone Fortran exporter includes the notices for its selected
+sources. Source headers and the scientific import notes also identify
+original authors and releases. Cite the scientific work for each model you
+use. For models obtained from POTLIB, its authors request citation of the
+original potential and the POTLIB publication (https://comp.chem.umn.edu/potlib/).
+
+Licensing records are incomplete for some historical surfaces. A citation,
+public download or missing notice does not establish permission to
+redistribute the original implementation or data under the GPL. Where terms
+are unclear, consult the cited release or its rights holders before
+redistribution. Where applicable licenses do not permit a combined
+distribution, obtain permission for that combination.

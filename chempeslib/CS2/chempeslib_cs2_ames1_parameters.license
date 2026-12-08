@@ -1,0 +1,14 @@
+The data for "Accurate Infrared Line Lists for 20 Isotopologues of Carbon Disulfide
+(CS2) at Room Temperature"
+
+Deposit creators: Xinchuan Huang, Iouli Gordon.
+
+Source: https://doi.org/10.5281/zenodo.14957138
+
+ChemPESLib transcribed the released CS2 Ames-1 coefficients and dissociation parameters
+into Fortran tables. The original files are in tests/data/external_parameters/CS2_Ames1.
+The deposit limits licensed uses of this material to noncommercial purposes.
+
+Deposit license: CC-BY-NC-4.0 (https://creativecommons.org/licenses/by-nc/4.0/).
+
+License-File: LICENSES/CC-BY-NC-4.0.txt

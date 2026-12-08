@@ -55,7 +55,7 @@ body:
     id: source_files
     attributes:
       label: Source code and parameter files
-      description: Drag files or a small archive here, or provide stable download links. Include every required coefficient, weight, bias, and data file. Do not attach restricted material.
+      description: Attach only files you have permission to share publicly. You can submit a citation or public source link while permissions are being checked. Identify every required coefficient, weight, bias, and data file.
       placeholder: Attach files here or list their URLs and describe anything that is missing.
     validations:
       required: true
@@ -84,16 +84,16 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: textarea
     id: redistribution
     attributes:
-      label: Redistribution status
-      description: Select the best description. Maintainers will verify this before integration.
-      options:
-        - The files are publicly distributed with permission to reuse them
-        - I am an author or rights holder and authorize redistribution
-        - The files are public, but I do not know their redistribution terms
-        - The material is restricted and I have not attached it
+      label: Rights and permissions for code and data
+      description: Group files that share the same terms. For each group identify the rights holder, source revision or release, license text or written permission, and required notices. For new original code, state whether you hold the necessary rights or are authorized to contribute it under GPL-3.0-or-later. Mark unknowns for maintainer review.
+      placeholder: |
+        Implementation:
+        Parameters, weights and support files:
+        Reference geometries and outputs:
+        Modifications, permissions still needed or material withheld:
     validations:
       required: true
 

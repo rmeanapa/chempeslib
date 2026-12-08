@@ -1,0 +1,14 @@
+ABG-IMRHT and Ames-2000K IR line lists for N2O as reported in "Accurate N2O IR Line
+Lists with Consistent Empirical Line Positions: ABG-IMRHT and Ames-2000K"
+
+Deposit creators: Xinchuan Huang, Sergey Tashkun, David Schwenke.
+
+Source: https://doi.org/10.5281/zenodo.15687077
+
+ChemPESLib converted the Ames-B1b.PES coefficient table into immutable Fortran
+parameters. The released evaluator and coefficients are retained under
+tests/data/external_parameters/N2O_Ames_B1b.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

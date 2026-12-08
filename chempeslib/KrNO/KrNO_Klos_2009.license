@@ -1,0 +1,13 @@
+J. Phys. Chem A (2009), 113, 7366–7375: Supplemental Software for Kr-NO(X2Pi)
+RHF-RCCSD(T) Potential Energy Surfaces
+
+Deposit creators: Jacek Kłos.
+
+Source: https://doi.org/10.5281/zenodo.14509374
+
+ChemPESLib adapted the two-component interaction fit and embedded parameters from
+KrNO_X_Klos_PES.f.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

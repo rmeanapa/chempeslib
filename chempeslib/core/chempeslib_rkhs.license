@@ -1,0 +1,10 @@
+The fast RKHS lookup contraction in this module adapts the recurrence from Oliver T.
+Unke’s RKHS.f90. A copy of that source is retained under
+tests/data/external_parameters/O3_1Ap_RKHS/RKHS.f90.
+
+Source: https://github.com/MMunibas/NN-STD-O3/blob/550dc9a6b848c1d8818e69a7fa7a4c9e82510a22/O3-1AP-PES/RKHS.f90
+
+Copyright (C) 2016 Oliver T. Unke <oliver.unke@googlemail.com>
+Copyright (c) 2016 Oliver T. Unke
+
+License-File: LICENSES/MIT.txt

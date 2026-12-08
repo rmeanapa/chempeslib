@@ -1,0 +1,13 @@
+MP2 potential energy surface of HeH2p
+
+Deposit creators: Luis Itza Vazquez-Salazar and Markus Meuwly.
+Source: https://doi.org/10.5281/zenodo.10358206
+
+ChemPESLib transcribed the tensor grid and fitted coefficients from pes_mp2.kernel.
+The kernel in the deposited MP2_PES.tar.xz archive has SHA-256
+96337d7f95b53c85f806c06f74141821fb3eba625cc57a80b03784d4e8e7dc2e,
+identical to the GitHub kernel identified in the generated Fortran source.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

@@ -4,7 +4,7 @@
 
 [![All PES numerical regression](https://github.com/rmeanapa/chempeslib/actions/workflows/all-pes-numerical-regression.yml/badge.svg?branch=main)](https://github.com/rmeanapa/chempeslib/actions/workflows/all-pes-numerical-regression.yml?query=branch%3Amain)
 [![Latest release](https://img.shields.io/github/v/release/rmeanapa/chempeslib?display_name=tag)](https://github.com/rmeanapa/chempeslib/releases/latest)
-[![License](https://img.shields.io/github/license/rmeanapa/chempeslib)](LICENSE)
+[![Library license: GPLv3 or later](https://img.shields.io/badge/library%20license-GPLv3%2B-blue)](NOTICE)
 [![Submit a PES](https://img.shields.io/badge/Submit-a%20new%20PES-00a6a6)](https://github.com/rmeanapa/chempeslib/issues/new?template=new-pes.yml)
 
 ChemPESLib provides callable analytic potential energy surfaces (PESs),
@@ -25,6 +25,16 @@ the former project namespace. The clean-break naming contract is documented in
 [the ChemPESLib project identity](docs/PROJECT_IDENTITY.md); modernization
 history and developer-facing design remain in
 [docs/MODERNIZATION.md](docs/MODERNIZATION.md).
+
+## Licensing
+
+ChemPESLib’s original contributions are available under the **GNU GPL version 3
+or later**. The inherited library code retains its Apache 2.0 notices.
+Individual surfaces, fitted parameters and reference data retain their own
+terms. For example, the `CS2_Ames1_2024` fit parameters carry a
+noncommercial restriction. Standalone Fortran exports carry the recorded
+notices for the selected sources. See the [CS₂ parameter deposit](https://doi.org/10.5281/zenodo.14957138),
+[licensing and attribution notice](NOTICE), and [full project license](LICENSE).
 
 ## Supported systems
 

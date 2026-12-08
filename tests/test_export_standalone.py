@@ -8,6 +8,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -18,6 +19,7 @@ from chempeslib.core.registry import discover_surface_sources
 from scripts.export_standalone import (
     combined_source,
     example_driver,
+    export_notices,
     export_surface,
     native_provider_registry,
     select_surface,
@@ -26,6 +28,49 @@ from scripts.export_standalone import (
 
 
 class ExportStandaloneTests(unittest.TestCase):
+    def assert_notice_embedded(self, generated: str, path: Path) -> None:
+        comments = "\n".join(
+            line[2:] for line in generated.splitlines()
+            if line.startswith("! ") or line == "!"
+        )
+        self.assertIn(path.read_text(encoding="utf-8").rstrip("\n"), comments)
+
+    def test_identical_notices_and_shared_license_text_are_embedded_once(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            (root / "LICENSES").mkdir()
+            (root / "NOTICE").write_text("Project notice")
+            (root / "LICENSE").write_text("Project license")
+            (root / "LICENSES/Apache-2.0.txt").write_text("Inherited terms")
+            shared = root / "LICENSES/shared.txt"
+            shared.write_text("  Original conditions\n\n    Original disclaimer\n")
+            sources = [root / name for name in ("dependency.f90", "surface.f90")]
+            notice = "Crédit original\nLicense-File: LICENSES/shared.txt\n"
+            for source in sources:
+                source.with_suffix(".license").write_text(notice, encoding="utf-8")
+            with patch("scripts.export_standalone.REPOSITORY_ROOT", root):
+                generated = export_notices(sources)
+            self.assertIn("! Notice from dependency.license", generated)
+            self.assertIn("! Notice from surface.license", generated)
+            self.assertEqual(generated.count("Crédit original"), 1)
+            self.assertEqual(generated.count("Original conditions"), 1)
+            self.assert_notice_embedded(generated, shared)
+
+    def test_all_recorded_notices_have_fortran_sources_and_complete_texts(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        records = sorted((root / "chempeslib").rglob("*.license"))
+        self.assertTrue(records)
+        for record in records:
+            with self.subTest(record=record.relative_to(root)):
+                source = record.with_suffix(".f90")
+                self.assertTrue(source.is_file(), str(source))
+                generated = export_notices((source,))
+                self.assert_notice_embedded(generated, record)
+                for line in record.read_text(encoding="utf-8").splitlines():
+                    if line.startswith("License-File:"):
+                        path = root / line.split(":", 1)[1].strip()
+                        self.assert_notice_embedded(generated, path)
+
     def test_every_callable_surface_can_generate_an_example(self) -> None:
         sources = tuple(
             source for source in discover_surface_sources() if source.is_surface
@@ -77,6 +122,10 @@ class ExportStandaloneTests(unittest.TestCase):
     def test_combined_source_contains_core_before_surface(self) -> None:
         source = select_surface("H3/H3_GEN_A2_2002")
         combined = combined_source(source)
+        self.assertEqual(
+            "! No separate license record is on file for this evaluator." in combined,
+            not source.path.with_suffix(".license").is_file(),
+        )
         self.assertIn("module chempeslib_legacy_coordinates", combined)
         self.assertIn("module chempeslib_h3_2002_basis", combined)
         self.assertIn("module chempeslib_h3_gen_a2_2002_pes", combined)
@@ -205,7 +254,8 @@ class ExportStandaloneTests(unittest.TestCase):
         self.assertIn("-2.27510306270600005d+00", driver)
 
     def test_export_writes_source_and_optional_driver(self) -> None:
-        source = select_surface("H3/H3_GEN_A2_2002")
+        source = select_surface("HeBeO/HeBeO_Klos_2013")
+        root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temporary_directory:
             outputs = export_surface(
                 source,
@@ -220,6 +270,27 @@ class ExportStandaloneTests(unittest.TestCase):
                 "module chempeslib_finite_difference",
                 outputs[0].read_text(),
             )
+            for output in outputs:
+                generated = output.read_text(encoding="utf-8")
+                for path in (
+                    root / "NOTICE", root / "LICENSE", root / "LICENSES/Apache-2.0.txt",
+                    source.path.with_suffix(".license"), root / "LICENSES/CC-BY-4.0.txt",
+                ):
+                    self.assert_notice_embedded(generated, path)
+                self.assertNotIn("! Notice from chempeslib/KrNO/", generated)
+            self.assertIn(outputs[0].name, outputs[1].read_text())
+            self.assertNotIn("! No separate license record is on file", outputs[0].read_text())
+
+    def test_shared_dependency_notice_travels_with_bare_and_socket_source(self) -> None:
+        source = select_surface("NeNO/NeNO_Klos_2016_v0")
+        record = source.path.with_name("chempeslib_neno_parameters.license")
+        mit_license = Path(__file__).resolve().parents[1] / "LICENSES/MIT.txt"
+        for with_socket in (False, True):
+            with self.subTest(socket_server=with_socket):
+                generated = combined_source(source, include_socket_server=with_socket)
+                self.assert_notice_embedded(generated, record)
+                self.assert_notice_embedded(generated, mit_license)
+                self.assertNotIn("! Notice from LICENSES/CC-BY-4.0.txt", generated)
 
     def test_native_socket_export_contains_registry_and_server(self) -> None:
         compiler = shutil.which("gfortran")

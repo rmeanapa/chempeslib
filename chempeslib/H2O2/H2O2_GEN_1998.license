@@ -1,0 +1,8 @@
+Source: https://github.com/shuyinan/chempotpy/tree/4716d22e87ae01770cad9ec995c4a02a8e479296
+Original file: chempotpy/H2O2/H2O2_GEN_1998.f
+Scope: ADIFOR-generated derivatives in the upstream source.
+Generation dates recorded by the release: 01/03/03, 12/09/02.
+ADIFOR compilation date recorded by the release: June, 1998.
+The original warranty notice accompanies the adapted material. It does
+not specify a separate license for the surface or its fitted parameters.
+License-File: LICENSES/ADIFOR-NOTICE.txt

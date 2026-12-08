@@ -1,0 +1,14 @@
+SO2 X and C PES Fortran routines: "New ab initio adiabatic potential energy surfaces and
+bound state calculations for the singlet ground X and excited C states of SO2"
+
+Deposit creators: Jacek Klos, Millard H. Alexander, Praveen Kumar, Bill Poirier, Bin
+Jiang, Hua Guo.
+
+Source: https://doi.org/10.5281/zenodo.4382280
+
+ChemPESLib embedded the released X-state CCSD(T)-F12 spline coefficients and adapted
+their evaluation to Cartesian input.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

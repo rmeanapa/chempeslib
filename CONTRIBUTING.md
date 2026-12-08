@@ -20,6 +20,27 @@ The developer workflow below is for contributors who want to perform the
 integration themselves. It remains available, but it is not required for
 submitting a scientifically usable PES.
 
+## Licenses for contributions
+
+Contribute new original code under **GPL-3.0-or-later** when you hold the
+necessary rights or have the rights holder's authorization. When you adapt
+existing work, identify your changes and retain its copyright, license and
+attribution notices. A contribution can include materials from several
+rights holders. See the project's [licensing notice](NOTICE).
+
+For each submitted implementation, parameter set (including trained weights),
+support file and reference fixture, record the rights holder, source URL and
+revision or release, and the applicable license or written permission. Group
+files that share the same source and terms. Include the required notices and
+identify any modifications. Keep the surface-specific record beside the
+implementation in `chempeslib/<SYSTEM>/<SURFACE>.license` so downstream
+users receive it with the model.
+
+If terms are unclear, open an issue with a citation or public source link.
+Before integrating the files, maintainers verify the permission to adapt and
+redistribute each component and check that its terms permit the proposed
+distribution. Keep scientific citations alongside this rights record.
+
 ## 1. Generate the source scaffold
 
 Add a surface to an existing system with:
@@ -173,6 +194,8 @@ extensions and compiler artifacts.
 
 ## Pull-request checklist
 
+- [ ] Each contribution has a documented grant covering its intended use.
+- [ ] The surface license record identifies code, data, modifications and required notices.
 - [ ] Complete metadata and scientific citation are at the beginning of the source.
 - [ ] The module is private by default and exposes only the required evaluator.
 - [ ] PES-specific immutable parameters are embedded; no runtime data files remain.

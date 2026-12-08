@@ -1,0 +1,14 @@
+J. Chem. Phys. 129, 184306 (2008): Supplementary Na^+-H2 3-D Potential Energy Surface
+and Dipole Fortran Routines
+
+Deposit creators: B Poad, P Wearne, E Bieske, A Buchachenko, D Bennett, J Kłos, M
+Alexander.
+
+Source: https://doi.org/10.5281/zenodo.17459032
+
+ChemPESLib embedded the released Jacobi grid, RKHS coefficients and H2 spline for
+NaH2p_3D_RKHS_2008.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

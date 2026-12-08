@@ -1,0 +1,12 @@
+NO(+)+ H2: Potential Energy Surface and Bound State Calculations
+
+Deposit creators: Cahit Orek, Marcin Umiński, Jacek Kłos, François Lique, Piotr S.
+Zuchowski, Niyazi Bulut.
+
+Source: https://doi.org/10.5281/zenodo.3928184
+
+ChemPESLib converted the released NO+–H2 fit coefficients into Fortran parameters.
+
+Deposit license: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+License-File: LICENSES/CC-BY-4.0.txt

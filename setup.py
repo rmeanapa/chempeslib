@@ -31,11 +31,15 @@ setup(
         ),
         "Issues": "https://github.com/rmeanapa/chempeslib/issues",
     },
-    license="Apache-2.0",
+    license=(
+        "GPL-3.0-or-later for original project contributions covered by the "
+        "GPL grant. Inherited code, surfaces and data retain their applicable "
+        "terms. See NOTICE and the accompanying license files."
+    ),
     python_requires=">=3.8",
     packages=find_packages(),
     package_data={
-        "chempeslib": ["*/*.f90", "core/*.json"],
+        "chempeslib": ["*/*.f90", "*/*.license", "core/*.json"],
     },
     install_requires=[
         'numpy',

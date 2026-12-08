@@ -19,11 +19,16 @@ Gather as much of the following material as is available:
 - At least two representative geometries and their expected energies,
   gradients, couplings, or diabatic matrices. Published tables or output from
   the original program are ideal.
-- The redistribution status of the submitted files. Do not upload restricted
-  or confidential material; describe it without attaching it.
+- For the implementation, parameter sets and reference data, give the rights
+  holder, source link and version, and the license text or written permission.
+  Include copyright and attribution notices. Group files with the same terms.
+  For new original code, state whether you hold the necessary rights or are
+  authorized to contribute it under GPL-3.0-or-later. See the project's
+  [licensing notice](../NOTICE).
 
-Missing information does not prevent an initial submission. State what is
-unknown so that maintainers can help locate it.
+You can open an initial inquiry with a citation or public source link. Attach
+only files you have permission to share publicly. Describe any restricted
+material or missing permissions so maintainers can follow up.
 
 ## Submit the surface
 
@@ -46,5 +51,5 @@ If you want to implement and test the surface yourself, follow
 [CONTRIBUTING.md](../CONTRIBUTING.md). The repository provides
 `scripts/add_pes.py` for generating the initial module and
 `scripts/check_new_pes.py` for focused validation. A developer contribution
-still uses the same submission evidence: provenance, interface details, and
-independently verified numerical results.
+uses the same scientific and licensing evidence, including independently
+verified numerical results.
