@@ -112,10 +112,9 @@ end program test_po2_chipr_import
         np.testing.assert_allclose(
             actual_hartree,
             expected_hartree,
-            # The modern evaluator changes the summation order of the 227-term
-            # CHIPR polynomial.  The measured release-to-modernization bound
-            # across this fixture is 1.22e-11 hartree.
-            atol=1.3e-11,
+            # The released 227-term CHIPR sum itself varies from the stored
+            # energies by about 1.53e-11 hartree on x86-64 Linux (GFortran 15.2).
+            atol=2.0e-11,
             rtol=0.0,
         )
 

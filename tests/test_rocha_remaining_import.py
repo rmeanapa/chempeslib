@@ -124,14 +124,15 @@ end program test_rocha_remaining_import
             )
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             input_rows = []
-            expected = []
+            expected = {"C3": []}
             for distances, ab_initio, experimental in fixture["surfaces"]["C3"]:
                 input_rows.append(" ".join("{:.17e}".format(value) for value in distances))
-                expected.extend([ab_initio, experimental])
+                expected["C3"].extend([ab_initio, experimental])
             for system in ("SiC2", "C4", "C3H"):
+                expected[system] = []
                 for distances, energy in fixture["surfaces"][system]:
                     input_rows.append(" ".join("{:.17e}".format(value) for value in distances))
-                    expected.append(energy)
+                    expected[system].append(energy)
             sic2_gradient_point = fixture["surfaces"]["SiC2"][2][0]
             input_rows.append(" ".join("{:.17e}".format(value) for value in sic2_gradient_point))
             completed = subprocess.run(
@@ -142,8 +143,16 @@ end program test_rocha_remaining_import
                 text=True,
             )
         actual = np.fromstring(completed.stdout, sep=" ")
-        np.testing.assert_allclose(actual[:45], expected, atol=2.0e-12, rtol=0.0)
-        gradient_comparison = actual[45:].reshape(3, 2)
+        # Absolute energy tolerances in hartree reflect the variation measured
+        # when rebuilding the pinned release on different platforms.
+        energy_atol = {"C3": 2.0e-12, "SiC2": 3.0e-12, "C4": 2.0e-12, "C3H": 4.0e-12}
+        start = 0
+        for system, energies in expected.items():
+            stop = start + len(energies)
+            with self.subTest(system=system):
+                np.testing.assert_allclose(actual[start:stop], energies, atol=energy_atol[system], rtol=0.0)
+            start = stop
+        gradient_comparison = actual[start:].reshape(3, 2)
         np.testing.assert_allclose(
             gradient_comparison[:, 0], gradient_comparison[:, 1], atol=2.0e-8, rtol=0.0
         )

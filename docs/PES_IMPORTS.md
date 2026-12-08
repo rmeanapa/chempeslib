@@ -808,8 +808,11 @@ setup routine, external data, saved first-call flag, common block, or global
 logical unit.
 
 The release programs were rebuilt separately and evaluated at nine internal
-geometries per surface. Both C3 variants, SiC2, and C4 reproduce all release
-values exactly; C3H differs by at most `2.22e-16` hartree. The C3H port replaces
+geometries per surface. On x86-64 Linux with GNU Fortran 15.2, both C3 variants,
+SiC2, and C4 match the release built on that machine exactly. C3H differs by at
+most `2.23e-16` hartree. The release itself differs from the stored SiC2 and
+C3H energies by up to `2.38e-12` and `3.60e-12` hartree, respectively. Their
+absolute test tolerances are `3.0e-12` and `4.0e-12` hartree. The C3H port replaces
 a 46 MB combinatorial scratch matrix with direct four-atom pair and triangle
 enumeration. Its historical two-state diagonalizer is now a core compatibility
 routine, including the released integer conversion that affects the last bits
@@ -830,10 +833,11 @@ units and triatomic-distance adapter before evaluating the release's
 
 The released fixed-form evaluator was rebuilt independently and evaluated at
 nine geometries, including the distributed transition-state geometry and
-controlled interpolations and distortions. After applying the same public
-angstrom-to-bohr boundary, the largest modern-to-release energy difference is
-`1.22e-11` hartree. Strict warning compilation, the isolated Python extension,
-the nine-geometry standalone driver, and the catalog regression all pass.
+controlled interpolations and distortions. On x86-64 Linux with GNU Fortran
+15.2, the released evaluator differs from its stored energies by up to
+`1.53e-11` hartree. ChemPESLib differs from the release rebuilt on that machine
+by at most `4.60e-12` hartree. The nine-geometry test uses an absolute tolerance
+of `2.0e-11` hartree to allow for rounding in the 227-term expansion.
 
 ### N3+ RKHS family independent evidence
 
