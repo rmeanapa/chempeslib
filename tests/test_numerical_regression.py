@@ -6,6 +6,7 @@ from scripts.capture_library_references import (
     BASELINE_VERSION,
     REGRESSION_GEOMETRY_COUNT,
     coordinates,
+    resolve_execution_timeout,
     standard_driver,
 )
 from scripts.check_numerical_regression import (
@@ -30,6 +31,25 @@ def record(values):
 
 class NumericalRegressionTests(unittest.TestCase):
     """Verify strict numerical and interface comparisons."""
+
+    def test_capture_timeout_defaults_remain_strict(self) -> None:
+        self.assertEqual(resolve_execution_timeout("H3/example", False), 30.0)
+        self.assertEqual(resolve_execution_timeout("H3/example", True), 120.0)
+
+    def test_slow_almhn_surfaces_receive_reviewed_timeout(self) -> None:
+        for surface_name in ("AlmHn_VBO1", "AlmHn_VBO2"):
+            self.assertEqual(
+                resolve_execution_timeout(
+                    "AlmHn/{}".format(surface_name), True
+                ),
+                600.0,
+            )
+
+    def test_explicit_capture_timeout_overrides_surface_default(self) -> None:
+        self.assertEqual(
+            resolve_execution_timeout("AlmHn/AlmHn_VBO1", True, 45.0),
+            45.0,
+        )
 
     def test_equal_records_pass(self) -> None:
         diagnostics, count = compare_records(

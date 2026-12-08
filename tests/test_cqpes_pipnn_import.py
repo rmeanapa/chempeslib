@@ -26,49 +26,49 @@ class CQPESPIPNNImportTests(unittest.TestCase):
         surfaces = {
             "CH3CN_CC_PIPNN_2025": (
                 "CH3CN",
-                "chempotpy_ch3cn_cc_pipnn_2025_pes",
-                "chempotpy_ch3cn_cc_pipnn_2025_parameters.f90",
-                "chempotpy_ch3cn_cc_pipnn_2025_basis.f90",
+                "chempeslib_ch3cn_cc_pipnn_2025_pes",
+                "chempeslib_ch3cn_cc_pipnn_2025_parameters.f90",
+                "chempeslib_ch3cn_cc_pipnn_2025_basis.f90",
             ),
             "H4O_CC_MRCI_PIPNN_2022": (
                 "H4O",
-                "chempotpy_h4o_cc_mrci_pipnn_2022_pes",
-                "chempotpy_h4o_cc_mrci_pipnn_2022_parameters.f90",
-                "chempotpy_h4o_cc_mrci_pipnn_2022_basis.f90",
+                "chempeslib_h4o_cc_mrci_pipnn_2022_pes",
+                "chempeslib_h4o_cc_mrci_pipnn_2022_parameters.f90",
+                "chempeslib_h4o_cc_mrci_pipnn_2022_basis.f90",
             ),
             "H4S2_CC_PIPNN_2024": (
                 "H4S2",
-                "chempotpy_h4s2_cc_pipnn_2024_pes",
-                "chempotpy_h4s2_cc_pipnn_2024_parameters.f90",
-                "chempotpy_h4s2_cc_pipnn_2024_basis.f90",
+                "chempeslib_h4s2_cc_pipnn_2024_pes",
+                "chempeslib_h4s2_cc_pipnn_2024_parameters.f90",
+                "chempeslib_h4s2_cc_pipnn_2024_basis.f90",
             ),
             "CH5O_CC_PIPNN_2020": (
                 "CH5O",
-                "chempotpy_ch5o_cc_pipnn_2020_pes",
-                "chempotpy_ch5o_cc_pipnn_2020_parameters.f90",
-                "chempotpy_ch5o_cc_pipnn_2020_basis.f90",
+                "chempeslib_ch5o_cc_pipnn_2020_pes",
+                "chempeslib_ch5o_cc_pipnn_2020_parameters.f90",
+                "chempeslib_ch5o_cc_pipnn_2020_basis.f90",
             ),
             "NH4m_CC_PIPNN_2022": (
                 "NH4m",
-                "chempotpy_nh4m_cc_pipnn_2022_pes",
-                "chempotpy_nh4m_cc_pipnn_2022_parameters.f90",
-                "chempotpy_nh4m_cc_pipnn_2022_basis.f90",
+                "chempeslib_nh4m_cc_pipnn_2022_pes",
+                "chempeslib_nh4m_cc_pipnn_2022_parameters.f90",
+                "chempeslib_nh4m_cc_pipnn_2022_basis.f90",
             ),
         }
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         core_sources = [
-            core / "chempotpy_kinds.f90",
-            core / "chempotpy_constants.f90",
-            core / "chempotpy_units.f90",
-            core / "chempotpy_status.f90",
-            core / "chempotpy_geometry.f90",
-            core / "chempotpy_finite_difference.f90",
-            core / "chempotpy_neural_network.f90",
+            core / "chempeslib_kinds.f90",
+            core / "chempeslib_constants.f90",
+            core / "chempeslib_units.f90",
+            core / "chempeslib_status.f90",
+            core / "chempeslib_geometry.f90",
+            core / "chempeslib_finite_difference.f90",
+            core / "chempeslib_neural_network.f90",
         ]
         driver_template = """
 program test_cqpes_pipnn_import
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     integer, parameter :: natoms = {atom_count}
     real(wp)           :: coupling(1,1,natoms,3), coordinates(natoms,3)
@@ -95,7 +95,7 @@ end program test_cqpes_pipnn_import
                 for geometry in reference["geometries_angstrom"]
             ]
             with self.subTest(surface=surface_name), tempfile.TemporaryDirectory(
-                prefix="chempotpy-cqpes-pipnn-"
+                prefix="chempeslib-cqpes-pipnn-"
             ) as temporary:
                 directory = Path(temporary)
                 driver = directory / "driver.f90"
@@ -106,7 +106,7 @@ end program test_cqpes_pipnn_import
                         atom_count=atom_count,
                     )
                 )
-                surface_directory = repository / "chempotpy" / system_name
+                surface_directory = repository / "chempeslib" / system_name
                 compiled = subprocess.run(
                     [
                         compiler,

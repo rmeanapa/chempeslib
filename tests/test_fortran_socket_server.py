@@ -10,25 +10,31 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.python.contract import PESRequest
-from chempotpy.core.python.socket_transport import SocketPESClient
+from chempeslib.core.python.contract import PESRequest
+from chempeslib.core.python.socket_transport import (
+    PROTOCOL_NAME,
+    PROTOCOL_VERSION,
+    SocketPESClient,
+    _receive_message,
+    _send_message,
+)
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CORE = REPOSITORY_ROOT / "chempotpy" / "core"
+CORE = REPOSITORY_ROOT / "chempeslib" / "core"
 
 
 DRIVER_SOURCE = r"""
 program test_native_socket_server
-    use chempotpy_contract, only: pes_metadata_t, pes_request_t, pes_result_t
-    use chempotpy_kinds, only: wp
-    use chempotpy_provider_registry, only: pes_provider_evaluator, pes_provider_t
-    use chempotpy_socket_server, only: serve_native_provider
-    use chempotpy_status, only: chempotpy_status_t
+    use chempeslib_contract, only: pes_metadata_t, pes_request_t, pes_result_t
+    use chempeslib_kinds, only: wp
+    use chempeslib_provider_registry, only: pes_provider_evaluator, pes_provider_t
+    use chempeslib_socket_server, only: serve_native_provider
+    use chempeslib_status, only: chempeslib_status_t
     implicit none
     type(pes_metadata_t)                   :: metadata
     type(pes_provider_t)                   :: provider
-    type(chempotpy_status_t)               :: status
+    type(chempeslib_status_t)               :: status
     procedure(pes_provider_evaluator), pointer :: evaluator
     character(len=32)                      :: argument
     integer                                :: port
@@ -58,7 +64,7 @@ program test_native_socket_server
         real(wp), intent(in)                       :: coordinates(:,:)
         type(pes_request_t), intent(in)            :: request
         type(pes_result_t), intent(inout)          :: result
-        type(chempotpy_status_t), intent(inout)    :: evaluation_status
+        type(chempeslib_status_t), intent(inout)    :: evaluation_status
         integer                                    :: atom, direction
         if( evaluation_status%failed() ) return
         allocate(result%energy(1))
@@ -96,12 +102,12 @@ class FortranSocketServerTests(unittest.TestCase):
                 "-Werror",
                 "-J",
                 str(directory),
-                str(CORE / "chempotpy_kinds.f90"),
-                str(CORE / "chempotpy_status.f90"),
-                str(CORE / "chempotpy_contract.f90"),
-                str(CORE / "chempotpy_provider_registry.f90"),
-                str(CORE / "chempotpy_socket_wire.f90"),
-                str(CORE / "chempotpy_socket_server.f90"),
+                str(CORE / "chempeslib_kinds.f90"),
+                str(CORE / "chempeslib_status.f90"),
+                str(CORE / "chempeslib_contract.f90"),
+                str(CORE / "chempeslib_provider_registry.f90"),
+                str(CORE / "chempeslib_socket_wire.f90"),
+                str(CORE / "chempeslib_socket_server.f90"),
                 str(driver),
                 "-o",
                 str(cls.executable),
@@ -159,6 +165,49 @@ class FortranSocketServerTests(unittest.TestCase):
         finally:
             if client is not None:
                 client.close()
+            if server.poll() is None:
+                server.terminate()
+                server.wait(timeout=5.0)
+
+    def test_native_server_rejects_an_incompatible_version(self) -> None:
+        """Reject protocol v1 instead of accepting a shadowed version value."""
+
+        probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        server = subprocess.Popen(
+            [str(self.executable), str(port)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        connection = None
+        try:
+            for _ in range(100):
+                try:
+                    connection = socket.create_connection(
+                        ("127.0.0.1", port), timeout=1.0
+                    )
+                    break
+                except ConnectionRefusedError:
+                    time.sleep(0.01)
+            self.assertIsNotNone(connection, "native Fortran server did not start")
+            _send_message(connection, {
+                "operation": "hello",
+                "protocol": PROTOCOL_NAME,
+                "version": PROTOCOL_VERSION-1,
+            })
+            response = _receive_message(connection)
+            self.assertEqual(response["status"], "error")
+            self.assertIn("incompatible", response["message"])
+            connection.close()
+            connection = None
+            stdout, stderr = server.communicate(timeout=5.0)
+            self.assertNotEqual(server.returncode, 0, stdout + stderr)
+        finally:
+            if connection is not None:
+                connection.close()
             if server.poll() is None:
                 server.terminate()
                 server.wait(timeout=5.0)

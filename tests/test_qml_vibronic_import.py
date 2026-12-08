@@ -98,8 +98,8 @@ class QuantumModelLibVibronicImportTests(unittest.TestCase):
     def test_python_adapters_validate_and_reorder(self) -> None:
         """Expose deterministic O-H-H and released uracil atom ordering."""
 
-        from chempotpy.C4H4N2O2 import check as check_uracil
-        from chempotpy.H2O import check as check_water
+        from chempeslib.C4H4N2O2 import check as check_uracil
+        from chempeslib.H2O import check as check_water
 
         water, _ = check_water(
             "H2O", "H2O_PJT_1996",
@@ -134,9 +134,9 @@ class QuantumModelLibVibronicImportTests(unittest.TestCase):
         uracil_points.append(displaced)
         driver_source = """
 program test_qml_vibronic_import
-    use chempotpy_c4h4n2o2_uracil_vcm_2015_dpem_pes, only: evaluate_uracil => evaluate
-    use chempotpy_h2o_pjt_1996_pes, only: evaluate_water => evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_c4h4n2o2_uracil_vcm_2015_dpem_pes, only: evaluate_uracil => evaluate
+    use chempeslib_h2o_pjt_1996_pes, only: evaluate_water => evaluate
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: coupling(1,1,3,3), gradient(1,3,3), matrix(4,4), matrix_gradient(4,4,12,3)
     real(wp) :: potential(1), uracil(12,3), water(3,3)
@@ -153,20 +153,20 @@ end program test_qml_vibronic_import
 """
         input_rows = [" ".join(str(value) for value in water.ravel(order="F"))]
         input_rows.extend(" ".join(str(value) for value in point.ravel(order="F")) for point in uracil_points)
-        core = self.repository/"chempotpy"/"core"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-qml-vibronic-") as temporary:
+        core = self.repository/"chempeslib"/"core"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-qml-vibronic-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"
             executable = directory/"test_qml_vibronic_import"
             driver.write_text(driver_source)
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
-                 str(core/"chempotpy_kinds.f90"), str(core/"chempotpy_constants.f90"),
-                 str(core/"chempotpy_units.f90"), str(core/"chempotpy_status.f90"),
-                 str(core/"chempotpy_geometry.f90"), str(core/"chempotpy_finite_difference.f90"),
-                 str(self.repository/"chempotpy/C4H4N2O2/chempotpy_uracil_vcm_parameters.f90"),
-                 str(self.repository/"chempotpy/H2O/H2O_PJT_1996.f90"),
-                 str(self.repository/"chempotpy/C4H4N2O2/C4H4N2O2_Uracil_VCM_2015_DPEM.f90"),
+                 str(core/"chempeslib_kinds.f90"), str(core/"chempeslib_constants.f90"),
+                 str(core/"chempeslib_units.f90"), str(core/"chempeslib_status.f90"),
+                 str(core/"chempeslib_geometry.f90"), str(core/"chempeslib_finite_difference.f90"),
+                 str(self.repository/"chempeslib/C4H4N2O2/chempeslib_uracil_vcm_parameters.f90"),
+                 str(self.repository/"chempeslib/H2O/H2O_PJT_1996.f90"),
+                 str(self.repository/"chempeslib/C4H4N2O2/C4H4N2O2_Uracil_VCM_2015_DPEM.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

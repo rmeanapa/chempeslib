@@ -13,22 +13,22 @@ PARAMETER_ROOT = REPOSITORY_ROOT / "tests/data/neural_network_parameters"
 class EmbeddedNetworkParameterTests( unittest.TestCase ):
     def test_generated_modules_record_provenance_hashes( self ) -> None:
         single_file_models = {
-            "N4": "N4/chempotpy_n4_pipnn_parameters.f90",
-            "FH2O": "FH2O/chempotpy_fh2o_pipnn_parameters.f90",
-            "H3ClO": "H3ClO/chempotpy_h3clo_pipnn_parameters.f90",
-            "CH4OF": "CH4OF/chempotpy_ch4of_pipnn_parameters.f90",
-            "CH2O": "CH2O/chempotpy_ch2o_pipnn_parameters.f90",
-            "CH2O2": "CH2O2/chempotpy_ch2o2_pipnn_parameters.f90",
-            "CH4OCl": "CH4OCl/chempotpy_ch4ocl_pipnn_parameters.f90",
-            "O2H3": "O2H3/chempotpy_o2h3_pipnn_parameters.f90",
-            "C2H2N2O": "C2H2N2O/chempotpy_c2h2n2o_pipnn_parameters.f90",
-            "H3S": "H3S/chempotpy_h3s_pipnn_parameters.f90",
+            "N4": "N4/chempeslib_n4_pipnn_parameters.f90",
+            "FH2O": "FH2O/chempeslib_fh2o_pipnn_parameters.f90",
+            "H3ClO": "H3ClO/chempeslib_h3clo_pipnn_parameters.f90",
+            "CH4OF": "CH4OF/chempeslib_ch4of_pipnn_parameters.f90",
+            "CH2O": "CH2O/chempeslib_ch2o_pipnn_parameters.f90",
+            "CH2O2": "CH2O2/chempeslib_ch2o2_pipnn_parameters.f90",
+            "CH4OCl": "CH4OCl/chempeslib_ch4ocl_pipnn_parameters.f90",
+            "O2H3": "O2H3/chempeslib_o2h3_pipnn_parameters.f90",
+            "C2H2N2O": "C2H2N2O/chempeslib_c2h2n2o_pipnn_parameters.f90",
+            "H3S": "H3S/chempeslib_h3s_pipnn_parameters.f90",
         }
         for system, module_relative_path in single_file_models.items():
             root = PARAMETER_ROOT / system
             weights = next(root.glob("weight*"))
             biases = next(root.glob("bias*"))
-            module = REPOSITORY_ROOT / "chempotpy" / module_relative_path
+            module = REPOSITORY_ROOT / "chempeslib" / module_relative_path
             with self.subTest(module=module.name):
                 self.assert_parameter_hash(module, "Weights", 1, weights)
                 self.assert_parameter_hash(module, "Biases", 1, biases)
@@ -36,19 +36,19 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
 
     def test_ensemble_modules_record_every_network_hash( self ) -> None:
         models = {
-            "C2H2O": "C2H2O/chempotpy_c2h2o_pipnn_parameters.f90",
-            "HClOH": "HClOH/chempotpy_hcloh_pipnn_parameters.f90",
-            "HO3": "HO3/chempotpy_ho3_pipnn_parameters.f90",
-            "K2Rb2": "K2Rb2/chempotpy_k2rb2_pipnn_parameters.f90",
-            "N2HOCp": "N2HOCp/chempotpy_n2hocp_pipnn_parameters.f90",
-            "H3Cl": "H3Cl/chempotpy_h3cl_pipnn_parameters.f90",
-            "ClH2O": "ClH2O/chempotpy_clh2o_pipnn_parameters.f90",
+            "C2H2O": "C2H2O/chempeslib_c2h2o_pipnn_parameters.f90",
+            "HClOH": "HClOH/chempeslib_hcloh_pipnn_parameters.f90",
+            "HO3": "HO3/chempeslib_ho3_pipnn_parameters.f90",
+            "K2Rb2": "K2Rb2/chempeslib_k2rb2_pipnn_parameters.f90",
+            "N2HOCp": "N2HOCp/chempeslib_n2hocp_pipnn_parameters.f90",
+            "H3Cl": "H3Cl/chempeslib_h3cl_pipnn_parameters.f90",
+            "ClH2O": "ClH2O/chempeslib_clh2o_pipnn_parameters.f90",
         }
         for system, module_relative_path in models.items():
             root = PARAMETER_ROOT / system
             weights = sorted(root.glob("weight*"))
             biases = sorted(root.glob("bias*"))
-            module = REPOSITORY_ROOT / "chempotpy" / module_relative_path
+            module = REPOSITORY_ROOT / "chempeslib" / module_relative_path
             with self.subTest(module=module.name):
                 self.assertEqual(len(weights), 3)
                 self.assertEqual(len(biases), 3)
@@ -62,7 +62,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
         for state in ("2Ap", "4Ap", "6Ap"):
             stem = "NO2_{}_PIPNN".format(state)
             module = REPOSITORY_ROOT / (
-                "chempotpy/NO2/chempotpy_no2_{}_pipnn_parameters.f90".format(
+                "chempeslib/NO2/chempeslib_no2_{}_pipnn_parameters.f90".format(
                     state.lower()
                 )
             )
@@ -76,11 +76,11 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
 
     def test_c2n_generated_modules_record_all_network_hashes( self ) -> None:
         cases = (
-            ("prime", "chempotpy_c2n_pipnn_ap_parameters.f90"),
-            ("dprime", "chempotpy_c2n_pipnn_app_parameters.f90"),
+            ("prime", "chempeslib_c2n_pipnn_ap_parameters.f90"),
+            ("dprime", "chempeslib_c2n_pipnn_app_parameters.f90"),
         )
         for state, module_name in cases:
-            module = REPOSITORY_ROOT / "chempotpy/C2N" / module_name
+            module = REPOSITORY_ROOT / "chempeslib/C2N" / module_name
             text = module.read_text()
             for index, label in enumerate("abc", 1):
                 source = PARAMETER_ROOT / (
@@ -99,14 +99,14 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
         )
         module = (
             REPOSITORY_ROOT
-            / "chempotpy/ClH2O/chempotpy_clh2o_pipnn_parameters.f90"
+            / "chempeslib/ClH2O/chempeslib_clh2o_pipnn_parameters.f90"
         )
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         self.assertIn("Spline tables SHA-256: {}".format(digest), module.read_text())
 
     def test_runtime_sources_do_not_read_model_files( self ) -> None:
         forbidden = (
-            "chempotpy_neural_network_io",
+            "chempeslib_neural_network_io",
             "pes_init",
             "allocate(",
             "deallocate(",
@@ -114,7 +114,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
         provenance_names = {
             path.name.lower() for path in PARAMETER_ROOT.rglob("*") if path.is_file()
         }
-        for surface in REPOSITORY_ROOT.glob("chempotpy/*/*PIPNN*.f90"):
+        for surface in REPOSITORY_ROOT.glob("chempeslib/*/*PIPNN*.f90"):
             if "parameters" in surface.name.lower():
                 continue
             with self.subTest(surface=surface.name):
@@ -129,7 +129,7 @@ class EmbeddedNetworkParameterTests( unittest.TestCase ):
             if source.is_file():
                 relative_path = source.relative_to(PARAMETER_ROOT)
                 self.assertFalse(
-                    (REPOSITORY_ROOT / "chempotpy" / relative_path).exists()
+                    (REPOSITORY_ROOT / "chempeslib" / relative_path).exists()
                 )
 
     def assert_parameter_hash(

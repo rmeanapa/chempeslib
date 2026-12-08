@@ -17,7 +17,7 @@ class AlnHalPModernizationTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        source = repository / "chempotpy" / "Aln" / "Aln_HalP.f90"
+        source = repository / "chempeslib" / "Aln" / "Aln_HalP.f90"
         driver_source = """
 program test_aln_halp
     implicit none
@@ -39,7 +39,7 @@ program test_aln_halp
         error stop 'four-atom CODATA migration envelope exceeded'
 end program test_aln_halp
 """
-        with tempfile.TemporaryDirectory(prefix="chempotpy-aln-halp-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-aln-halp-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_aln_halp"

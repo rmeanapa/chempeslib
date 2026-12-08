@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOT = REPOSITORY_ROOT / "chempotpy"
+SOURCE_ROOT = REPOSITORY_ROOT / "chempeslib"
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,7 @@ RULES = (
     Rule("legacy-placeholder", re.compile(r"\blegacy_[dgxpu]\b", re.I), "replace collision-avoidance placeholders with a physical or numerical role"),
     Rule("hollerith-format", re.compile(r"\b\d+H[A-Za-z]", re.I), "use a quoted character edit descriptor"),
     Rule("adifor", re.compile(r"ADIFOR", re.I), "remove generated ADIFOR boilerplate"),
-    Rule("external-write", re.compile(r"\bwrite\s*\(", re.I), "return diagnostics through chempotpy_status_t instead of a logical unit"),
+    Rule("external-write", re.compile(r"\bwrite\s*\(", re.I), "return diagnostics through chempeslib_status_t instead of a logical unit"),
     Rule("stop", re.compile(r"\b(?:error\s+)?stop\b", re.I), "return a structured status instead of terminating the caller"),
 )
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.units import EV_TO_HARTREE
+from chempeslib.core.units import EV_TO_HARTREE
 
 
 class N3pRKHSImportTests(unittest.TestCase):
@@ -40,26 +40,26 @@ class N3pRKHSImportTests(unittest.TestCase):
         )
         surfaces = {
             "N3p_CCSDT_F12b_aVQZ_2020": (
-                "chempotpy_n3p_ccsdt_f12b_avqz_2020_pes",
-                "chempotpy_n3p_ccsdt_f12b_avqz_parameters.f90",
+                "chempeslib_n3p_ccsdt_f12b_avqz_2020_pes",
+                "chempeslib_n3p_ccsdt_f12b_avqz_parameters.f90",
             ),
             "N3p_CCSDT_F12b_aVTZ_2020": (
-                "chempotpy_n3p_ccsdt_f12b_avtz_2020_pes",
-                "chempotpy_n3p_ccsdt_f12b_avtz_parameters.f90",
+                "chempeslib_n3p_ccsdt_f12b_avtz_2020_pes",
+                "chempeslib_n3p_ccsdt_f12b_avtz_parameters.f90",
             ),
             "N3p_MRCISD_F12_aVTZ_2020": (
-                "chempotpy_n3p_mrcisd_f12_avtz_2020_pes",
-                "chempotpy_n3p_mrcisd_f12_avtz_parameters.f90",
+                "chempeslib_n3p_mrcisd_f12_avtz_2020_pes",
+                "chempeslib_n3p_mrcisd_f12_avtz_parameters.f90",
             ),
             "N3p_MRCISD_aVTZ_2020": (
-                "chempotpy_n3p_mrcisd_avtz_2020_pes",
-                "chempotpy_n3p_mrcisd_avtz_parameters.f90",
+                "chempeslib_n3p_mrcisd_avtz_2020_pes",
+                "chempeslib_n3p_mrcisd_avtz_parameters.f90",
             ),
         }
         driver_template = """
 program test_n3p_rkhs_import
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: coupling(1,1,3,3), coordinates(3,3), energy(1), gradient(1,3,3)
     integer  :: atom, direction, input_status
@@ -71,8 +71,8 @@ program test_n3p_rkhs_import
     enddo
 end program test_n3p_rkhs_import
 """
-        core = repository / "chempotpy" / "core"
-        surface_directory = repository / "chempotpy" / "N3p"
+        core = repository / "chempeslib" / "core"
+        surface_directory = repository / "chempeslib" / "N3p"
         input_rows = [
             " ".join(
                 "{:.17e}".format(value)
@@ -82,7 +82,7 @@ end program test_n3p_rkhs_import
         ]
         for surface_name, (module_name, parameter_name) in surfaces.items():
             with self.subTest(surface=surface_name), tempfile.TemporaryDirectory(
-                prefix="chempotpy-n3p-rkhs-"
+                prefix="chempeslib-n3p-rkhs-"
             ) as temporary:
                 directory = Path(temporary)
                 driver = directory / "driver.f90"
@@ -97,16 +97,16 @@ end program test_n3p_rkhs_import
                         "-Wextra",
                         "-Werror",
                         "-Wno-unused-dummy-argument",
-                        str(core / "chempotpy_kinds.f90"),
-                        str(core / "chempotpy_status.f90"),
-                        str(core / "chempotpy_constants.f90"),
-                        str(core / "chempotpy_units.f90"),
-                        str(core / "chempotpy_geometry.f90"),
-                        str(core / "chempotpy_internal_coordinates.f90"),
-                        str(core / "chempotpy_finite_difference.f90"),
-                        str(core / "chempotpy_rkhs.f90"),
+                        str(core / "chempeslib_kinds.f90"),
+                        str(core / "chempeslib_status.f90"),
+                        str(core / "chempeslib_constants.f90"),
+                        str(core / "chempeslib_units.f90"),
+                        str(core / "chempeslib_geometry.f90"),
+                        str(core / "chempeslib_internal_coordinates.f90"),
+                        str(core / "chempeslib_finite_difference.f90"),
+                        str(core / "chempeslib_rkhs.f90"),
                         str(surface_directory / parameter_name),
-                        str(surface_directory / "chempotpy_n3p_rkhs_runtime.f90"),
+                        str(surface_directory / "chempeslib_n3p_rkhs_runtime.f90"),
                         str(surface_directory / (surface_name+".f90")),
                         str(driver),
                         "-o",

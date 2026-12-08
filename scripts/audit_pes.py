@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory CHEMPOTPY systems, sources, duplicates, and repository artifacts."""
+"""Inventory CHEMPESLIB systems, sources, duplicates, and repository artifacts."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from typing import Dict
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempotpy.core.registry import (  # noqa: E402
+from chempeslib.core.registry import (  # noqa: E402
     discover_surface_sources,
     duplicate_surface_sources,
 )
@@ -23,7 +23,7 @@ from chempotpy.core.registry import (  # noqa: E402
 def audit() -> Dict[str, object]:
     """Collect a deterministic, machine-readable migration baseline."""
 
-    package_root = REPOSITORY_ROOT / "chempotpy"
+    package_root = REPOSITORY_ROOT / "chempeslib"
     sources = discover_surface_sources(package_root)
     duplicates = duplicate_surface_sources(sources)
     python_errors = []

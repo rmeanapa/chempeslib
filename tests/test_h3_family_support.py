@@ -13,10 +13,10 @@ class H3FamilySupportTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        basis = repository / "chempotpy" / "H3" / "chempotpy_h3_2002_basis.f90"
+        basis = repository / "chempeslib" / "H3" / "chempeslib_h3_2002_basis.f90"
         driver_source = """\
 program test_h3_2002_basis
-    use chempotpy_h3_2002_basis, only: get_h3_basis_term, primary_term_count, &
+    use chempeslib_h3_2002_basis, only: get_h3_basis_term, primary_term_count, &
         secondary_term_count
     implicit none
     integer :: coefficient_index, first_power, second_power, third_power
@@ -37,7 +37,7 @@ program test_h3_2002_basis
         error stop 'last secondary H3 2002 basis term changed'
 end program test_h3_2002_basis
 """
-        with tempfile.TemporaryDirectory(prefix="chempotpy-h3-2002-basis-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-h3-2002-basis-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_h3_2002_basis"

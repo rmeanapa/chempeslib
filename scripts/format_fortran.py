@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply CHEMPOTPY's four-space structural indentation to free-form Fortran."""
+"""Apply CHEMPESLIB's four-space structural indentation to free-form Fortran."""
 
 from __future__ import annotations
 
@@ -422,7 +422,7 @@ def canonicalize_shared_pi_case(source_text: str) -> str:
         module = MODULE_DECLARATION.match(normalized)
         if module is not None:
             current_module = start
-            if module.group("name").lower() == "chempotpy_constants":
+            if module.group("name").lower() == "chempeslib_constants":
                 constants_modules.add(start)
         procedure = PROCEDURE_DECLARATION.match(normalized)
         if procedure is not None:
@@ -442,7 +442,7 @@ def canonicalize_shared_pi_case(source_text: str) -> str:
             ):
                 procedure_locals.add(current_procedure)
         if re.match(
-            r"^use\s+chempotpy_constants\s*,\s*only\s*:\s*pi\s*$",
+            r"^use\s+chempeslib_constants\s*,\s*only\s*:\s*pi\s*$",
             normalized,
             re.IGNORECASE,
         ):
@@ -493,7 +493,7 @@ def centralize_pi_constants(source_text: str) -> str:
         for match in [MODULE_DECLARATION.match(code_without_comment(line))]
         if match is not None
     }
-    if "chempotpy_constants" in module_names:
+    if "chempeslib_constants" in module_names:
         return source_text
 
     current_module = None
@@ -525,7 +525,7 @@ def centralize_pi_constants(source_text: str) -> str:
         current_procedure = procedure_stack[-1] if procedure_stack else None
         line_procedures[index] = current_procedure
         if re.match(
-            r"^\s*use\s+chempotpy_constants\s*,\s*only\s*:\s*pi\s*$",
+            r"^\s*use\s+chempeslib_constants\s*,\s*only\s*:\s*pi\s*$",
             code,
             re.IGNORECASE,
         ):
@@ -593,13 +593,13 @@ def centralize_pi_constants(source_text: str) -> str:
     insertions = {}
     for module_index in modules_requiring_pi-imported_modules:
         insertions.setdefault(module_index, []).append(
-            "    use chempotpy_constants, only: PI"
+            "    use chempeslib_constants, only: PI"
         )
     for procedure_index in procedures_requiring_pi-imported_procedures:
         header_end = procedure_header_ends[procedure_index]
         indentation = re.match(r"^\s*", lines[procedure_index]).group(0)
         insertions.setdefault(header_end, []).append(
-            indentation+"    use chempotpy_constants, only: PI"
+            indentation+"    use chempeslib_constants, only: PI"
         )
     output = []
     for index, line in enumerate(lines):
@@ -2489,7 +2489,7 @@ GENERIC_PES_BRIEFS = {
     "own the complete implementation of this potential energy surface.": "module",
     "evaluate this surface through the modern module contract.": "evaluate",
     "evaluate this pes through the modern module contract.": "evaluate",
-    "evaluate the surface through the common chempotpy cartesian contract.": "evaluate",
+    "evaluate the surface through the common chempeslib cartesian contract.": "evaluate",
     "preserve the historical python-facing pes entry point.": "pes_adapter",
     "preserve the historical python-facing dpem entry point.": "dpem_adapter",
 }

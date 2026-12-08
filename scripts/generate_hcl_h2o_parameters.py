@@ -6,11 +6,27 @@ from __future__ import annotations
 import argparse
 import hashlib
 from pathlib import Path
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.format_fortran import format_source_text
+
 SOURCE = ROOT / "tests" / "data" / "external_parameters" / "HClH2O"
-OUTPUT = ROOT / "chempotpy" / "H3ClO" / "chempotpy_hcl_h2o_pip_parameters.f90"
+OUTPUT = ROOT / "chempeslib" / "H3ClO" / "chempeslib_hcl_h2o_pip_parameters.f90"
+
+
+def format_generated_source(source: str) -> str:
+    """Apply the shared formatter until generated text is reproducible."""
+
+    for _ in range(4):
+        formatted = format_source_text(source)
+        if formatted == source:
+            return formatted
+        source = formatted
+    raise RuntimeError("generated Fortran formatting did not converge")
 
 
 def sha256(path: Path) -> str:
@@ -62,8 +78,8 @@ def generated_document() -> str:
     ]
     output.extend(f"! {name} SHA-256: {sha256(SOURCE/name)}" for name in files)
     output.extend([
-        "module chempotpy_hcl_h2o_pip_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_hcl_h2o_pip_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: five_body_coefficients, hcl_coefficients, hh_coefficients, ho_coefficients, ocl_coefficients",
@@ -73,8 +89,8 @@ def generated_document() -> str:
         "    public :: five_body_cutoff_radius, pair_cutoff_radius, pair_morse_length",
     ])
     output.extend(real_array(name, values) for name, values in arrays.items())
-    output.extend(["end module chempotpy_hcl_h2o_pip_parameters", ""])
-    return "\n".join(output)
+    output.extend(["end module chempeslib_hcl_h2o_pip_parameters", ""])
+    return format_generated_source("\n".join(output))
 
 
 def main() -> int:

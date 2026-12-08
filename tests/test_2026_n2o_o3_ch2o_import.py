@@ -26,7 +26,7 @@ class N2OO3CH2OImportTests(unittest.TestCase):
         cls.repository = Path(__file__).resolve().parents[1]
         fixture = cls.repository/"tests/data/2026_n2o_o3_ch2o_release.json"
         cls.reference = json.loads(fixture.read_text())
-        cls.temporary = tempfile.TemporaryDirectory(prefix="chempotpy-2026-batch-")
+        cls.temporary = tempfile.TemporaryDirectory(prefix="chempeslib-2026-batch-")
         cls.executables = {}
 
     @classmethod
@@ -43,7 +43,7 @@ class N2OO3CH2OImportTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         coordinates = np.asarray(coordinates, dtype=float)
         natoms = coordinates.shape[0]
-        source = self.repository/"chempotpy"/system/(surface+".f90")
+        source = self.repository/"chempeslib"/system/(surface+".f90")
         support = tuple(source.parent/name for name in SUPPORT_SOURCES[(system, surface)])
         executable = self.executables.get(surface)
         temporary = Path(self.temporary.name)
@@ -53,7 +53,7 @@ class N2OO3CH2OImportTests(unittest.TestCase):
                 """
 program test_2026_batch
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: x({natoms},3), p(1), g(1,{natoms},3), d(1,1,{natoms},3)
     integer  :: ios
@@ -114,9 +114,9 @@ end program test_2026_batch
         """Match both linear and bent checkpoints for all three N2O fits."""
 
         modules = {
-            "N2O_Ames_B1b_2025": "chempotpy_n2o_ames_b1b_2025_pes",
-            "N2O_D2n_2026": "chempotpy_n2o_d2n_2026_pes",
-            "N2O_D2nB_2026": "chempotpy_n2o_d2nb_2026_pes",
+            "N2O_Ames_B1b_2025": "chempeslib_n2o_ames_b1b_2025_pes",
+            "N2O_D2n_2026": "chempeslib_n2o_d2n_2026_pes",
+            "N2O_D2nB_2026": "chempeslib_n2o_d2nb_2026_pes",
         }
         for surface, module_name in modules.items():
             for point in self.reference[surface]["points"]:
@@ -140,7 +140,7 @@ end program test_2026_batch
             third_y = math.sqrt(r31**2-third_x**2)
             coordinates = [[0.0, 0.0, 0.0], [r12, 0.0, 0.0], [third_x, third_y, 0.0]]
             actual = self._evaluate(
-                "O3", "O3_1Ap_RKHS", "chempotpy_o3_1ap_rkhs_pes", coordinates,
+                "O3", "O3_1Ap_RKHS", "chempeslib_o3_1ap_rkhs_pes", coordinates,
             )
             self.assertAlmostEqual(
                 actual, point["energy_electronvolt_release"], delta=1.0e-9,
@@ -151,7 +151,7 @@ end program test_2026_batch
 
         for point in self.reference["CH2O_RKHS"]["points"]:
             energy, gradient = self._evaluate(
-                "CH2O", "CH2O_RKHS", "chempotpy_ch2o_rkhs_pes",
+                "CH2O", "CH2O_RKHS", "chempeslib_ch2o_rkhs_pes",
                 point["coordinates_angstrom"], gradient=True,
             )
             self.assertAlmostEqual(

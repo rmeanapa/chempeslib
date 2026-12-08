@@ -1,10 +1,10 @@
-"""Tests for automatic CHEMPOTPY surface discovery."""
+"""Tests for automatic CHEMPESLIB surface discovery."""
 
 import json
 import unittest
 from pathlib import Path
 
-from chempotpy.core.registry import (
+from chempeslib.core.registry import (
     discover_surface_sources,
     duplicate_surface_sources,
 )

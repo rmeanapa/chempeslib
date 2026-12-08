@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for contributing a potential energy surface to ChemPotPy.
+        Thank you for contributing a potential energy surface to ChemPESLib.
         Legacy Fortran and supporting data files are welcome. You do not need
         to prepare a pull request or modernize the source yourself.
 

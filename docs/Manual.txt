@@ -1,59 +1,59 @@
     **************************************************************************
-                              ChemPotPy Manual                                 
+                              ChemPESLib Manual
     **************************************************************************
 
-    ChemPotPy: A Python-based library for analytic representation of potential 
-              energy surfaces for molecules and materials
-  
+    ChemPESLib: A Python and modern Fortran library of potential energy
+                surfaces and diabatic potential energy matrices
+
     Authors: Yinan Shu, Zoltan Varga, and Donald G. Truhlar
              University of Minnesota, Minneapolis, MN 55455-0431, USA
 
-    ChemPotPy contains subroutines for global and semiglobal representation of 
+    ChemPESLib contains subroutines for global and semiglobal representation of
     molecular potential energies, gradients, and surface couplings as
     functions of nuclear coordinates.
 
-    The input to ChemPotPy is ALWAYS Cartesian coordinates in angstroms.
-    The output units are ALWAYS potential energies in eV, gradients in 
-    eV/angstrom, and nonadiabatic coupling vectors in 1/angstrom. 
+    The input to ChemPESLib is ALWAYS Cartesian coordinates in angstroms.
+    The output units are ALWAYS potential energies in eV, gradients in
+    eV/angstrom, and nonadiabatic coupling vectors in 1/angstrom.
     The zero of energy (the reference geometry for which the potential is set
     to 0) is treated differently for different surfaces.
 
     History and references:
     The literature reference for each potential is given with that potential.
-    Many of the potentials in ChemPotPy are taken from the Potlib library;
-    others are taken from the literature. 
+    Many of the potentials in ChemPESLib are taken from the Potlib library;
+    others are taken from the literature.
     The potentials in PotLib are mainly from previous work in the Truhlar
-    group and from contributions to the PotLib library by 
-        Joaquin Espinosa-Garcia, Joel Bowman, Hua Guo, Jun Li, 
-        Bhalchandra P. Puranik, and David Yarkony. 
-    The reference for PotLib is 
-        Y. Shu, Z. Varga, A. W. Jasper, B. C. Garrett, J. Espinosa-García, 
-        J. C. Corchado, R. J. Duchovic, Y. L. Volobuev, G. C. Lynch, 
+    group and from contributions to the PotLib library by
+        Joaquin Espinosa-Garcia, Joel Bowman, Hua Guo, Jun Li,
+        Bhalchandra P. Puranik, and David Yarkony.
+    The reference for PotLib is
+        Y. Shu, Z. Varga, A. W. Jasper, B. C. Garrett, J. Espinosa-García,
+        J. C. Corchado, R. J. Duchovic, Y. L. Volobuev, G. C. Lynch,
         K. R. Yang, T. C. Allison, A. F. Wagner, and D. G. Truhlar, POTLIB,
-        http://comp.chem.umn.edu/potlib. 
-    
-    Terminology: 
+        http://comp.chem.umn.edu/potlib.
+
+    Terminology:
     “System” refers to the chemical formula of the system, and there may be
     more than one potential energy surface or surface set for a given system.
     Each potential energy surface for a system has its own “name”.
 
     ====Alphabetical List of Systems====
     To show the list of Systems, use:
-      chempotpy.system()
+      chempeslib.system()
 
-    ALC AlmHn Aln ArNO 
-    BrH2 BrHCl 
-    C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O 
-    C2H6OH C2H7 COCO C3H7NO C6H5SH C6H6O C7H8S 
-    CH2O CH2O2 CH2OH CH3NH2 CH3OH CH4Br CH4Cl 
-    CH4CN CH4F CH4_H2O_H2O CH4O CH4OCl CH4OF CH4OH 
+    ALC AlmHn Aln ArNO
+    BrH2 BrHCl
+    C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O
+    C2H6OH C2H7 COCO C3H7NO C6H5SH C6H6O C7H8S
+    CH2O CH2O2 CH2OH CH3NH2 CH3OH CH4Br CH4Cl
+    CH4CN CH4F CH4_H2O_H2O CH4O CH4OCl CH4OF CH4OH
     CH5 CH5p Cl2H ClH2 ClH2O ClNH3 CH5O2
-    F2H F2H2 FH2 FH2O 
-    GeH4OH GeH5 
-    H2CO H2O2 H2OBr HOBr H3 H3plus H3S H7p 
-    H3ClO HClOH HO3 HOCO-Ar 
-    I2H IH2 K2Rb2 LiFH malonaldehyde MCH MXH N2HOCp 
-    N2O N2O2 N3 N4 NaFH NaH2 NH3 NH3CN NH3OH NH4 NinR 
+    F2H F2H2 FH2 FH2O
+    GeH4OH GeH5
+    H2CO H2O2 H2OBr HOBr H3 H3plus H3S H7p
+    H3ClO HClOH HO3 HOCO-Ar
+    I2H IH2 K2Rb2 LiFH malonaldehyde MCH MXH N2HOCp
+    N2O N2O2 N3 N4 NaFH NaH2 NH3 NH3CN NH3OH NH4 NinR
     NO2 O2H O2H3 O3 O4 OH2 OH3 SiH4Cl SiH5 SiOH YRH
     C2N
 
@@ -65,18 +65,18 @@
     H3: H3_GEN_DMBE_1987
     LiFH: LiFH_LEPS_JHCTP_2001, LiFH_LEPS_JHTP1_2002, LiFH_LEPS_JHTP2_2002
     NaFH: NaFH_LEPS_JHCTP_2001, NaFH_LEPS_JHTP1_2002, NaFH_LEPS_JHTP2_2002
-    NaH2: NaH2_LEPS_7S_2000, NaH2_LEPS_7SD_2000, NaH2_LEPS_7L_2000, 
+    NaH2: NaH2_LEPS_7S_2000, NaH2_LEPS_7SD_2000, NaH2_LEPS_7L_2000,
           NaH2_LEPS_7LD_2000, NaH2_LEPS_6_2000, NaH2_LEPS_5G_1992,
           NaH2_LEPS_5F_1992
     NH3: NH3_GEN_FFW1_2006, NH3_GEN_FFW2_2007
-    N2O: N2O_13_1Ap_2025, N2O_13_1Ap_AE_2025, N2O_11_1App_2025, 
+    N2O: N2O_13_1Ap_2025, N2O_13_1Ap_AE_2025, N2O_11_1App_2025,
          N2O_11_1App_AE_2025
-    O3: O3_14_3Ap_2022, O3_14_3Ap_2023, O3_6_5Ap_2023, O3_14_3Ap_2023a, 
+    O3: O3_14_3Ap_2022, O3_14_3Ap_2023, O3_6_5Ap_2023, O3_14_3Ap_2023a,
         O3_6_5Ap_2023a, O3_14_3Ap_2024, O3_16_3App_2026, O3_16_3App_AE_2026,
         O3_6_5App_2026, O3_6_5App_AE_2026
     OH3: OH3_PIP_FFW1_2019, OH3_PIP_FFW2_2022
-    MCH: MCHWL_LEPS_ModelSurface, MCHWB_LEPS_ModelSurface,    
-         MCHSL_LEPS_ModelSurface, MCHSB_LEPS_ModelSurface, 
+    MCH: MCHWL_LEPS_ModelSurface, MCHWB_LEPS_ModelSurface,
+         MCHSL_LEPS_ModelSurface, MCHSB_LEPS_ModelSurface,
          MCHTL_LEPS_ModelSurface
     MXH: MXHWL_LEPS_ModelSurface, MXHSL_LEPS_ModelSurface,
          MXHSB_LEPS_ModelSurface
@@ -84,54 +84,54 @@
 
     ====List of Surface Names for Each System===
     To show the SHORT list of surfaces for each system, use:
-      chempotpy.list(system) 
+      chempeslib.list(system)
     For example:
       system='O3'
-      chempotpy.list(system) 
+      chempeslib.list(system)
 
     To show the DETAILED list of surfaces for each system, use:
-      chempotpy.detail(system) 
+      chempeslib.detail(system)
 
-    In the detailed list, all information including the fitting 
-    functional form and corresponding references are described. 
+    In the detailed list, all information including the fitting
+    functional form and corresponding references are described.
 
-    ====Basic Usage==== 
+    ====Basic Usage====
     First, specify your system, surface, and geometry.
-    Then call chempotpy working functions as follows:
+    Then call chempeslib working functions as follows:
 
     For potential energy only:
-      v=chempotpy.p(system, name, geom)
+      v=chempeslib.p(system, name, geom)
 
     For both potential energy and ANALYTIC gradient:
-      v,g=chempotpy.pg(system, name, geom)
+      v,g=chempeslib.pg(system, name, geom)
 
     For both potential energy and NUMERICAL gradient:
-      v,g=chempotpy.pn(system, name, geom)
+      v,g=chempeslib.pn(system, name, geom)
 
     For potential energy, gradient, and nonadiabatic coupling:
-      v,g,d=chempotpy.pgd(system, name, geom)
+      v,g,d=chempeslib.pgd(system, name, geom)
 
     For diabatic potential energy matrix (DPEM) element:
-      u=chempotpy.u(system, name, geom)
+      u=chempeslib.u(system, name, geom)
 
     For DPEM element and ANALYTICAL gradient:
-      u,ug=chempotpy.ug(system, name, geom)
+      u,ug=chempeslib.ug(system, name, geom)
 
     For DPEM element and NUMERICAL gradient:
-      u,un=chempotpy.un(system, name, geom)
+      u,un=chempeslib.un(system, name, geom)
 
-    Note that for single-state surfaces, one will not be able to compute 
-    nonadiabatic coupling vectors. Therefore, if one calls chempotpy.pdg
-    working function anyway, one will receive error message. 
+    Note that for single-state surfaces, one will not be able to compute
+    nonadiabatic coupling vectors. Therefore, if one calls chempeslib.pdg
+    working function anyway, one will receive error message.
     For multi-state surfaces, the resulting v is an array of potential
-    Energies. Suppose one has Nstates of electronic states, and Natoms of 
+    Energies. Suppose one has Nstates of electronic states, and Natoms of
     atoms for the system, the v, g, d are in the following format:
     v(Nstates)
     g(Nstates,Natoms,3)
     d(Nstates,Nstates,Natoms,3)
 
 
-    For the output variables, we used v, g, and d in these examples, but the 
+    For the output variables, we used v, g, and d in these examples, but the
     user can give any names for them.
 
 
@@ -161,13 +161,13 @@
     atom order provided by the user (except if the rearrangement does not
     change the atom order).
 
-    Output energies are all in 
+    Output energies are all in
     energy: eV
     gradient: eV/angstrom
     nonadiabatic coupling: 1/angstrom
 
     If the original subroutine output units are different from those above,
-    CHEMPOTPY uses the versioned NIST CODATA 2022 conversion contract:
+    CHEMPESLIB uses the versioned NIST CODATA 2022 conversion contract:
 
     1 bohr = 0.529177210544 angstrom
     1 hartree = 27.211386245981 eV
@@ -177,22 +177,22 @@
     1 hartree/bohr = 51.42206751119799 eV/angstrom
 
 
-    ====A Complete Example==== 
+    ====A Complete Example====
     Input:
-    import chempotpy   
+    import chempeslib
     geom=[['Y',0.8,2.0,1.0],
           ['H',1.5,1.0,0.5],
           ['R',2.6,2.0,2.0]]
     system='YRH'
     name='YRH_LEPS_ModelSurface'
-    v=chempotpy.p(system, name, geom)
-    v,n=chempotpy.pn(system, name, geom)
-    v,g=chempotpy.pg(system, name, geom)
-    v,g,d=chempotpy.pgd(system, name, geom)
+    v=chempeslib.p(system, name, geom)
+    v,n=chempeslib.pn(system, name, geom)
+    v,g=chempeslib.pg(system, name, geom)
+    v,g,d=chempeslib.pgd(system, name, geom)
     name='YRH_LEPS_ModelSurface_DPEM'
-    u=chempotpy.u(system, name, geom)
-    u,ug=chempotpy.ug(system, name, geom)
-    u,un=chempotpy.un(system, name, geom)
+    u=chempeslib.u(system, name, geom)
+    u,ug=chempeslib.ug(system, name, geom)
+    u,un=chempeslib.un(system, name, geom)
 
     Results:
     v[0]=0.52403335; v[1]=4.35878037
@@ -289,13 +289,13 @@
 
     ====Full List of Surface Names for Each System===
     P: potential energy, G: Gradient, D: Nonadiabatic coupling vector
-    U: diabatic potential energy matrix 
+    U: diabatic potential energy matrix
     UG: gradient of diabatic potential energy matrix
     First number denotes the global index of the library
     Surface index start with S: single-state surface
     Surface index start with M: multi-state surface
     Surface index start with Z: a set of surfaces use consistent diatomic
-    potentials of O2, N2 and NO by Z. Varga. 
+    potentials of O2, N2 and NO by Z. Varga.
 
     ALC:
     1.   S1.   ALC_LEPS_ModelSurface:     single-state, P/G
@@ -697,7 +697,7 @@
     NaFH:
     255. M1.  NaFH_LEPS_JHCTP_2001:       2-state, P/G/D
     256. M2.  NaFH_LEPS_TTYPP1_1998:      2-state, P
-    257. M3.  NaFH_LEPS_TTYPP2_1998:      2-state, P/G/D 
+    257. M3.  NaFH_LEPS_TTYPP2_1998:      2-state, P/G/D
     258. M4.  NaFH_LEPS_JHCTP_2001_DPEM:  2-state, U/UG
     259. M5.  NaFH_LEPS_TTYPP1_1998_DPEM: 2-state, U/UG
     260. M6.  NaFH_LEPS_TTYPP2_1998_DPEM: 2-state, U/UG
@@ -805,7 +805,7 @@
     OH3:
     329. S1.  OH3_LEPS_SE_1986:        single-state, P/G
     330. M1.  OH3_PIP_FFW1_2019:       3-state, P/G/D
-    331. M2.  OH3_PIP_FFW2_2022:       3-state, P/G/D  
+    331. M2.  OH3_PIP_FFW2_2022:       3-state, P/G/D
     332. M3.  OH3_PIP_FFW1_2019_DPEM:  3-state, U/UG
     333. M4.  OH3_PIP_FFW2_2022_DPEM:  3-state, U/UG
 

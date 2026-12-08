@@ -28,7 +28,7 @@ class SpectroscopicBatchImportTests(unittest.TestCase):
         cls.repository = Path(__file__).resolve().parents[1]
         fixture = cls.repository/"tests/data/spectroscopic_batch_release.json"
         cls.reference = json.loads(fixture.read_text())
-        cls.temporary = tempfile.TemporaryDirectory(prefix="chempotpy-spectroscopic-batch-")
+        cls.temporary = tempfile.TemporaryDirectory(prefix="chempeslib-spectroscopic-batch-")
         cls.executables = {}
 
     @classmethod
@@ -43,7 +43,7 @@ class SpectroscopicBatchImportTests(unittest.TestCase):
         compiler = shutil.which("gfortran")
         if compiler is None:
             self.skipTest("gfortran is not available")
-        source = self.repository/"chempotpy"/system/(surface+".f90")
+        source = self.repository/"chempeslib"/system/(surface+".f90")
         support = tuple(
             source.parent/name
             for name in SUPPORT_SOURCES[(system, surface)]
@@ -56,7 +56,7 @@ class SpectroscopicBatchImportTests(unittest.TestCase):
                 """
 program test_spectroscopic_batch
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: x(3,3), p(1), g(1,3,3), d(1,1,3,3)
     integer  :: ios
@@ -129,7 +129,7 @@ end program test_spectroscopic_batch
             ])
             actual_ev = self._evaluate(
                 "NaH2p", "NaH2p_3D_RKHS_2008",
-                "chempotpy_nah2p_3d_rkhs_2008_pes", coordinates,
+                "chempeslib_nah2p_3d_rkhs_2008_pes", coordinates,
             )
             actual_inverse_cm = actual_ev/HARTREE_TO_ELECTRONVOLT*HARTREE_TO_INVERSE_CENTIMETER
             self.assertAlmostEqual(
@@ -154,7 +154,7 @@ end program test_spectroscopic_batch
             ])
             actual = self._evaluate(
                 "AgAuHm", "AgAuHm_NN_2024",
-                "chempotpy_agauhm_nn_2024_pes", coordinates,
+                "chempeslib_agauhm_nn_2024_pes", coordinates,
             )
             self.assertAlmostEqual(actual, point["energy_electronvolt_release"], delta=2.0e-12)
 
@@ -167,7 +167,7 @@ end program test_spectroscopic_batch
             )
             actual_ev = self._evaluate(
                 "N2O", "N2O_Ames1_2023",
-                "chempotpy_n2o_ames1_2023_pes", coordinates,
+                "chempeslib_n2o_ames1_2023_pes", coordinates,
             )
             self.assertAlmostEqual(
                 actual_ev/HARTREE_TO_ELECTRONVOLT,
@@ -184,7 +184,7 @@ end program test_spectroscopic_batch
             )
             actual_ev = self._evaluate(
                 "CS2", "CS2_Ames1_2024",
-                "chempotpy_cs2_ames1_2024_pes", coordinates,
+                "chempeslib_cs2_ames1_2024_pes", coordinates,
             )
             self.assertAlmostEqual(
                 actual_ev/HARTREE_TO_ELECTRONVOLT,

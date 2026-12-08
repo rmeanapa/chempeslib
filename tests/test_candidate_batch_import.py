@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.units import (
+from chempeslib.core.units import (
     BOHR_TO_ANGSTROM,
     ELECTRONVOLT_TO_INVERSE_CENTIMETER,
     ELECTRONVOLT_TO_KILOCALORIE_PER_MOLE,
@@ -27,7 +27,7 @@ class CandidateBatchImportTests(unittest.TestCase):
         """Create one temporary build directory shared by the test class."""
 
         cls.repository = Path(__file__).resolve().parents[1]
-        cls.temporary = tempfile.TemporaryDirectory(prefix="chempotpy-candidate-batch-")
+        cls.temporary = tempfile.TemporaryDirectory(prefix="chempeslib-candidate-batch-")
         cls.executables = {}
 
     @classmethod
@@ -44,7 +44,7 @@ class CandidateBatchImportTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         coordinates = np.asarray(coordinates, dtype=float)
         natoms = coordinates.shape[-2]
-        source = self.repository/"chempotpy"/system/(surface+".f90")
+        source = self.repository/"chempeslib"/system/(surface+".f90")
         support = tuple(source.parent/name for name in SUPPORT_SOURCES[(system, surface)])
         executable = self.executables.get(surface)
         temporary = Path(self.temporary.name)
@@ -54,7 +54,7 @@ class CandidateBatchImportTests(unittest.TestCase):
                 """
 program test_candidate_batch
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: x({natoms},3), p(1), g(1,{natoms},3), d(1,1,{natoms},3)
     integer  :: ios
@@ -132,7 +132,7 @@ end program test_candidate_batch
             for radius, bond, angle in jacobi_points
         ])
         actual = self._evaluate(
-            "N2O", "N2O_1Ap_RKHS_2020", "chempotpy_n2o_1ap_rkhs_2020_pes", coordinates,
+            "N2O", "N2O_1Ap_RKHS_2020", "chempeslib_n2o_1ap_rkhs_2020_pes", coordinates,
         )
         expected_hartree = np.asarray([
             -4.16869267409036182e-1,
@@ -162,7 +162,7 @@ end program test_candidate_batch
             ],
         ])
         actual = self._evaluate(
-            "OCS", "OCS_Ames1_2025", "chempotpy_ocs_ames1_2025_pes", coordinates,
+            "OCS", "OCS_Ames1_2025", "chempeslib_ocs_ames1_2025_pes", coordinates,
         )
         expected = np.asarray([35.34484, 10638.97459])/ELECTRONVOLT_TO_INVERSE_CENTIMETER
         np.testing.assert_allclose(actual, expected, atol=8.0e-10, rtol=0.0)
@@ -219,7 +219,7 @@ end program test_candidate_batch
             offset += atom_count+2
         coordinates = np.asarray(coordinates)
         actual = self._evaluate(
-            "HeCO2", "HeCO2_MB_PIP_2026", "chempotpy_heco2_mb_pip_2026_pes", coordinates,
+            "HeCO2", "HeCO2_MB_PIP_2026", "chempeslib_heco2_mb_pip_2026_pes", coordinates,
         )
         expected = []
         for point in coordinates:

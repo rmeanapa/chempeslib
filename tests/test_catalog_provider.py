@@ -4,13 +4,13 @@ import unittest
 
 import numpy as np
 
-from chempotpy.core.catalog import CatalogSurfaceRecord
-from chempotpy.core.contract import PESRequest, Representation
-from chempotpy.core.providers import (
+from chempeslib.core.catalog import CatalogSurfaceRecord
+from chempeslib.core.contract import PESRequest, Representation
+from chempeslib.core.providers import (
     CatalogPotentialEnergySurface,
     evaluate_state,
 )
-from chempotpy.core.units import (
+from chempeslib.core.units import (
     EV_PER_ANGSTROM_TO_HARTREE_PER_BOHR,
     EV_TO_HARTREE,
 )

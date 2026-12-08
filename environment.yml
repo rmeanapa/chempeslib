@@ -1,4 +1,4 @@
-name: chempotpy
+name: chempeslib
 channels:
     - conda-forge
 dependencies:

@@ -9,19 +9,35 @@ from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import struct
+import sys
 import zipfile
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from scripts.format_fortran import format_source_text
+
 MODEL_PATH = (
     REPOSITORY_ROOT
     / "tests/data/external_parameters/H3O2m/sgdml_model.npz"
 )
 OUTPUT_PATH = (
     REPOSITORY_ROOT
-    / "chempotpy/H3O2m/chempotpy_h3o2m_sgdml_parameters.f90"
+    / "chempeslib/H3O2m/chempeslib_h3o2m_sgdml_parameters.f90"
 )
 CHUNK_SIZE = 300
+
+
+def format_generated_source(source: str) -> str:
+    """Apply the shared formatter until generated text is reproducible."""
+
+    for _ in range(4):
+        formatted = format_source_text(source)
+        if formatted == source:
+            return formatted
+        source = formatted
+    raise RuntimeError("generated Fortran formatting did not converge")
 
 
 @dataclass(frozen=True)
@@ -176,8 +192,8 @@ def generated_source() -> str:
         "!",
         "! Generated from the released authors' h3o2m_traindata-unknown-train3000-sym12.npz.",
         "! Source SHA-256: {}".format(digest),
-        "module chempotpy_h3o2m_sgdml_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_h3o2m_sgdml_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: descriptor_coefficients, descriptor_permutations, energy_offset, energy_scale",
@@ -215,8 +231,8 @@ def generated_source() -> str:
         "descriptor_count,training_count",
         coefficient_chunks,
     ))
-    lines.append("end module chempotpy_h3o2m_sgdml_parameters")
-    return "\n".join(lines)+"\n"
+    lines.append("end module chempeslib_h3o2m_sgdml_parameters")
+    return format_generated_source("\n".join(lines)+"\n")
 
 
 def main() -> int:

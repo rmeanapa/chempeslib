@@ -42,7 +42,7 @@ class TewSurfaceImportTests(unittest.TestCase):
             ),
         },
         "H3FO/H3FO_Tew_2022": {
-            "support": ("chempotpy_h3fo_tew_parameters.f90",),
+            "support": ("chempeslib_h3fo_tew_parameters.f90",),
             "geometry": (
                 (0.0, -0.18003783278112614, 0.71363839708627863),
                 (-0.76330172306824107, 0.23992429279980815, 1.1149221682055686),
@@ -62,9 +62,9 @@ class TewSurfaceImportTests(unittest.TestCase):
     }
 
     def test_python_adapters_recognize_connectivity(self) -> None:
-        from chempotpy.CH2O2 import check as check_formic
-        from chempotpy.HOPO import check as check_hopo
-        from chempotpy.H3FO import check as check_h3fo
+        from chempeslib.CH2O2 import check as check_formic
+        from chempeslib.HOPO import check as check_hopo
+        from chempeslib.H3FO import check as check_h3fo
 
         formic = [
             ["O", -0.1217, 0.0, -1.1319],
@@ -103,13 +103,13 @@ class TewSurfaceImportTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         for selector, case in self.CASES.items():
             with self.subTest(surface=selector):
                 system, surface = selector.split("/")
-                source = repository / "chempotpy" / system / (surface + ".f90")
+                source = repository / "chempeslib" / system / (surface + ".f90")
                 support = [
-                    repository / "chempotpy" / system / name
+                    repository / "chempeslib" / system / name
                     for name in case.get("support", ())
                 ]
                 natoms = len(case["geometry"])
@@ -122,7 +122,7 @@ class TewSurfaceImportTests(unittest.TestCase):
                 )
                 driver_source = """
 program test_tew_import
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     integer, parameter  :: natoms = {natoms}
     real(wp), parameter :: step = 1.0e-5_wp
@@ -147,7 +147,7 @@ program test_tew_import
     enddo
 end program test_tew_import
 """.format(natoms=natoms, assignments=assignments)
-                with tempfile.TemporaryDirectory(prefix="chempotpy-tew-") as tmp:
+                with tempfile.TemporaryDirectory(prefix="chempeslib-tew-") as tmp:
                     directory = Path(tmp)
                     driver = directory / "driver.f90"
                     executable = directory / "test_tew"
@@ -160,10 +160,10 @@ end program test_tew_import
                             "-Wextra",
                             "-Werror",
                             "-ffree-line-length-none",
-                            str(core / "chempotpy_kinds.f90"),
-                            str(core / "chempotpy_status.f90"),
-                            str(core / "chempotpy_constants.f90"),
-                            str(core / "chempotpy_units.f90"),
+                            str(core / "chempeslib_kinds.f90"),
+                            str(core / "chempeslib_status.f90"),
+                            str(core / "chempeslib_constants.f90"),
+                            str(core / "chempeslib_units.f90"),
                             *(str(path) for path in support),
                             str(source),
                             str(driver),

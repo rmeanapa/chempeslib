@@ -29,53 +29,53 @@ class CQPESRemainingImportTests(unittest.TestCase):
         surfaces = {
             "CH4_MRCI_PIPNN_2015": (
                 "CH4",
-                "chempotpy_ch4_mrci_pipnn_2015_pes",
+                "chempeslib_ch4_mrci_pipnn_2015_pes",
                 (
-                    "chempotpy_ch4_mrci_pipnn_2015_parameters.f90",
-                    "chempotpy_ch4_mrci_pipnn_2015_basis.f90",
+                    "chempeslib_ch4_mrci_pipnn_2015_parameters.f90",
+                    "chempeslib_ch4_mrci_pipnn_2015_basis.f90",
                     "CH4_MRCI_PIPNN_2015.f90",
                 ),
             ),
             "H4SiCl_CC_PIPNN_2022": (
                 "H4SiCl",
-                "chempotpy_h4sicl_cc_pipnn_2022_pes",
+                "chempeslib_h4sicl_cc_pipnn_2022_pes",
                 (
-                    "chempotpy_h4sicl_cc_pipnn_2022_parameters.f90",
-                    "chempotpy_h4sicl_cc_pipnn_2022_basis.f90",
+                    "chempeslib_h4sicl_cc_pipnn_2022_parameters.f90",
+                    "chempeslib_h4sicl_cc_pipnn_2022_basis.f90",
                     "H4SiCl_CC_PIPNN_2022.f90",
                 ),
             ),
             "CH4OCl_PIPNN": (
                 "CH4OCl",
-                "chempotpy_ch4ocl_pipnn_pes",
+                "chempeslib_ch4ocl_pipnn_pes",
                 (
-                    "chempotpy_ch4ocl_pipnn_parameters.f90",
+                    "chempeslib_ch4ocl_pipnn_parameters.f90",
                     "CH4OCl_PIPNN.f90",
                 ),
             ),
             "CH4OF_PIPNN": (
                 "CH4OF",
-                "chempotpy_ch4of_pipnn_pes",
+                "chempeslib_ch4of_pipnn_pes",
                 (
-                    "chempotpy_ch4of_pipnn_parameters.f90",
+                    "chempeslib_ch4of_pipnn_parameters.f90",
                     "CH4OF_PIPNN.f90",
                 ),
             ),
         }
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         core_sources = [
-            core / "chempotpy_kinds.f90",
-            core / "chempotpy_constants.f90",
-            core / "chempotpy_units.f90",
-            core / "chempotpy_status.f90",
-            core / "chempotpy_geometry.f90",
-            core / "chempotpy_finite_difference.f90",
-            core / "chempotpy_neural_network.f90",
+            core / "chempeslib_kinds.f90",
+            core / "chempeslib_constants.f90",
+            core / "chempeslib_units.f90",
+            core / "chempeslib_status.f90",
+            core / "chempeslib_geometry.f90",
+            core / "chempeslib_finite_difference.f90",
+            core / "chempeslib_neural_network.f90",
         ]
         driver_template = """
 program test_cqpes_remaining_import
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     integer, parameter :: natoms = {atom_count}
     real(wp)           :: coupling(1,1,natoms,3), coordinates(natoms,3)
@@ -102,7 +102,7 @@ end program test_cqpes_remaining_import
                 for geometry in reference["geometries_angstrom"]
             ]
             with self.subTest(surface=surface_name), tempfile.TemporaryDirectory(
-                prefix="chempotpy-cqpes-remaining-"
+                prefix="chempeslib-cqpes-remaining-"
             ) as temporary:
                 directory = Path(temporary)
                 driver = directory / "driver.f90"
@@ -113,7 +113,7 @@ end program test_cqpes_remaining_import
                         atom_count=atom_count,
                     )
                 )
-                surface_directory = repository / "chempotpy" / system_name
+                surface_directory = repository / "chempeslib" / system_name
                 compiled = subprocess.run(
                     [
                         compiler,

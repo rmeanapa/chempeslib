@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject numerical changes to any released CHEMPOTPY surface."""
+"""Reject numerical changes to any released CHEMPESLIB surface."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from typing import Dict, List, Optional, Tuple
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempotpy.core.registry import discover_surface_sources
+from chempeslib.core.registry import discover_surface_sources
 from scripts.capture_library_references import BASELINE_VERSION, capture_source
 
 DEFAULT_FIXTURE = REPOSITORY_ROOT / "tests" / "data" / \
@@ -67,14 +67,14 @@ def emit_workflow_annotations(diagnostics: List[str]) -> None:
         return
     for diagnostic in diagnostics[:MAX_WORKFLOW_ANNOTATIONS]:
         print(
-            "::error title=CHEMPOTPY numerical regression::{}".format(
+            "::error title=CHEMPESLIB numerical regression::{}".format(
                 escape_workflow_command(diagnostic)
             )
         )
     omitted = len(diagnostics) - MAX_WORKFLOW_ANNOTATIONS
     if omitted > 0:
         print(
-            "::error title=CHEMPOTPY numerical regression::{}".format(
+            "::error title=CHEMPESLIB numerical regression::{}".format(
                 "{} additional diagnostics omitted".format(omitted)
             )
         )
@@ -287,7 +287,7 @@ def main() -> int:
 
     ordered_sources = [sources[key] for key in sorted(sources)]
     with tempfile.TemporaryDirectory(
-        prefix="chempotpy-numerical-regression-"
+        prefix="chempeslib-numerical-regression-"
     ) as tmp:
         work_root = Path(tmp)
         with concurrent.futures.ThreadPoolExecutor(

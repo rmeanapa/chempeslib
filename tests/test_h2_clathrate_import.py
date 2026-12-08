@@ -65,7 +65,7 @@ class HydrogenClathrateImportTests(unittest.TestCase):
     def test_python_adapter_validates_two_active_hydrogens(self) -> None:
         """Keep the public geometry limited to the two active H2 atoms."""
 
-        from chempotpy.H2_H2O20 import check
+        from chempeslib.H2_H2O20 import check
 
         coordinates, _ = check(
             "H2_H2O20", "H2_H2O20_SPCE_2005",
@@ -88,8 +88,8 @@ class HydrogenClathrateImportTests(unittest.TestCase):
         ]
         driver_source = """
 program test_h2_clathrate_import
-    use chempotpy_h2_h2o20_spce_2005_pes, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_h2_h2o20_spce_2005_pes, only: evaluate
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: coupling(1,1,2,3), coordinates(2,3), gradient(1,2,3), potential(1)
     integer  :: point
@@ -100,19 +100,19 @@ program test_h2_clathrate_import
     enddo
 end program test_h2_clathrate_import
 """
-        core = self.repository/"chempotpy/core"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-h2-clathrate-") as temporary:
+        core = self.repository/"chempeslib/core"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-h2-clathrate-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"
             executable = directory/"test_h2_clathrate_import"
             driver.write_text(driver_source)
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
-                 str(core/"chempotpy_kinds.f90"), str(core/"chempotpy_constants.f90"),
-                 str(core/"chempotpy_units.f90"), str(core/"chempotpy_status.f90"),
-                 str(core/"chempotpy_geometry.f90"), str(core/"chempotpy_finite_difference.f90"),
-                 str(self.repository/"chempotpy/H2_H2O20/chempotpy_h2_h2o20_parameters.f90"),
-                 str(self.repository/"chempotpy/H2_H2O20/H2_H2O20_SPCE_2005.f90"),
+                 str(core/"chempeslib_kinds.f90"), str(core/"chempeslib_constants.f90"),
+                 str(core/"chempeslib_units.f90"), str(core/"chempeslib_status.f90"),
+                 str(core/"chempeslib_geometry.f90"), str(core/"chempeslib_finite_difference.f90"),
+                 str(self.repository/"chempeslib/H2_H2O20/chempeslib_h2_h2o20_parameters.f90"),
+                 str(self.repository/"chempeslib/H2_H2O20/H2_H2O20_SPCE_2005.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

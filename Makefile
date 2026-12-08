@@ -1,6 +1,6 @@
 .PHONY: all audit build check check-binaries check-conda check-embedded-parameters check-fortran check-fortran-warnings check-generated check-modernization check-modernization-source check-new-pes check-numerical-regression check-python-extensions check-style clean test test-serial test-surfaces
 
-CONDA_ENV ?= chempotpy
+CONDA_ENV ?= chempeslib
 PYTHON ?= $(shell \
 	if python3 -c "import numpy" >/dev/null 2>&1 && \
 		command -v meson >/dev/null 2>&1 && \
@@ -18,7 +18,7 @@ PYTHON ?= $(shell \
 		printf '%s' python3; \
 	fi)
 BUILD_FLAGS ?=
-BUILD_OUTPUT ?= chempotpy
+BUILD_OUTPUT ?= chempeslib
 NUMERICAL_BASELINE ?= tests/data/all_surface_references.json
 BASE_REF ?= HEAD^
 JOBS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.logicalcpu 2>/dev/null || echo 4)

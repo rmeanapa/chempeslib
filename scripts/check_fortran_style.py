@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enforce CHEMPOTPY style on every free-form Fortran source."""
+"""Enforce CHEMPESLIB style on every free-form Fortran source."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ except ModuleNotFoundError:  # Direct execution from the scripts directory.
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_ROOT = REPOSITORY_ROOT / "chempotpy"
+PACKAGE_ROOT = REPOSITORY_ROOT / "chempeslib"
 PROCEDURE_PATTERN = re.compile(
     r"^\s*(?:(?:pure|elemental|recursive|impure)\s+)*"
     r"(?:[a-z][a-z0-9_]*(?:\([^)]*\))?\s+)?"
@@ -28,6 +28,8 @@ MODULE_PATTERN = re.compile(
     r"^\s*module\s+(?!procedure\b)([a-z][a-z0-9_]*)",
     flags=re.IGNORECASE,
 )
+IDENTIFIER_PATTERN = re.compile(r"\b[a-z][a-z0-9_]*\b", re.IGNORECASE)
+MAX_IDENTIFIER_LENGTH = 63
 LEGACY_DECLARATION_PATTERN = re.compile(
     r"^\s*(?:double\s+precision|double\s+complex|"
     r"real(?:\s*\([^)]*\))?|integer(?:\s*\([^)]*\))?|"
@@ -96,6 +98,35 @@ CHAIN_RULE_PATTERNS = (
         flags=re.IGNORECASE | re.MULTILINE,
     ),
 )
+
+
+def executable_code( line: str ) -> str:
+    """Return one source line with literals and trailing comments removed."""
+
+    result = []
+    quote = None
+    index = 0
+    while index < len(line):
+        character = line[index]
+        if quote is not None:
+            result.append(" ")
+            if character == quote:
+                if index+1 < len(line) and line[index+1] == quote:
+                    result.append(" ")
+                    index += 2
+                    continue
+                quote = None
+            index += 1
+            continue
+        if character in ("'", '"'):
+            quote = character
+            result.append(" ")
+        elif character == "!":
+            break
+        else:
+            result.append(character)
+        index += 1
+    return "".join(result)
 
 
 def has_duplicated_gradient_chain_rule(source: str) -> bool:
@@ -188,19 +219,27 @@ def check_source(path: Path) -> Sequence[StyleViolation]:
             relative_path,
             source_text.count("\n", 0, match.start())+1,
             "duplicated-cartesian-flattening",
-            "use chempotpy_geometry flatten_cartesian_coordinates",
+            "use chempeslib_geometry flatten_cartesian_coordinates",
         ))
     if has_duplicated_gradient_chain_rule(source_text):
         violations.append(StyleViolation(
             relative_path,
             1,
             "duplicated-gradient-chain-rule",
-            "use chempotpy_geometry transform_internal_gradient_to_cartesian",
+            "use chempeslib_geometry transform_internal_gradient_to_cartesian",
         ))
     modules = []
     for line_number, line in enumerate(lines, start=1):
         stripped = line.lstrip()
-        code = line.split("!", 1)[0]
+        code = executable_code(line)
+        for identifier in IDENTIFIER_PATTERN.findall(code):
+            if len(identifier) > MAX_IDENTIFIER_LENGTH:
+                violations.append(StyleViolation(
+                    relative_path, line_number, "identifier-length",
+                    "Fortran identifiers may not exceed 63 characters: {}".format(
+                        identifier
+                    ),
+                ))
         if re.match(r"^\s*else\s+if\s*\(", code, flags=re.IGNORECASE):
             violations.append(StyleViolation(
                 relative_path, line_number, "split-elseif-keyword",
@@ -215,7 +254,7 @@ def check_source(path: Path) -> Sequence[StyleViolation]:
             r"^\s*!>\s*@brief\s+(?:Own the (?:public evaluator|complete implementation) "
             r"for this potential energy surface\.|Evaluate this (?:surface|PES) through "
             r"the modern module contract\.|Evaluate the surface through the common "
-            r"CHEMPOTPY Cartesian contract\.|Preserve the historical Python-facing "
+            r"CHEMPESLIB Cartesian contract\.|Preserve the historical Python-facing "
             r"(?:PES|DPEM) entry point\.)\s*$",
             line,
             flags=re.IGNORECASE,

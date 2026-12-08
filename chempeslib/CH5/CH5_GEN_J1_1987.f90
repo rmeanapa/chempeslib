@@ -1,0 +1,1527 @@
+!> @brief Implement CH5_GEN_J1_1987, a potential energy surface for CH5.
+module chempeslib_ch5_gen_j1_1987_pes
+    use chempeslib_units,     only: hartree_to_kilocalorie_per_mole
+    use chempeslib_constants, only: PI
+    use chempeslib_kinds,     only: wp
+    implicit none
+    private
+    public :: evaluate
+
+    contains
+
+    !> @brief Evaluate the CH5_GEN_J1_1987 potential energy surface for CH5.
+    subroutine evaluate( x, igrad, p, g, d, status )
+        use chempeslib_status, only: chempeslib_status_t, status_derivative_unavailable, status_invalid_input
+        use chempeslib_units,  only: hartree_per_bohr_to_ev_per_angstrom
+        use chempeslib_units,  only: bohr_to_angstrom, hartree_to_electronvolt
+        use chempeslib_kinds,  only: wp
+        implicit none
+        type(chempeslib_status_t), intent(out), optional :: status
+        ! number of electronic state
+        integer, parameter    :: nstates = 1
+        integer, parameter    :: natoms  = 6
+        integer, parameter    :: natom   = 25
+        integer, parameter    :: isurf   = 5
+        integer, parameter    :: jsurf   = int(isurf*(isurf+1)/2)
+        integer, parameter    :: n3atom  = 75
+        integer, intent(in)   :: igrad
+        real(wp), intent(in)  :: x(natoms,3)
+        real(wp), intent(out) :: p(nstates), g(nstates,natoms,3)
+        real(wp), intent(out) :: d(nstates,nstates,natoms,3)
+        real(wp)              :: alpdcm_dalp
+        real(wp)              :: dervcp_deccr1
+        real(wp)              :: dervcp_deccr5
+        real(wp)              :: dervcp_deccr6
+        real(wp)              :: icorcm_ar(15)
+        real(wp)              :: icorcm_der(15)
+        real(wp)              :: cartesian_coordinates(natom,3)
+        integer               :: coordinate_representation
+        integer               :: maximum_derivative_order
+        integer               :: maximum_excited_state
+        integer               :: atom_count
+        character(len=75)     :: infocm_ref(5)
+        real(wp)              :: pdatcm_aa(3)
+        real(wp)              :: pdatcm_alph(3)
+        real(wp)              :: pdatcm_aparm(5)
+        real(wp)              :: pdatcm_b1
+        real(wp)              :: pdatcm_beta(3)
+        real(wp)              :: pdatcm_bp1
+        real(wp)              :: pdatcm_c1
+        real(wp)              :: pdatcm_cc(3)
+        real(wp)              :: pdatcm_cp
+        real(wp)              :: pdatcm_cp1
+        real(wp)              :: pdatcm_d1(3)
+        real(wp)              :: pdatcm_d3(3)
+        real(wp)              :: pdatcm_re(3)
+        real(wp)              :: pdatcm_refv
+        real(wp)              :: pdatcm_tau
+        real(wp)              :: pdt2cm_a
+        real(wp)              :: pdt2cm_a0
+        real(wp)              :: pdt2cm_a3
+        real(wp)              :: pdt2cm_aphi
+        real(wp)              :: pdt2cm_b
+        real(wp)              :: pdt2cm_b0
+        real(wp)              :: pdt2cm_b3
+        real(wp)              :: pdt2cm_bphi
+        real(wp)              :: pdt2cm_c0
+        real(wp)              :: pdt2cm_cphi
+        real(wp)              :: pdt2cm_d
+        real(wp)              :: pdt2cm_d0
+        real(wp)              :: pdt2cm_delt
+        real(wp)              :: pdt2cm_delta
+        real(wp)              :: pdt2cm_dij
+        real(wp)              :: pdt2cm_fch3
+        real(wp)              :: pdt2cm_hch3
+        real(wp)              :: pdt2cm_pch4
+        real(wp)              :: pdt2cm_rex
+        real(wp)              :: pdt2cm_rnot
+        real(wp)              :: pdt3cm_ca
+        real(wp)              :: pdt3cm_cb
+        real(wp)              :: pdt3cm_fa
+        real(wp)              :: pdt3cm_fk0
+        real(wp)              :: potrcm_acs(6)
+        real(wp)              :: potrcm_ag(6)
+        real(wp)              :: potrcm_ass(6)
+        real(wp)              :: potrcm_r2(15)
+        real(wp)              :: potxcm_dedx(18)
+        real(wp)              :: potxcm_drdx(15,18)
+        real(wp)              :: potxcm_energy
+        real(wp)              :: potxcm_x(6)
+        real(wp)              :: potxcm_xx(6)
+        real(wp)              :: potxcm_y(6)
+        real(wp)              :: potxcm_z(6)
+        real(wp)              :: ground_state_internal_gradient(n3atom)
+        real(wp)              :: ground_state_energy
+        real(wp)              :: pt1cm_r(n3atom)
+        real(wp)              :: pt3cm_ezero(isurf+1)
+        real(wp)              :: excited_state_internal_gradients(n3atom,isurf)
+        real(wp)              :: excited_state_energies(isurf)
+        real(wp)              :: diabatic_internal_gradients(n3atom,jsurf)
+        real(wp)              :: diabatic_couplings(jsurf)
+        real(wp)              :: temcom_dtemp(9)
+        real(wp)              :: temcom_etem
+        real(wp)              :: temcom_rtem(9)
+        real(wp)              :: testcm_dgamma(3,18)
+        real(wp)              :: testcm_gamma(3)
+        real(wp)              :: input_cartesian(natom,3)
+        integer               :: surface_requests(isurf+1,isurf+1)
+        integer               :: requested_derivative_order
+        real(wp)              :: output_excited_state_gradients(natom,3,isurf)
+        real(wp)              :: output_ground_state_gradient(natom,3)
+        real(wp)              :: output_diabatic_gradients(natom,3,jsurf)
+        real(wp)              :: output_excited_state_energies(isurf)
+        real(wp)              :: output_ground_state_energy
+        real(wp)              :: output_diabatic_couplings(jsurf)
+        real(wp)              :: excited_state_cartesian_gradients(natom,3,isurf)
+        real(wp)              :: ground_state_cartesian_gradient(natom,3)
+        real(wp)              :: diabatic_cartesian_gradients(natom,3,jsurf)
+        integer               :: last_requested_excited_state
+        integer               :: last_requested_coupling
+        integer               :: first_requested_excited_state
+        integer               :: first_requested_coupling
+        real(wp)              :: v
+        integer               :: iatom, idir, istate
+        !initialize
+        alpdcm_dalp                       = 0.e0_wp; dervcp_deccr1 = 0.e0_wp; dervcp_deccr5 = 0.e0_wp; dervcp_deccr6 = 0.e0_wp; icorcm_ar = 0.e0_wp
+        icorcm_der                        = 0.e0_wp; cartesian_coordinates = 0.e0_wp; coordinate_representation = 0
+        maximum_derivative_order          = 0; maximum_excited_state = 0; atom_count = 0
+        infocm_ref                        = ' '
+        pdatcm_aa                         = 0.e0_wp
+        pdatcm_alph                       = 0.e0_wp
+        pdatcm_aparm                      = 0.e0_wp
+        pdatcm_b1                         = 0.e0_wp
+        pdatcm_beta                       = 0.e0_wp
+        pdatcm_bp1                        = 0.e0_wp
+        pdatcm_c1                         = 0.e0_wp
+        pdatcm_cc                         = 0.e0_wp
+        pdatcm_cp                         = 0.e0_wp
+        pdatcm_cp1                        = 0.e0_wp
+        pdatcm_d1                         = 0.e0_wp
+        pdatcm_d3                         = 0.e0_wp
+        pdatcm_re                         = 0.e0_wp
+        pdatcm_refv                       = 0.e0_wp
+        pdatcm_tau                        = 0.e0_wp
+        pdt2cm_a                          = 0.e0_wp
+        pdt2cm_a0                         = 0.e0_wp
+        pdt2cm_a3                         = 0.e0_wp
+        pdt2cm_aphi                       = 0.e0_wp
+        pdt2cm_b                          = 0.e0_wp
+        pdt2cm_b0                         = 0.e0_wp
+        pdt2cm_b3                         = 0.e0_wp
+        pdt2cm_bphi                       = 0.e0_wp
+        pdt2cm_c0                         = 0.e0_wp
+        pdt2cm_cphi                       = 0.e0_wp
+        pdt2cm_d                          = 0.e0_wp
+        pdt2cm_d0                         = 0.e0_wp
+        pdt2cm_delt                       = 0.e0_wp
+        pdt2cm_delta                      = 0.e0_wp
+        pdt2cm_dij                        = 0.e0_wp
+        pdt2cm_fch3                       = 0.e0_wp
+        pdt2cm_hch3                       = 0.e0_wp
+        pdt2cm_pch4                       = 0.e0_wp
+        pdt2cm_rex                        = 0.e0_wp
+        pdt2cm_rnot                       = 0.e0_wp
+        pdt3cm_ca                         = 0.e0_wp
+        pdt3cm_cb                         = 0.e0_wp
+        pdt3cm_fa                         = 0.e0_wp
+        pdt3cm_fk0                        = 0.e0_wp
+        potrcm_acs                        = 0.e0_wp
+        potrcm_ag                         = 0.e0_wp
+        potrcm_ass                        = 0.e0_wp
+        potrcm_r2                         = 0.e0_wp
+        potxcm_dedx                       = 0.e0_wp
+        potxcm_drdx                       = 0.e0_wp
+        potxcm_energy                     = 0.e0_wp
+        potxcm_x                          = 0.e0_wp
+        potxcm_xx                         = 0.e0_wp
+        potxcm_y                          = 0.e0_wp
+        potxcm_z                          = 0.e0_wp
+        ground_state_internal_gradient    = 0.e0_wp
+        ground_state_energy               = 0.e0_wp
+        pt1cm_r                           = 0.e0_wp
+        pt3cm_ezero                       = 0.e0_wp
+        excited_state_internal_gradients  = 0.e0_wp
+        excited_state_energies            = 0.e0_wp
+        diabatic_internal_gradients       = 0.e0_wp
+        diabatic_couplings                = 0.e0_wp
+        temcom_dtemp                      = 0.e0_wp
+        temcom_etem                       = 0.e0_wp
+        temcom_rtem                       = 0.e0_wp
+        testcm_dgamma                     = 0.e0_wp
+        testcm_gamma                      = 0.e0_wp
+        input_cartesian                   = 0.e0_wp
+        surface_requests                  = 0
+        requested_derivative_order        = 0
+        output_excited_state_gradients    = 0.e0_wp
+        output_ground_state_gradient      = 0.e0_wp
+        output_diabatic_gradients         = 0.e0_wp
+        output_excited_state_energies     = 0.e0_wp
+        output_ground_state_energy        = 0.e0_wp
+        output_diabatic_couplings         = 0.e0_wp
+        excited_state_cartesian_gradients = 0.e0_wp
+        ground_state_cartesian_gradient   = 0.e0_wp
+        diabatic_cartesian_gradients      = 0.e0_wp
+        last_requested_excited_state      = 0
+        last_requested_coupling           = 0
+        first_requested_excited_state     = 0
+        first_requested_coupling          = 0
+        surface_requests = reshape([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &
+            & 0, 0, 0, 0, 0, 0, 0, 0, 0], shape(surface_requests))
+        requested_derivative_order = 1
+        coordinate_representation  = 1
+        maximum_excited_state      = 0
+        maximum_derivative_order   = 1
+        atom_count                 = 6
+        pdatcm_d1                  = [4.8668e0_wp, 4.74660e0_wp, 1.1452e0_wp]
+        pdatcm_d3                  = [1.6890e0_wp, 1.75200e0_wp, 0.8870e0_wp]
+        pdatcm_b1                  = 3.00e0_wp
+        pdatcm_c1                  = 11.00e0_wp
+        pdatcm_alph                = [0.939e0_wp, 1.029955e0_wp, 0.939e0_wp]
+        pdatcm_re                  = [2.0673e0_wp, 1.402e0_wp, 2.0673e0_wp]
+        pdatcm_beta                = [0.939e0_wp, 1.029955e0_wp, 0.939e0_wp]
+        pdatcm_aa                  = [0.0e0_wp, 0.0e0_wp, -2.3603e0_wp]
+        pdatcm_refv                = 0.71098329e0_wp
+        pdatcm_tau                 = 1.9105588e0_wp
+        pdatcm_cp                  = 0.080768e0_wp
+        pdatcm_aparm               = [4.0e0_wp, 0.8999975e0_wp, 0.448035e0_wp, 0.606528e0_wp, 3.239921e0_wp]
+        pdt2cm_aphi                = 2.7982366e-1_wp
+        pdt2cm_bphi                = 5.937217e-2_wp
+        pdt2cm_cphi                = 3.6301534e0_wp
+        pdt2cm_pch4                = 1.9106e0_wp
+        pdt2cm_fch3                = 2.19e-2_wp
+        pdt2cm_hch3                = 4.38e-02_wp
+        pdt2cm_rnot                = 2.052e0_wp
+        pdt2cm_a3                  = 2.102956e-2_wp
+        pdt2cm_b3                  = 5.798533e-1_wp
+        pdt2cm_delt                = 0.1e0_wp
+        pdt2cm_dij                 = 3.1190e0_wp
+        pdt2cm_a                   = -1.56944e+3_wp
+        pdt2cm_b                   = -1.12008e+3_wp
+        pdt2cm_c0                  = 1.5786151e+3_wp
+        pdt2cm_d                   = 2.67146e0_wp
+        pdt3cm_ca                  = 0.903e0_wp
+        pdt3cm_cb                  = 0.072e0_wp
+        pdt2cm_rex                 = 1.18584e0_wp
+        pdt3cm_fk0                 = 2.55e0_wp
+        pdt3cm_fa                  = 0.8e0_wp
+        v                          = 0.e0_wp; g = 0.e0_wp; d = 0.e0_wp
+        input_cartesian            = 0.e0_wp
+        do iatom=1, natoms
+            do idir=1, 3
+                input_cartesian(iatom,idir) = x(iatom,idir)/bohr_to_angstrom
+            enddo
+        enddo
+        call prepare_local_context
+        call pot
+        if( igrad == 0 )then
+            do istate=1, nstates
+                p(istate) = output_ground_state_energy*hartree_to_electronvolt
+            enddo
+        elseif( igrad == 1 )then
+            do istate=1, nstates
+                p(istate) = output_ground_state_energy*hartree_to_electronvolt
+            enddo
+            do iatom=1, natoms
+                do idir=1, 3
+                    g(1,iatom,idir) = output_ground_state_gradient(iatom,idir)*hartree_per_bohr_to_ev_per_angstrom
+                enddo
+            enddo
+        elseif( igrad == 2 )then
+            if( present(status) ) call status%set(status_derivative_unavailable, &
+                'requested derivatives above first order are unavailable')
+        endif
+
+        contains
+
+        !> @brief Evaluate POT for the CH5_GEN_J1_1987 potential.
+        subroutine pot
+            !     SUBROUTINE TO CALCULATE THE CH4-H SURFACE
+            !     ALSO COMPUTES DE/DR FOR ALL R AND STORES RESULTS IN ARRAY DER
+            !     DEFINITION OF CARTESIAN COORDINATES X(I), Y(I), AND Z(I)
+            !      I = 1, 2, 3, 4   REFERS TO H1, H2, H3, H4
+            !      I = 5            REFERS TO C
+            !      I = 6            REFERS TO H'
+            !     DEFINITION OF THE R-ARRAY  AR(I)
+            !     H1 IS THE ATOM THAT WILL FORM H-H WITH H5
+            !      I = 1, 2, 3, 4   REFERS TO C - H(I)
+            !      I = 5            REFERS TO C - H'
+            !      I = 6, 7, 8, 9   REFERS TO H' - H(I)
+            !      I = 10, 11, 12   REFERS TO H1 - H(2,3,4)
+            !      I = 13, 14       REFERS TO H2 - H(3,4)
+            !      I = 15           REFERS TO H3 - H4
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: a11, a12, a13, a14, a21, a22, a23, a24, asb, asf, coord(18), daa, dadr1, dasb, dasf, &
+                & der2, der3, der4, df(4), dfr(4), dk(6), dr2, dtot, dvoop(18), dxx(18), e, ee, evcon, exa11, exa12, exa13, exa14, &
+                & exa21, exa22, exa23, exa24, exf1, exf2, exf3, exf4, f(4), o, rhmax, stp, sum, v, voop, w, xa, xa2, xb, xb2, xc, &
+                & xc2, xd, xd2, xxa, xxb, xxc, xxd, y1(6), y2(6)
+            integer :: i, ib1, ib2, ib3, if1, if2, if3, ipt, klm, kmax
+            evcon                                 = 2.721161e+1_wp
+            cartesian_coordinates(1:atom_count,:) = input_cartesian(1:atom_count,:)
+            call carttor
+            !     PUT COORDINATES IN PROPER ARRAYS
+            do i=1, 18
+                coord(i) = pt1cm_r(i)
+            enddo
+            ipt = 1
+            do i = 1, 6
+                potxcm_x(i) = coord(ipt)
+                potxcm_y(i) = coord(ipt+1)
+                potxcm_z(i) = coord(ipt+2)
+                ipt         = ipt+3
+            enddo
+            ! COMPUTE THE INTERPARTICLE DISTANCES R
+            call dista
+            ! CHECK FOR THE FIFTH ATOM--I.E.--CH4---(H)
+            ! BY DEFINITION THE FIFTH H ATOM IS THE ONE WHOSE C-H DISTANCE IS MAXIM
+            rhmax = icorcm_ar(1)
+            kmax  = 1
+            do i = 2, 5
+                if( icorcm_ar(i) >= rhmax )then
+                    rhmax = icorcm_ar(i)
+                    kmax  = i
+                endif
+            enddo
+            call switch(kmax, 1, v, coord, dxx)
+            ! COMPUTE THE HCH ANGLES AND STORE RESULTS IN ARRAY AG
+            call angle
+            do i = 1, 15
+                icorcm_der(i) = 0.0e0_wp
+            enddo
+            !  COMPUTE THE MORSE RANGE PARAMETERS ALPH:
+            call calpha
+            ! COMPUTE THE FOUR TRIATOMIC TERMS
+            call tri(icorcm_ar(1), icorcm_ar(5), icorcm_ar(6), icorcm_der(1), icorcm_der(5), icorcm_der(6), 1, 3, 2, ee, dtot)
+            icorcm_der(1) = icorcm_der(1)+dtot
+            der2          = dtot
+            der3          = dtot
+            der4          = dtot
+            call tri(icorcm_ar(2), icorcm_ar(5), icorcm_ar(7), icorcm_der(2), dr2, icorcm_der(7), 1, 3, 2, e, dtot)
+            ee            = ee+e
+            icorcm_der(2) = icorcm_der(2)+der2+dtot
+            icorcm_der(1) = icorcm_der(1)+dtot
+            der3          = der3+dtot
+            der4          = der4+dtot
+            icorcm_der(5) = icorcm_der(5)+dr2
+            call tri(icorcm_ar(3), icorcm_ar(5), icorcm_ar(8), icorcm_der(3), dr2, icorcm_der(8), 1, 3, 2, e, dtot)
+            ee            = ee+e
+            icorcm_der(3) = icorcm_der(3)+der3+dtot
+            icorcm_der(1) = icorcm_der(1)+dtot
+            icorcm_der(2) = icorcm_der(2)+dtot
+            der4          = der4+dtot
+            icorcm_der(5) = icorcm_der(5)+dr2
+            call tri(icorcm_ar(4), icorcm_ar(5), icorcm_ar(9), icorcm_der(4), dr2, icorcm_der(9), 1, 3, 2, e, dtot)
+            ee            = ee+e
+            icorcm_der(4) = icorcm_der(4)+der4+dtot
+            icorcm_der(1) = icorcm_der(1)+dtot
+            icorcm_der(2) = icorcm_der(2)+dtot
+            icorcm_der(3) = icorcm_der(3)+dtot
+            icorcm_der(5) = icorcm_der(5)+dr2
+            ! COMPUTE FORCE CONSTANTS
+            ! COMPUTE ATTENUATION TERMS
+            xa    = icorcm_ar(1)-pdatcm_re(1)
+            xb    = icorcm_ar(2)-pdatcm_re(1)
+            xc    = icorcm_ar(3)-pdatcm_re(1)
+            xd    = icorcm_ar(4)-pdatcm_re(1)
+            xa2   = xa*xa
+            xb2   = xb*xb
+            xc2   = xc*xc
+            xd2   = xd*xd
+            xxa   = icorcm_ar(6)-pdatcm_re(2)
+            xxb   = icorcm_ar(7)-pdatcm_re(2)
+            xxc   = icorcm_ar(8)-pdatcm_re(2)
+            xxd   = icorcm_ar(9)-pdatcm_re(2)
+            exa11 = exp(-pdatcm_aparm(2)*potrcm_r2(6))
+            exa12 = exp(-pdatcm_aparm(2)*potrcm_r2(7))
+            exa13 = exp(-pdatcm_aparm(2)*potrcm_r2(8))
+            exa14 = exp(-pdatcm_aparm(2)*potrcm_r2(9))
+            exa21 = exp(-pdatcm_aparm(5)*xxa*xxa)
+            exa22 = exp(-pdatcm_aparm(5)*xxb*xxb)
+            exa23 = exp(-pdatcm_aparm(5)*xxc*xxc)
+            exa24 = exp(-pdatcm_aparm(5)*xxd*xxd)
+            a11   = 1.0e0_wp-exa11
+            a12   = 1.0e0_wp-exa12
+            a13   = 1.0e0_wp-exa13
+            a14   = 1.0e0_wp-exa14
+            a21   = pdatcm_aparm(3)+pdatcm_aparm(4)*exa21
+            a22   = pdatcm_aparm(3)+pdatcm_aparm(4)*exa22
+            a23   = pdatcm_aparm(3)+pdatcm_aparm(4)*exa23
+            a24   = pdatcm_aparm(3)+pdatcm_aparm(4)*exa24
+            exf1  = exp(-a21*xa2)
+            exf2  = exp(-a22*xb2)
+            exf3  = exp(-a23*xc2)
+            exf4  = exp(-a24*xd2)
+            f(1)  = a11*exf1
+            f(2)  = a12*exf2
+            f(3)  = a13*exf3
+            f(4)  = a14*exf4
+            ! DK'S ARE THE FORCE CONSTANTS
+            !     FIRST COMPUTE THE K0 SINCE IT IS NOW A FUNCTION OF AR(1)
+            call force(dadr1)
+            dk(1) = pdatcm_aparm(1)*f(1)*f(2)
+            dk(2) = pdatcm_aparm(1)*f(1)*f(3)
+            dk(3) = pdatcm_aparm(1)*f(1)*f(4)
+            dk(4) = pdatcm_aparm(1)*f(2)*f(3)
+            dk(5) = pdatcm_aparm(1)*f(2)*f(4)
+            dk(6) = pdatcm_aparm(1)*f(3)*f(4)
+            ! COMPUTE THE EQUILIBRIUM ANGLES--THETA AND D(THETA)/DR
+            call theta(asf, dasf, asb, dasb)
+            daa = 0.0e0_wp
+            ! COMPUTE CONTRIBUTION TO THE TOTAL ENERGY FROM THE ANGLE TERMS
+            sum = 0.0e0_wp
+            if1 = 1
+            if2 = 2
+            if3 = 3
+            ib1 = 4
+            ib2 = 5
+            ib3 = 6
+            do i = 1, 3
+                o     = potrcm_ag(i)-asf
+                y1(i) = o
+                y2(i) = o*o
+                sum   = sum+dk(i)*y2(i)
+            enddo
+            do i = 4, 6
+                y1(i) = potrcm_ag(i)-asb
+                y2(i) = y1(i)*y1(i)
+                sum   = sum+dk(i)*y2(i)
+            enddo
+            ee = ee+0.5e0_wp*sum
+            ! COMPUTE DERIVATIVES OF THE ANGLE ATTENUATION TERMS WITH RESPECT TO R6,
+            !                       AND R9
+            dfr(1) = 2.0e0_wp*pdatcm_aparm(2)*icorcm_ar(6)*exa11*exf1+a11*exf1*xa2*2.0e0_wp* pdatcm_aparm(4)* &
+                & pdatcm_aparm(5)*xxa*exa21
+            dfr(2) = 2.0e0_wp*pdatcm_aparm(2)*icorcm_ar(7)*exa12*exf2+a12*exf2*xb2*2.0e0_wp* pdatcm_aparm(4)* &
+                & pdatcm_aparm(5)*xxb*exa22
+            dfr(3) = 2.0e0_wp*pdatcm_aparm(2)*icorcm_ar(8)*exa13*exf3+a13*exf3*xc2*2.0e0_wp* pdatcm_aparm(4)* &
+                & pdatcm_aparm(5)*xxc*exa23
+            dfr(4) = 2.0e0_wp*pdatcm_aparm(2)*icorcm_ar(9)*exa14*exf4+a14*exf4*xd2*2.0e0_wp* pdatcm_aparm(4)* &
+                & pdatcm_aparm(5)*xxd*exa24
+            ! COMPUTE DERIVATIVES OF ATTENUATION TERMS WITH RESPECT TO R1,R2,R3, AND
+            df(1) = -2.0e0_wp*a21*xa*f(1)
+            df(2) = -2.0e0_wp*a22*xb*f(2)
+            df(3) = -2.0e0_wp*a23*xc*f(3)
+            df(4) = -2.0e0_wp*a24*xd*f(4)
+            ! ADD IN CONTRIBUTION TO DER FROM DK/DR ANGLE TERMS AND D(THETA)/DR TERM
+            ! FIRST THREE ANGLE TERMS
+            do i = 1, 3
+                stp = 0.5e0_wp*dk(i)*y2(i)
+                w   = dk(i)*y1(i)
+                if( abs(f(1)) .gt. 1.0e-10_wp ) icorcm_der(1)=icorcm_der(1)+stp*(df(1)/f(1)+dadr1/ pdatcm_aparm(1))+w* &
+                    & (- 1.0e0_wp/(icorcm_ar(i+1)*potrcm_ass(i))+potrcm_acs(i)/ (icorcm_ar(1)*potrcm_ass(i)))
+                if( abs(f(i+1)) .gt. 1.0e-10_wp ) icorcm_der(i+1)=icorcm_der(i+1)+stp*df(i+1)/f(i+ 1)+w*(-1.0e0_wp/ &
+                    & (icorcm_ar(1)*potrcm_ass(i))+potrcm_acs(i)/(potrcm_ass(i)* icorcm_ar(i+1)))
+                if( abs(f(1)) .gt. 1.0e-10_wp ) icorcm_der(6)     = icorcm_der(6)+stp*dfr(1)/f(1)
+                if( abs(f(i+1)) .gt. 1.0e-10_wp ) icorcm_der(i+6) = icorcm_der(i+6)+stp*dfr(i+1)/f(i +1)
+                icorcm_der(i+9)                                = icorcm_der(i+9)+w*icorcm_ar(i+9)/(icorcm_ar(1)* &
+                    & icorcm_ar(i+1)*potrcm_ass(i))
+            enddo
+            ! FOURTH AND FIFTH ANGLE TERMS
+            do i = 4, 5
+                stp           = 0.5e0_wp*dk(i)*y2(i)
+                w             = dk(i)*y1(i)
+                icorcm_der(1) = icorcm_der(1)+stp*dadr1/pdatcm_aparm(1)
+                icorcm_der(2) = icorcm_der(2)+stp*df(2)/f(2)+w*(-1.0e0_wp/(potrcm_ass(i)*icorcm_ar(i-1))+ &
+                    & potrcm_acs(i)/ (potrcm_ass(i)*icorcm_ar(2)))
+                icorcm_der(7) = icorcm_der(7)+stp*dfr(2)/f(2)
+                if( abs(f(i-1)) .gt. 1.0e-10_wp ) icorcm_der(i-1)=icorcm_der(i-1)+stp*df(i-1)/f(i- 1)+w*(-1.0e0_wp/ &
+                    & (potrcm_ass(i)*icorcm_ar(2))+potrcm_acs(i)/(potrcm_ass(i)* icorcm_ar(i-1)))
+                if( abs(f(i-1)) .gt. 1.0e-10_wp ) icorcm_der(i+4) = icorcm_der(i+4)+stp*dfr(i-1)/f(i -1)
+                icorcm_der(i+9)                                = icorcm_der(i+9)+w*icorcm_ar(i+9)/(icorcm_ar(2)* &
+                    & icorcm_ar(i-1)*potrcm_ass(i))
+            enddo
+            ! CONTRIBUTION FROM SIXTH ANGLE TERM
+            stp           = 0.5e0_wp*dk(6)*y2(6)
+            w             = dk(6)*y1(6)
+            icorcm_der(1) = icorcm_der(1)+stp*dadr1/pdatcm_aparm(1)
+            icorcm_der(3)  = icorcm_der(3)+stp*df(3)/f(3)+w*(-1.0e0_wp/(potrcm_ass(6)*icorcm_ar(4))+potrcm_acs(6)/ &
+                & (potrcm_ass(6)*icorcm_ar(3)))
+            icorcm_der(8) = icorcm_der(8)+stp*dfr(3)/f(3)
+            icorcm_der(4)  = icorcm_der(4)+stp*df(4)/f(4)+w*(-1.0e0_wp/(potrcm_ass(6)*icorcm_ar(3))+potrcm_acs(6)/ &
+                & (potrcm_ass(6)*icorcm_ar(4)))
+            icorcm_der(9)  = icorcm_der(9)+stp*dfr(4)/f(4)
+            icorcm_der(15) = icorcm_der(15)+w*icorcm_ar(15)/(potrcm_ass(6)*icorcm_ar(3)*icorcm_ar(4))
+            ! CONTRIBUTION FROM EQ. ANGLE VARIATION TO D(ANGLE)/DR
+            do klm = 1, 4
+                icorcm_der(klm) = icorcm_der(klm)-(dk(if1)*y1(if1)+dk(if2)*y1(if2)+dk(if3)*y1 (if3))*dasf-(dk(ib1)* &
+                    & y1(ib1)+dk(ib2)*y1(ib2)+ dk(ib3)*y1(ib3) )*dasb
+            enddo
+            icorcm_der(5) = icorcm_der(5)-(dk(if1)*y1(if1)+dk(if2)*y1(if2)+dk(if3)*y1(if3))* daa-(dk(ib1)*y1(ib1)+ &
+                & dk(ib2)*y1(ib2)+dk(ib3)* y1(ib3))*3.0e0_wp* sin(asf)*cos(asf)*daa/sin(asb)
+            call switch(kmax, 2, v, coord, dxx)
+            potxcm_energy = ee/evcon+pdatcm_refv
+            do i = 1, 15
+                icorcm_der(i) = icorcm_der(i)/evcon
+            enddo
+            !      CALCULATE DRDX ARRAY
+            call drdxc
+            !      CALCULATE DEDX = DEDR(DER) * DRDX
+            potxcm_dedx = matmul(icorcm_der, potxcm_drdx)
+            ipt         = 1
+            do i = 1, 6
+                dxx(ipt)   = potxcm_dedx(i)
+                dxx(ipt+1) = potxcm_dedx(i+6)
+                dxx(ipt+2) = potxcm_dedx(i+12)
+                ipt        = ipt+3
+            enddo
+            !     NOW ADD IN THE OUT OF PLANE BEND TERM
+            call oopb(voop, dvoop, v, coord, dxx)
+            potxcm_energy = potxcm_energy+voop
+            do i = 1, 18
+                dxx(i) = dxx(i)+dvoop(i)
+            enddo
+            ground_state_energy = potxcm_energy
+            call eunitzero
+            if( requested_derivative_order .ne. 0 )then
+                do i=1, 18
+                    ground_state_internal_gradient(i) = dxx(i)
+                enddo
+                call rtocart
+                call dedcou
+            endif
+        end subroutine pot
+
+        !> @brief Evaluate ANGLE for the CH5_GEN_J1_1987 potential.
+        subroutine angle
+            ! ROUTINE TO COMPUTE CH4 ANGLES FROM THE INTERPARTICLE DISTANCES
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: x
+            integer  :: i
+            do i = 1, 3
+                x             = (potrcm_r2(1)+potrcm_r2(i+1)-potrcm_r2(i+9))/(2.0e0_wp*icorcm_ar(1)*icorcm_ar(i+1))
+                potrcm_acs(i) = x
+                potrcm_ass(i) = sqrt(1.0e0_wp-x*x)
+                potrcm_ag(i)  = acos(x)
+            enddo
+            do i = 1, 2
+                x               = (potrcm_r2(2)+potrcm_r2(i+2)-potrcm_r2(i+12))/(2.0e0_wp*icorcm_ar(2)*icorcm_ar(i+2))
+                potrcm_acs(i+3) = x
+                potrcm_ass(i+3) = sqrt(1.0e0_wp-x*x)
+                potrcm_ag(i+3)  = acos(x)
+            enddo
+            x             = (potrcm_r2(3)+potrcm_r2(4)-potrcm_r2(15))/(2.0e0_wp*icorcm_ar(3)*icorcm_ar(4))
+            potrcm_acs(6) = x
+            potrcm_ass(6) = sqrt(1.0e0_wp-x*x)
+            potrcm_ag(6)  = acos(x)
+        end subroutine angle
+
+        !> @brief Evaluate CALPHA for the CH5_GEN_J1_1987 potential.
+        subroutine calpha
+            !     COMPUTE THE C-H AND C-H' MORSE RANGE PARAMETERS FOR THE SINGLET
+            !     AND TRIPLET ENERGY CURVES.  THESE WILL BE A FUNCTION OF THE
+            !     AVERAGE C-H BOND LENGTH IN METHANE.
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: htan, ravg
+            !     FIRST COMPUTE THE AVERAGE METHANE BOND LENGTH
+            ravg           = (icorcm_ar(1)+icorcm_ar(2)+icorcm_ar(3)+icorcm_ar(4))/4.0e0_wp
+            htan           = tanh(pdatcm_c1*(ravg-pdatcm_re(1)))
+            pdatcm_alph(1) = pdt3cm_ca+pdt3cm_cb*((htan+1.0e0_wp)/2.0e0_wp)
+            pdatcm_alph(3) = pdatcm_alph(1)
+            pdatcm_beta(1) = pdatcm_alph(1)
+            pdatcm_beta(3) = pdatcm_alph(1)
+            !     NOW THE DERIVATIVES---DALPH WILL BE THE DERIVATIVE OF ALPHA WITH
+            !     RESPECT TO R1,R2,R3 OR R4
+            alpdcm_dalp = (pdatcm_c1*pdt3cm_cb/8.0e0_wp)*(1.0e0_wp-htan**2)
+        end subroutine calpha
+
+        !> @brief Evaluate DISTA for the CH5_GEN_J1_1987 potential.
+        subroutine dista
+            ! ROUTINE TO COMPUTE THE INTERPARTICLE DISTANCES FROM THE CARTESIAN
+            !     COORDINATES OF THE ATOMS
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: df(15,3)
+            integer  :: i, j, k
+            do i = 1, 4
+                df(i,1)      = potxcm_x(i)-potxcm_x(5)
+                df(i,2)      = potxcm_y(i)-potxcm_y(5)
+                df(i,3)      = potxcm_z(i)-potxcm_z(5)
+                potrcm_r2(i) = df(i,1)*df(i,1)+df(i,2)*df(i,2)+df(i,3)*df(i,3)
+                icorcm_ar(i) = sqrt(potrcm_r2(i))
+            enddo
+            df(5,1)      = potxcm_x(5)-potxcm_x(6)
+            df(5,2)      = potxcm_y(5)-potxcm_y(6)
+            df(5,3)      = potxcm_z(5)-potxcm_z(6)
+            potrcm_r2(5) = df(5,1)*df(5,1)+df(5,2)*df(5,2)+df(5,3)*df(5,3)
+            icorcm_ar(5) = sqrt(potrcm_r2(5))
+            do i = 1, 4
+                j            = i+5
+                df(j,1)      = potxcm_x(i)-potxcm_x(6)
+                df(j,2)      = potxcm_y(i)-potxcm_y(6)
+                df(j,3)      = potxcm_z(i)-potxcm_z(6)
+                potrcm_r2(j) = df(j,1)*df(j,1)+df(j,2)*df(j,2)+df(j,3)*df(j,3)
+                icorcm_ar(j) = sqrt(potrcm_r2(j))
+            enddo
+            do i = 1, 3
+                j            = i+1
+                k            = i+9
+                df(k,1)      = potxcm_x(1)-potxcm_x(j)
+                df(k,2)      = potxcm_y(1)-potxcm_y(j)
+                df(k,3)      = potxcm_z(1)-potxcm_z(j)
+                potrcm_r2(k) = df(k,1)*df(k,1)+df(k,2)*df(k,2)+df(k,3)*df(k,3)
+                icorcm_ar(k) = sqrt(potrcm_r2(k))
+            enddo
+            do i = 1, 2
+                j            = i+2
+                k            = i+12
+                df(k,1)      = potxcm_x(2)-potxcm_x(j)
+                df(k,2)      = potxcm_y(2)-potxcm_y(j)
+                df(k,3)      = potxcm_z(2)-potxcm_z(j)
+                potrcm_r2(k) = df(k,1)*df(k,1)+df(k,2)*df(k,2)+df(k,3)*df(k,3)
+                icorcm_ar(k) = sqrt(potrcm_r2(k))
+            enddo
+            df(15,1)      = potxcm_x(3)-potxcm_x(4)
+            df(15,2)      = potxcm_y(3)-potxcm_y(4)
+            df(15,3)      = potxcm_z(3)-potxcm_z(4)
+            potrcm_r2(15) = df(15,1)*df(15,1)+df(15,2)*df(15,2)+df(15,3)*df(15,3)
+            icorcm_ar(15) = sqrt(potrcm_r2(15))
+        end subroutine dista
+
+        !> @brief Evaluate DRDXC for the CH5_GEN_J1_1987 potential.
+        subroutine drdxc
+            ! THIS SUBROUTINE CALCULATES DRDX
+            !     ADDED BY FBB AT THE U. OF MINN.  1/24/84
+            use chempeslib_kinds, only: wp
+            implicit none
+            integer :: i, j
+            ! ZERO OUT DRDX
+            do i = 1, 18
+                do j = 1, 15
+                    potxcm_drdx(j,i) = 0.0e0_wp
+                enddo
+            enddo
+            ! CALCULATE DRDX FOR C - H(1,2,3,4) BONDS
+            do i = 1, 4
+                potxcm_drdx(i,i)    = (potxcm_x(i)-potxcm_x(5))/icorcm_ar(i)
+                potxcm_drdx(i,5)    = -potxcm_drdx(i,i)
+                potxcm_drdx(i,i+6)  = (potxcm_y(i)-potxcm_y(5))/icorcm_ar(i)
+                potxcm_drdx(i,11)   = -potxcm_drdx(i,i+6)
+                potxcm_drdx(i,i+12) = (potxcm_z(i)-potxcm_z(5))/icorcm_ar(i)
+                potxcm_drdx(i,17)   = -potxcm_drdx(i,i+12)
+            enddo
+            ! CALCULATE DRDX FOR C - H' BOND
+            potxcm_drdx(5,5)  = (potxcm_x(5)-potxcm_x(6))/icorcm_ar(5)
+            potxcm_drdx(5,6)  = -potxcm_drdx(5,5)
+            potxcm_drdx(5,11) = (potxcm_y(5)-potxcm_y(6))/icorcm_ar(5)
+            potxcm_drdx(5,12) = -potxcm_drdx(5,11)
+            potxcm_drdx(5,17) = (potxcm_z(5)-potxcm_z(6))/icorcm_ar(5)
+            potxcm_drdx(5,18) = -potxcm_drdx(5,17)
+            ! CALCULATE DRDX FOR H - H' BONDS
+            do i = 1, 4
+                potxcm_drdx(5+i,i)    = (potxcm_x(i)-potxcm_x(6))/icorcm_ar(5+i)
+                potxcm_drdx(5+i,6)    = -potxcm_drdx(5+i,i)
+                potxcm_drdx(5+i,i+6)  = (potxcm_y(i)-potxcm_y(6))/icorcm_ar(5+i)
+                potxcm_drdx(5+i,12)   = -potxcm_drdx(5+i,i+6)
+                potxcm_drdx(5+i,i+12) = (potxcm_z(i)-potxcm_z(6))/icorcm_ar(5+i)
+                potxcm_drdx(5+i,18)   = -potxcm_drdx(5+i,i+12)
+            enddo
+            ! CALCULATE DRDX FOR H1 - H(2,3,4) BONDS
+            do i = 1, 3
+                potxcm_drdx(9+i,i+1)  = -(potxcm_x(1)-potxcm_x(i+1))/icorcm_ar(9+i)
+                potxcm_drdx(9+i,1)    = -potxcm_drdx(9+i,i+1)
+                potxcm_drdx(9+i,i+7)  = -(potxcm_y(1)-potxcm_y(i+1))/icorcm_ar(9+i)
+                potxcm_drdx(9+i,7)    = -potxcm_drdx(9+i,i+7)
+                potxcm_drdx(9+i,i+13) = -(potxcm_z(1)-potxcm_z(i+1))/icorcm_ar(9+i)
+                potxcm_drdx(9+i,13)   = -potxcm_drdx(9+i,i+13)
+            enddo
+            ! CALCULATE DRDX FOR H2 - H(3,4)
+            do i = 1, 2
+                potxcm_drdx(12+i,i+2)  = -(potxcm_x(2)-potxcm_x(i+2))/icorcm_ar(12+i)
+                potxcm_drdx(12+i,2)    = -potxcm_drdx(12+i,i+2)
+                potxcm_drdx(12+i,i+8)  = -(potxcm_y(2)-potxcm_y(i+2))/icorcm_ar(12+i)
+                potxcm_drdx(12+i,8)    = -potxcm_drdx(12+i,i+8)
+                potxcm_drdx(12+i,i+14) = -(potxcm_z(2)-potxcm_z(i+2))/icorcm_ar(12+i)
+                potxcm_drdx(12+i,14)   = -potxcm_drdx(12+i,i+14)
+            enddo
+            ! CALCULATE DRDX FOR H3 - H4
+            potxcm_drdx(15,4)  = -(potxcm_x(3)-potxcm_x(4))/icorcm_ar(15)
+            potxcm_drdx(15,3)  = -potxcm_drdx(15,4)
+            potxcm_drdx(15,10) = -(potxcm_y(3)-potxcm_y(4))/icorcm_ar(15)
+            potxcm_drdx(15,9)  = -potxcm_drdx(15,10)
+            potxcm_drdx(15,16) = -(potxcm_z(3)-potxcm_z(4))/icorcm_ar(15)
+            potxcm_drdx(15,15) = -potxcm_drdx(15,16)
+        end subroutine drdxc
+
+        !> @brief Evaluate FORCE for the CH5_GEN_J1_1987 potential.
+        subroutine force( dadr1 )
+            !     THIS SUBROUTINE COMPUTES THE BENDING FORCE CONSTANT AS A FUNCTION
+            !     OF AR(1). (APARM(1))   IT ALSO COMPUTES THE DERIVATIVE OF THIS
+            !     TERM WITH RESPECT TO AR(1).
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: dadr1, fex
+            fex             = exp(-pdatcm_b1*(icorcm_ar(1)-pdatcm_re(1))**2)
+            pdatcm_aparm(1) = pdt3cm_fk0+pdt3cm_fa*fex
+            dadr1           = -2.0e0_wp*pdt3cm_fa*pdatcm_b1*(icorcm_ar(1)-pdatcm_re(1))*fex
+        end subroutine force
+
+        !> @brief Evaluate OOPB for the CH5_GEN_J1_1987 potential.
+        subroutine oopb( voop, dvoop, v, x, dx )
+            !     THIS SUBROUTINE CALCULTES THE OUT OF PLANE BEND POTENTIAL THAT
+            !     RESULTS FROM THE METHYL.  THE FORM USED IS THE SAME AS THAT
+            !     GIVEN BY DUCHOVIC ET. AL. (JPC 89, 1339, (1984)).
+            !     THE DERIVATIVES WITH RESPECT TO THE CARTESIAN COORDINATES (X)
+            !     ARE ALSO COMPUTED AND STORED IN DVOOP.
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: crossx, crossy, crossz, cst, dcross(3,18), ddelta(3,18), delta(3), dfds, dfdx(18), &
+                & dgcros(18), dhds, dhdx(18), dphi(18), drdx(18), drv(3, 3, 18), dsdr, dtop(3, 18), dvoop(18), dx(18), dxmagr(3, 18), &
+                & erest, f, gcross, h, phinot, rest, rstar, rv(3, 3), s3, sphi, term1, term2, term3, term4, texp, top(3), v, voop, &
+                & x(18), xdif(2), xmagr(3), ydif(2), zdif(2)
+            integer :: i, j, k
+            !     START BY COMPUTING THE NECESSARY DIFFERENCES IN THE R1,R2 AND
+            !     R3 VECTORS.
+            xdif(1) = x(7)-x(4)
+            ydif(1) = x(8)-x(5)
+            zdif(1) = x(9)-x(6)
+            xdif(2) = x(10)-x(4)
+            ydif(2) = x(11)-x(5)
+            zdif(2) = x(12)-x(6)
+            !     NOW COMPUTE THE INDIVIDUAL COMPONENTS OF THE R1,R2 AND R3 VECTORS
+            j = 1
+            do i = 1, 3
+                rv(i, 1) = x(j+3)-x(13)
+                rv(i, 2) = x(j+4)-x(14)
+                rv(i, 3) = x(j+5)-x(15)
+                j        = j+3
+            enddo
+            !     RSTAR IS THE C-H4 BOND LENGTH
+            rstar = sqrt((x(1)-x(13))**2+(x(2)-x(14))**2+(x(3)-x(15))**2)
+            !     COMPUTE THE CROSS PRODUCT OF THESE DIFFERENCES
+            crossx = ydif(1)*zdif(2)-ydif(2)*zdif(1)
+            crossy = zdif(1)*xdif(2)-xdif(1)*zdif(2)
+            crossz = xdif(1)*ydif(2)-xdif(2)*ydif(1)
+            gcross = sqrt(crossx**2+crossy**2+crossz**2)
+            !     COMPUTE THE THREE TRIPLE PRODUCTS--WITH R1,R2 AND R3 (TOP)
+            !     AND THEN COMPUTE THE ANGLE GAMMA USED IN DELTA.
+            do i = 1, 3
+                xmagr(i)        = sqrt(rv(i, 1)**2+rv(i, 2)**2+rv(i, 3)**2)
+                top(i)          = crossx*rv(i, 1)+crossy*rv(i, 2)+crossz*rv(i, 3)
+                testcm_gamma(i) = +top(i)/(gcross*xmagr(i))
+            enddo
+            !     NOW THE SECOND TERM IN DELTA--PHINOT
+            !     FIRST THE SWITCHING FUNCTION SPHI THEN PHINOT
+            sphi = 0.0e0_wp
+            rest = pdt2cm_bphi*(rstar-pdt2cm_cphi)**3
+            if( rest .lt. 70.0e0_wp )then
+                erest = exp(rest)
+                sphi  = 1.0e0_wp-tanh(pdt2cm_aphi*(rstar-pdt2cm_rnot)*erest)
+            endif
+            phinot = pdt2cm_pch4+(pdt2cm_pch4-PI/2.0e0_wp)*(sphi-1.0e0_wp)
+            !     NOW PUT THESE TWO TERMS TOGETHER TO GET EACH DELTA
+            do i = 1, 3
+                delta(i) = acos(testcm_gamma(i))-phinot
+            enddo
+            !     NEXT COMPUTE THE PARTIALS OF DELTA W/R TO EACH X(I)
+            !      IN DOING THIS COMPUTATION FIRST FOR EACH TERM CALCULATED
+            !      ABOVE THE PARTIAL WILL BE COMPUTED AND A STORED USING THE
+            !      SAME VARIABLE WITH A 'D' IN FRONT.
+            !     START WITH THE PARTIAL OF CROSS WITH RESPECT TO EACH X(I)
+            do i = 1, 3
+                do j = 1, 3
+                    dcross(i,j) = 0.0e0_wp
+                enddo
+                do j = 13, 18
+                    dcross(i,j) = 0.0e0_wp
+                enddo
+                if( i .eq. 1 )then
+                    dcross(i,4)  = 0.0e0_wp
+                    dcross(i,5)  = zdif(1)-zdif(2)
+                    dcross(i,6)  = ydif(2)-ydif(1)
+                    dcross(i,7)  = 0.0e0_wp
+                    dcross(i,8)  = zdif(2)
+                    dcross(i,9)  = -ydif(2)
+                    dcross(i,10) = 0.0e0_wp
+                    dcross(i,11) = -zdif(1)
+                    dcross(i,12) = ydif(1)
+                elseif( i .eq. 2 )then
+                    dcross(i,4)  = zdif(2)-zdif(1)
+                    dcross(i,5)  = 0.0e0_wp
+                    dcross(i,6)  = xdif(1)-xdif(2)
+                    dcross(i,7)  = -zdif(2)
+                    dcross(i,8)  = 0.0e0_wp
+                    dcross(i,9)  = xdif(2)
+                    dcross(i,10) = zdif(1)
+                    dcross(i,11) = 0.0e0_wp
+                    dcross(i,12) = -xdif(1)
+                elseif( i .eq. 3 )then
+                    dcross(i,4)  = ydif(1)-ydif(2)
+                    dcross(i,5)  = xdif(2)-xdif(1)
+                    dcross(i,6)  = 0.0e0_wp
+                    dcross(i,7)  = ydif(2)
+                    dcross(i,8)  = -xdif(2)
+                    dcross(i,9)  = 0.0e0_wp
+                    dcross(i,10) = -ydif(1)
+                    dcross(i,11) = xdif(1)
+                    dcross(i,12) = 0.0e0_wp
+                endif
+            enddo
+            !     NOW COMPUTE THE PARTIALS FOR THE THREE R VECTORS
+            do i = 1, 3
+                do j = 1, 3
+                    ! BUGFIX:  DRV was not fully initialized to zero causing trouble on some
+                    !          platforms.
+                    do k = 1, 18
+                        drv(i, j, k) = 0.0e0_wp
+                    enddo
+                enddo
+            enddo
+            do k = 4, 6
+                drv(1, k-3, k) = 1.0e0_wp
+            enddo
+            do k = 7, 9
+                drv(2, k-6, k) = 1.0e0_wp
+            enddo
+            do k = 10, 12
+                drv(3, k-9, k) = 1.0e0_wp
+            enddo
+            do i = 1, 3
+                do j = 1, 3
+                    drv(i, j, j+12) = -1.0e0_wp
+                enddo
+            enddo
+            !     NOW COMPUTE THE PARTIALS FOR THE TRIPLE PRODUCT  (TOP)
+            do i = 1, 18
+                do j = 1, 3
+                    dtop(j, i) = dcross(1,i)*rv(j, 1)+crossx*drv(j, 1, i)+dcross(2,i )*rv(j, 2)+crossy*drv(j, 2, i)+ &
+                        & dcross(3,i)* rv(j, 3)+crossz* drv(j, 3, i)
+                enddo
+            enddo
+            !     PARTIALS FOR THE MAGNITUDE OF THE CROSS PRODUCT  (GCROSS)
+            do i = 1, 18
+                dgcros(i) = (1.0e0_wp/gcross)*(dcross(1,i)*crossx+dcross(2,i)* crossy+dcross(3,i)*crossz)
+            enddo
+            !     PARTIALS FOR THE MAGNITUDE OF R1, R2 AND R3
+            do i = 1, 3
+                do j = 1, 18
+                    dxmagr(i, j) = 0.0e0_wp
+                    do k = 1, 3
+                        dxmagr(i, j) = dxmagr(i, j)+(1.0e0_wp/xmagr(i))*(rv(i, k)*drv(i, k, j))
+                    enddo
+                enddo
+            enddo
+            !     NOW WE'RE READY FOR THE PARTIALS OF GAMMA
+            do i = 1, 3
+                do j = 1, 18
+                    testcm_dgamma(i,j) = +gcross*xmagr(i)*dtop(i, j)-top(i)*(xmagr(i)* dgcros(j)+gcross*dxmagr(i, j))
+                    testcm_dgamma(i,j) = testcm_dgamma(i,j)/(gcross*xmagr(i))**2
+                    testcm_dgamma(i,j) = testcm_dgamma(i,j)*(-1.0e0_wp)/(sqrt(1.0e0_wp-testcm_gamma(i)**2) )
+                enddo
+            enddo
+            !     NOW THE PARTIAL FOR THE SECOND TERM IN DELTA -- PHINOT
+            !       FIRST COMPUTE THE PARTIAL OF S(SWITCHING FUNCTION) WITH
+            !       RESPECT TO RSTAR, THE THE PARTIAL OF RSTAR W/R X(I) AND
+            !       FINALLY THE PARTIAL OF PHINOT W/R TO S.
+            dsdr = 0.0e0_wp
+            rest = pdt2cm_bphi*(rstar-pdt2cm_cphi)**3
+            if( rest .lt. 70.0e0_wp )then
+                texp = exp(rest)
+                dsdr = -((sech(pdt2cm_aphi*(rstar-pdt2cm_rnot)*texp))**2)
+                dsdr = dsdr*pdt2cm_aphi*texp*(1.0e0_wp+(rstar-pdt2cm_rnot)*pdt2cm_bphi*3.0e0_wp*(rstar- pdt2cm_cphi)**2)
+            endif
+            do i = 1, 18
+                drdx(i) = 0.0e0_wp
+                dphi(i) = 0.0e0_wp
+            enddo
+            cst = 1.0e0_wp/(2.0e0_wp*rstar)
+            do i = 1, 3
+                drdx(i)    = cst*2.0e0_wp*(x(i)-x(i+12))
+                drdx(i+12) = -drdx(i)
+                dphi(i)    = drdx(i)*dsdr*(pdt2cm_pch4-PI/2.0e0_wp)
+                dphi(i+12) = -dphi(i)
+            enddo
+            !     NOW PUT BOTH TERMS TOGETHER TO GET THE PARTIALS OF DELTA
+            do i = 1, 3
+                do j = 1, 18
+                    ddelta(i,j) = testcm_dgamma(i,j)-dphi(j)
+                enddo
+            enddo
+            !     WE HAVE NOW COMPUTED ALL THE DELTA TERMS.  NEXT COMPUTE THE
+            !       FORCE CONSTANTS (F AND H) AND THEIR DERIVATIVES.  THE
+            !       OUT-OF-PLANE BEND ENERGY WILL ALSO BE COMPUTED HERE (VOOP)
+            !     FIRST THE SWITCHING FUNCTION
+            s3   = 1.0e0_wp-tanh(pdt2cm_a3*(rstar-pdt2cm_rnot)*(rstar-pdt2cm_b3)**2)
+            f    = (1.0e0_wp-s3)*pdt2cm_fch3
+            h    = (1.0e0_wp-s3)*pdt2cm_hch3
+            voop = 0.0e0_wp
+            do i = 1, 3
+                voop = voop+f*(delta(i)**2)+h*(delta(i)**4)
+            enddo
+            !     PARTIAL OF THE SWITCHING FUNCTION W/R TO RSTAR
+            dsdr = -(sech(pdt2cm_a3*(rstar-pdt2cm_rnot)*(rstar-pdt2cm_b3)**2)**2)*pdt2cm_a3*((rstar-pdt2cm_b3)**2 + &
+                & (rstar-pdt2cm_rnot)*2*(rstar-pdt2cm_b3))
+            dfds = -pdt2cm_fch3
+            dhds = -pdt2cm_hch3
+            !     PARTIAL OF EACH FORCE CONSTANT
+            do i = 1, 18
+                dfdx(i) = 0.0e0_wp
+                dhdx(i) = 0.0e0_wp
+            enddo
+            do i = 1, 3
+                dfdx(i)    = dfds*dsdr*drdx(i)
+                dhdx(i)    = dhds*dsdr*drdx(i)
+                dfdx(i+12) = -dfdx(i)
+                dhdx(i+12) = -dhdx(i)
+            enddo
+            !    NOW WE ARE READY FOR THE FULL PARTIAL DERIVATIVES OF VOOP
+            do i = 1, 18
+                term1 = 0.0e0_wp
+                do j = 1, 3
+                    term1 = term1+dfdx(i)*delta(j)**2
+                enddo
+                term2 = 2.0e0_wp*delta(1)*ddelta(1,i)+2.0e0_wp*delta(2)*ddelta(2,i) +2.0e0_wp*delta(3)*ddelta(3,i)
+                term2 = term2*f
+                term3 = 0.0e0_wp
+                do j = 1, 3
+                    term3 = term3+dhdx(i)*delta(j)**4
+                enddo
+                term4    = 4.0e0_wp*delta(1)**3*ddelta(1,i)+4.0e0_wp*delta(2)**3* ddelta(2,i)+4.0e0_wp*delta(3)**3* &
+                    & ddelta(3,i)
+                term4    = term4*h
+                dvoop(i) = term1+term2+term3+term4
+            enddo
+        end subroutine oopb
+
+        !> @brief Evaluate SECH for the CH5_GEN_J1_1987 potential.
+        function sech( x )
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: sech, x
+            if( x .gt. 70.0e0_wp )then
+                sech = 0.0e0_wp
+            else
+                sech = 1.0e0_wp/cosh(x)
+            endif
+        end function sech
+
+        !> @brief Evaluate SWITCH for the CH5_GEN_J1_1987 potential.
+        subroutine switch( kmax, lmg, v, coord, dxx )
+            ! THIS ROUTINE SWITCHES MATRICES R,R2,DER TO ALLOW FOR DIFFERENT H ATOMS
+            !      BEING OFF THE CH4 MOLECULE.
+            ! LMG IS A CONTROL PARAMETER
+            ! KMAX IS THE LABEL OF THE H ATOM WITH MAXIMUM C-H DISTANCE.
+            ! IF LMG=1, R AND R2 MATRICES ARE SWITCHED APPROPRIATELY.
+            ! IF LMG=2, R AND R2 MATRICES ARE SWITCHED BACK AND MATRIX DER IS SWITCH
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: coord(18), dxx(18), store, v
+            integer  :: k, kk, kmax, l, ll, lmg, m, mm, n, nn
+            select case( kmax )
+            case( 1 )
+                k  = 1
+                kk = 5
+                l  = 7
+                ll = 10
+                m  = 8
+                mm = 11
+                n  = 9
+                nn = 12
+            case( 2 )
+                k  = 2
+                kk = 5
+                l  = 6
+                ll = 10
+                m  = 8
+                mm = 13
+                n  = 9
+                nn = 14
+            case( 3 )
+                k  = 3
+                kk = 5
+                l  = 6
+                ll = 11
+                m  = 7
+                mm = 13
+                n  = 9
+                nn = 15
+            case( 4 )
+                k  = 4
+                kk = 5
+                l  = 6
+                ll = 12
+                m  = 7
+                mm = 14
+                n  = 8
+                nn = 15
+            case( 5 )
+                return
+            case default
+                if( present(status) ) call status%set(status_invalid_input, &
+                    'SWITCH: invalid maximum atom index')
+                return
+            end select
+            ! SWITCH R AND R2 MATRICES
+            store         = icorcm_ar(k)
+            icorcm_ar(k)  = icorcm_ar(kk)
+            icorcm_ar(kk) = store
+            store         = icorcm_ar(l)
+            icorcm_ar(l)  = icorcm_ar(ll)
+            icorcm_ar(ll) = store
+            store         = icorcm_ar(m)
+            icorcm_ar(m)  = icorcm_ar(mm)
+            icorcm_ar(mm) = store
+            store         = icorcm_ar(n)
+            icorcm_ar(n)  = icorcm_ar(nn)
+            icorcm_ar(nn) = store
+            potrcm_r2(k)  = icorcm_ar(k)*icorcm_ar(k)
+            potrcm_r2(kk) = icorcm_ar(kk)*icorcm_ar(kk)
+            potrcm_r2(l)  = icorcm_ar(l)*icorcm_ar(l)
+            potrcm_r2(ll) = icorcm_ar(ll)*icorcm_ar(ll)
+            potrcm_r2(m)  = icorcm_ar(m)*icorcm_ar(m)
+            potrcm_r2(mm) = icorcm_ar(mm)*icorcm_ar(mm)
+            potrcm_r2(n)  = icorcm_ar(n)*icorcm_ar(n)
+            potrcm_r2(nn) = icorcm_ar(nn)*icorcm_ar(nn)
+            if( lmg > 1 )then
+                ! SWITCH DER MATRIX *******
+                store          = icorcm_der(k)
+                icorcm_der(k)  = icorcm_der(kk)
+                icorcm_der(kk) = store
+                store          = icorcm_der(l)
+                icorcm_der(l)  = icorcm_der(ll)
+                icorcm_der(ll) = store
+                store          = icorcm_der(m)
+                icorcm_der(m)  = icorcm_der(mm)
+                icorcm_der(mm) = store
+                store          = icorcm_der(n)
+                icorcm_der(n)  = icorcm_der(nn)
+                icorcm_der(nn) = store
+            endif
+        end subroutine switch
+
+        !> @brief Evaluate THETA for the CH5_GEN_J1_1987 potential.
+        subroutine theta( asf, dasf, asb, dasb )
+            !     THIS SUBROUTINE COMPUTES THE EQUILIBRIUM THETA AS A FUNCTION OF
+            !     R (THE AVERAGE C-H BOND LENGTH IN METHANE).
+            !     THE DERIVATIVE OF THETA WITH RESPECT TO AR(I) IS ALSO COMPUTED.
+            !     NOTE HERE THAT BECAUSE OF SYMMETRY EACH OF THESE PARTIALS IS
+            !     THE SAME.       ADDED 11/22/85
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: a, asb, asf, b, c, ctau, ctau2, dasb, dasf, delta2, f, fk1, fk2, ravg, rdif, rdif2, rdif3, rdif4, rdif5, xyz
+            ravg = (icorcm_ar(1)+icorcm_ar(2)+icorcm_ar(3)+icorcm_ar(4))/4.0e0_wp
+            !     COMPUTE THETA
+            if( ravg .gt. pdt2cm_dij )then
+                asf  = PI/2.0e0_wp
+                dasf = 0.0e0_wp
+            elseif( ravg .le. pdatcm_re(1) )then
+                asf  = pdatcm_tau
+                dasf = 0.0e0_wp
+            elseif( ravg .gt. pdatcm_re(1).and.ravg .le. pdatcm_re(1)+pdt2cm_delta )then
+                delta2 = pdt2cm_delta*pdt2cm_delta
+                fk1    = -4.0e0_wp*pdatcm_cp/(delta2)
+                a      = 3.0e0_wp*fk1/(delta2)
+                b      = -(5.0e0_wp*a*delta2+fk1)/(2.0e0_wp*pdt2cm_delta)
+                c      = -(20.0e0_wp*a*delta2+12.0e0_wp*b*pdt2cm_delta)/6.0e0_wp
+                f      = pdatcm_tau
+                rdif   = ravg-pdatcm_re(1)
+                rdif2  = rdif*rdif
+                rdif3  = rdif2*rdif
+                rdif4  = rdif3*rdif
+                rdif5  = rdif4*rdif
+                asf    = a*rdif5+b*rdif4+c*rdif3+f
+                dasf   = 5.0e0_wp*a*rdif4+4.0e0_wp*b*rdif3+3.0e0_wp*c*rdif2
+            elseif( ravg .le. pdt2cm_dij-pdt2cm_delta )then
+                asf  = pdatcm_tau-4.0e0_wp*pdatcm_cp*(ravg-pdatcm_re(1))
+                dasf = -4.0e0_wp*pdatcm_cp
+            elseif( ravg .le. pdt2cm_dij.and.ravg .gt. pdt2cm_dij-pdt2cm_delta )then
+                fk1   = (pdatcm_tau-4.0e0_wp*pdatcm_cp*(pdt2cm_dij-pdt2cm_delta-pdatcm_re(1))-f)/(pdt2cm_delta**3)
+                fk2   = (-4.0e0_wp*pdatcm_cp)/(pdt2cm_delta**2)
+                a     = -3.0e0_wp*(2.0e0_wp*fk1+fk2)/(pdt2cm_delta**2)
+                b     = (fk2+5.0e0_wp*a*pdt2cm_delta**2)/(2.0e0_wp*pdt2cm_delta)
+                c     = (12.0e0_wp*b*pdt2cm_delta-20.0e0_wp*a*pdt2cm_delta**2)/6.0e0_wp
+                f     = PI/2.0e0_wp
+                rdif  = ravg-pdt2cm_dij
+                rdif3 = rdif*rdif*rdif
+                rdif4 = rdif3*rdif
+                rdif5 = rdif4*rdif
+                asf   = a*rdif5+b*rdif4+c*rdif3+f
+                dasf  = 5.0e0_wp*a*rdif4+4.0e0_wp*b*rdif3+3.0e0_wp*c*rdif*rdif
+            endif
+            ! COMPUTE BACKSIDE EQUILIBRIUM ANGLE
+            xyz   = cos(asf)
+            ctau  = cos(pdatcm_tau)
+            ctau2 = ctau*ctau
+            a     = (ctau+0.5e0_wp)/ctau2
+            asb   = acos(a*xyz*xyz-0.5e0_wp)
+            dasb  = 2.0e0_wp*a*xyz*sin(asf)*dasf/sin(asb)
+            ! NOW COMPUTE THE DER W/R TO RI INSTEAD OF RAVG
+            dasf = dasf/4.0e0_wp
+            dasb = dasb/4.0e0_wp
+        end subroutine theta
+
+        !> @brief Evaluate TRI for the CH5_GEN_J1_1987 potential.
+        subroutine tri( rr1, rr2, rr3, dr1, dr2, dr3, i, j, k, e, dtot )
+            ! ROUTINE TO CALCULATE THREE-BODY ENERGY FOR ABC SYSTEM
+            ! RR1,RR2,RR3 ARE THE THREE INTERPARTICLE DISTANCES
+            ! DR1,DR2,DR3 ARE THE THREE DERIVATIVES WITH RESPECT TO RR1,RR2, AND RR3
+            ! I,J, AND K GIVE THE ARRAY NUMBER FOR THE APPROPRIATE POTENTIAL PARAMET
+            ! E IS THE FINAL THREE-BODY ENERGY
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: a, a1, a2, aa1, aa2, alab, alac, albc, b, b1, b2, bb, bb1, bb2, c, c1, c2, cc1, cc2, dab1, dab3, dac1, dac3, de1ab, de1ac, de1bc, de3ab, de3ac, de3bc, dqr, dr1, dr2, dr3, dtot, dur, dux, duy, duz, dxr, dyr, dzr, e, e1ab, e1ac, e1bc, e3ab, e3ac, e3bc, qab, qac, qbc, rr1, rr2, rr3, u, xx, yy, zz
+            integer  :: i, j, k
+            a     = rr1-pdatcm_re(i)
+            b     = rr2-pdatcm_re(j)
+            c     = rr3-pdatcm_re(k)
+            a1    = exp(-pdatcm_alph(i)*a)
+            b1    = exp(-pdatcm_alph(j)*b)
+            c1    = exp(-pdatcm_alph(k)*c)
+            a2    = a1*a1
+            b2    = b1*b1
+            c2    = c1*c1
+            e1ab  = pdatcm_d1(i)*(a2-2.0e0_wp*a1)
+            e1ac  = pdatcm_d1(j)*(b2-2.0e0_wp*b1)
+            e1bc  = pdatcm_d1(k)*(c2-2.0e0_wp*c1)
+            de1ab = 2.0e0_wp*pdatcm_d1(i)*(a1-a2)*pdatcm_alph(i)
+            dab1  = 2.0e0_wp*pdatcm_d1(i)*(a1-a2)*(a*alpdcm_dalp)
+            de1ac = 2.0e0_wp*pdatcm_d1(j)*(b1-b2)*pdatcm_alph(j)
+            dac1  = 2.0e0_wp*pdatcm_d1(j)*(b1-b2)*(b*alpdcm_dalp)
+            de1bc = 2.0e0_wp*pdatcm_alph(k)*pdatcm_d1(k)*(c1-c2)
+            aa1   = exp(-pdatcm_beta(i)*a)
+            aa2   = aa1*aa1
+            e3ab  = pdatcm_d3(i)*(aa2+2.0e0_wp*aa1)
+            de3ab = -2.0e0_wp*pdatcm_d3(i)*(aa1+aa2)*pdatcm_beta(i)
+            dab3  = -2.0e0_wp*pdatcm_d3(i)*(aa1+aa2)*a*alpdcm_dalp
+            bb1   = exp(-pdatcm_beta(j)*b)
+            bb2   = bb1*bb1
+            e3ac  = pdatcm_d3(j)*(bb2+2.0e0_wp*bb1)
+            de3ac = -2.0e0_wp*pdatcm_d3(j)*(bb1+bb2)*pdatcm_beta(j)
+            dac3  = -2.0e0_wp*pdatcm_d3(j)*(bb1+bb2)*b*alpdcm_dalp
+            cc1   = exp(-pdatcm_beta(k)*c)
+            cc2   = cc1*cc1
+            e3bc  = pdatcm_d3(k)*(cc2+2.0e0_wp*cc1)
+            de3bc = -2.0e0_wp*pdatcm_beta(k)*pdatcm_d3(k)*(cc1+cc2)
+            qab   = (e1ab+e3ab)/2.0e0_wp
+            qac   = (e1ac+e3ac)/2.0e0_wp
+            qbc   = (e1bc+e3bc)/2.0e0_wp
+            alab  = (e1ab-e3ab)/2.0e0_wp
+            alac  = (e1ac-e3ac)/2.0e0_wp
+            albc  = (e1bc-e3bc)/2.0e0_wp
+            xx    = alab-albc
+            yy    = albc-alac
+            zz    = alac-alab
+            u     = (xx*xx+yy*yy+zz*zz)/2.0e0_wp
+            u     = sqrt(u)
+            e     = qab+qbc+qac-u
+            bb    = 4.0e0_wp*u
+            dxr   = (dab1-dab3)/2.0e0_wp
+            dyr   = (dac3-dac1)/2.0e0_wp
+            dzr   = -(dxr+dyr)
+            dux   = xx/(2.0e0_wp*u)
+            duy   = yy/(2.0e0_wp*u)
+            duz   = zz/(2.0e0_wp*u)
+            dur   = dux*dxr+duy*dyr+duz*dzr
+            dqr   = (dab1+dac1+dab3+dac3)/2.0e0_wp
+            dtot  = dqr-dur
+            dr1   = (de1ab+de3ab)/2.0e0_wp-(2.0e0_wp*alab-albc-alac)*(de1ab-de3ab)/bb
+            dr2   = (de1ac+de3ac)/2.0e0_wp-(2.0e0_wp*alac-alab-albc)*(de1ac-de3ac)/bb
+            dr3   = (de1bc+de3bc)/2.0e0_wp-(2.0e0_wp*albc-alac-alab)*(de1bc-de3bc)/bb
+        end subroutine tri
+
+        !> @brief Evaluate TRIPLE for the CH5_GEN_J1_1987 potential.
+        subroutine triple
+            !     THIS SUBROUTINE COMPUTES THE C-H' SATO PARAMETER WHICH IS A
+            !     FUNCTION OF AR(H'-H) AND THE C-H-H' BEND ANGLE.
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: alpha, c1, check, dalr1, dalr5, dalr6, dc1r6, dcyx, deg20, dyxr, r6, tem, tem2, tem22, tembot, u, ui, yx
+            !     COMPUTE C1--IT IS A FUNCTION OF R6--THE H-H' BOND DISTANCE
+            if( icorcm_ar(6) .gt. 15.0e0_wp )then
+                r6 = icorcm_ar(6)/3.0e0_wp
+                yx = (exp(2.0e0_wp*PI*(r6-pdt2cm_rex)/pdt2cm_d))**3
+            else
+                yx = exp(2.0e0_wp*PI*(icorcm_ar(6)-pdt2cm_rex)/pdt2cm_d)
+            endif
+            c1    = -(pdt2cm_a*yx/(yx+1.0e0_wp)+pdt2cm_b/yx)-pdt2cm_c0
+            dyxr  = (2.0e0_wp*PI/pdt2cm_d)*yx
+            dcyx  = pdt2cm_b/yx-(pdt2cm_a*yx/(1+yx))/(1+yx)
+            dc1r6 = dcyx*dyxr/yx
+            !     COMPUTE THE C-H4-H5 ANGLE
+            tem    = icorcm_ar(5)**2-icorcm_ar(1)**2-icorcm_ar(6)**2
+            tembot = -2.0e0_wp*icorcm_ar(1)*icorcm_ar(6)
+            check  = tem/tembot
+            if( check .le. -1.0e0_wp )then
+                alpha         = 0.0e0_wp
+                pdatcm_cc(3)  = pdt2cm_c0
+                dervcp_deccr1 = 0.0e0_wp
+                dervcp_deccr5 = 0.0e0_wp
+                dervcp_deccr6 = 0.0e0_wp
+                return
+            else
+                alpha = acos(tem/(-2.0e0_wp*icorcm_ar(1)*icorcm_ar(6)))
+                alpha = PI-alpha
+            endif
+            !     NOW COMPUTE THE ANGLE DERIVATIVES (DERIV. ALPHA W.R. R1,R5,R6)
+            u     = tem/(-2.0e0_wp*icorcm_ar(1)*icorcm_ar(6))
+            ui    = -1.0e0_wp/(sqrt(1.0e0_wp-u**2))
+            dalr5 = -ui*icorcm_ar(5)/(icorcm_ar(1)*icorcm_ar(6))
+            tem2  = 1.0e0_wp/(-2.0e0_wp*icorcm_ar(1)*icorcm_ar(6))
+            tem22 = tem2*tem2
+            dalr1 = -2.0e0_wp*ui*(icorcm_ar(1)*tem2-icorcm_ar(6)*tem*tem22)
+            dalr6 = -2.0e0_wp*ui*(icorcm_ar(6)*tem2-icorcm_ar(1)*tem*tem22)
+            !     COMBINE THE RADIAL AND ANGLE COMPONENT TO COMPUTE THE TRIPLET
+            !     PARAMETER CC(3) AND THE DERIVATIVES.  HERE TEM IS JUST THE PARTIAL
+            !     OF CC W.R.T. ALPHA.
+            deg20 = PI/9.0e0_wp
+            if( alpha .le. deg20 )then
+                pdatcm_cc(3)  = pdt2cm_c0+c1*(sin(9.0e0_wp*alpha/2.0e0_wp))**4
+                tem           = 18.0e0_wp*(sin(9.0e0_wp*alpha/2.0e0_wp))**3*cos(9.0e0_wp*alpha/ 2.0e0_wp)
+                dervcp_deccr1 = c1*tem*dalr1
+                dervcp_deccr5 = c1*tem*dalr5
+                dervcp_deccr6 = dc1r6*(sin(9.0e0_wp*alpha/2.0e0_wp))**4+c1*tem*dalr6
+            else
+                pdatcm_cc(3)  = pdt2cm_c0+c1
+                dervcp_deccr1 = 0.0e0_wp
+                dervcp_deccr5 = 0.0e0_wp
+                dervcp_deccr6 = dc1r6
+            endif
+        end subroutine triple
+
+        !> @brief Evaluate prepare_local_context for the CH5_GEN_J1_1987 potential.
+        subroutine prepare_local_context
+            !   N3TMMN = 3 * NATOMS
+            !   NATOMS = the number of atoms represented by this potential function
+            !   The variable N3TMMN is the minimum value of N3TM allowed to be
+            !   passed by the calling routine for the number of cartesian
+            !   coordinates needed to represent the full system represented by this
+            !   potential energy surface routine.
+            !   N3TM must be greater than or equal to N3TMMN.
+            use chempeslib_kinds, only: wp
+            implicit none
+            real(wp) :: evcon
+            integer  :: i
+            !  CHECK THE NUMBER OF CARTESIAN COORDINATES SET BY THE CALLING PROGRAM
+            evcon = 2.721161e+1_wp
+            if( atom_count .gt. 25 )then
+                if( present(status) ) call status%set(status_invalid_input, &
+                    'legacy kernel rejected the evaluation request')
+                return
+            endif
+            do i=1, 5
+                infocm_ref(i) = ' '
+            enddo
+            infocm_ref(1) = 'T. Joseph, R. Steckler, and D. G. Truhlar'
+            infocm_ref(2) = 'J. Chem. Phys. Vol. 87, p. 7036, 1987'
+        end subroutine prepare_local_context
+
+        !> @brief Evaluate POTINFO for the CH5_GEN_J1_1987 potential.
+        subroutine potinfo
+            implicit none
+            integer            :: i, j, k, kmax
+            integer, parameter :: isurf = 5
+            do i =1, 5
+            enddo
+            kmax = 0
+            do i = 1, isurf+1
+                do j = 1, isurf+1
+                    if( surface_requests(i,j) .ne. 0.and.kmax .lt. max(i, j) ) kmax = max(i, j)
+                enddo
+            enddo
+            if( kmax-1 .gt. maximum_excited_state )then
+                if( present(status) ) call status%set(status_invalid_input, &
+                    'legacy kernel rejected the evaluation request')
+                return
+            endif
+            first_requested_excited_state = 0
+            last_requested_excited_state  = 0
+            do i = 2, isurf+1
+                if( surface_requests(i,i) .ne. 0 )then
+                    last_requested_excited_state = i-1
+                    if( first_requested_excited_state .eq. 0 ) first_requested_excited_state = i-1
+                endif
+            enddo
+            first_requested_coupling = 0
+            last_requested_coupling  = 0
+            k                        = 0
+            do i = 1, isurf
+                do j = i+1, isurf+1
+                    k = k+1
+                    if( surface_requests(i,j)+surface_requests(j,i) .ne. 0 )then
+                        last_requested_coupling = k
+                        if( first_requested_coupling .eq. 0 ) first_requested_coupling = k
+                    endif
+                enddo
+            enddo
+            if( requested_derivative_order .gt. maximum_derivative_order )then
+                if( present(status) ) call status%set(status_invalid_input, &
+                    'legacy kernel rejected the evaluation request')
+                return
+            endif
+        end subroutine potinfo
+
+        !> @brief Evaluate CARTTOR for the CH5_GEN_J1_1987 potential.
+        subroutine carttor
+            use chempeslib_legacy_coordinates, only: cartesian_to_potlib_coordinates
+            implicit none
+            integer :: coordinate_status
+            call cartesian_to_potlib_coordinates(cartesian_coordinates, atom_count, coordinate_representation, pt1cm_r, coordinate_status)
+            if( coordinate_status /= 0 )then
+                if( present(status) ) call status%set(status_invalid_input, &
+                    'legacy kernel rejected the evaluation request')
+                return
+            endif
+        end subroutine carttor
+
+        !> @brief Evaluate EUNITZERO for the CH5_GEN_J1_1987 potential.
+        subroutine eunitzero
+            implicit none
+            integer :: i, j
+            output_ground_state_energy = ground_state_energy
+            if( first_requested_excited_state .ne. 0 )then
+                do i=first_requested_excited_state, last_requested_excited_state
+                    output_excited_state_energies(i) = excited_state_energies(i)
+                enddo
+            endif
+            if( first_requested_coupling .ne. 0 )then
+                do j=first_requested_coupling, last_requested_coupling
+                    output_diabatic_couplings(j) = diabatic_couplings(j)
+                enddo
+            endif
+        end subroutine eunitzero
+
+        !> @brief Evaluate RTOCART for the CH5_GEN_J1_1987 potential.
+        subroutine rtocart
+            use chempeslib_kinds, only: wp
+            implicit none
+            integer, parameter :: n3atom = 75
+            integer, parameter :: isurf  = 5
+            integer, parameter :: jsurf  = isurf*(isurf+1)/2
+            real(wp)           :: eps, epsp, phi, r1, r2, rcm, rff, ss1, ss2, ss3, sum, t0, t1, term12, term13, term23, termx, &
+                & termy, termz, theta1, theta2, u1, u2, u3, wf, wh, xa, xbb, xc, xd, y, ya, yb, yc, yd, yes(n3atom, isurf), &
+                & ygs(n3atom), yij(n3atom, jsurf), za, zb, zc, zd
+            integer :: i, ind, j, j1, j2, k, m1
+            if( coordinate_representation .eq. 1 )then
+                do i = 1, atom_count
+                    ind                                  = 3*i-2
+                    ground_state_cartesian_gradient(i,1) = ground_state_internal_gradient(ind)
+                    ground_state_cartesian_gradient(i,2) = ground_state_internal_gradient(ind+1)
+                    ground_state_cartesian_gradient(i,3) = ground_state_internal_gradient(ind+2)
+                    if( first_requested_excited_state .ne. 0 )then
+                        do j = first_requested_excited_state, last_requested_excited_state
+                            excited_state_cartesian_gradients(i,1,j) = excited_state_internal_gradients(ind,j)
+                            excited_state_cartesian_gradients(i,2,j) = excited_state_internal_gradients(ind+1,j)
+                            excited_state_cartesian_gradients(i,3,j) = excited_state_internal_gradients(ind+2,j)
+                        enddo
+                    endif
+                    if( last_requested_coupling .ne. 0 )then
+                        do k = first_requested_coupling, last_requested_coupling
+                            diabatic_cartesian_gradients(i,1,k) = diabatic_internal_gradients(ind,k)
+                            diabatic_cartesian_gradients(i,2,k) = diabatic_internal_gradients(ind+1,k)
+                            diabatic_cartesian_gradients(i,3,k) = diabatic_internal_gradients(ind+2,k)
+                        enddo
+                    endif
+                enddo
+            elseif( coordinate_representation .eq. 2 )then
+                do i = 1, atom_count
+                    ground_state_cartesian_gradient(i,1) = 0.e0_wp
+                    ground_state_cartesian_gradient(i,2) = 0.e0_wp
+                    ground_state_cartesian_gradient(i,3) = 0.e0_wp
+                    if( first_requested_excited_state .ne. 0 )then
+                        do j1=first_requested_excited_state, last_requested_excited_state
+                            excited_state_cartesian_gradients(i,1,j1) = 0.e0_wp
+                            excited_state_cartesian_gradients(i,2,j1) = 0.e0_wp
+                            excited_state_cartesian_gradients(i,3,j1) = 0.e0_wp
+                        enddo
+                    endif
+                    if( first_requested_coupling .ne. 0 )then
+                        do j2=first_requested_coupling, last_requested_coupling
+                            diabatic_cartesian_gradients(i,1,j2) = 0.e0_wp
+                            diabatic_cartesian_gradients(i,2,j2) = 0.e0_wp
+                            diabatic_cartesian_gradients(i,3,j2) = 0.e0_wp
+                        enddo
+                    endif
+                    do j = 1, atom_count
+                        if( j .lt. i )then
+                            m1 = atom_count*(j-1) - (j*(j-1))/2 + i-j
+                        elseif( j .gt. i )then
+                            m1 = atom_count*(i-1) - (i*(i-1))/2 + j-i
+                        else
+                            cycle
+                        endif
+                        y = ground_state_internal_gradient(m1)
+                        termx                                = (cartesian_coordinates(i,1)-cartesian_coordinates(j, &
+                            & 1))/pt1cm_r(m1)
+                        termy                                = (cartesian_coordinates(i,2)-cartesian_coordinates(j, &
+                            & 2))/pt1cm_r(m1)
+                        termz                                = (cartesian_coordinates(i,3)-cartesian_coordinates(j, &
+                            & 3))/pt1cm_r(m1)
+                        ground_state_cartesian_gradient(i,1) = ground_state_cartesian_gradient(i,1) + termx*y
+                        ground_state_cartesian_gradient(i,2) = ground_state_cartesian_gradient(i,2) + termy*y
+                        ground_state_cartesian_gradient(i,3) = ground_state_cartesian_gradient(i,3) + termz*y
+                        if( first_requested_excited_state .gt. 0 )then
+                            y = excited_state_internal_gradients(m1,j1)
+                            do j1=first_requested_excited_state, last_requested_excited_state
+                                excited_state_cartesian_gradients(i,1,j1) = excited_state_cartesian_gradients(i,1, &
+                                    & j1) + termx*y
+                                excited_state_cartesian_gradients(i,2,j1) = excited_state_cartesian_gradients(i,2, &
+                                    & j1) + termy*y
+                                excited_state_cartesian_gradients(i,3,j1) = excited_state_cartesian_gradients(i,3, &
+                                    & j1) + termz*y
+                            enddo
+                        elseif( first_requested_coupling .gt. 0 )then
+                            do j2=first_requested_coupling, last_requested_coupling
+                                y                                    = diabatic_internal_gradients(m1,j2)
+                                diabatic_cartesian_gradients(i,1,j2) = diabatic_cartesian_gradients(i,1,j2) + termx*y
+                                diabatic_cartesian_gradients(i,2,j2) = diabatic_cartesian_gradients(i,2,j2) + termy*y
+                                diabatic_cartesian_gradients(i,3,j2) = diabatic_cartesian_gradients(i,3,j2) + termz*y
+                            enddo
+                        endif
+                    enddo
+                enddo
+            elseif( coordinate_representation .eq. 3 )then
+                do i = 1, atom_count
+                    ygs(i) = ground_state_internal_gradient(i)/pt1cm_r(i)
+                    if( first_requested_excited_state .ne. 0 )then
+                        do j=first_requested_excited_state, last_requested_excited_state
+                            yes(i, j) = excited_state_internal_gradients(i,j)/pt1cm_r(i)
+                        enddo
+                    endif
+                    if( first_requested_coupling .ne. 0 )then
+                        do k=first_requested_coupling, last_requested_coupling
+                            yij(i, k) = diabatic_internal_gradients(i,k)/pt1cm_r(i)
+                        enddo
+                    endif
+                enddo
+                do k = 1, 3
+                    term12                               = cartesian_coordinates(1,k)-cartesian_coordinates(2,k)
+                    term23                               = cartesian_coordinates(2,k)-cartesian_coordinates(3,k)
+                    term13                               = cartesian_coordinates(1,k)-cartesian_coordinates(3,k)
+                    ground_state_cartesian_gradient(1,k) = term12*ygs(1) + term13*ygs(3)
+                    ground_state_cartesian_gradient(2,k) = -term12*ygs(1) + term23*ygs(2)
+                    ground_state_cartesian_gradient(3,k) = -term13*ygs(3) - term23*ygs(2)
+                    if( first_requested_excited_state .ne. 0 )then
+                        do j1=first_requested_excited_state, last_requested_excited_state
+                            excited_state_cartesian_gradients(1,k,j1) = term12*yes(1, j1) + term13*yes(3, j1)
+                            excited_state_cartesian_gradients(2,k,j1) = -term12*yes(1, j1) + term23*yes(2, j1)
+                            excited_state_cartesian_gradients(3,k,j1) = -term13*yes(3, j1) - term23*yes(2, j1)
+                        enddo
+                    endif
+                    if( first_requested_coupling .ne. 0 )then
+                        do j2=first_requested_coupling, last_requested_coupling
+                            diabatic_cartesian_gradients(1,k,j2) = term12*yij(1, j2) + term13*yij(3, j2)
+                            diabatic_cartesian_gradients(2,k,j2) = -term12*yij(1, j2) + term23*yij(2, j2)
+                            diabatic_cartesian_gradients(3,k,j2) = -term13*yij(3, j2) - term23*yij(2, j2)
+                        enddo
+                    endif
+                enddo
+            elseif( coordinate_representation .eq. 4 )then
+                wh   = 1.007825e0_wp
+                wf   = 18.99840e0_wp
+                sum  = wh+wf
+                eps  = wf/sum
+                epsp = wh/sum
+                u1   = cos(theta1)
+                u2   = cos(theta2)
+                u3   = cos(phi)
+                ss1  = sin(theta1)
+                ss2  = sin(theta2)
+                ss3  = sin(phi)
+                ya   = 0.0e0_wp
+                yb   = 0.0e0_wp
+                t0   = r1*u1
+                za   = -epsp*t0
+                zb   = eps*t0
+                t0   = r1*ss1
+                xa   = -epsp*t0
+                xbb  = eps*t0
+                t0   = r2*ss2
+                t1   = t0*u3
+                xc   = -epsp*t1
+                xd   = eps*t1
+                t1   = t0*ss3
+                yc   = -epsp*t1
+                yd   = eps*t1
+                t0   = r2*u2
+                zc   = -epsp*t0+rcm
+                zd   = eps*t0+rcm
+                rff  = sqrt((xa-xc)**2+yc**2+(za-zc)**2)
+            else
+                if( present(status) ) call status%set(status_invalid_input, &
+                    'legacy kernel rejected the evaluation request')
+                return
+            endif
+        end subroutine rtocart
+
+        !> @brief Evaluate DEDCOU for the CH5_GEN_J1_1987 potential.
+        subroutine dedcou
+            implicit none
+            integer :: i, j, k
+            do i = 1, atom_count
+                output_ground_state_gradient(i,1) = ground_state_cartesian_gradient(i,1)
+                output_ground_state_gradient(i,2) = ground_state_cartesian_gradient(i,2)
+                output_ground_state_gradient(i,3) = ground_state_cartesian_gradient(i,3)
+                if( first_requested_excited_state .ne. 0 )then
+                    do j=first_requested_excited_state, last_requested_excited_state
+                        output_excited_state_gradients(i,1,j) = excited_state_cartesian_gradients(i,1,j)
+                        output_excited_state_gradients(i,2,j) = excited_state_cartesian_gradients(i,2,j)
+                        output_excited_state_gradients(i,3,j) = excited_state_cartesian_gradients(i,3,j)
+                    enddo
+                endif
+                if( first_requested_coupling .ne. 0 )then
+                    do k=first_requested_coupling, last_requested_coupling
+                        output_diabatic_gradients(i,1,k) = diabatic_cartesian_gradients(i,1,k)
+                        output_diabatic_gradients(i,2,k) = diabatic_cartesian_gradients(i,2,k)
+                        output_diabatic_gradients(i,3,k) = diabatic_cartesian_gradients(i,3,k)
+                    enddo
+                endif
+            enddo
+        end subroutine dedcou
+    end subroutine evaluate
+end module chempeslib_ch5_gen_j1_1987_pes
+
+!> @brief Expose CH5_GEN_J1_1987 through the Python-facing PES entry point.
+subroutine pes( x, igrad, p, g, d )
+    use chempeslib_ch5_gen_j1_1987_pes, only: evaluate
+    use chempeslib_kinds,               only: wp
+    implicit none
+    integer, parameter    :: natoms  = 6
+    integer, parameter    :: nstates = 1
+    integer, intent(in)   :: igrad
+    real(wp), intent(in)  :: x(natoms,3)
+    real(wp), intent(out) :: p(nstates)
+    real(wp), intent(out) :: g(nstates,natoms,3)
+    real(wp), intent(out) :: d(nstates,nstates,natoms,3)
+    call evaluate(x, igrad, p, g, d)
+end subroutine pes

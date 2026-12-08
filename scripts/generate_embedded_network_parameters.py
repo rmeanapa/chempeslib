@@ -18,6 +18,17 @@ from scripts.format_fortran import format_source_text
 SOURCE_ROOT = REPOSITORY_ROOT / "tests" / "data" / "neural_network_parameters"
 
 
+def format_generated_source(source: str) -> str:
+    """Apply the shared formatter until generated text is reproducible."""
+
+    for _ in range(4):
+        formatted = format_source_text(source)
+        if formatted == source:
+            return formatted
+        source = formatted
+    raise RuntimeError("generated Fortran formatting did not converge")
+
+
 @dataclass(frozen=True)
 class Network:
     """Store one released feed-forward network in compact layer order."""
@@ -507,8 +518,8 @@ def render_module(
         public_names.append(declaration.split("::", 1)[1].split("=", 1)[0].strip())
     public_names.extend(name for name, _, _ in extra_arrays)
     model_label = module_name
-    if model_label.startswith("chempotpy_"):
-        model_label = model_label[len("chempotpy_"):]
+    if model_label.startswith("chempeslib_"):
+        model_label = model_label[len("chempeslib_"):]
     if model_label.endswith("_parameters"):
         model_label = model_label[:-len("_parameters")]
     weights_paths = (weights_path,) if isinstance(weights_path, Path) else tuple(weights_path)
@@ -534,7 +545,7 @@ def render_module(
     )
     output.extend([
         "module {}".format(module_name),
-        "    use chempotpy_kinds, only: wp",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
     ])
@@ -610,12 +621,7 @@ def render_module(
         shape = dimensions if "," in dimensions else None
         output.append(array_declaration(name, dimensions, values, shape))
     output.append("end module {}".format(module_name))
-    source = "\n".join(output)+"\n"
-    if (large_array_chunk_size is not None or
-            any("parameter :: pi " in declaration.lower()
-                for declaration in system_declarations)):
-        source = format_source_text(source)
-    return source
+    return format_generated_source("\n".join(output)+"\n")
 
 
 def render_c2n_module(
@@ -624,8 +630,8 @@ def render_c2n_module(
     """Render one immutable three-network C2N parameter module."""
 
     model_label = module_name
-    if model_label.startswith("chempotpy_"):
-        model_label = model_label[len("chempotpy_"):]
+    if model_label.startswith("chempeslib_"):
+        model_label = model_label[len("chempeslib_"):]
     if model_label.endswith("_parameters"):
         model_label = model_label[:-len("_parameters")]
     input_count = 12
@@ -681,7 +687,7 @@ def render_c2n_module(
     )
     output.extend([
         "module {}".format(module_name),
-        "    use chempotpy_kinds, only: wp",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: hidden_1_biases, hidden_1_count, hidden_2_biases, hidden_2_count, &",
@@ -700,7 +706,7 @@ def render_c2n_module(
         )
         output.append(array_declaration(name, dimensions, values, dimensions))
     output.append("end module {}".format(module_name))
-    return "\n".join(output)+"\n"
+    return format_generated_source("\n".join(output)+"\n")
 
 
 def render_minmax_network_module(
@@ -715,7 +721,7 @@ def render_minmax_network_module(
     public_names = []
     output = [
         "!> @brief Store immutable neural-network parameters for {}.".format(
-            module_name.removeprefix("chempotpy_").removesuffix("_parameters")
+            module_name.removeprefix("chempeslib_").removesuffix("_parameters")
         ),
         "!",
         "! Generated from released model data; do not edit numeric values by hand.",
@@ -726,7 +732,7 @@ def render_minmax_network_module(
     )
     output.extend([
         "module {}".format(module_name),
-        "    use chempotpy_kinds, only: wp",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
     ])
@@ -801,7 +807,7 @@ def render_minmax_network_module(
                     dimensions if "," in dimensions else None,
                 ))
     output.append("end module {}".format(module_name))
-    return format_source_text("\n".join(output)+"\n")
+    return format_generated_source("\n".join(output)+"\n")
 
 
 def generated_documents() -> dict[Path, str]:
@@ -814,7 +820,7 @@ def generated_documents() -> dict[Path, str]:
         n4_biases, parse_weight_file(n4_weights, input_count=276)
     )
     n4 = render_module(
-        "chempotpy_n4_pipnn_parameters",
+        "chempeslib_n4_pipnn_parameters",
         n4_networks,
         n4_weights,
         n4_biases,
@@ -836,7 +842,7 @@ def generated_documents() -> dict[Path, str]:
         fh2o_biases, parse_weight_file(fh2o_weights, input_count=17)
     )
     fh2o = render_module(
-        "chempotpy_fh2o_pipnn_parameters",
+        "chempeslib_fh2o_pipnn_parameters",
         fh2o_networks,
         fh2o_weights,
         fh2o_biases,
@@ -866,7 +872,7 @@ def generated_documents() -> dict[Path, str]:
         h3clo_biases, parse_weight_file(h3clo_weights, input_count=230)
     )
     h3clo = render_module(
-        "chempotpy_h3clo_pipnn_parameters",
+        "chempeslib_h3clo_pipnn_parameters",
         h3clo_networks,
         h3clo_weights,
         h3clo_biases,
@@ -887,10 +893,10 @@ def generated_documents() -> dict[Path, str]:
         for label in "abc"
     )
     c2n_prime = render_c2n_module(
-        "chempotpy_c2n_pipnn_ap_parameters", c2n_prime_paths
+        "chempeslib_c2n_pipnn_ap_parameters", c2n_prime_paths
     )
     c2n_dprime = render_c2n_module(
-        "chempotpy_c2n_pipnn_app_parameters", c2n_dprime_paths
+        "chempeslib_c2n_pipnn_app_parameters", c2n_dprime_paths
     )
     ch4of_root = SOURCE_ROOT / "CH4OF"
     ch4of_weights = ch4of_root / "weights.txt"
@@ -900,7 +906,7 @@ def generated_documents() -> dict[Path, str]:
         parse_unlabeled_network(ch4of_weights, input_count=1104),
     )
     ch4of = render_module(
-        "chempotpy_ch4of_pipnn_parameters",
+        "chempeslib_ch4of_pipnn_parameters",
         (ch4of_network,),
         ch4of_weights,
         ch4of_biases,
@@ -922,7 +928,7 @@ def generated_documents() -> dict[Path, str]:
         parse_weight_file(ch4_mrci_weights, input_count=82),
     )
     ch4_mrci = render_module(
-        "chempotpy_ch4_mrci_pipnn_2015_parameters",
+        "chempeslib_ch4_mrci_pipnn_2015_parameters",
         ch4_mrci_networks,
         ch4_mrci_weights,
         ch4_mrci_biases,
@@ -938,7 +944,7 @@ def generated_documents() -> dict[Path, str]:
     )
     single_network_configurations = (
         (
-            "CH2O", "chempotpy_ch2o_pipnn_parameters", 17,
+            "CH2O", "chempeslib_ch2o_pipnn_parameters", 17,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: vpesmin = -114.158373618668_wp",
@@ -948,7 +954,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "CH2O2", "chempotpy_ch2o2_pipnn_parameters", 101,
+            "CH2O2", "chempeslib_ch2o2_pipnn_parameters", 101,
             (
                 "real(wp), parameter :: alpha = 1.8_wp",
                 "real(wp), parameter :: para2 = 27.2114_wp",
@@ -959,7 +965,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "CH4OCl", "chempotpy_ch4ocl_pipnn_parameters", 1104,
+            "CH4OCl", "chempeslib_ch4ocl_pipnn_parameters", 1104,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: vpesmin = -575.2960146494_wp",
@@ -969,7 +975,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "H3S", "chempotpy_h3s_pipnn_parameters", 22,
+            "H3S", "chempeslib_h3s_pipnn_parameters", 22,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: para2 = 27.2116_wp",
@@ -981,7 +987,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "O2H3", "chempotpy_o2h3_pipnn_parameters", 138,
+            "O2H3", "chempeslib_o2h3_pipnn_parameters", 138,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: vpesmin = -152.040123400851_wp",
@@ -991,7 +997,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "C2H2N2O", "chempotpy_c2h2n2o_pipnn_parameters", 456,
+            "C2H2N2O", "chempeslib_c2h2n2o_pipnn_parameters", 456,
             (
                 "real(wp), parameter :: alpha = 1.8_wp",
                 "real(wp), parameter :: para2 = 27.2114_wp",
@@ -1001,7 +1007,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "CH3CN", "chempotpy_ch3cn_cc_pipnn_2025_parameters", 1826,
+            "CH3CN", "chempeslib_ch3cn_cc_pipnn_2025_parameters", 1826,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: vpesmin = -132.578846545877_wp",
@@ -1011,7 +1017,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "H4O", "chempotpy_h4o_cc_mrci_pipnn_2022_parameters", 82,
+            "H4O", "chempeslib_h4o_cc_mrci_pipnn_2022_parameters", 82,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: vpesmin = -77.537092350_wp",
@@ -1021,7 +1027,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "H4S2", "chempotpy_h4s2_cc_pipnn_2024_parameters", 1809,
+            "H4S2", "chempeslib_h4s2_cc_pipnn_2024_parameters", 1809,
             (
                 "real(wp), parameter :: alpha = 4.2_wp",
                 "real(wp), parameter :: vpesmin = -797.91758610_wp",
@@ -1031,7 +1037,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "CH5O", "chempotpy_ch5o_cc_pipnn_2020_parameters", 1331,
+            "CH5O", "chempeslib_ch5o_cc_pipnn_2020_parameters", 1331,
             (
                 "real(wp), parameter :: alpha = 1.0_wp",
                 "real(wp), parameter :: vpesmin = -116.1036487912_wp",
@@ -1041,7 +1047,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "NH4m", "chempotpy_nh4m_cc_pipnn_2022_parameters", 207,
+            "NH4m", "chempeslib_nh4m_cc_pipnn_2022_parameters", 207,
             (
                 "real(wp), parameter :: alpha = 4.0_wp",
                 "real(wp), parameter :: vpesmin = -56.99791534_wp",
@@ -1051,7 +1057,7 @@ def generated_documents() -> dict[Path, str]:
             ),
         ),
         (
-            "H4SiCl", "chempotpy_h4sicl_cc_pipnn_2022_parameters", 1052,
+            "H4SiCl", "chempeslib_h4sicl_cc_pipnn_2022_parameters", 1052,
             (
                 "real(wp), parameter :: alpha = 4.0_wp",
                 "real(wp), parameter :: vpesmin = -751.1475284_wp",
@@ -1078,7 +1084,7 @@ def generated_documents() -> dict[Path, str]:
                 ),
             )
         additional_single_networks[
-            REPOSITORY_ROOT / "chempotpy" / system /
+            REPOSITORY_ROOT / "chempeslib" / system /
             (module_name+".f90")
         ] = render_module(
             module_name,
@@ -1103,10 +1109,10 @@ def generated_documents() -> dict[Path, str]:
         parse_weight_file(ch2o2_local_weights, input_count=101),
     )
     additional_single_networks[
-        REPOSITORY_ROOT / "chempotpy" / "CH2O2" /
-        "chempotpy_ch2o2_local_pipnn_parameters.f90"
+        REPOSITORY_ROOT / "chempeslib" / "CH2O2" /
+        "chempeslib_ch2o2_local_pipnn_parameters.f90"
     ] = render_module(
-        "chempotpy_ch2o2_local_pipnn_parameters",
+        "chempeslib_ch2o2_local_pipnn_parameters",
         ch2o2_local_networks,
         ch2o2_local_weights,
         ch2o2_local_biases,
@@ -1121,23 +1127,23 @@ def generated_documents() -> dict[Path, str]:
     )
     ensemble_configurations = (
         (
-            "C2H2O", "chempotpy_c2h2o_pipnn_parameters", 101,
+            "C2H2O", "chempeslib_c2h2o_pipnn_parameters", 101,
             ("real(wp), parameter :: vpescut = 5.0_wp",), "letters",
         ),
         (
-            "HClOH", "chempotpy_hcloh_pipnn_parameters", 17,
+            "HClOH", "chempeslib_hcloh_pipnn_parameters", 17,
             ("real(wp), parameter :: vpescut = 5.0_wp",), "letters",
         ),
         (
-            "HO3", "chempotpy_ho3_pipnn_parameters", 22,
+            "HO3", "chempeslib_ho3_pipnn_parameters", 22,
             ("real(wp), parameter :: vpescut = 6.0_wp",), "letters",
         ),
         (
-            "K2Rb2", "chempotpy_k2rb2_pipnn_parameters", 32,
+            "K2Rb2", "chempeslib_k2rb2_pipnn_parameters", 32,
             ("real(wp), parameter :: vpescut = 5000.0_wp",), "letters",
         ),
         (
-            "N2HOCp", "chempotpy_n2hocp_pipnn_parameters", 167,
+            "N2HOCp", "chempeslib_n2hocp_pipnn_parameters", 167,
             (
                 "real(wp), parameter :: alpha = 1.5_wp",
                 "integer, parameter :: natom = 5",
@@ -1163,7 +1169,7 @@ def generated_documents() -> dict[Path, str]:
             for weight_path, bias_path in zip(weights, biases)
         )
         additional_ensembles[
-            REPOSITORY_ROOT / "chempotpy" / system / (module_name+".f90")
+            REPOSITORY_ROOT / "chempeslib" / system / (module_name+".f90")
         ] = render_module(
             module_name,
             networks,
@@ -1180,10 +1186,10 @@ def generated_documents() -> dict[Path, str]:
         h4_2024_biases, parse_weight_file(h4_2024_weights, 39)
     )
     additional_ensembles[
-        REPOSITORY_ROOT / "chempotpy" / "H4" /
-        "chempotpy_h4_pipnn_2024_parameters.f90"
+        REPOSITORY_ROOT / "chempeslib" / "H4" /
+        "chempeslib_h4_pipnn_2024_parameters.f90"
     ] = render_module(
-        "chempotpy_h4_pipnn_2024_parameters",
+        "chempeslib_h4_pipnn_2024_parameters",
         h4_2024_networks,
         h4_2024_weights,
         h4_2024_biases,
@@ -1233,10 +1239,10 @@ def generated_documents() -> dict[Path, str]:
         for row in range(18)
     )
     additional_ensembles[
-        REPOSITORY_ROOT / "chempotpy" / "ClH2O" /
-        "chempotpy_clh2o_pipnn_parameters.f90"
+        REPOSITORY_ROOT / "chempeslib" / "ClH2O" /
+        "chempeslib_clh2o_pipnn_parameters.f90"
     ] = render_module(
-        "chempotpy_clh2o_pipnn_parameters",
+        "chempeslib_clh2o_pipnn_parameters",
         clh2o_networks,
         clh2o_weights,
         clh2o_biases,
@@ -1306,10 +1312,10 @@ def generated_documents() -> dict[Path, str]:
     if len(long_range_coefficients) != 644:
         raise ValueError("H3Cl long-range table has an unexpected dimension")
     additional_ensembles[
-        REPOSITORY_ROOT / "chempotpy" / "H3Cl" /
-        "chempotpy_h3cl_pipnn_parameters.f90"
+        REPOSITORY_ROOT / "chempeslib" / "H3Cl" /
+        "chempeslib_h3cl_pipnn_parameters.f90"
     ] = render_module(
-        "chempotpy_h3cl_pipnn_parameters",
+        "chempeslib_h3cl_pipnn_parameters",
         h3cl_networks,
         h3cl_weights,
         h3cl_biases,
@@ -1334,9 +1340,9 @@ def generated_documents() -> dict[Path, str]:
         networks = attach_unlabeled_bias_ensemble(
             biases, parse_weight_file(weights, 12)
         )
-        module_name = "chempotpy_no2_{}_pipnn_parameters".format(state.lower())
+        module_name = "chempeslib_no2_{}_pipnn_parameters".format(state.lower())
         additional_ensembles[
-            REPOSITORY_ROOT / "chempotpy" / "NO2" / (module_name+".f90")
+            REPOSITORY_ROOT / "chempeslib" / "NO2" / (module_name+".f90")
         ] = render_module(
             module_name,
             networks,
@@ -1352,20 +1358,20 @@ def generated_documents() -> dict[Path, str]:
             (),
         )
     documents = {
-        REPOSITORY_ROOT / "chempotpy" / "N4" /
-        "chempotpy_n4_pipnn_parameters.f90": n4,
-        REPOSITORY_ROOT / "chempotpy" / "FH2O" /
-        "chempotpy_fh2o_pipnn_parameters.f90": fh2o,
-        REPOSITORY_ROOT / "chempotpy" / "H3ClO" /
-        "chempotpy_h3clo_pipnn_parameters.f90": h3clo,
-        REPOSITORY_ROOT / "chempotpy" / "C2N" /
-        "chempotpy_c2n_pipnn_ap_parameters.f90": c2n_prime,
-        REPOSITORY_ROOT / "chempotpy" / "C2N" /
-        "chempotpy_c2n_pipnn_app_parameters.f90": c2n_dprime,
-        REPOSITORY_ROOT / "chempotpy" / "CH4OF" /
-        "chempotpy_ch4of_pipnn_parameters.f90": ch4of,
-        REPOSITORY_ROOT / "chempotpy" / "CH4" /
-        "chempotpy_ch4_mrci_pipnn_2015_parameters.f90": ch4_mrci,
+        REPOSITORY_ROOT / "chempeslib" / "N4" /
+        "chempeslib_n4_pipnn_parameters.f90": n4,
+        REPOSITORY_ROOT / "chempeslib" / "FH2O" /
+        "chempeslib_fh2o_pipnn_parameters.f90": fh2o,
+        REPOSITORY_ROOT / "chempeslib" / "H3ClO" /
+        "chempeslib_h3clo_pipnn_parameters.f90": h3clo,
+        REPOSITORY_ROOT / "chempeslib" / "C2N" /
+        "chempeslib_c2n_pipnn_ap_parameters.f90": c2n_prime,
+        REPOSITORY_ROOT / "chempeslib" / "C2N" /
+        "chempeslib_c2n_pipnn_app_parameters.f90": c2n_dprime,
+        REPOSITORY_ROOT / "chempeslib" / "CH4OF" /
+        "chempeslib_ch4of_pipnn_parameters.f90": ch4of,
+        REPOSITORY_ROOT / "chempeslib" / "CH4" /
+        "chempeslib_ch4_mrci_pipnn_2015_parameters.f90": ch4_mrci,
     }
     documents.update(additional_single_networks)
     documents.update(additional_ensembles)
@@ -1379,10 +1385,10 @@ def generated_documents() -> dict[Path, str]:
         parse_minmax_network(co2co_paths[1], "co2", 3, 15, 15),
     )
     documents[
-        REPOSITORY_ROOT / "chempotpy" / "CO2CO" /
-        "chempotpy_co2co_finn_2025_parameters.f90"
+        REPOSITORY_ROOT / "chempeslib" / "CO2CO" /
+        "chempeslib_co2co_finn_2025_parameters.f90"
     ] = render_minmax_network_module(
-        "chempotpy_co2co_finn_2025_parameters",
+        "chempeslib_co2co_finn_2025_parameters",
         co2co_networks,
         co2co_paths,
     )
@@ -1400,10 +1406,10 @@ def generated_documents() -> dict[Path, str]:
         parse_minmax_network(oh3_cxz_paths[3], "water", 3, 30, 30),
     )
     documents[
-        REPOSITORY_ROOT / "chempotpy" / "OH3" /
-        "chempotpy_oh3_cxz_2013_parameters.f90"
+        REPOSITORY_ROOT / "chempeslib" / "OH3" /
+        "chempeslib_oh3_cxz_2013_parameters.f90"
     ] = render_minmax_network_module(
-        "chempotpy_oh3_cxz_2013_parameters",
+        "chempeslib_oh3_cxz_2013_parameters",
         oh3_cxz_networks,
         oh3_cxz_paths,
     )

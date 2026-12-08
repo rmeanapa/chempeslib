@@ -6,11 +6,27 @@ from __future__ import annotations
 import argparse
 import hashlib
 from pathlib import Path
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.format_fortran import format_source_text
+
 SOURCE = ROOT / "tests" / "data" / "external_parameters" / "NH3"
-OUTPUT = ROOT / "chempotpy" / "NH3" / "chempotpy_nh3_surfgen_parameters.f90"
+OUTPUT = ROOT / "chempeslib" / "NH3" / "chempeslib_nh3_surfgen_parameters.f90"
+
+
+def format_generated_source(source: str) -> str:
+    """Apply the shared formatter until generated text is reproducible."""
+
+    for _ in range(4):
+        formatted = format_source_text(source)
+        if formatted == source:
+            return formatted
+        source = formatted
+    raise RuntimeError("generated Fortran formatting did not converge")
 
 
 def sha256(path: Path) -> str:
@@ -104,8 +120,8 @@ def generated_document() -> str:
     for name in ("coord.in", "hd.data", "irrep.in", "surfgen.in", "nh3_surfgen_contract.txt"):
         output.append(f"! {name} SHA-256: {sha256(SOURCE/name)}")
     output.extend([
-        "module chempotpy_nh3_surfgen_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_nh3_surfgen_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: atom_indices, coordinate_parameters, coordinate_types, scaling_types",
@@ -139,10 +155,10 @@ def generated_document() -> str:
         integer_array("coefficient_column", coefficient_column),
         integer_array("coefficient_term", coefficient_term),
         real_array("coefficient_value", coefficient_value),
-        "end module chempotpy_nh3_surfgen_parameters",
+        "end module chempeslib_nh3_surfgen_parameters",
         "",
     ])
-    return "\n".join(output)
+    return format_generated_source("\n".join(output))
 
 
 def main() -> int:

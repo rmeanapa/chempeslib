@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.units import EV_TO_HARTREE
+from chempeslib.core.units import EV_TO_HARTREE
 from scripts.capture_library_references import coordinates
 
 
@@ -27,13 +27,13 @@ class N2ORKHSImportTests(unittest.TestCase):
             (repository / "tests" / "data" / "n2o_rkhs_family_release.json").read_text()
         )
         surfaces = {
-            "N2O_3Ap_RKHS_2020": "chempotpy_n2o_3ap_rkhs_2020_pes",
-            "N2O_3App_RKHS_2020": "chempotpy_n2o_3app_rkhs_2020_pes",
+            "N2O_3Ap_RKHS_2020": "chempeslib_n2o_3ap_rkhs_2020_pes",
+            "N2O_3App_RKHS_2020": "chempeslib_n2o_3app_rkhs_2020_pes",
         }
         driver_template = """
 program test_n2o_rkhs_import
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: coupling(1,1,3,3), coordinates(3,3), energy(1), gradient(1,3,3)
     integer  :: atom, direction, input_status
@@ -45,22 +45,22 @@ program test_n2o_rkhs_import
     enddo
 end program test_n2o_rkhs_import
 """
-        core = repository / "chempotpy" / "core"
-        surface_directory = repository / "chempotpy" / "N2O"
+        core = repository / "chempeslib" / "core"
+        surface_directory = repository / "chempeslib" / "N2O"
         shared_sources = [
-            core / "chempotpy_kinds.f90",
-            core / "chempotpy_status.f90",
-            core / "chempotpy_constants.f90",
-            core / "chempotpy_units.f90",
-            core / "chempotpy_geometry.f90",
-            core / "chempotpy_internal_coordinates.f90",
-            core / "chempotpy_finite_difference.f90",
-            core / "chempotpy_rkhs.f90",
-            surface_directory / "chempotpy_n2o_3ap_n2_parameters.f90",
-            surface_directory / "chempotpy_n2o_3ap_no_parameters.f90",
-            surface_directory / "chempotpy_n2o_3app_n2_parameters.f90",
-            surface_directory / "chempotpy_n2o_3app_no_parameters.f90",
-            surface_directory / "chempotpy_n2o_rkhs_runtime.f90",
+            core / "chempeslib_kinds.f90",
+            core / "chempeslib_status.f90",
+            core / "chempeslib_constants.f90",
+            core / "chempeslib_units.f90",
+            core / "chempeslib_geometry.f90",
+            core / "chempeslib_internal_coordinates.f90",
+            core / "chempeslib_finite_difference.f90",
+            core / "chempeslib_rkhs.f90",
+            surface_directory / "chempeslib_n2o_3ap_n2_parameters.f90",
+            surface_directory / "chempeslib_n2o_3ap_no_parameters.f90",
+            surface_directory / "chempeslib_n2o_3app_n2_parameters.f90",
+            surface_directory / "chempeslib_n2o_3app_no_parameters.f90",
+            surface_directory / "chempeslib_n2o_rkhs_runtime.f90",
         ]
         input_rows = [
             " ".join("{:.17e}".format(value) for value in np.asarray(coordinates(3, index, system_name="N2O_RKHS")).flat)
@@ -68,7 +68,7 @@ end program test_n2o_rkhs_import
         ]
         for surface_name, module_name in surfaces.items():
             with self.subTest(surface=surface_name), tempfile.TemporaryDirectory(
-                prefix="chempotpy-n2o-rkhs-"
+                prefix="chempeslib-n2o-rkhs-"
             ) as temporary:
                 directory = Path(temporary)
                 driver = directory / "driver.f90"

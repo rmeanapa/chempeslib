@@ -22,7 +22,7 @@ class H5O2pImportTests(unittest.TestCase):
     def test_python_adapter_canonicalizes_oxygen_then_hydrogen(self) -> None:
         import numpy as np
 
-        from chempotpy.H5O2p import check, reverse_order
+        from chempeslib.H5O2p import check, reverse_order
 
         geometry = [
             ["H", 3.0, 0.0, 0.0],
@@ -49,12 +49,12 @@ class H5O2pImportTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
-        system = repository / "chempotpy" / "H5O2p"
+        core = repository / "chempeslib" / "core"
+        system = repository / "chempeslib" / "H5O2p"
         driver_source = """
 program test_h5o2p_import
-    use chempotpy_kinds, only: wp
-    use chempotpy_units, only: hartree_per_bohr_to_ev_per_angstrom, hartree_to_electronvolt
+    use chempeslib_kinds, only: wp
+    use chempeslib_units, only: hartree_per_bohr_to_ev_per_angstrom, hartree_to_electronvolt
     implicit none
     real(wp), parameter :: step = 1.0e-5_wp
     real(wp) :: coupling(1,1,7,3), energy(1), forward_energy(1), backward_energy(1)
@@ -89,7 +89,7 @@ program test_h5o2p_import
     enddo
 end program test_h5o2p_import
 """
-        with tempfile.TemporaryDirectory(prefix="chempotpy-h5o2p-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-h5o2p-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_h5o2p"
@@ -102,13 +102,13 @@ end program test_h5o2p_import
                     "-Wextra",
                     "-Werror",
                     "-ffree-line-length-none",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(system / "chempotpy_h5o2p_pip_parameters.f90"),
-                    str(system / "chempotpy_h5o2p_pip_basis.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(system / "chempeslib_h5o2p_pip_parameters.f90"),
+                    str(system / "chempeslib_h5o2p_pip_basis.f90"),
                     str(system / "H5O2p_PIP_2005.f90"),
                     str(driver),
                     "-o",

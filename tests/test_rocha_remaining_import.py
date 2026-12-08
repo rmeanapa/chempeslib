@@ -16,9 +16,9 @@ class RochaRemainingImportTests(unittest.TestCase):
     def test_python_adapters_validate_and_reorder_each_system(self) -> None:
         """Expose deterministic atom ordering for C3H, C4, and SiC2 callers."""
 
-        from chempotpy.C3H import check as check_c3h
-        from chempotpy.C4 import check as check_c4
-        from chempotpy.SiC2 import check as check_sic2
+        from chempeslib.C3H import check as check_c3h
+        from chempeslib.C4 import check as check_c4
+        from chempeslib.SiC2 import check as check_sic2
 
         c3h = [["C", 1.0, 0.0, 0.0], ["H", 0.0, 0.0, 0.0],
                ["C", 2.0, 0.0, 0.0], ["C", 3.0, 0.0, 0.0]]
@@ -44,11 +44,11 @@ class RochaRemainingImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_rocha_remaining_import
-    use chempotpy_c3_rocha_chipr_support,  only: evaluate_triplet_internal
-    use chempotpy_c3h_rocha_chipr_support, only: evaluate_c3h => evaluate_internal
-    use chempotpy_c4_rocha_dmbe_support,   only: evaluate_c4 => evaluate_internal
-    use chempotpy_kinds,                   only: wp
-    use chempotpy_sic2_rocha_chipr_support, only: evaluate_sic2 => evaluate_internal
+    use chempeslib_c3_rocha_chipr_support,  only: evaluate_triplet_internal
+    use chempeslib_c3h_rocha_chipr_support, only: evaluate_c3h => evaluate_internal
+    use chempeslib_c4_rocha_dmbe_support,   only: evaluate_c4 => evaluate_internal
+    use chempeslib_kinds,                   only: wp
+    use chempeslib_sic2_rocha_chipr_support, only: evaluate_sic2 => evaluate_internal
     implicit none
     real(wp), parameter :: step = 1.0e-5_wp
     real(wp) :: backward, derivative(3), distance3(3), distance6(6), energy, forward
@@ -88,14 +88,14 @@ program test_rocha_remaining_import
     enddo
 end program test_rocha_remaining_import
 """
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         support_sources = [
-            repository / "chempotpy" / "C3" / "chempotpy_c3_rocha_chipr_support.f90",
-            repository / "chempotpy" / "SiC2" / "chempotpy_sic2_rocha_chipr_support.f90",
-            repository / "chempotpy" / "C4" / "chempotpy_c4_rocha_dmbe_support.f90",
-            repository / "chempotpy" / "C3H" / "chempotpy_c3h_rocha_chipr_support.f90",
+            repository / "chempeslib" / "C3" / "chempeslib_c3_rocha_chipr_support.f90",
+            repository / "chempeslib" / "SiC2" / "chempeslib_sic2_rocha_chipr_support.f90",
+            repository / "chempeslib" / "C4" / "chempeslib_c4_rocha_dmbe_support.f90",
+            repository / "chempeslib" / "C3H" / "chempeslib_c3h_rocha_chipr_support.f90",
         ]
-        with tempfile.TemporaryDirectory(prefix="chempotpy-rocha-remaining-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-rocha-remaining-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_rocha_remaining"
@@ -109,10 +109,10 @@ end program test_rocha_remaining_import
                     "-Wextra",
                     "-Werror",
                     "-Wno-unused-dummy-argument",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_dsyev.f90"),
-                    str(core / "chempotpy_linear_algebra.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_dsyev.f90"),
+                    str(core / "chempeslib_linear_algebra.f90"),
                     *(str(source) for source in support_sources),
                     str(driver),
                     "-o",

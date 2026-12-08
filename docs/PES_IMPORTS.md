@@ -2,11 +2,11 @@
 
 This living note records the contract, implementation status, independent
 evidence, and validation criteria for surfaces imported after the initial
-CHEMPOTPY modernization.
+ChemPESLib modernization.
 
 ## Contract
 
-Imported surfaces use the public CHEMPOTPY angstrom/eV boundary, own their
+Imported surfaces use the public ChemPESLib angstrom/eV boundary, own their
 published fit parameters, and reuse the core for kinds, constants, unit
 conversions, geometry operations, status reporting, and shared numerical
 algorithms. Released parameter files are converted into immutable Fortran
@@ -397,7 +397,7 @@ module deliberately preserves the published decimal coefficients instead.
 ## HNi_EAM5_1995 independent evidence
 
 POTLIB distributes EAM5 as a variable-atom program plus three environment
-files. The fixed-size CHEMPOTPY adapter embeds the released `potfile1`
+files. The fixed-size CHEMPESLIB adapter embeds the released `potfile1`
 Ni(111) environment: one active H atom and 698 fixed Ni atoms. The evaluator
 reconstructs the electron densities, piecewise nickel and hydrogen embedding
 energies, screened pair interaction, and analytic H gradient without COMMON
@@ -488,7 +488,7 @@ data files.
 The released `CO2-PESs` evaluators and RKHS toolkit were rebuilt with GNU
 Fortran for the `1A'`, `1A"`, `(2)1A'`, `3A'`, and `3A"` states. At the
 release's asymmetric `rOO=2.4`, `rOC=2.3`, and `rCO=4.5` bohr geometry, the
-largest difference between the immutable CHEMPOTPY energies and the released
+largest difference between the immutable CHEMPESLIB energies and the released
 fast-cache evaluator is `2.0e-7` hartree; the largest distance-gradient
 difference is `8.2e-7` hartree/bohr. The difference is caused by replacing the
 large pre-summed binary cache with a compensated direct contraction of the
@@ -541,7 +541,7 @@ The authoritative POTLIB H7p archive was compiled with GNU Fortran on macOS.
 At the released `geom.xyz` geometry, its evaluator produced
 `-3.2966299861803634` hartree using the historical
 `0.5291772083` angstrom-per-bohr boundary factor. The modern evaluator produced
-`-3.2966299853096217` hartree using CHEMPOTPY's NIST CODATA 2022 conversion.
+`-3.2966299853096217` hartree using CHEMPESLIB's NIST CODATA 2022 conversion.
 The difference is `8.71e-10` hartree and is entirely consistent with the
 boundary conversion update. The modern runtime retains the released 739 PIP
 coefficients and degree-seven invariant construction.
@@ -770,7 +770,7 @@ Neither evaluator initializes mutable state or reads files at runtime.
 
 The authors' unmodified evaluators were compiled separately and exercised at
 nine configurations per surface: the released minimum plus eight configurations
-distributed through each training set. CHEMPOTPY deliberately applies its
+distributed through each training set. CHEMPESLIB deliberately applies its
 shared CODATA angstrom--bohr conversion instead of the release's rounded 2008
 factor. The largest resulting differences are `2.17e-9` hartree for the binary
 surface and `2.40e-9` hartree for the monohydrate. These comparisons are stored

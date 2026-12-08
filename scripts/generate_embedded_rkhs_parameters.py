@@ -190,7 +190,7 @@ def render_module(
         "! SHA256: {}".format(digest),
         "!> @brief Own the immutable tensor grid and coefficients for a released RKHS fit.",
         "module {}".format(module_name),
-        "    use chempotpy_kinds, only: wp",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: angular_grid, coefficients, first_decay_power, first_radial_grid",

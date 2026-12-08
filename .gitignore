@@ -11,5 +11,5 @@ __pycache__/
 *.swo
 
 dist
-chempotpy.egg-info
+chempeslib.egg-info
 build

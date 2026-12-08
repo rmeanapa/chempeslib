@@ -6,27 +6,27 @@ from pathlib import Path
 
 
 WORKING_PRECISION_CORE_SOURCES = (
-    "chempotpy_atomic_elements.f90",
-    "chempotpy_blas.f90",
-    "chempotpy_contract.f90",
-    "chempotpy_dispersion.f90",
-    "chempotpy_dsyev.f90",
-    "chempotpy_finite_difference.f90",
-    "chempotpy_geometry.f90",
-    "chempotpy_internal_coordinates.f90",
-    "chempotpy_interpolation.f90",
-    "chempotpy_linear_algebra.f90",
-    "chempotpy_neural_network.f90",
-    "chempotpy_polynomials.f90",
-    "chempotpy_rkhs.f90",
-    "chempotpy_legacy_coordinates.f90",
-    "chempotpy_legacy_units.f90",
-    "chempotpy_constants.f90",
-    "chempotpy_units.f90",
+    "chempeslib_atomic_elements.f90",
+    "chempeslib_blas.f90",
+    "chempeslib_contract.f90",
+    "chempeslib_dispersion.f90",
+    "chempeslib_dsyev.f90",
+    "chempeslib_finite_difference.f90",
+    "chempeslib_geometry.f90",
+    "chempeslib_internal_coordinates.f90",
+    "chempeslib_interpolation.f90",
+    "chempeslib_linear_algebra.f90",
+    "chempeslib_neural_network.f90",
+    "chempeslib_polynomials.f90",
+    "chempeslib_rkhs.f90",
+    "chempeslib_legacy_coordinates.f90",
+    "chempeslib_legacy_units.f90",
+    "chempeslib_constants.f90",
+    "chempeslib_units.f90",
 )
 WIRE_BINARY64_SOURCES = {
-    "chempotpy_socket_server.f90",
-    "chempotpy_socket_wire.f90",
+    "chempeslib_socket_server.f90",
+    "chempeslib_socket_wire.f90",
 }
 
 
@@ -34,7 +34,7 @@ class PrecisionContractTests( unittest.TestCase ):
     @classmethod
     def setUpClass( cls ) -> None:
         cls.repository = Path(__file__).resolve().parents[1]
-        cls.core = cls.repository / "chempotpy" / "core"
+        cls.core = cls.repository / "chempeslib" / "core"
 
     @staticmethod
     def executable_fortran( source: str ) -> str:
@@ -67,7 +67,7 @@ class PrecisionContractTests( unittest.TestCase ):
         return "".join(output)
 
     def test_working_precision_defaults_to_portable_double( self ) -> None:
-        source = (self.core / "chempotpy_kinds.f90").read_text()
+        source = (self.core / "chempeslib_kinds.f90").read_text()
         self.assertRegex(
             source,
             r"integer, parameter, public :: dp\s*=\s*"
@@ -111,8 +111,8 @@ class PrecisionContractTests( unittest.TestCase ):
             r"dcmplx)\s*\(",
             flags=re.IGNORECASE,
         )
-        for source in sorted(self.repository.glob("chempotpy/**/*.f90")):
-            if source == self.core / "chempotpy_kinds.f90":
+        for source in sorted(self.repository.glob("chempeslib/**/*.f90")):
+            if source == self.core / "chempeslib_kinds.f90":
                 continue
             if source.parent == self.core and source.name in WIRE_BINARY64_SOURCES:
                 continue
@@ -139,14 +139,14 @@ class PrecisionContractTests( unittest.TestCase ):
                 executable = self.executable_fortran(source)
                 self.assertIn("real64", executable)
                 self.assertIsNone(forbidden_legacy_kind.search(executable))
-        server = (self.core / "chempotpy_socket_server.f90").read_text()
+        server = (self.core / "chempeslib_socket_server.f90").read_text()
         self.assertIn('"dtype":"float64"', server)
 
     def test_catalog_uses_shared_hartree_to_kilocalorie_conversion(
         self,
     ) -> None:
         legacy_conversion = re.compile(r"(?<![A-Za-z0-9_])627\.509\d*")
-        for source in sorted(self.repository.glob("chempotpy/**/*.f90")):
+        for source in sorted(self.repository.glob("chempeslib/**/*.f90")):
             if source.parent == self.core:
                 continue
             with self.subTest(source=str(source.relative_to(self.repository))):
@@ -156,8 +156,8 @@ class PrecisionContractTests( unittest.TestCase ):
                 self.assertIsNone(legacy_conversion.search(executable))
 
     def test_internal_linear_algebra_uses_working_precision( self ) -> None:
-        blas = (self.core / "chempotpy_blas.f90").read_text().lower()
-        dsyev = (self.core / "chempotpy_dsyev.f90").read_text().lower()
+        blas = (self.core / "chempeslib_blas.f90").read_text().lower()
+        dsyev = (self.core / "chempeslib_dsyev.f90").read_text().lower()
         self.assertIn("real(wp)", blas)
         self.assertIn("real(wp)", dsyev)
         self.assertNotIn("double precision", self.executable_fortran(blas))

@@ -15,32 +15,32 @@
     {
       "system": "ClH2p",
       "surface": "ClH2p_CCSDT_F12_2023",
-      "module": "chempotpy_clh2p_ccsdt_f12_2023_pes",
-      "parameters": "chempotpy_clh2p_ccsdt_f12_parameters.f90",
+      "module": "chempeslib_clh2p_ccsdt_f12_2023_pes",
+      "parameters": "chempeslib_clh2p_ccsdt_f12_parameters.f90",
       "coordinates": [[0.0, 0.0, 0.0], [0.8996012579248001, 0.0, 0.0], [0.09908799876874264, 0.3569251229291359, 0.0]],
       "energy": -456.16936282793716
     },
     {
       "system": "H2SiN",
       "surface": "H2SiN_RCCSDT_F12a_2011",
-      "module": "chempotpy_h2sin_rccsdt_f12a_2011_pes",
-      "parameters": "chempotpy_h2sin_f12a_parameters.f90",
+      "module": "chempeslib_h2sin_rccsdt_f12a_2011_pes",
+      "parameters": "chempeslib_h2sin_f12a_parameters.f90",
       "coordinates": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.6933670737408002], [1.3232435586767408, 0.0, -0.6055924108869986], [-1.1217092732223874, -0.5302629652733103, -0.903122000930513]],
       "energy": -344.84219734196574
     },
     {
       "system": "H2NSi",
       "surface": "H2NSi_RCCSDT_F12a_2011",
-      "module": "chempotpy_h2nsi_rccsdt_f12a_2011_pes",
-      "parameters": "chempotpy_h2nsi_f12a_parameters.f90",
+      "module": "chempeslib_h2nsi_rccsdt_f12a_2011_pes",
+      "parameters": "chempeslib_h2nsi_f12a_parameters.f90",
       "coordinates": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.6404493526864001], [0.8687080945039837, 0.0, -0.4513799472593754], [-0.7565011567169094, -0.2689587288914828, -0.6482095725489894]],
       "energy": -344.92176213464285
     },
     {
       "system": "HNNHp",
       "surface": "HNNHp_CC5_2009",
-      "module": "chempotpy_hnnhp_cc5_2009_pes",
-      "parameters": "chempotpy_hnnhp_cc5_parameters.f90",
+      "module": "chempeslib_hnnhp_cc5_2009_pes",
+      "parameters": "chempeslib_hnnhp_cc5_parameters.f90",
       "coordinates": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.1641898631968002], [0.8679023772358195, 0.0, -0.5075908015714278], [0.4599554353848289, 0.7163381478624163, 1.4550215643968816]],
       "energy": -110.09176714941246
     }

@@ -7,10 +7,26 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.format_fortran import format_source_text
+
 PROVENANCE = ROOT / "tests" / "data" / "external_parameters"
+
+
+def format_generated_source(source: str) -> str:
+    """Apply the shared formatter until generated text is reproducible."""
+
+    for _ in range(4):
+        formatted = format_source_text(source)
+        if formatted == source:
+            return formatted
+        source = formatted
+    raise RuntimeError("generated Fortran formatting did not converge")
 
 
 def digest(path: Path) -> str:
@@ -126,8 +142,8 @@ def nah2p_module() -> str:
         "! Naplus_H2_3D_PES.f SHA-256: {}".format(digest(source_path)),
         "! data3D.tab SHA-256: {}".format(digest(data_path)),
         "! coef3D.tab SHA-256: {}".format(digest(coefficient_path)),
-        "module chempotpy_nah2p_3d_2008_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_nah2p_3d_2008_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: angular_grid_degrees, coefficients, diatomic_grid_bohr, h2_spline_coordinates_angstrom, &",
@@ -139,7 +155,7 @@ def nah2p_module() -> str:
     lines.extend(chunked_real_array("coefficients", coefficients))
     lines.extend(real_array("h2_spline_coordinates_angstrom", spline_coordinates))
     lines.extend(real_array("h2_spline_values_inverse_cm", spline_values))
-    lines.append("end module chempotpy_nah2p_3d_2008_parameters")
+    lines.append("end module chempeslib_nah2p_3d_2008_parameters")
     return "\n".join(lines)+"\n"
 
 
@@ -170,8 +186,8 @@ def agauhm_module() -> str:
         "! Generated from the released neural-network and source files.",
         "! pes_AgAuH_anion.f90 SHA-256: {}".format(digest(source_path)),
         "! nnfit_f12a_01.txt SHA-256: {}".format(digest(parameter_path)),
-        "module chempotpy_agauhm_nn_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_agauhm_nn_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: hidden_1_biases, hidden_2_biases, hidden_hidden_weights, hidden_output_weights, &",
@@ -194,7 +210,7 @@ def agauhm_module() -> str:
         else:
             lines.extend(real_array(name, data))
     lines.append("    real(wp), parameter :: output_bias = {}".format(literal(arrays[5][0])))
-    lines.append("end module chempotpy_agauhm_nn_parameters")
+    lines.append("end module chempeslib_agauhm_nn_parameters")
     return "\n".join(lines)+"\n"
 
 
@@ -226,8 +242,8 @@ def ames_module(system: str, coefficient_filename: str, source_filename: str) ->
         "! Generated from the released coefficient and source files.",
         "! {} SHA-256: {}".format(source_filename, digest(source_path)),
         "! {} SHA-256: {}".format(coefficient_filename, digest(coefficient_path)),
-        "module chempotpy_{}_ames1_parameters".format(module_stem),
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_{}_ames1_parameters".format(module_stem),
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: alpha, coefficients, damping_parameters, dissociation_parameters, exponents, minimum_hartree, &",
@@ -244,25 +260,29 @@ def ames_module(system: str, coefficient_filename: str, source_filename: str) ->
     output.extend(real_array("damping_parameters", damping))
     output.extend(integer_matrix("exponents", exponents))
     output.extend(real_array("coefficients", coefficients))
-    output.append("end module chempotpy_{}_ames1_parameters".format(module_stem))
+    output.append("end module chempeslib_{}_ames1_parameters".format(module_stem))
     return "\n".join(output)+"\n"
 
 
 def generated_files() -> dict[Path, str]:
     """Return every generated output and its deterministic content."""
 
-    return {
-        ROOT / "chempotpy/NaH2p/chempotpy_nah2p_3d_2008_parameters.f90": nah2p_module(),
-        ROOT / "chempotpy/AgAuHm/chempotpy_agauhm_nn_parameters.f90": agauhm_module(),
-        ROOT / "chempotpy/N2O/chempotpy_n2o_ames1_parameters.f90": ames_module(
+    documents = {
+        ROOT / "chempeslib/NaH2p/chempeslib_nah2p_3d_2008_parameters.f90": nah2p_module(),
+        ROOT / "chempeslib/AgAuHm/chempeslib_agauhm_nn_parameters.f90": agauhm_module(),
+        ROOT / "chempeslib/N2O/chempeslib_n2o_ames1_parameters.f90": ames_module(
             "N2O", "n2opeslongrange.coeff.dat.Y02-A8.refit.grid3d-4", "n2opotlongrange.f90"
         ),
-        ROOT / "chempotpy/CS2/chempotpy_cs2_ames1_parameters.f90": ames_module(
+        ROOT / "chempeslib/CS2/chempeslib_cs2_ames1_parameters.f90": ames_module(
             "CS2", "cs2peslongrange.coeff.dat", "cs2potlongrange.f90"
         ),
-        ROOT / "chempotpy/OCS/chempotpy_ocs_ames1_parameters.f90": ames_module(
+        ROOT / "chempeslib/OCS/chempeslib_ocs_ames1_parameters.f90": ames_module(
             "OCS", "ocspeslongrange.coeff.dat", "ocspotlongrange.f90"
         ),
+    }
+    return {
+        path: format_generated_source(content)
+        for path, content in documents.items()
     }
 
 

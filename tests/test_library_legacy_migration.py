@@ -93,11 +93,11 @@ class LibraryLegacyMigrationTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         sources = [
-            self.repository / "chempotpy" / (key + ".f90")
+            self.repository / "chempeslib" / (key + ".f90")
             for key in self.references
         ]
         with tempfile.TemporaryDirectory(
-            prefix="chempotpy-library-migration-"
+            prefix="chempeslib-library-migration-"
         ) as tmp:
             work_root = Path(tmp)
             with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
@@ -156,7 +156,7 @@ class LibraryLegacyMigrationTests( unittest.TestCase ):
 
     def test_repository_has_no_fixed_form_pes_sources( self ) -> None:
         fixed_sources = sorted(
-            (self.repository / "chempotpy").glob("*/*.f")
+            (self.repository / "chempeslib").glob("*/*.f")
         )
         self.assertEqual(fixed_sources, [])
 

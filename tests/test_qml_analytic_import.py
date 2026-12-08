@@ -16,9 +16,9 @@ class QuantumModelLibAnalyticImportTests(unittest.TestCase):
     def test_python_adapters_validate_and_reorder_each_system(self) -> None:
         """Expose deterministic Cl-H-H, C-N-H, and H-O-O atom ordering."""
 
-        from chempotpy.ClH2p import check as check_clh2p
-        from chempotpy.CNH import check as check_cnh
-        from chempotpy.HOO import check as check_hoo
+        from chempeslib.ClH2p import check as check_clh2p
+        from chempeslib.CNH import check as check_cnh
+        from chempeslib.HOO import check as check_hoo
 
         clh2p, _ = check_clh2p(
             "ClH2p", "ClH2p_Botschwina_CEPA1_1988",
@@ -48,10 +48,10 @@ class QuantumModelLibAnalyticImportTests(unittest.TestCase):
         )
         botschwina_cnh_driver = """
 program test_botschwina_cnh_import
-    use chempotpy_clh2p_botschwina_support, only: evaluate_botschwina_internal
-    use chempotpy_cnh_murrell_1982_pes,      only: evaluate_cnh => evaluate
-    use chempotpy_kinds,                     only: wp
-    use chempotpy_units,                     only: bohr_to_angstrom, hartree_to_electronvolt
+    use chempeslib_clh2p_botschwina_support, only: evaluate_botschwina_internal
+    use chempeslib_cnh_murrell_1982_pes,      only: evaluate_cnh => evaluate
+    use chempeslib_kinds,                     only: wp
+    use chempeslib_units,                     only: bohr_to_angstrom, hartree_to_electronvolt
     implicit none
     real(wp) :: angle, coupling(1,1,3,3), distance_1, distance_2, distances(3), energy
     real(wp) :: gradient(1,3,3), potential(1), coordinates(3,3)
@@ -77,9 +77,9 @@ end program test_botschwina_cnh_import
 """
         hoo_driver = """
 program test_hoo_import
-    use chempotpy_hoo_dmbe_iv_1990_pes, only: evaluate_hoo => evaluate
-    use chempotpy_kinds,                only: wp
-    use chempotpy_units,                only: bohr_to_angstrom, hartree_to_electronvolt
+    use chempeslib_hoo_dmbe_iv_1990_pes, only: evaluate_hoo => evaluate
+    use chempeslib_kinds,                only: wp
+    use chempeslib_units,                only: bohr_to_angstrom, hartree_to_electronvolt
     implicit none
     real(wp) :: coupling(1,1,3,3), distances(3), energy, gradient(1,3,3)
     real(wp) :: potential(1), coordinates(3,3)
@@ -97,13 +97,13 @@ program test_hoo_import
     enddo
 end program test_hoo_import
 """
-        core = repository / "chempotpy" / "core"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-qml-analytic-") as temporary:
+        core = repository / "chempeslib" / "core"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-qml-analytic-") as temporary:
             directory = Path(temporary)
             common_sources = [
-                str(core / "chempotpy_kinds.f90"), str(core / "chempotpy_constants.f90"),
-                str(core / "chempotpy_units.f90"), str(core / "chempotpy_status.f90"),
-                str(core / "chempotpy_geometry.f90"), str(core / "chempotpy_finite_difference.f90"),
+                str(core / "chempeslib_kinds.f90"), str(core / "chempeslib_constants.f90"),
+                str(core / "chempeslib_units.f90"), str(core / "chempeslib_status.f90"),
+                str(core / "chempeslib_geometry.f90"), str(core / "chempeslib_finite_difference.f90"),
             ]
             actual = []
             expected = []
@@ -122,8 +122,8 @@ end program test_hoo_import
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
                  "-Wno-unused-dummy-argument", *common_sources,
-                 str(repository / "chempotpy" / "ClH2p" / "chempotpy_clh2p_botschwina_support.f90"),
-                 str(repository / "chempotpy" / "CNH" / "CNH_Murrell_1982.f90"),
+                 str(repository / "chempeslib" / "ClH2p" / "chempeslib_clh2p_botschwina_support.f90"),
+                 str(repository / "chempeslib" / "CNH" / "CNH_Murrell_1982.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )
@@ -143,7 +143,7 @@ end program test_hoo_import
             compiled = subprocess.run(
                 [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
                  "-Wno-unused-dummy-argument", *common_sources,
-                 str(repository / "chempotpy" / "HOO" / "HOO_DMBE_IV_1990.f90"),
+                 str(repository / "chempeslib" / "HOO" / "HOO_DMBE_IV_1990.f90"),
                  str(driver), "-o", str(executable)],
                 capture_output=True, text=True, cwd=directory,
             )

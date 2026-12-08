@@ -55,7 +55,7 @@ class NextPotentialBatchImportTests(unittest.TestCase):
         driver_source = """
 program test_next_pes_batch
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     real(wp) :: x({atom_count},3)
     {result_declaration}
@@ -71,9 +71,9 @@ end program test_next_pes_batch
             evaluation=evaluation,
             output=output,
         )
-        core = self.repository/"chempotpy/core"
-        directory = self.repository/"chempotpy"/system
-        parameter_name = "chempotpy_{}_parameters.f90".format(
+        core = self.repository/"chempeslib/core"
+        directory = self.repository/"chempeslib"/system
+        parameter_name = "chempeslib_{}_parameters.f90".format(
             {
                 "H4_PIPNN_2024": "h4_pipnn_2024",
                 "H2Sp_2QApp_NN_2025_DPEM": "h2sp_2qapp_nn_2025",
@@ -81,18 +81,18 @@ end program test_next_pes_batch
                 "HOSi_MBE_2024": "hosi_mbe_2024",
             }[surface]
         )
-        with tempfile.TemporaryDirectory(prefix="chempotpy-next-pes-batch-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-next-pes-batch-") as temporary:
             temporary_path = Path(temporary)
             driver = temporary_path/"driver.f90"
             executable = temporary_path/"test_next_pes_batch"
             driver.write_text(driver_source)
             sources = [
-                core/"chempotpy_kinds.f90",
-                core/"chempotpy_constants.f90",
-                core/"chempotpy_units.f90",
-                core/"chempotpy_status.f90",
-                core/"chempotpy_geometry.f90",
-                core/"chempotpy_finite_difference.f90",
+                core/"chempeslib_kinds.f90",
+                core/"chempeslib_constants.f90",
+                core/"chempeslib_units.f90",
+                core/"chempeslib_status.f90",
+                core/"chempeslib_geometry.f90",
+                core/"chempeslib_finite_difference.f90",
                 directory/parameter_name,
                 directory/(surface+".f90"),
                 driver,
@@ -117,7 +117,7 @@ end program test_next_pes_batch
         record = self.reference["H4_PIPNN_2024"]
         coordinates = np.asarray(record["coordinates_bohr"])*BOHR_TO_ANGSTROM
         actual = self._evaluate(
-            "H4", "H4_PIPNN_2024", "chempotpy_h4_pipnn_2024_pes", coordinates
+            "H4", "H4_PIPNN_2024", "chempeslib_h4_pipnn_2024_pes", coordinates
         )
         expected = record["energy_hartree"]*HARTREE_TO_ELECTRONVOLT
         self.assertAlmostEqual(actual, expected, delta=5.0e-8)
@@ -128,7 +128,7 @@ end program test_next_pes_batch
         record = self.reference["H2Sp_2QApp_NN_2025_DPEM"]
         actual = self._evaluate(
             "H2Sp", "H2Sp_2QApp_NN_2025_DPEM",
-            "chempotpy_h2sp_2qapp_nn_2025_dpem_pes",
+            "chempeslib_h2sp_2qapp_nn_2025_dpem_pes",
             record["coordinates_angstrom"], state_count=2,
         )
         np.testing.assert_allclose(actual, record["matrix_electronvolt"], atol=2.0e-12, rtol=0.0)
@@ -145,7 +145,7 @@ end program test_next_pes_batch
         ])*BOHR_TO_ANGSTROM
         self.assertAlmostEqual(sodium_hydrogen_2-sodium_hydrogen_1, hydrogen_hydrogen)
         actual = self._evaluate(
-            "NaH2", "NaH2_NN_2024", "chempotpy_nah2_nn_2024_pes", coordinates
+            "NaH2", "NaH2_NN_2024", "chempeslib_nah2_nn_2024_pes", coordinates
         )
         expected = record["energy_hartree_modern_precision"]*HARTREE_TO_ELECTRONVOLT
         self.assertAlmostEqual(actual, expected, delta=2.0e-12)
@@ -155,7 +155,7 @@ end program test_next_pes_batch
 
         record = self.reference["HOSi_MBE_2024"]
         actual = self._evaluate(
-            "SiOH", "HOSi_MBE_2024", "chempotpy_hosi_mbe_2024_pes",
+            "SiOH", "HOSi_MBE_2024", "chempeslib_hosi_mbe_2024_pes",
             record["coordinates_angstrom"],
         )
         self.assertAlmostEqual(actual, record["energy_electronvolt"], delta=5.0e-11)

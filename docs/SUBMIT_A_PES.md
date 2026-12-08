@@ -28,7 +28,7 @@ unknown so that maintainers can help locate it.
 ## Submit the surface
 
 1. Open the
-   [new PES submission form](https://github.com/rmeanapa/chempotpy/issues/new?template=new-pes.yml).
+   [new PES submission form](https://github.com/rmeanapa/chempeslib/issues/new?template=new-pes.yml).
 2. Complete the scientific fields. Drag source files and small archives into
    the file field, or provide a stable repository, journal, or archive link.
 3. Submit the form. No fork, branch, local build, or pull request is required.

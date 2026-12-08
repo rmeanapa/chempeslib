@@ -16,7 +16,7 @@ class HeBeOKlosImportTests(unittest.TestCase):
     def test_python_adapter_orders_he_be_o(self) -> None:
         """Put helium first and retain the Be-to-O bond direction."""
 
-        from chempotpy.HeBeO import check
+        from chempeslib.HeBeO import check
 
         geometry = [
             ["O", 0.0, 0.0, 0.7],
@@ -43,8 +43,8 @@ class HeBeOKlosImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_hebeo_klos_import
-    use chempotpy_hebeo_klos_2013_pes, only: evaluate_fit
-    use chempotpy_kinds,                only: wp
+    use chempeslib_hebeo_klos_2013_pes, only: evaluate_fit
+    use chempeslib_kinds,                only: wp
     implicit none
     real(wp) :: angle_degree, cosine_theta, distance_bohr, energy_inverse_centimeter
     integer  :: input_status
@@ -57,9 +57,9 @@ program test_hebeo_klos_import
     enddo
 end program test_hebeo_klos_import
 """
-        core = repository / "chempotpy" / "core"
-        source = repository / "chempotpy" / "HeBeO" / "HeBeO_Klos_2013.f90"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-hebeo-klos-") as temporary:
+        core = repository / "chempeslib" / "core"
+        source = repository / "chempeslib" / "HeBeO" / "HeBeO_Klos_2013.f90"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-hebeo-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_hebeo_klos"
@@ -74,13 +74,13 @@ end program test_hebeo_klos_import
                     "-Werror",
                     "-Wno-unused-dummy-argument",
                     "-ffree-line-length-none",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_atomic_elements.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_internal_coordinates.f90"),
-                    str(core / "chempotpy_rkhs.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_atomic_elements.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_internal_coordinates.f90"),
+                    str(core / "chempeslib_rkhs.f90"),
                     str(source),
                     str(driver),
                     "-o",

@@ -11,10 +11,10 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.contract import PESRequest
-from chempotpy.core.socket_transport import SocketPESClient
-from chempotpy.core.units import ANGSTROM_TO_BOHR, EV_TO_HARTREE
-from chempotpy.core.registry import discover_surface_sources
+from chempeslib.core.contract import PESRequest
+from chempeslib.core.socket_transport import SocketPESClient
+from chempeslib.core.units import ANGSTROM_TO_BOHR, EV_TO_HARTREE
+from chempeslib.core.registry import discover_surface_sources
 from scripts.export_standalone import (
     combined_source,
     example_driver,
@@ -47,7 +47,7 @@ class ExportStandaloneTests(unittest.TestCase):
                 driver = example_driver(
                     source, geometry_count=1, difference_step=1.0e-3
                 )
-                self.assertIn("program chempotpy_standalone_example", driver)
+                self.assertIn("program chempeslib_standalone_example", driver)
 
     def test_every_callable_surface_can_generate_a_native_registry(self) -> None:
         for source in discover_surface_sources():
@@ -70,58 +70,58 @@ class ExportStandaloneTests(unittest.TestCase):
             ):
                 registry = native_provider_registry(source, atoms)
                 self.assertIn(
-                    "module chempotpy_generated_provider_registry",
+                    "module chempeslib_generated_provider_registry",
                     registry,
                 )
 
     def test_combined_source_contains_core_before_surface(self) -> None:
         source = select_surface("H3/H3_GEN_A2_2002")
         combined = combined_source(source)
-        self.assertIn("module chempotpy_legacy_coordinates", combined)
-        self.assertIn("module chempotpy_h3_2002_basis", combined)
-        self.assertIn("module chempotpy_h3_gen_a2_2002_pes", combined)
+        self.assertIn("module chempeslib_legacy_coordinates", combined)
+        self.assertIn("module chempeslib_h3_2002_basis", combined)
+        self.assertIn("module chempeslib_h3_gen_a2_2002_pes", combined)
         self.assertLess(
-            combined.index("module chempotpy_legacy_coordinates"),
-            combined.index("module chempotpy_h3_2002_basis"),
+            combined.index("module chempeslib_legacy_coordinates"),
+            combined.index("module chempeslib_h3_2002_basis"),
         )
         self.assertLess(
-            combined.index("module chempotpy_h3_2002_basis"),
-            combined.index("module chempotpy_h3_gen_a2_2002_pes"),
+            combined.index("module chempeslib_h3_2002_basis"),
+            combined.index("module chempeslib_h3_gen_a2_2002_pes"),
         )
 
     def test_co2_export_orders_rkhs_dependencies(self) -> None:
         source = select_surface("CO2/CO2_1Ap_RKHS")
         combined = combined_source(source)
         self.assertLess(
-            combined.index("module chempotpy_rkhs"),
-            combined.index("module chempotpy_co2_rkhs_runtime"),
+            combined.index("module chempeslib_rkhs"),
+            combined.index("module chempeslib_co2_rkhs_runtime"),
         )
         self.assertLess(
-            combined.index("module chempotpy_co2_rkhs_runtime"),
-            combined.index("module chempotpy_co2_1ap_rkhs_pes"),
+            combined.index("module chempeslib_co2_rkhs_runtime"),
+            combined.index("module chempeslib_co2_1ap_rkhs_pes"),
         )
 
     def test_formic_acid_dimer_export_orders_invariant_dependencies(self) -> None:
         source = select_surface("C2H4O4/C2H4O4_FAD_PIP")
         combined = combined_source(source)
         self.assertLess(
-            combined.index("module chempotpy_c2h4o4_parameters"),
-            combined.index("module chempotpy_c2h4o4_fad_pip_pes"),
+            combined.index("module chempeslib_c2h4o4_parameters"),
+            combined.index("module chempeslib_c2h4o4_fad_pip_pes"),
         )
         self.assertLess(
-            combined.index("module chempotpy_c2h4o4_invariants"),
-            combined.index("module chempotpy_c2h4o4_fad_pip_pes"),
+            combined.index("module chempeslib_c2h4o4_invariants"),
+            combined.index("module chempeslib_c2h4o4_fad_pip_pes"),
         )
 
     def test_h5o2p_export_orders_pip_dependencies(self) -> None:
         combined = combined_source(select_surface("H5O2p/H5O2p_PIP_2005"))
-        owner = combined.index("module chempotpy_h5o2p_pip_2005_pes")
+        owner = combined.index("module chempeslib_h5o2p_pip_2005_pes")
         self.assertLess(
-            combined.index("module chempotpy_h5o2p_pip_parameters"),
+            combined.index("module chempeslib_h5o2p_pip_parameters"),
             owner,
         )
         self.assertLess(
-            combined.index("module chempotpy_h5o2p_pip_basis"),
+            combined.index("module chempeslib_h5o2p_pip_basis"),
             owner,
         )
 
@@ -132,10 +132,10 @@ class ExportStandaloneTests(unittest.TestCase):
         combined = combined_source(source)
         self.assertLess(
             combined.index(
-                "module chempotpy_malonaldehyde_mht_parameters"
+                "module chempeslib_malonaldehyde_mht_parameters"
             ),
             combined.index(
-                "module chempotpy_malonaldehyde_mht_2014_pes"
+                "module chempeslib_malonaldehyde_mht_2014_pes"
             ),
         )
 
@@ -143,30 +143,30 @@ class ExportStandaloneTests(unittest.TestCase):
         source = select_surface("HNi/HNi_EAM5_1995")
         combined = combined_source(source)
         self.assertLess(
-            combined.index("module chempotpy_hni_eam5_parameters"),
-            combined.index("module chempotpy_hni_eam5_1995_pes"),
+            combined.index("module chempeslib_hni_eam5_parameters"),
+            combined.index("module chempeslib_hni_eam5_1995_pes"),
         )
         self.assertLess(
-            combined.index("module chempotpy_hni_ni111_parameters"),
-            combined.index("module chempotpy_hni_eam5_1995_pes"),
+            combined.index("module chempeslib_hni_ni111_parameters"),
+            combined.index("module chempeslib_hni_eam5_1995_pes"),
         )
 
     def test_hni_eam67_exports_order_runtime_dependencies(self) -> None:
         for surface_name, module_name in (
-            ("HNi/HNi_EAM6_1996", "chempotpy_hni_eam6_1996_pes"),
-            ("HNi/HNi_EAM7_1998", "chempotpy_hni_eam7_1998_pes"),
+            ("HNi/HNi_EAM6_1996", "chempeslib_hni_eam6_1996_pes"),
+            ("HNi/HNi_EAM7_1998", "chempeslib_hni_eam7_1998_pes"),
         ):
             combined = combined_source(select_surface(surface_name))
             self.assertLess(
-                combined.index("module chempotpy_hni_eam67_parameters"),
-                combined.index("module chempotpy_hni_eam67_runtime"),
+                combined.index("module chempeslib_hni_eam67_parameters"),
+                combined.index("module chempeslib_hni_eam67_runtime"),
             )
             self.assertLess(
-                combined.index("module chempotpy_hni_eam67_runtime"),
+                combined.index("module chempeslib_hni_eam67_runtime"),
                 combined.index("module {}".format(module_name)),
             )
             self.assertLess(
-                combined.index("module chempotpy_hni_ni111_parameters"),
+                combined.index("module chempeslib_hni_ni111_parameters"),
                 combined.index("module {}".format(module_name)),
             )
 
@@ -175,16 +175,16 @@ class ExportStandaloneTests(unittest.TestCase):
             "CH4Ni/CH4Ni_EAM6_J1_1996"
         ))
         self.assertLess(
-            combined.index("module chempotpy_ch4ni_ni111_parameters"),
-            combined.index("module chempotpy_ch4ni_runtime"),
+            combined.index("module chempeslib_ch4ni_ni111_parameters"),
+            combined.index("module chempeslib_ch4ni_runtime"),
         )
         self.assertLess(
-            combined.index("module chempotpy_ch4ni_runtime"),
-            combined.index("module chempotpy_ch4ni_eam6_j1_1996_pes"),
+            combined.index("module chempeslib_ch4ni_runtime"),
+            combined.index("module chempeslib_ch4ni_eam6_j1_1996_pes"),
         )
         self.assertLess(
-            combined.index("module chempotpy_finite_difference"),
-            combined.index("module chempotpy_ch4ni_eam6_j1_1996_pes"),
+            combined.index("module chempeslib_finite_difference"),
+            combined.index("module chempeslib_ch4ni_eam6_j1_1996_pes"),
         )
 
     def test_example_reports_numerical_gradient_and_hessian(self) -> None:
@@ -217,7 +217,7 @@ class ExportStandaloneTests(unittest.TestCase):
             self.assertEqual(len(outputs), 2)
             self.assertTrue(all(path.is_file() for path in outputs))
             self.assertIn(
-                "module chempotpy_finite_difference",
+                "module chempeslib_finite_difference",
                 outputs[0].read_text(),
             )
 
@@ -238,10 +238,10 @@ class ExportStandaloneTests(unittest.TestCase):
             )
             generated = outputs[0].read_text()
             self.assertIn(
-                "module chempotpy_generated_provider_registry",
+                "module chempeslib_generated_provider_registry",
                 generated,
             )
-            self.assertIn("program chempotpy_native_socket_server", generated)
+            self.assertIn("program chempeslib_native_socket_server", generated)
             subprocess.run(
                 [
                     compiler,

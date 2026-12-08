@@ -13,20 +13,20 @@ PROVENANCE_ROOT = REPOSITORY_ROOT / "tests/data/external_parameters"
 class EmbeddedPESParameterTests( unittest.TestCase ):
     def test_small_parameter_loaders_are_removed( self ) -> None:
         surfaces = (
-            "chempotpy/ArNO/ArNO_Ap_PIPNN.f90",
-            "chempotpy/ArNO/ArNO_App_PIPNN.f90",
-            "chempotpy/CH4F/CH4F_GEN_GC_1996.f90",
-            "chempotpy/CH4F/CH4F_GEN_GCSO_1996.f90",
-            "chempotpy/CH4Br/CH4Br_VBMM_2002.f90",
-            "chempotpy/F2H2/F2H2_GEN_JBKKL_1990.f90",
-            "chempotpy/HOBr/HOBr_3App_PIP.f90",
-            "chempotpy/COCO/COCO_PIPNN.f90",
-            "chempotpy/C3H7NO/C3H7NO_PIP.f90",
-            "chempotpy/CH4/ch4_t8.f90",
-            "chempotpy/ClH2O/ClH2O_PIPNN.f90",
-            "chempotpy/H2CO/H2CO_PIP.f90",
-            "chempotpy/H4O2/H4O2_PIP.f90",
-            "chempotpy/N4/N4_BDTC_2014.f90",
+            "chempeslib/ArNO/ArNO_Ap_PIPNN.f90",
+            "chempeslib/ArNO/ArNO_App_PIPNN.f90",
+            "chempeslib/CH4F/CH4F_GEN_GC_1996.f90",
+            "chempeslib/CH4F/CH4F_GEN_GCSO_1996.f90",
+            "chempeslib/CH4Br/CH4Br_VBMM_2002.f90",
+            "chempeslib/F2H2/F2H2_GEN_JBKKL_1990.f90",
+            "chempeslib/HOBr/HOBr_3App_PIP.f90",
+            "chempeslib/COCO/COCO_PIPNN.f90",
+            "chempeslib/C3H7NO/C3H7NO_PIP.f90",
+            "chempeslib/CH4/ch4_t8.f90",
+            "chempeslib/ClH2O/ClH2O_PIPNN.f90",
+            "chempeslib/H2CO/H2CO_PIP.f90",
+            "chempeslib/H4O2/H4O2_PIP.f90",
+            "chempeslib/N4/N4_BDTC_2014.f90",
         )
         forbidden = ("trim(path)", "open(", "read(", "close(")
         for relative_path in surfaces:
@@ -101,13 +101,13 @@ class EmbeddedPESParameterTests( unittest.TestCase ):
                 actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
                 self.assertEqual(actual_hash, expected_hash)
                 self.assertFalse(
-                    (REPOSITORY_ROOT / "chempotpy" / relative_path).exists()
+                    (REPOSITORY_ROOT / "chempeslib" / relative_path).exists()
                 )
 
     def test_catalog_has_no_runtime_file_io( self ) -> None:
         statement = re.compile(r"^\s*(open|read|close)\s*\(", re.IGNORECASE)
         violations = []
-        for source in (REPOSITORY_ROOT / "chempotpy").rglob("*.f90"):
+        for source in (REPOSITORY_ROOT / "chempeslib").rglob("*.f90"):
             for line_number, line in enumerate(source.read_text().splitlines(), 1):
                 if line.lstrip().startswith("!"):
                     continue

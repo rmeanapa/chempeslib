@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.contract import (
+from chempeslib.core.contract import (
     PESCapabilities,
     PESMetadata,
     PESRequest,
@@ -16,9 +16,11 @@ from chempotpy.core.contract import (
     Representation,
     validate_coordinates,
 )
-from chempotpy.core.derivatives import evaluate_with_numerical_hessian
-from chempotpy.core.socket_transport import (
+from chempeslib.core.derivatives import evaluate_with_numerical_hessian
+from chempeslib.core.socket_transport import (
     PESWireProtocolError,
+    PROTOCOL_NAME,
+    PROTOCOL_VERSION,
     RemotePESError,
     SocketPESClient,
     SocketPESServer,
@@ -100,6 +102,10 @@ class SocketTransportTests( unittest.TestCase ):
         self.assertEqual(self.client.metadata.surface_name, "quadratic_test")
         self.assertEqual(self.client.metadata.atom_symbols, ("H", "H"))
         self.assertTrue(self.client.metadata.capabilities.gradient)
+
+    def test_clean_break_protocol_identity( self ) -> None:
+        self.assertEqual(PROTOCOL_NAME, "chempeslib-pes")
+        self.assertEqual(PROTOCOL_VERSION, 2)
 
     def test_evaluates_adiabatic_energy_and_gradient( self ) -> None:
         request = PESRequest(gradient=True)
@@ -221,7 +227,7 @@ class TCPTransportTests( unittest.TestCase ):
 class UnixTransportTests( unittest.TestCase ):
     def test_unix_listener_serves_and_removes_its_socket( self ) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
-            socket_path = Path(temporary_directory) / "chempotpy.sock"
+            socket_path = Path(temporary_directory) / "chempeslib.sock"
             server = SocketPESServer.listen_unix(
                 QuadraticSurface(), str(socket_path)
             )

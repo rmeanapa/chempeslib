@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/data/external_parameters/Uracil"
-OUTPUT = ROOT / "chempotpy/C4H4N2O2/chempotpy_uracil_vcm_parameters.f90"
+OUTPUT = ROOT / "chempeslib/C4H4N2O2/chempeslib_uracil_vcm_parameters.f90"
 STATE_COUNT = 4
 MODE_COUNT = 36
 
@@ -180,8 +180,8 @@ def generated_source() -> str:
     for name in ("R0.txt", "V0.txt", "param_VCM.dat"):
         lines.append("! {} SHA-256: {}".format(name, digest(SOURCE/name)))
     lines.extend([
-        "module chempotpy_uracil_vcm_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_uracil_vcm_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    integer, parameter, public  :: uracil_atom_count                 = 12",
@@ -211,7 +211,7 @@ def generated_source() -> str:
     )
     for name, shape, values in arrays:
         lines.extend(render_array(name, shape, values))
-    lines.extend(["end module chempotpy_uracil_vcm_parameters", ""])
+    lines.extend(["end module chempeslib_uracil_vcm_parameters", ""])
     return "\n".join(lines)
 
 

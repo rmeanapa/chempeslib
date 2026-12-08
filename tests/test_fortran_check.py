@@ -4,7 +4,7 @@ import unittest
 import tempfile
 from pathlib import Path
 
-from chempotpy.core.registry import SurfaceSource
+from chempeslib.core.registry import SurfaceSource
 from scripts.check_fortran import WARNING_FLAGS, compiler_command
 
 
@@ -39,7 +39,7 @@ class FortranCheckTests( unittest.TestCase ):
         with tempfile.TemporaryDirectory() as temporary_directory:
             source_path = Path(temporary_directory) / "example.f90"
             source_path.write_text(
-                "use chempotpy_geometry, only: cartesian_distance\n"
+                "use chempeslib_geometry, only: cartesian_distance\n"
             )
             source = SurfaceSource(
                 system_name="H3",
@@ -51,11 +51,11 @@ class FortranCheckTests( unittest.TestCase ):
             command = compiler_command(source, Path("modules"), "gfortran")
         kinds_index = next(
             index for index, value in enumerate(command)
-            if value.endswith("chempotpy_kinds.f90")
+            if value.endswith("chempeslib_kinds.f90")
         )
         geometry_index = next(
             index for index, value in enumerate(command)
-            if value.endswith("chempotpy_geometry.f90")
+            if value.endswith("chempeslib_geometry.f90")
         )
         source_index = command.index(str(source_path))
         self.assertLess(kinds_index, geometry_index)

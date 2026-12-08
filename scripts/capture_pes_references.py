@@ -164,7 +164,7 @@ def main() -> int:
     if compiler is None:
         parser.error("gfortran is required")
     sources = tuple(sorted(path.resolve() for path in args.sources))
-    with tempfile.TemporaryDirectory(prefix="chempotpy-reference-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="chempeslib-reference-") as tmp:
         directory = Path(tmp)
         references = {
             source.stem: capture_source(compiler, source, directory)

@@ -16,7 +16,7 @@ class C3RochaDMBEImportTests(unittest.TestCase):
     def test_python_adapter_accepts_three_carbon_atoms(self) -> None:
         """Retain caller order for the three equivalent carbon atoms."""
 
-        from chempotpy.C3 import check
+        from chempeslib.C3 import check
 
         geometry = [
             ["C", 0.0, 0.0, 0.0],
@@ -39,8 +39,8 @@ class C3RochaDMBEImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_c3_rocha_dmbe_import
-    use chempotpy_c3_rocha_dmbe_support, only: evaluate_dmbe_internal, evaluate_switched_internal
-    use chempotpy_kinds,                 only: wp
+    use chempeslib_c3_rocha_dmbe_support, only: evaluate_dmbe_internal, evaluate_switched_internal
+    use chempeslib_kinds,                 only: wp
     implicit none
     real(wp) :: distances(3), ground, beta10, beta50
     integer  :: input_status
@@ -54,9 +54,9 @@ program test_c3_rocha_dmbe_import
     enddo
 end program test_c3_rocha_dmbe_import
 """
-        core = repository / "chempotpy" / "core"
-        support = repository / "chempotpy" / "C3" / "chempotpy_c3_rocha_dmbe_support.f90"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-c3-dmbe-") as temporary:
+        core = repository / "chempeslib" / "core"
+        support = repository / "chempeslib" / "C3" / "chempeslib_c3_rocha_dmbe_support.f90"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-c3-dmbe-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_c3_dmbe"
@@ -70,12 +70,12 @@ end program test_c3_rocha_dmbe_import
                     "-Wextra",
                     "-Werror",
                     "-Wno-unused-dummy-argument",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_internal_coordinates.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_internal_coordinates.f90"),
                     str(support),
                     str(driver),
                     "-o",
@@ -123,8 +123,8 @@ end program test_c3_rocha_dmbe_import
         geometry = np.asarray(fixture["records"][4]["geometry_angstrom"])
         driver_source = """
 program test_c3_rocha_gradient
-    use chempotpy_c3_rocha_dmbe_support, only: evaluate_switched_cartesian
-    use chempotpy_kinds,                 only: wp
+    use chempeslib_c3_rocha_dmbe_support, only: evaluate_switched_cartesian
+    use chempeslib_kinds,                 only: wp
     implicit none
     real(wp), parameter :: step = 1.0e-5_wp
     real(wp) :: coupling(1,1,3,3), coordinates(3,3), displaced(3,3)
@@ -145,9 +145,9 @@ program test_c3_rocha_gradient
     enddo
 end program test_c3_rocha_gradient
 """
-        core = repository / "chempotpy" / "core"
-        support = repository / "chempotpy" / "C3" / "chempotpy_c3_rocha_dmbe_support.f90"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-c3-gradient-") as temporary:
+        core = repository / "chempeslib" / "core"
+        support = repository / "chempeslib" / "C3" / "chempeslib_c3_rocha_dmbe_support.f90"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-c3-gradient-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_c3_gradient"
@@ -157,12 +157,12 @@ end program test_c3_rocha_gradient
                     compiler,
                     "-std=f2018",
                     "-O2",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_internal_coordinates.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_internal_coordinates.f90"),
                     str(support),
                     str(driver),
                     "-o",

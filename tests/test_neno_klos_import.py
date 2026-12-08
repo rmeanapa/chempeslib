@@ -16,7 +16,7 @@ class NeNOKlosImportTests(unittest.TestCase):
     def test_python_adapter_orders_ne_n_o(self) -> None:
         """Put the rare-gas atom first and retain the N-to-O bond direction."""
 
-        from chempotpy.NeNO import check
+        from chempeslib.NeNO import check
 
         geometry = [
             ["O", 0.0, 0.0, 0.6],
@@ -43,8 +43,8 @@ class NeNOKlosImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_neno_klos_import
-    use chempotpy_kinds,        only: wp
-    use chempotpy_neno_runtime, only: evaluate_neno_vibrational_components
+    use chempeslib_kinds,        only: wp
+    use chempeslib_neno_runtime, only: evaluate_neno_vibrational_components
     implicit none
     real(wp) :: angle_degree, distance_bohr, v_difference, v_sum
     integer  :: input_status, vibrational_index
@@ -57,9 +57,9 @@ program test_neno_klos_import
     enddo
 end program test_neno_klos_import
 """
-        core = repository / "chempotpy" / "core"
-        source = repository / "chempotpy" / "NeNO"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-neno-klos-") as temporary:
+        core = repository / "chempeslib" / "core"
+        source = repository / "chempeslib" / "NeNO"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-neno-klos-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_neno_klos"
@@ -74,13 +74,13 @@ end program test_neno_klos_import
                     "-Werror",
                     "-Wno-compare-reals",
                     "-ffree-line-length-none",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_interpolation.f90"),
-                    str(core / "chempotpy_quadrature.f90"),
-                    str(core / "chempotpy_special_functions.f90"),
-                    str(source / "chempotpy_neno_parameters.f90"),
-                    str(source / "chempotpy_neno_runtime.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_interpolation.f90"),
+                    str(core / "chempeslib_quadrature.f90"),
+                    str(core / "chempeslib_special_functions.f90"),
+                    str(source / "chempeslib_neno_parameters.f90"),
+                    str(source / "chempeslib_neno_runtime.f90"),
                     str(driver),
                     "-o",
                     str(executable),

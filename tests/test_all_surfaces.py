@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from chempotpy.core.registry import discover_surface_sources
+from chempeslib.core.registry import discover_surface_sources
 from scripts.capture_library_references import (
     REGRESSION_GEOMETRY_COUNT,
     capture_source,
@@ -63,7 +63,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
         common_blocks = 0
         block_data_units = 0
         entry_points = 0
-        for source in (self.repository / "chempotpy").rglob("*.f90"):
+        for source in (self.repository / "chempeslib").rglob("*.f90"):
             text = source.read_text(errors="replace")
             definitions += len(re.findall(
                 r"(?im)^\s*subroutine\s+prepot[a-z0-9_]*\b",
@@ -124,7 +124,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             )
             with self.subTest(surface=key):
                 self.assertNotRegex(evaluator, rounded_boundary_factor)
-            if "use chempotpy_legacy_units" in evaluator.lower():
+            if "use chempeslib_legacy_units" in evaluator.lower():
                 actual_exceptions.add(key)
                 self.assertIn(
                     "published_bohr_to_angstrom => legacy_bohr_to_angstrom",
@@ -138,7 +138,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"(?:mult|matmult|matvect|mproduct)\b"
         )
         for source in sorted(
-            (self.repository / "chempotpy").rglob("*.f90")
+            (self.repository / "chempeslib").rglob("*.f90")
         ):
             with self.subTest(source=source.name):
                 self.assertIsNone(
@@ -151,7 +151,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"(?:anorm|crosprod|dotprod|sprod|xprod|xprod1)\b"
         )
         for source in sorted(
-            (self.repository / "chempotpy").rglob("*.f90")
+            (self.repository / "chempeslib").rglob("*.f90")
         ):
             with self.subTest(source=source.name):
                 self.assertIsNone(
@@ -164,7 +164,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"^\s*call\s+dsyev\b"
         )
         for source in sorted(
-            (self.repository / "chempotpy").rglob("*.f90")
+            (self.repository / "chempeslib").rglob("*.f90")
         ):
             if source.parent.name == "core":
                 continue
@@ -179,7 +179,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             r"(?:spline|splint|splnin)\b"
         )
         for source in sorted(
-            (self.repository / "chempotpy").rglob("*.f90")
+            (self.repository / "chempeslib").rglob("*.f90")
         ):
             if source.parent.name == "core":
                 continue
@@ -203,16 +203,16 @@ class AllSurfaceRegressionTests(unittest.TestCase):
                 self.assertIsNone(local_dispersion_kernel.search(source_text))
                 self.assertIsNone(local_dispersion_table.search(source_text))
                 if re.search(r"(?im)^\s*subroutine\s+d3disp\s*\(", source_text):
-                    self.assertIn("use chempotpy_dispersion", source_text)
+                    self.assertIn("use chempeslib_dispersion", source_text)
                 if "apply_activation(" in source_text or re.search(
                     r"(?im)^\s*subroutine\s+evaluate_network\s*\(",
                     source_text,
                 ):
-                    self.assertIn("use chempotpy_neural_network", source_text)
+                    self.assertIn("use chempeslib_neural_network", source_text)
 
     def test_migrated_fits_have_no_initialization_lifecycle(self) -> None:
         targets = (
-            self.repository / "chempotpy" / "H3" / "chempotpy_h3_2002_basis.f90",
+            self.repository / "chempeslib" / "H3" / "chempeslib_h3_2002_basis.f90",
             self.sources["ClH2/ClH2_LEPS_ALTG2_1996"],
             self.sources["ClH2/ClH2_LEPS_STSBLTG1_1989"],
             self.sources["ClH2/ClH2_LEPS_STSBLTG2_1989"],
@@ -327,7 +327,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
                 text = source.read_text(errors="replace")
                 self.assertRegex(
                     text,
-                    r"(?im)^\s*use\s+chempotpy_internal_coordinates,\s*"
+                    r"(?im)^\s*use\s+chempeslib_internal_coordinates,\s*"
                     r"only:\s*finalize_legacy_triatomic_surface,\s*&\s*$",
                 )
                 self.assertRegex(
@@ -447,7 +447,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
     def test_every_surface_has_one_private_owner_module(self) -> None:
         for key, source in self.sources.items():
             with self.subTest(surface=key):
-                owner = "chempotpy_{}_pes".format(
+                owner = "chempeslib_{}_pes".format(
                     re.sub(r"[^a-z0-9_]", "_", source.stem.lower())
                 )
                 text = source.read_text()
@@ -475,7 +475,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
     def test_owner_only_surfaces_have_no_external_helpers(self) -> None:
         for key, source in self.sources.items():
             with self.subTest(surface=key):
-                owner = "chempotpy_{}_pes".format(
+                owner = "chempeslib_{}_pes".format(
                     re.sub(r"[^a-z0-9_]", "_", source.stem.lower())
                 )
                 text = source.read_text()
@@ -516,7 +516,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         sources = [self.sources[key] for key in sorted(self.references)]
         with tempfile.TemporaryDirectory(
-            prefix="chempotpy-all-surfaces-"
+            prefix="chempeslib-all-surfaces-"
         ) as tmp:
             work_root = Path(tmp)
             with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

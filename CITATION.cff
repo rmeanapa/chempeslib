@@ -1,12 +1,14 @@
 cff-version: 1.2.0
 message: >-
-  If you use ChemPotPy, cite both the ChemPotPy paper and the original
-  publication for every potential energy surface used in your work.
-title: ChemPotPy
+  If you use ChemPESLib, cite this software, the original ChemPotPy paper,
+  and the original publication for every potential energy surface used in
+  your work.
+title: ChemPESLib
 abstract: >-
-  A self-contained Python and modern Fortran library of analytic potential
-  energy surfaces, diabatic potential energy matrices, gradients, and
-  nonadiabatic couplings for molecular simulations.
+  An independently maintained, self-contained Python and modern Fortran
+  library of validated analytic potential energy surfaces, diabatic potential
+  energy matrices, gradients, and nonadiabatic couplings for molecular
+  simulations.
 type: software
 authors:
   - family-names: Shu
@@ -19,10 +21,10 @@ authors:
     given-names: Donald G.
   - family-names: Meana-Paneda
     given-names: Ruben
-version: 2.0.0
-date-released: 2026-11-25
-repository-code: https://github.com/rmeanapa/chempotpy
-url: https://github.com/rmeanapa/chempotpy
+version: 3.0.0
+date-released: 2026-12-07
+repository-code: https://github.com/rmeanapa/chempeslib
+url: https://github.com/rmeanapa/chempeslib
 license: Apache-2.0
 keywords:
   - potential energy surfaces

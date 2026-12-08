@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.units import (
+from chempeslib.core.units import (
     EV_PER_ANGSTROM_TO_HARTREE_PER_BOHR,
     EV_TO_HARTREE,
 )
@@ -21,7 +21,7 @@ class CH2pDPEMImportTests(unittest.TestCase):
     def test_python_adapter_orders_hydrogen_hydrogen_carbon(self) -> None:
         """Reorder arbitrary input into the H, H, C convention of the fit."""
 
-        from chempotpy.CH2p import check
+        from chempeslib.CH2p import check
 
         geometry = [
             ["C", 1.5, 0.2, 0.0],
@@ -47,8 +47,8 @@ class CH2pDPEMImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_ch2p_3x3_dpem_import
-    use chempotpy_ch2p_3x3_dpem_2025_pes, only: evaluate
-    use chempotpy_kinds,                       only: wp
+    use chempeslib_ch2p_3x3_dpem_2025_pes, only: evaluate
+    use chempeslib_kinds,                       only: wp
     implicit none
     real(wp) :: coordinates(3,3), matrix(3,3), matrix_gradient(3,3,3,3)
     integer  :: atom, direction, input_status, state_i, state_j
@@ -62,9 +62,9 @@ program test_ch2p_3x3_dpem_import
     enddo
 end program test_ch2p_3x3_dpem_import
 """
-        core = repository / "chempotpy" / "core"
-        system = repository / "chempotpy" / "CH2p"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-ch2p-dpem-") as temporary:
+        core = repository / "chempeslib" / "core"
+        system = repository / "chempeslib" / "CH2p"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-ch2p-dpem-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_ch2p_dpem"
@@ -80,13 +80,13 @@ end program test_ch2p_3x3_dpem_import
                     "-Wno-unused-dummy-argument",
                     "-Wno-compare-reals",
                     "-ffree-line-length-none",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_neural_network.f90"),
-                    str(system / "chempotpy_ch2p_long_range.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_neural_network.f90"),
+                    str(system / "chempeslib_ch2p_long_range.f90"),
                     str(system / "CH2p_3x3_DPEM_2025.f90"),
                     str(driver),
                     "-o",

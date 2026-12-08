@@ -8,14 +8,14 @@ import unittest
 
 import numpy as np
 
-from chempotpy.core.contract import (
+from chempeslib.core.contract import (
     PESCapabilities,
     PESMetadata,
     PESRequest,
     PESResult,
     validate_coordinates,
 )
-from chempotpy.core.ipi import IPIDriver
+from chempeslib.core.ipi import IPIDriver
 
 
 INT32 = struct.Struct("=i")

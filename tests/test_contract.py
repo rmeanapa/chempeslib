@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from chempotpy.core.contract import (
+from chempeslib.core.contract import (
     PESCapabilities,
     PESContractError,
     PESMetadata,
@@ -13,7 +13,7 @@ from chempotpy.core.contract import (
     Representation,
     validate_coordinates,
 )
-from chempotpy.core.units import (
+from chempeslib.core.units import (
     BOHR_TO_ANGSTROM,
     ELECTRONVOLT_TO_INVERSE_CENTIMETER,
     ELECTRONVOLT_TO_KILOCALORIE_PER_MOLE,

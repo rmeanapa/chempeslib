@@ -14,8 +14,8 @@ concurrency:
     cancel-in-progress: true
 
 env:
-    CHEMPOTPY_JOBS: "4"
-    CHEMPOTPY_COMPILER_TEST_JOBS: "1"
+    CHEMPESLIB_JOBS: "4"
+    CHEMPESLIB_COMPILER_TEST_JOBS: "1"
 
 jobs:
     unit-tests:
@@ -59,8 +59,8 @@ jobs:
             - name: Run unittest modules concurrently
               run: |
                   python scripts/run_parallel_tests.py \
-                      --jobs "$CHEMPOTPY_JOBS" \
-                      --compiler-jobs "$CHEMPOTPY_COMPILER_TEST_JOBS"
+                      --jobs "$CHEMPESLIB_JOBS" \
+                      --compiler-jobs "$CHEMPESLIB_COMPILER_TEST_JOBS"
 
     numerical-regression:
         name: Compare all PES values (${{ matrix.os }})
@@ -184,14 +184,14 @@ jobs:
                       base_sha="$(git rev-parse HEAD^)"
                   fi
                   fixture="${RUNNER_TEMP}/all_surface_references.base.json"
-                  base_checkout="${RUNNER_TEMP}/chempotpy-base"
+                  base_checkout="${RUNNER_TEMP}/chempeslib-base"
                   git worktree add --detach "$base_checkout" "$base_sha"
                   trap 'git worktree remove --force "$base_checkout" >/dev/null 2>&1 || true' EXIT
                   (
                       cd "$base_checkout"
                       python scripts/capture_library_references.py \
                           --all \
-                          --jobs "$CHEMPOTPY_JOBS" \
+                          --jobs "$CHEMPESLIB_JOBS" \
                           --output "$fixture"
                   )
                   echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
@@ -216,7 +216,7 @@ jobs:
                   output="${RUNNER_TEMP}/numerical-regression.txt"
                   python scripts/check_numerical_regression.py \
                       --baseline "${{ steps.baseline.outputs.fixture }}" \
-                      --jobs "$CHEMPOTPY_JOBS" 2>&1 | tee "$output"
+                      --jobs "$CHEMPESLIB_JOBS" 2>&1 | tee "$output"
                   status=${PIPESTATUS[0]}
                   {
                       echo "## All PES numerical regression"

@@ -19,8 +19,8 @@ class ProtonTransferFINNImportTests(unittest.TestCase):
     def test_python_adapters_validate_and_order_compositions(self) -> None:
         """Place equivalent hydrogens before the distinct heavy atoms."""
 
-        from chempotpy.ClH4N import check as check_binary
-        from chempotpy.ClH6NO import check as check_hydrated
+        from chempeslib.ClH4N import check as check_binary
+        from chempeslib.ClH6NO import check as check_hydrated
 
         binary, binary_rank = check_binary(
             "ClH4N",
@@ -52,30 +52,30 @@ class ProtonTransferFINNImportTests(unittest.TestCase):
         fixture = json.loads(
             (repository / "tests" / "data" / "finn_proton_transfer_release.json").read_text()
         )
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         core_sources = [
-            core / "chempotpy_kinds.f90",
-            core / "chempotpy_constants.f90",
-            core / "chempotpy_units.f90",
-            core / "chempotpy_status.f90",
-            core / "chempotpy_geometry.f90",
-            core / "chempotpy_finite_difference.f90",
-            core / "chempotpy_neural_network.f90",
+            core / "chempeslib_kinds.f90",
+            core / "chempeslib_constants.f90",
+            core / "chempeslib_units.f90",
+            core / "chempeslib_status.f90",
+            core / "chempeslib_geometry.f90",
+            core / "chempeslib_finite_difference.f90",
+            core / "chempeslib_neural_network.f90",
         ]
         support = {
             "NH3_HCl_FI_NN_2026": (
-                "chempotpy_nh3_hcl_fi_nn_parameters.f90",
-                "chempotpy_nh3_hcl_fi_basis.f90",
+                "chempeslib_nh3_hcl_fi_nn_parameters.f90",
+                "chempeslib_nh3_hcl_fi_basis.f90",
             ),
             "NH3_HCl_H2O_FI_NN_2026": (
-                "chempotpy_nh3_hcl_h2o_fi_nn_parameters.f90",
-                "chempotpy_nh3_hcl_h2o_fi_basis.f90",
+                "chempeslib_nh3_hcl_h2o_fi_nn_parameters.f90",
+                "chempeslib_nh3_hcl_h2o_fi_basis.f90",
             ),
         }
         driver_template = """
 program test_finn_import
     use {module_name}, only: evaluate
-    use chempotpy_kinds, only: wp
+    use chempeslib_kinds, only: wp
     implicit none
     integer, parameter :: natoms = {atom_count}
     real(wp)           :: coupling(1,1,natoms,3), coordinates(natoms,3)
@@ -97,7 +97,7 @@ end program test_finn_import
                 for geometry in reference["geometries_angstrom"]
             ]
             with self.subTest(surface=surface), tempfile.TemporaryDirectory(
-                prefix="chempotpy-finn-"
+                prefix="chempeslib-finn-"
             ) as temporary:
                 directory = Path(temporary)
                 driver = directory / "driver.f90"
@@ -105,7 +105,7 @@ end program test_finn_import
                 driver.write_text(driver_template.format(
                     module_name=reference["module"], atom_count=atom_count
                 ))
-                system_directory = repository / "chempotpy" / system
+                system_directory = repository / "chempeslib" / system
                 compiled = subprocess.run(
                     [compiler, "-std=f2018", "-O0", "-Wall", "-Wextra", "-Werror",
                      "-Wno-unused-dummy-argument", *map(str, core_sources),

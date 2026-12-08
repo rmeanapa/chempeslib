@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile-check every CHEMPOTPY Fortran source in isolated directories."""
+"""Compile-check every CHEMPESLIB Fortran source in isolated directories."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from typing import List, Optional, Sequence
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempotpy.core.registry import SurfaceSource, discover_surface_sources
+from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 from scripts.build_pes import SUPPORT_SOURCES, core_fortran_dependencies
 
 WARNING_FLAGS = (
@@ -176,7 +176,7 @@ def main() -> int:
     if not sources:
         parser.error("no Fortran sources matched the requested scope")
 
-    with tempfile.TemporaryDirectory(prefix="chempotpy-fortran-check-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="chempeslib-fortran-check-") as tmp:
         work_root = Path(tmp)
         with concurrent.futures.ThreadPoolExecutor(
             max_workers=args.jobs

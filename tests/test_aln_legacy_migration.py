@@ -30,11 +30,11 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
         compiler = shutil.which("gfortran")
         if compiler is None:
             self.skipTest("gfortran is not available")
-        with tempfile.TemporaryDirectory(prefix="chempotpy-aln-migration-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-aln-migration-") as tmp:
             directory = Path(tmp)
             for surface_name, reference in self.references["surfaces"].items():
                 with self.subTest(surface=surface_name):
-                    source = self.repository / "chempotpy" / "Aln" / \
+                    source = self.repository / "chempeslib" / "Aln" / \
                         (surface_name + ".f90")
                     self.assertTrue(source.is_file())
                     actual = capture_source(compiler, source, directory)
@@ -66,7 +66,7 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
 
     def test_all_aln_sources_are_free_form( self ) -> None:
         fixed_sources = sorted(
-            (self.repository / "chempotpy" / "Aln").glob("*.f")
+            (self.repository / "chempeslib" / "Aln").glob("*.f")
         )
         self.assertEqual(fixed_sources, [])
 
@@ -74,7 +74,7 @@ class AlnLegacyMigrationTests( unittest.TestCase ):
         offenders = [
             "{}:{}".format(source.name, line_number)
             for source in sorted(
-                (self.repository / "chempotpy" / "Aln").glob("*.f90")
+                (self.repository / "chempeslib" / "Aln").glob("*.f90")
             )
             for line_number, line in enumerate(
                 source.read_text(errors="replace").splitlines(),

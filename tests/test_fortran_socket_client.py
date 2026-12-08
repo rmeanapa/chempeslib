@@ -8,19 +8,19 @@ import threading
 import unittest
 from pathlib import Path
 
-from chempotpy.core.socket_transport import SocketPESServer
+from chempeslib.core.socket_transport import SocketPESServer
 from tests.test_socket_transport import QuadraticSurface
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-FORTRAN_CLIENT = REPOSITORY_ROOT / "examples" / "chempotpy_socket_client.f90"
+FORTRAN_CLIENT = REPOSITORY_ROOT / "examples" / "chempeslib_socket_client.f90"
 FORTRAN_CLIENT_SUPPORT = (
     REPOSITORY_ROOT
     / "examples"
-    / "chempotpy_socket_client_support.f90"
+    / "chempeslib_socket_client_support.f90"
 )
 FORTRAN_SOCKET_WIRE = (
-    REPOSITORY_ROOT / "chempotpy" / "core" / "chempotpy_socket_wire.f90"
+    REPOSITORY_ROOT / "chempeslib" / "core" / "chempeslib_socket_wire.f90"
 )
 
 
@@ -46,8 +46,8 @@ class FortranSocketClientTests( unittest.TestCase ):
                 "-ffree-form",
                 "-J",
                 cls.temporary_directory.name,
-                str(REPOSITORY_ROOT / "chempotpy" / "core" / "chempotpy_status.f90"),
-                str(REPOSITORY_ROOT / "chempotpy" / "core" / "chempotpy_socket_wire.f90"),
+                str(REPOSITORY_ROOT / "chempeslib" / "core" / "chempeslib_status.f90"),
+                str(REPOSITORY_ROOT / "chempeslib" / "core" / "chempeslib_socket_wire.f90"),
                 str(FORTRAN_CLIENT_SUPPORT),
                 str(FORTRAN_CLIENT),
                 "-o",

@@ -1,0 +1,93 @@
+!> @brief Own the complete implementation of this aluminum PES.
+module chempeslib_aln_gol_pes
+    use chempeslib_kinds, only: wp
+    implicit none
+    private
+    public :: evaluate
+
+    contains
+
+    !> @brief Evaluate the Gollisch aluminum potential through the Python contract.
+    subroutine evaluate( coordinates_angstrom, atom_count, derivative_order, &
+            energy_ev, gradient_ev_per_angstrom, coupling_per_angstrom, status )
+        use chempeslib_status, only: chempeslib_status_t, status_derivative_unavailable
+        use chempeslib_units,  only: coordinates_to_bohr, &
+            energy_to_electronvolt
+        use chempeslib_kinds, only: wp
+        implicit none
+        type(chempeslib_status_t), intent(out), optional :: status
+        integer, parameter    :: state_count = 1
+        real(wp), intent(in)  :: coordinates_angstrom(10000,3)
+        integer, intent(in)   :: atom_count, derivative_order
+        real(wp), intent(out) :: energy_ev(state_count)
+        real(wp), intent(out) :: gradient_ev_per_angstrom( &
+            state_count,atom_count,3 )
+        real(wp), intent(out) :: coupling_per_angstrom( &
+            state_count,state_count,atom_count,3 )
+        real(wp) :: coordinates_bohr(atom_count,3), energy_hartree
+        energy_ev                = 0.0e0_wp
+        gradient_ev_per_angstrom = 0.0e0_wp
+        coupling_per_angstrom    = 0.0e0_wp
+        call coordinates_to_bohr( &
+            coordinates_angstrom(1:atom_count,:), coordinates_bohr)
+        call evaluate_gollisch(coordinates_bohr, atom_count, energy_hartree)
+        if( derivative_order == 0 )then
+            energy_ev(1) = energy_to_electronvolt(energy_hartree)
+        else
+            if( present(status) ) call status%set(status_derivative_unavailable, &
+                'requested derivatives are unavailable')
+        endif
+    end subroutine evaluate
+
+    !> @brief Evaluate the Gollisch embedded-atom aluminum cluster energy.
+    subroutine evaluate_gollisch( coordinates_bohr, atom_count, energy_hartree )
+        use chempeslib_geometry, only: cartesian_distance
+        use chempeslib_kinds,    only: wp
+        implicit none
+        real(wp), parameter :: hartree_to_ev    = 27.2113961e0_wp
+        real(wp), parameter :: bohr_to_angstrom = 0.529177249e0_wp
+        real(wp), parameter :: repulsive_scale  = 350.415e0_wp/hartree_to_ev
+        real(wp), parameter :: embedding_scale  = 10.3812e0_wp/hartree_to_ev
+        real(wp), parameter :: repulsive_decay  = 2.7338e0_wp*bohr_to_angstrom
+        ! The released source used a default-real literal here; retain its rounding.
+        real(wp), parameter   :: density_decay      = 1.3681*bohr_to_angstrom
+        real(wp), parameter   :: embedding_exponent = 0.6e0_wp
+        real(wp), intent(in)  :: coordinates_bohr(atom_count,3)
+        integer, intent(in)   :: atom_count
+        real(wp), intent(out) :: energy_hartree
+        real(wp)              :: distance_bohr
+        real(wp)              :: repulsive_sum, density_sum
+        integer               :: center_atom, neighbor_atom
+        energy_hartree = 0.0e0_wp
+        do center_atom = 1, atom_count
+            repulsive_sum = 0.0e0_wp
+            density_sum   = 0.0e0_wp
+            do neighbor_atom = 1, atom_count
+                if( center_atom /= neighbor_atom )then
+                    distance_bohr = cartesian_distance( coordinates_bohr(center_atom,:), &
+                        & coordinates_bohr(neighbor_atom,:) )
+                    repulsive_sum = repulsive_sum +exp(-distance_bohr*repulsive_decay)
+                    density_sum   = density_sum +exp(-distance_bohr*density_decay)
+                endif
+            enddo
+            energy_hartree = energy_hartree +repulsive_scale*repulsive_sum -embedding_scale*density_sum** &
+                & embedding_exponent
+        enddo
+    end subroutine evaluate_gollisch
+end module chempeslib_aln_gol_pes
+
+!> @brief Expose Aln_Gol through the Python-facing PES entry point.
+subroutine pes( coordinates_angstrom, atom_count, derivative_order, &
+        energy_ev, gradient_ev_per_angstrom, coupling_per_angstrom )
+    use chempeslib_aln_gol_pes, only: evaluate
+    use chempeslib_kinds,       only: wp
+    implicit none
+    integer, parameter    :: state_count = 1
+    real(wp), intent(in)  :: coordinates_angstrom(10000,3)
+    integer, intent(in)   :: atom_count, derivative_order
+    real(wp), intent(out) :: energy_ev(state_count)
+    real(wp), intent(out) :: gradient_ev_per_angstrom(state_count,atom_count,3)
+    real(wp), intent(out) :: coupling_per_angstrom(state_count,state_count,atom_count,3)
+    call evaluate(coordinates_angstrom, atom_count, derivative_order, energy_ev, gradient_ev_per_angstrom, &
+        & coupling_per_angstrom)
+end subroutine pes

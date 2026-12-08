@@ -14,7 +14,7 @@ import sys
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempotpy.core.registry import SurfaceSource, discover_surface_sources
+from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 
 
 README = REPOSITORY_ROOT / "README.md"

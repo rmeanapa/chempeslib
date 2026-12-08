@@ -15,7 +15,7 @@ TEMPLATE_ROOT = REPOSITORY_ROOT / "templates"
 class AddPESTests(unittest.TestCase):
     def test_scaffolds_a_pes_in_an_existing_system(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
-            package_root = Path(temporary_directory) / "chempotpy"
+            package_root = Path(temporary_directory) / "chempeslib"
             system_directory = package_root / "H3"
             system_directory.mkdir(parents=True)
             (system_directory / "__init__.py").write_text('"""H3."""\n')
@@ -34,13 +34,13 @@ class AddPESTests(unittest.TestCase):
             self.assertEqual(len(created), 1)
             source = created[0].read_text()
             self.assertEqual(source, format_source_text(source))
-            self.assertIn("module chempotpy_h3_h3_test_2026_pes", source)
+            self.assertIn("module chempeslib_h3_h3_test_2026_pes", source)
             self.assertIn("subroutine pes( x, igrad, p, g, d )", source)
-            self.assertIn("CHEMPOTPY_IMPLEMENTATION_REQUIRED", source)
+            self.assertIn("CHEMPESLIB_IMPLEMENTATION_REQUIRED", source)
 
     def test_new_system_requires_and_records_canonical_atoms(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
-            package_root = Path(temporary_directory) / "chempotpy"
+            package_root = Path(temporary_directory) / "chempeslib"
             created = scaffold_surface(
                 system="H2X",
                 surface="H2X_MODEL_2026",
@@ -62,7 +62,7 @@ class AddPESTests(unittest.TestCase):
 
     def test_refuses_to_overwrite_an_existing_surface(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
-            package_root = Path(temporary_directory) / "chempotpy"
+            package_root = Path(temporary_directory) / "chempeslib"
             system_directory = package_root / "H3"
             system_directory.mkdir(parents=True)
             (system_directory / "__init__.py").write_text('"""H3."""\n')
@@ -98,7 +98,7 @@ class AddPESTests(unittest.TestCase):
                     common_name="test",
                     reference="test reference",
                     atoms="H,X",
-                    package_root=Path(temporary_directory) / "chempotpy",
+                    package_root=Path(temporary_directory) / "chempeslib",
                     template_root=TEMPLATE_ROOT,
                 )
 

@@ -8,10 +8,26 @@ import hashlib
 from pathlib import Path
 import re
 import struct
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.format_fortran import format_source_text
+
 PROVENANCE = ROOT / "tests" / "data" / "external_parameters"
+
+
+def format_generated_source(source: str) -> str:
+    """Apply the shared formatter until generated text is reproducible."""
+
+    for _ in range(4):
+        formatted = format_source_text(source)
+        if formatted == source:
+            return formatted
+        source = formatted
+    raise RuntimeError("generated Fortran formatting did not converge")
 
 
 def digest(path: Path) -> str:
@@ -178,8 +194,8 @@ def n2o_module() -> str:
         "!",
         "! Generated from the released MMunibas/N2O-PESs/1AP/pes1.kernel.",
         "! pes1.kernel SHA-256: {}".format(digest(kernel)),
-        "module chempotpy_n2o_1ap_rkhs_2020_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_n2o_1ap_rkhs_2020_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: angular_grid, first_radial_grid, lookup_column, second_radial_grid",
@@ -189,7 +205,7 @@ def n2o_module() -> str:
     ):
         lines.extend(real_array(name, [format(value, ".17e") for value in values]))
     lines.extend(lookup_accessor([format(value, ".17e") for value in lookup_sums]))
-    lines.append("end module chempotpy_n2o_1ap_rkhs_2020_parameters")
+    lines.append("end module chempeslib_n2o_1ap_rkhs_2020_parameters")
     return "\n".join(lines)+"\n"
 
 
@@ -256,8 +272,8 @@ def heco2_module() -> str:
     for path in (one_header, two_header, one_basis, two_basis):
         lines.append("! {} SHA-256: {}".format(path.name, digest(path)))
     lines.extend((
-        "module chempotpy_heco2_mb_pip_2026_parameters",
-        "    use chempotpy_kinds, only: wp",
+        "module chempeslib_heco2_mb_pip_2026_parameters",
+        "    use chempeslib_kinds, only: wp",
         "    implicit none",
         "    private",
         "    public :: evaluate_one_body_basis, evaluate_two_body_basis",
@@ -291,7 +307,7 @@ def heco2_module() -> str:
     lines.extend(cpp_basis_assignments(two_basis, 6))
     lines.extend((
         "    end subroutine evaluate_two_body_basis",
-        "end module chempotpy_heco2_mb_pip_2026_parameters",
+        "end module chempeslib_heco2_mb_pip_2026_parameters",
     ))
     return "\n".join(lines)+"\n"
 
@@ -300,8 +316,12 @@ def generated_files() -> dict[Path, str]:
     """Return every deterministic generated output for this batch."""
 
     return {
-        ROOT / "chempotpy/N2O/chempotpy_n2o_1ap_rkhs_2020_parameters.f90": n2o_module(),
-        ROOT / "chempotpy/HeCO2/chempotpy_heco2_mb_pip_2026_parameters.f90": heco2_module(),
+        ROOT / "chempeslib/N2O/chempeslib_n2o_1ap_rkhs_2020_parameters.f90": format_generated_source(
+            n2o_module()
+        ),
+        ROOT / "chempeslib/HeCO2/chempeslib_heco2_mb_pip_2026_parameters.f90": format_generated_source(
+            heco2_module()
+        ),
     }
 
 

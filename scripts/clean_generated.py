@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove only generated CHEMPOTPY build products from known locations."""
+"""Remove only generated CHEMPESLIB build products from known locations."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ CACHE_DIRECTORY_NAME = "__pycache__"
 def main() -> int:
     """Remove generated files, module artifacts, caches, and the build tree."""
 
-    package_root = REPOSITORY_ROOT / "chempotpy"
+    package_root = REPOSITORY_ROOT / "chempeslib"
     removed = 0
     for system_directory in package_root.iterdir():
         if not system_directory.is_dir() or system_directory.name == "core":

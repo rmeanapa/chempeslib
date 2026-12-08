@@ -1,6 +1,6 @@
-# CHEMPOTPY modern Fortran style manifest
+# ChemPESLib modern Fortran style manifest
 
-This manifest is the required source style for maintained CHEMPOTPY Fortran.
+This manifest is the required source style for maintained ChemPESLib Fortran.
 It applies to new PES implementations, modernized legacy kernels, bundled core
 modules, support routines, and compatibility wrappers. Numerical preservation
 and the shared PES contract remain defined in `PES_CONTRACT.md`.
@@ -126,26 +126,26 @@ and the shared PES contract remain defined in `PES_CONTRACT.md`.
   numerical kinds, linear algebra, status handling, typed
   request/result/metadata contracts, and finite-difference validation belong
   in the bundled core.
-- Use `chempotpy_atomic_elements` for element symbols, atomic-number
+- Use `chempeslib_atomic_elements` for element symbols, atomic-number
   validation, and standard atomic masses. PES modules must not embed private
   periodic tables; surface-specific atom order and isotope choices remain
   local to the owning PES.
-- Use `symmetric_eigendecomposition` from `chempotpy_linear_algebra` for real
+- Use `symmetric_eigendecomposition` from `chempeslib_linear_algebra` for real
   symmetric matrices. PES modules must not define `diagonalize` or `eign`
   wrappers or call the low-level `DSYEV` ABI directly. The bundled core owns
   that implementation detail.
-- Use `chempotpy_interpolation` for one-dimensional cubic splines. The core
+- Use `chempeslib_interpolation` for one-dimensional cubic splines. The core
   provides both endpoint-derivative cubic splines and the historical tabulated
   relaxation spline used by the ClH2 TTGI fits; do not copy local `spline`,
   `splint`, or `splnin` procedures into a PES.
-- Import `PI` from `chempotpy_constants`; local approximations and repeated
+- Import `PI` from `chempeslib_constants`; local approximations and repeated
   mathematical-constant declarations are forbidden.
 - Each compiled PES must remain independently loadable. Core source dependencies
   are compiled into the extension rather than supplied by an external library.
 
 ## Geometry, units, and numerical expressions
 
-- Use `chempotpy_geometry` for Cartesian distances, three-dimensional cross
+- Use `chempeslib_geometry` for Cartesian distances, three-dimensional cross
   products, dot products, angle cosines, distance matrices, and atom-major
   Cartesian flattening and reshaping. Use `cross_product_3d` for a Cartesian
   cross product. Use `compute_cross_product_3d` only when a published kernel
@@ -176,29 +176,29 @@ and the shared PES contract remain defined in `PES_CONTRACT.md`.
   Cartesian components or `(state,atom,component)` and
   `(state,state,atom,component)` arrays. Do not add PES-local
   `grad_r_to_xyz`, `nac_r_to_xyz`, or Jacobian-contraction wrappers.
-- Use `chempotpy_internal_coordinates` for a supported Cartesian-to-internal
+- Use `chempeslib_internal_coordinates` for a supported Cartesian-to-internal
   evaluation workflow. A single-state triatomic distance kernel implements the
   private `evaluate_internal` contract and delegates Cartesian construction,
   canonical unit conversion, chain-rule transformation, and output packing to
   `prepare_legacy_triatomic_coordinates` and
   `finalize_legacy_triatomic_surface`.
-- Use `chempotpy_finite_difference` for centered Cartesian gradient and Hessian
+- Use `chempeslib_finite_difference` for centered Cartesian gradient and Hessian
   validation. Application and export drivers may print its results; PES
   kernels must not carry private copies of the displacement algorithm.
-- Use `chempotpy_contract` for modern `pes_metadata_t`, `pes_request_t`,
+- Use `chempeslib_contract` for modern `pes_metadata_t`, `pes_request_t`,
   `pes_result_t`, and `pes_capabilities_t` declarations. These types describe
   atomic-unit arrays without changing the historical f2py adapter ABI.
 - Do not use the generic legacy name `pot` for a newly migrated internal-coordinate
   kernel. Name the private surface equation `evaluate_internal`, or
   `evaluate_diabatic_internal` when it returns a diabatic matrix.
-- Use `chempotpy_units` for every public-boundary conversion. Its factors are
+- Use `chempeslib_units` for every public-boundary conversion. Its factors are
   derived from the versioned NIST CODATA manifest.
-- Import `wp` from `chempotpy_kinds` for modern numerical code. Declare real
+- Import `wp` from `chempeslib_kinds` for modern numerical code. Declare real
   variables as `real(wp)` and suffix explicit real literals with `_wp`.
 - Treat `real64`, `double precision`, and `real(8)` as binary64 compatibility
   declarations. Use them only at a documented external ABI boundary; do not
   introduce them into a new numerical kernel.
-- Use `chempotpy_legacy_units` only when a documented parity study proves that
+- Use `chempeslib_legacy_units` only when a documented parity study proves that
   a released coordinate scale is part of a numerically sensitive published
   fit. Import it with a descriptive local rename such as
   `published_bohr_to_angstrom => legacy_bohr_to_angstrom`.
@@ -244,9 +244,9 @@ and the shared PES contract remain defined in `PES_CONTRACT.md`.
 ## I/O and control flow
 
 - Library kernels do not write to external logical units. Diagnostics return
-  through `chempotpy_status_t`; application code decides whether and where to
+  through `chempeslib_status_t`; application code decides whether and where to
   print them.
-- Unit conversions belong to `chempotpy_units`. Import
+- Unit conversions belong to `chempeslib_units`. Import
   `hartree_to_kilocalorie_per_mole` instead of declaring a PES-local
   Hartree-to-kcal/mol approximation such as `627.5095`.
 - Use the intrinsic `matmul` for matrix-matrix and matrix-vector products.

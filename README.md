@@ -1,22 +1,30 @@
-# ChemPotPy
+# ChemPESLib
 
-**CHEMical library of POTential energy surfaces in PYthon**
+**A self-contained Python and modern Fortran library of validated potential-energy surfaces and diabatic potential-energy matrices**
 
-[![All PES numerical regression](https://github.com/rmeanapa/chempotpy/actions/workflows/all-pes-numerical-regression.yml/badge.svg?branch=main)](https://github.com/rmeanapa/chempotpy/actions/workflows/all-pes-numerical-regression.yml?query=branch%3Amain)
-[![Latest release](https://img.shields.io/github/v/release/rmeanapa/chempotpy?display_name=tag)](https://github.com/rmeanapa/chempotpy/releases/latest)
-[![License](https://img.shields.io/github/license/rmeanapa/chempotpy)](LICENSE)
-[![Submit a PES](https://img.shields.io/badge/Submit-a%20new%20PES-00a6a6)](https://github.com/rmeanapa/chempotpy/issues/new?template=new-pes.yml)
+[![All PES numerical regression](https://github.com/rmeanapa/chempeslib/actions/workflows/all-pes-numerical-regression.yml/badge.svg?branch=main)](https://github.com/rmeanapa/chempeslib/actions/workflows/all-pes-numerical-regression.yml?query=branch%3Amain)
+[![Latest release](https://img.shields.io/github/v/release/rmeanapa/chempeslib?display_name=tag)](https://github.com/rmeanapa/chempeslib/releases/latest)
+[![License](https://img.shields.io/github/license/rmeanapa/chempeslib)](LICENSE)
+[![Submit a PES](https://img.shields.io/badge/Submit-a%20new%20PES-00a6a6)](https://github.com/rmeanapa/chempeslib/issues/new?template=new-pes.yml)
 
-ChemPotPy provides callable analytic potential energy surfaces (PESs),
+ChemPESLib provides callable analytic potential energy surfaces (PESs),
 multistate surface sets, diabatic potential energy matrices, gradients, and
 couplings for molecular simulations. Python calls use Cartesian coordinates
 in angstrom, energies in electronvolt, gradients in eV/angstrom, and
 nonadiabatic couplings in 1/angstrom.
 
-The original library was created by Yinan Shu, Zoltan Varga, Dayou Zhang, and
-Donald G. Truhlar at the University of Minnesota. This maintained fork is led
-by Ruben Meana-Paneda. Its modernization history and developer-facing design
-are documented in [docs/MODERNIZATION.md](docs/MODERNIZATION.md).
+ChemPESLib is the independently maintained successor to ChemPotPy, which was
+created by Yinan Shu, Zoltan Varga, Dayou Zhang, and Donald G. Truhlar at the
+University of Minnesota. ChemPESLib is led by Ruben Meana-Paneda and preserves
+the scientific provenance and citations of the original project and every
+included surface.
+
+ChemPESLib uses its own `chempeslib` Python package, command names, Fortran
+module namespace, and versioned wire identity. It does not install aliases for
+the former project namespace. The clean-break naming contract is documented in
+[the ChemPESLib project identity](docs/PROJECT_IDENTITY.md); modernization
+history and developer-facing design remain in
+[docs/MODERNIZATION.md](docs/MODERNIZATION.md).
 
 ## Supported systems
 
@@ -284,10 +292,10 @@ The recommended installation builds the modern Fortran extensions in a
 dedicated conda environment:
 
 ```bash
-git clone https://github.com/rmeanapa/chempotpy.git
-cd chempotpy
+git clone https://github.com/rmeanapa/chempeslib.git
+cd chempeslib
 conda env create --file environment.yml
-conda activate chempotpy
+conda activate chempeslib
 python -m pip install -e .
 make build
 ```
@@ -316,17 +324,17 @@ compilation and numerical regression jobs run alongside them.
 To explore the installed catalog:
 
 ```python
-import chempotpy
+import chempeslib
 
-chempotpy.system()          # list chemical systems
-chempotpy.list("H3")       # list surfaces for one system
-chempotpy.detail("H3")     # show references and capabilities
+chempeslib.system()          # list chemical systems
+chempeslib.list("H3")       # list surfaces for one system
+chempeslib.detail("H3")     # show references and capabilities
 ```
 
 ### First calculation
 
 ```python
-import chempotpy
+import chempeslib
 
 geometry = [
     ["H", 0.00, 0.00, 0.00],
@@ -334,8 +342,8 @@ geometry = [
     ["H", 1.45, 0.20, 0.00],
 ]
 
-energy = chempotpy.p("H3", "H3_GEN_A2_2002", geometry)
-energy, numerical_gradient = chempotpy.pn(
+energy = chempeslib.p("H3", "H3_GEN_A2_2002", geometry)
+energy, numerical_gradient = chempeslib.pn(
     "H3", "H3_GEN_A2_2002", geometry
 )
 ```
@@ -355,27 +363,28 @@ a DPEM by symmetric diagonalization and the Hellmann-Feynman gradient.
 List the exact `SYSTEM/SURFACE` keys:
 
 ```bash
-chempotpy-provider list
+chempeslib-provider list
 ```
 
-Run the persistent CHEMPOTPY socket service:
+Run the persistent ChemPESLib socket service. The native wire contract uses
+the `chempeslib-pes` identity and protocol version 2:
 
 ```bash
-chempotpy-provider socket H3 H3_GEN_A2_2002 --host 127.0.0.1 --port 8021
+chempeslib-provider socket H3 H3_GEN_A2_2002 --host 127.0.0.1 --port 8021
 ```
 
 The repository includes a standalone client that demonstrates the complete
 socket-to-socket exchange. Start a two-state provider in the first terminal:
 
 ```bash
-chempotpy-provider socket YRH YRH_LEPS_ModelSurface \
+chempeslib-provider socket YRH YRH_LEPS_ModelSurface \
     --host 127.0.0.1 --port 8021
 ```
 
 Then send an XYZ geometry from a second terminal:
 
 ```bash
-chempotpy-socket-client YRH YRH_LEPS_ModelSurface examples/YRH.xyz \
+chempeslib-socket-client YRH YRH_LEPS_ModelSurface examples/YRH.xyz \
     --host 127.0.0.1 --port 8021 --units angstrom \
     --output YRH_result.json
 ```
@@ -404,18 +413,18 @@ invoke Python on the client side. Compile it on Linux or macOS with:
 mkdir -p build/socket-client
 gfortran -std=f2018 -O2 -ffree-form \
     -J build/socket-client \
-    chempotpy/core/chempotpy_status.f90 \
-    chempotpy/core/chempotpy_socket_wire.f90 \
-    examples/chempotpy_socket_client_support.f90 \
-    examples/chempotpy_socket_client.f90 \
-    -o build/socket-client/chempotpy_socket_client
+    chempeslib/core/chempeslib_status.f90 \
+    chempeslib/core/chempeslib_socket_wire.f90 \
+    examples/chempeslib_socket_client_support.f90 \
+    examples/chempeslib_socket_client.f90 \
+    -o build/socket-client/chempeslib_socket_client
 ```
 
 With the YRH provider still running in the other terminal, request the same
 complete evaluation with:
 
 ```bash
-./build/socket-client/chempotpy_socket_client \
+./build/socket-client/chempeslib_socket_client \
     YRH YRH_LEPS_ModelSurface examples/YRH.xyz \
     127.0.0.1 8021 adiabatic angstrom 1e-3
 ```
@@ -434,7 +443,7 @@ as the sixth positional argument to the Fortran client.
 Connect the same surface as an [i-PI](https://ipi-code.org/) force driver:
 
 ```bash
-chempotpy-provider ipi H3 H3_GEN_A2_2002 \
+chempeslib-provider ipi H3 H3_GEN_A2_2002 \
     --host 127.0.0.1 --port 31415 --state 0
 ```
 
@@ -442,8 +451,8 @@ Run it as a [MolSSI Driver Interface](https://molssi-mdi.github.io/MDI_Library/)
 engine after installing the optional `pymdi` package:
 
 ```bash
-chempotpy-provider mdi H3 H3_GEN_A2_2002 --state 0 \
-    --mdi-options='-name CHEMPOTPY -role ENGINE -method TCP -port 8021'
+chempeslib-provider mdi H3 H3_GEN_A2_2002 --state 0 \
+    --mdi-options='-name CHEMPESLIB -role ENGINE -method TCP -port 8021'
 ```
 
 `Aln`, `AlmHn`, and `SiOH` have variable compositions and therefore also
@@ -455,10 +464,10 @@ native protocol and supported i-PI/MDI quantities.
 
 The exporter supports two distinct standalone workflows. The first evaluates a
 PES directly inside one process and contains no communication code. The second
-adds the native CHEMPOTPY socket protocol so a separate program can request PES
+adds the native ChemPESLib socket protocol so a separate program can request PES
 evaluations. In both cases, the generated Fortran contains the selected PES,
 all fit parameters, PES-specific support, and every required core module. The
-compiled program does not need an installed CHEMPOTPY package or Python.
+compiled program does not need an installed `chempeslib` package or Python.
 
 Use the unambiguous `SYSTEM/SURFACE` selector whenever a surface name is shared
 by more than one system. Variable-composition systems such as `Aln`, `AlmHn`,
@@ -549,11 +558,11 @@ implementation as the server and does not invoke Python:
 mkdir -p build/socket-client
 gfortran -std=f2018 -O2 -ffree-form \
     -J build/socket-client \
-    chempotpy/core/chempotpy_status.f90 \
-    chempotpy/core/chempotpy_socket_wire.f90 \
-    examples/chempotpy_socket_client_support.f90 \
-    examples/chempotpy_socket_client.f90 \
-    -o build/socket-client/chempotpy_socket_client
+    chempeslib/core/chempeslib_status.f90 \
+    chempeslib/core/chempeslib_socket_wire.f90 \
+    examples/chempeslib_socket_client_support.f90 \
+    examples/chempeslib_socket_client.f90 \
+    -o build/socket-client/chempeslib_socket_client
 ```
 
 Start the server in terminal 1:
@@ -575,7 +584,7 @@ printf '%s\n' \
     'H 1.86 0.22 0.00' \
     > build/OH2-client/OH2.xyz
 
-./build/socket-client/chempotpy_socket_client \
+./build/socket-client/chempeslib_socket_client \
     OH2 OH2_LEPS_JW1977 build/OH2-client/OH2.xyz \
     127.0.0.1 8021 adiabatic angstrom 1e-3
 ```
@@ -591,7 +600,7 @@ be mixed in either direction.
 
 You do not need to know Git, Python, or modern Fortran to contribute a surface.
 The easiest route is the
-[new PES submission form](https://github.com/rmeanapa/chempotpy/issues/new?template=new-pes.yml).
+[new PES submission form](https://github.com/rmeanapa/chempeslib/issues/new?template=new-pes.yml).
 Provide the original source and parameter files, the scientific reference,
 the atom order and units, and any example geometries with known results. The
 maintainers will review the scientific provenance, modernize the source, add
@@ -612,13 +621,13 @@ python scripts/add_pes.py SYSTEM SURFACE_NAME \
     --reference "AUTHORS, JOURNAL, YEAR"
 ```
 
-Ordinary [GitHub issues](https://github.com/rmeanapa/chempotpy/issues) remain
+Ordinary [GitHub issues](https://github.com/rmeanapa/chempeslib/issues) remain
 available for bug reports and questions.
 
 ## Citation
 
-When using ChemPotPy, cite the library paper and the original publication for
-each selected potential energy surface:
+When using ChemPESLib, cite the original ChemPotPy library paper and the
+original publication for each selected potential energy surface:
 
 > Y. Shu, Z. Varga, D. Zhang, and D. G. Truhlar, “ChemPotPy: A Python Library
 > for Analytic Representations of Potential Energy Surfaces and Diabatic
@@ -627,13 +636,15 @@ each selected potential energy surface:
 
 ## Documentation
 
+- [Project identity and namespace migration](docs/PROJECT_IDENTITY.md)
 - [Modernization and validation](docs/MODERNIZATION.md)
 - [PES interface contract](docs/PES_CONTRACT.md)
 - [Fortran style](docs/FORTRAN_STYLE.md)
 - [PES import evidence](docs/PES_IMPORTS.md)
 - [Submit a PES](docs/SUBMIT_A_PES.md)
 - [Contribution guide](CONTRIBUTING.md)
-- [Version 2.0 release notes](docs/releases/2.0.0.md)
+- [Version 3.0 release notes](docs/releases/3.0.0.md)
+- [Archived version 2.0 release notes](docs/releases/2.0.0.md)
 - [License](LICENSE)
 
 ## Detailed potential energy surface catalog

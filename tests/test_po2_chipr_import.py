@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.units import EV_TO_HARTREE
+from chempeslib.core.units import EV_TO_HARTREE
 
 
 class PO2CHIPRImportTests(unittest.TestCase):
@@ -18,7 +18,7 @@ class PO2CHIPRImportTests(unittest.TestCase):
     def test_python_adapter_orders_phosphorus_then_oxygen(self) -> None:
         """Place phosphorus first while retaining equivalent-oxygen order."""
 
-        from chempotpy.PO2 import check
+        from chempeslib.PO2 import check
 
         geometry = [
             ["O", 1.0, 0.0, 0.0],
@@ -45,8 +45,8 @@ class PO2CHIPRImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_po2_chipr_import
-    use chempotpy_po2_chipr_2023_pes, only: evaluate
-    use chempotpy_kinds,              only: wp
+    use chempeslib_po2_chipr_2023_pes, only: evaluate
+    use chempeslib_kinds,              only: wp
     implicit none
     real(wp) :: coupling(1,1,3,3), coordinates(3,3), energy(1), gradient(1,3,3)
     integer  :: atom, direction, input_status
@@ -58,9 +58,9 @@ program test_po2_chipr_import
     enddo
 end program test_po2_chipr_import
 """
-        core = repository / "chempotpy" / "core"
-        source = repository / "chempotpy" / "PO2" / "PO2_CHIPR_2023.f90"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-po2-chipr-") as temporary:
+        core = repository / "chempeslib" / "core"
+        source = repository / "chempeslib" / "PO2" / "PO2_CHIPR_2023.f90"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-po2-chipr-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_po2_chipr"
@@ -74,13 +74,13 @@ end program test_po2_chipr_import
                     "-Wextra",
                     "-Werror",
                     "-Wno-unused-dummy-argument",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_internal_coordinates.f90"),
-                    str(core / "chempotpy_finite_difference.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_internal_coordinates.f90"),
+                    str(core / "chempeslib_finite_difference.f90"),
                     str(source),
                     str(driver),
                     "-o",

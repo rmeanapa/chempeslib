@@ -16,9 +16,9 @@ class QuantumModelLibPolynomialImportTests(unittest.TestCase):
     def test_python_adapters_validate_each_composition(self) -> None:
         """Order the three new tetratomic systems deterministically."""
 
-        from chempotpy.H2NSi import check as check_h2nsi
-        from chempotpy.H2SiN import check as check_h2sin
-        from chempotpy.HNNHp import check as check_hnnhp
+        from chempeslib.H2NSi import check as check_h2nsi
+        from chempeslib.H2SiN import check as check_h2sin
+        from chempeslib.HNNHp import check as check_hnnhp
 
         h2sin, _ = check_h2sin(
             "H2SiN", "H2SiN_RCCSDT_F12a_2011",
@@ -46,18 +46,18 @@ class QuantumModelLibPolynomialImportTests(unittest.TestCase):
         fixture = json.loads(
             (repository / "tests" / "data" / "qml_polynomial_release.json").read_text()
         )
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         common_sources = [
-            core / "chempotpy_kinds.f90", core / "chempotpy_constants.f90",
-            core / "chempotpy_units.f90", core / "chempotpy_status.f90",
-            core / "chempotpy_geometry.f90", core / "chempotpy_internal_coordinates.f90",
-            core / "chempotpy_finite_difference.f90", core / "chempotpy_polynomials.f90",
+            core / "chempeslib_kinds.f90", core / "chempeslib_constants.f90",
+            core / "chempeslib_units.f90", core / "chempeslib_status.f90",
+            core / "chempeslib_geometry.f90", core / "chempeslib_internal_coordinates.f90",
+            core / "chempeslib_finite_difference.f90", core / "chempeslib_polynomials.f90",
         ]
         driver_template = """
 program test_qml_polynomial
     use {module},        only: evaluate
-    use chempotpy_kinds, only: wp
-    use chempotpy_units, only: hartree_to_electronvolt
+    use chempeslib_kinds, only: wp
+    use chempeslib_units, only: hartree_to_electronvolt
     implicit none
     real(wp) :: coupling(1,1,{natoms},3), gradient(1,{natoms},3)
     real(wp) :: potential(1), coordinates({natoms},3)
@@ -69,7 +69,7 @@ program test_qml_polynomial
     write(*,'(ES26.17E3)') potential(1)/hartree_to_electronvolt
 end program test_qml_polynomial
 """
-        with tempfile.TemporaryDirectory(prefix="chempotpy-qml-polynomial-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-qml-polynomial-") as temporary:
             directory = Path(temporary)
             for case in fixture["cases"]:
                 with self.subTest(surface=case["surface"]):
@@ -77,7 +77,7 @@ end program test_qml_polynomial
                     driver = directory / "driver.f90"
                     executable = directory / "test_qml_polynomial"
                     driver.write_text(driver_template.format(module=case["module"], natoms=natoms))
-                    system_directory = repository / "chempotpy" / case["system"]
+                    system_directory = repository / "chempeslib" / case["system"]
                     compiled = subprocess.run(
                         [compiler, "-std=f2018", "-O2", "-Wall", "-Wextra", "-Werror",
                          "-Wno-unused-dummy-argument", *(str(path) for path in common_sources),

@@ -118,13 +118,13 @@ class AlnSmallModernizationTests( unittest.TestCase ):
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
 
-        with tempfile.TemporaryDirectory(prefix="chempotpy-aln-small-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-aln-small-") as tmp:
             directory = Path(tmp)
             for surface_name, expected in RELEASED_ENERGIES.items():
                 with self.subTest(surface=surface_name):
                     source = (
                         repository
-                        / "chempotpy"
+                        / "chempeslib"
                         / "Aln"
                         / (surface_name + ".f90")
                     )

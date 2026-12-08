@@ -11,9 +11,9 @@ from pathlib import Path
 class FortranCoreTests( unittest.TestCase ):
     def test_atomic_element_data_has_one_core_owner( self ) -> None:
         repository = Path(__file__).resolve().parents[1]
-        owner = repository / "chempotpy" / "core" / "chempotpy_atomic_elements.f90"
+        owner = repository / "chempeslib" / "core" / "chempeslib_atomic_elements.f90"
         self.assertTrue(owner.is_file())
-        for source in sorted((repository / "chempotpy").rglob("*.f90")):
+        for source in sorted((repository / "chempeslib").rglob("*.f90")):
             text = source.read_text(errors="replace").lower()
             if source != owner:
                 self.assertNotIn("periodic_1(7,32)", text, str(source))
@@ -25,7 +25,7 @@ class FortranCoreTests( unittest.TestCase ):
     def test_placeholder_legacy_variable_names_are_absent( self ) -> None:
         repository = Path(__file__).resolve().parents[1]
         pattern = re.compile(r"\blegacy_[dgxpu]\b", re.IGNORECASE)
-        for source in sorted((repository / "chempotpy").rglob("*.f90")):
+        for source in sorted((repository / "chempeslib").rglob("*.f90")):
             match = pattern.search(source.read_text(errors="replace"))
             self.assertIsNone(match, str(source))
 
@@ -36,9 +36,9 @@ class FortranCoreTests( unittest.TestCase ):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         with tempfile.TemporaryDirectory(
-            prefix="chempotpy-quad-precision-"
+            prefix="chempeslib-quad-precision-"
         ) as tmp:
             directory = Path(tmp)
             probe = directory / "probe.f90"
@@ -65,9 +65,9 @@ end program probe_quad_kind
             ).stdout.strip())
             if quad_kind <= 0:
                 self.skipTest("compiler has no requested quadruple real kind")
-            kinds = directory / "chempotpy_kinds.f90"
+            kinds = directory / "chempeslib_kinds.f90"
             kinds.write_text(
-                (core / "chempotpy_kinds.f90").read_text().replace(
+                (core / "chempeslib_kinds.f90").read_text().replace(
                     "wp = dp", "wp = qp"
                 )
             )
@@ -75,9 +75,9 @@ end program probe_quad_kind
             executable = directory / "test_quad_precision"
             driver.write_text("""\
 program test_quad_precision
-    use chempotpy_aln_er_pes, only: evaluate
-    use chempotpy_kinds, only: wp
-    use chempotpy_units, only: angstrom_to_bohr, bohr_to_angstrom
+    use chempeslib_aln_er_pes, only: evaluate
+    use chempeslib_kinds, only: wp
+    use chempeslib_units, only: angstrom_to_bohr, bohr_to_angstrom
     implicit none
     real(wp) :: coordinates(10000,3), energy(1)
     real(wp) :: gradient(1,2,3), coupling(1,1,2,3)
@@ -98,13 +98,13 @@ end program test_quad_precision
                 [
                     compiler,
                     str(kinds),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_geometry.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_contract.f90"),
-                    str(core / "chempotpy_finite_difference.f90"),
-                    str(repository / "chempotpy" / "Aln" / "Aln_ER.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_geometry.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_contract.f90"),
+                    str(core / "chempeslib_finite_difference.f90"),
+                    str(repository / "chempeslib" / "Aln" / "Aln_ER.f90"),
                     str(driver),
                     "-o",
                     str(executable),
@@ -121,15 +121,15 @@ end program test_quad_precision
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         driver_source = """\
 program test_model_utilities
-    use chempotpy_dispersion, only: evaluate_d3_bj_dispersion, tang_toennies_damping
-    use chempotpy_kinds, only: wp
-    use chempotpy_neural_network, only: activation_linear, activation_logistic, activation_tanh, &
+    use chempeslib_dispersion, only: evaluate_d3_bj_dispersion, tang_toennies_damping
+    use chempeslib_kinds, only: wp
+    use chempeslib_neural_network, only: activation_linear, activation_logistic, activation_tanh, &
         apply_activation, evaluate_minmax_two_hidden_tanh_network, evaluate_three_hidden_tanh_network, &
         evaluate_two_hidden_network
-    use chempotpy_sgdml, only: evaluate_matern52_sgdml
+    use chempeslib_sgdml, only: evaluate_matern52_sgdml
     implicit none
     integer  :: atomic_numbers(2)
     real(wp) :: c6(1), distance(1), derivative(1), energy, energy_minus, energy_plus
@@ -209,7 +209,7 @@ program test_model_utilities
 end program test_model_utilities
 """
         with tempfile.TemporaryDirectory(
-            prefix="chempotpy-model-utilities-"
+            prefix="chempeslib-model-utilities-"
         ) as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
@@ -218,12 +218,12 @@ end program test_model_utilities
             subprocess.run(
                 [
                     compiler,
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(core / "chempotpy_dispersion.f90"),
-                    str(core / "chempotpy_neural_network.f90"),
-                    str(core / "chempotpy_sgdml.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(core / "chempeslib_dispersion.f90"),
+                    str(core / "chempeslib_neural_network.f90"),
+                    str(core / "chempeslib_sgdml.f90"),
                     str(driver),
                     "-o",
                     str(executable),
@@ -242,11 +242,11 @@ end program test_model_utilities
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         driver_source = """\
 program test_rkhs_mixed_radial_powers
-    use chempotpy_kinds, only: wp
-    use chempotpy_rkhs, only: evaluate_ts2_rp2_3d, evaluate_ts2_rp26_3d
+    use chempeslib_kinds, only: wp
+    use chempeslib_rkhs, only: evaluate_ts2_rp2_3d, evaluate_ts2_rp26_3d
     implicit none
     real(wp), parameter :: step = 1.0e-6_wp
     real(wp) :: angular_grid(2), coefficients(8), derivative(3), finite_difference
@@ -279,7 +279,7 @@ program test_rkhs_mixed_radial_powers
         error stop 'm=6 RKHS compatibility wrapper failed'
 end program test_rkhs_mixed_radial_powers
 """
-        with tempfile.TemporaryDirectory(prefix="chempotpy-rkhs-core-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-rkhs-core-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_rkhs"
@@ -291,8 +291,8 @@ end program test_rkhs_mixed_radial_powers
                     "-Wall",
                     "-Wextra",
                     "-Werror",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_rkhs.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_rkhs.f90"),
                     str(driver),
                     "-o",
                     str(executable),
@@ -309,59 +309,59 @@ end program test_rkhs_mixed_radial_powers
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
+        core = repository / "chempeslib" / "core"
         source_names = (
-            "chempotpy_kinds.f90",
-            "chempotpy_atomic_elements.f90",
-            "chempotpy_constants.f90",
-            "chempotpy_units.f90",
-            "chempotpy_legacy_units.f90",
-            "chempotpy_geometry.f90",
-            "chempotpy_interpolation.f90",
-            "chempotpy_quadrature.f90",
-            "chempotpy_special_functions.f90",
-            "chempotpy_linear_algebra.f90",
-            "chempotpy_dsyev.f90",
-            "chempotpy_internal_coordinates.f90",
-            "chempotpy_legacy_coordinates.f90",
-            "chempotpy_status.f90",
-            "chempotpy_contract.f90",
-            "chempotpy_finite_difference.f90",
+            "chempeslib_kinds.f90",
+            "chempeslib_atomic_elements.f90",
+            "chempeslib_constants.f90",
+            "chempeslib_units.f90",
+            "chempeslib_legacy_units.f90",
+            "chempeslib_geometry.f90",
+            "chempeslib_interpolation.f90",
+            "chempeslib_quadrature.f90",
+            "chempeslib_special_functions.f90",
+            "chempeslib_linear_algebra.f90",
+            "chempeslib_dsyev.f90",
+            "chempeslib_internal_coordinates.f90",
+            "chempeslib_legacy_coordinates.f90",
+            "chempeslib_status.f90",
+            "chempeslib_contract.f90",
+            "chempeslib_finite_difference.f90",
         )
         driver_source = """
 program test_fortran_core
-    use chempotpy_atomic_elements, only: all_atomic_numbers_valid, atomic_mass_u, atomic_number, atomic_symbol, &
+    use chempeslib_atomic_elements, only: all_atomic_numbers_valid, atomic_mass_u, atomic_number, atomic_symbol, &
         is_valid_atomic_number, is_valid_atomic_symbol
-    use chempotpy_contract, only: pes_metadata_t, pes_request_t, pes_result_t, &
+    use chempeslib_contract, only: pes_metadata_t, pes_request_t, pes_result_t, &
         representation_adiabatic
-    use chempotpy_finite_difference, only: central_finite_difference, central_finite_difference_gradient
-    use chempotpy_geometry, only: all_pair_distance_jacobian, all_pair_distances, &
+    use chempeslib_finite_difference, only: central_finite_difference, central_finite_difference_gradient
+    use chempeslib_geometry, only: all_pair_distance_jacobian, all_pair_distances, &
         all_pair_distances_and_jacobian, cartesian_distance, compute_cross_product_3d, compute_dot_product_3d, &
         cosine_between_vectors, cross_product_3d, dot_product_3d, fill_distance_matrix, &
         flatten_cartesian_coordinates, ordered_pair_distance_jacobian, ordered_pair_distances, &
         reshape_cartesian_coordinates, &
         transform_internal_gradient_to_cartesian, triatomic_distance_jacobian
-    use chempotpy_internal_coordinates, only: finalize_legacy_triatomic_surface, &
+    use chempeslib_internal_coordinates, only: finalize_legacy_triatomic_surface, &
         prepare_legacy_triatomic_coordinates, rigid_diatom_jacobi_coordinates
-    use chempotpy_interpolation, only: cubic_spline_coefficients, cubic_spline_polynomial_coefficients, &
+    use chempeslib_interpolation, only: cubic_spline_coefficients, cubic_spline_polynomial_coefficients, &
         evaluate_cubic_spline, evaluate_cubic_spline_polynomial, evaluate_tabulated_cubic_spline, &
         prepare_tabulated_cubic_spline
-    use chempotpy_kinds, only: dp, real32, real64, sp, wp
-    use chempotpy_linear_algebra, only: symmetric_eigendecomposition
-    use chempotpy_quadrature, only: gauss_legendre_rule
-    use chempotpy_special_functions, only: associated_legendre_polynomial
-    use chempotpy_constants, only: codata_adjustment_year, PI
-    use chempotpy_legacy_coordinates, only: cartesian_to_potlib_coordinates, &
+    use chempeslib_kinds, only: dp, real32, real64, sp, wp
+    use chempeslib_linear_algebra, only: symmetric_eigendecomposition
+    use chempeslib_quadrature, only: gauss_legendre_rule
+    use chempeslib_special_functions, only: associated_legendre_polynomial
+    use chempeslib_constants, only: codata_adjustment_year, PI
+    use chempeslib_legacy_coordinates, only: cartesian_to_potlib_coordinates, &
         legacy_triatomic_distances_to_bohr, triatomic_distances_to_bohr
-    use chempotpy_legacy_units, only: legacy_bohr_to_angstrom, &
+    use chempeslib_legacy_units, only: legacy_bohr_to_angstrom, &
         legacy_coordinates_to_bohr, legacy_energy_to_electronvolt, &
         legacy_gradient_to_electronvolt_per_angstrom, &
         legacy_hartree_to_electronvolt
-    use chempotpy_status, only: chempotpy_status_t, &
+    use chempeslib_status, only: chempeslib_status_t, &
         status_derivative_unavailable, status_internal_error, &
         status_invalid_input, status_model_unavailable, &
         status_numerical_error, status_success
-    use chempotpy_units, only: angstrom_to_bohr, bohr_to_angstrom, &
+    use chempeslib_units, only: angstrom_to_bohr, bohr_to_angstrom, &
         electronvolt_to_hartree, electronvolt_to_inverse_centimeter, &
         hartree_per_bohr_to_ev_per_angstrom, hartree_to_electronvolt, &
         hartree_to_inverse_centimeter, hartree_to_kilocalorie_per_mole
@@ -389,7 +389,7 @@ program test_fortran_core
     real(wp) :: polynomial_coordinates(4), polynomial_values(4), polynomial_first(4)
     real(wp) :: polynomial_second(4), polynomial_third(4), quadrature_nodes(4), quadrature_weights(4)
     real(wp) :: jacobi_cosine, jacobi_distance, spline_value, spline_first_value, spline_second_value
-    type(chempotpy_status_t) :: evaluation_status
+    type(chempeslib_status_t) :: evaluation_status
     logical                  :: jacobi_valid
     integer                  :: conversion_status, i, j, solver_status
 
@@ -745,13 +745,13 @@ program test_fortran_core
     subroutine test_quadratic_evaluator( coordinates, values, status )
         real(wp), intent(in)                    :: coordinates(:,:)
         real(wp), intent(out)                   :: values(:)
-        type(chempotpy_status_t), intent(inout) :: status
+        type(chempeslib_status_t), intent(inout) :: status
         values(1) = sum(coordinates*coordinates)
         values(2) = sum(coordinates)
     end subroutine test_quadratic_evaluator
 end program test_fortran_core
 """
-        with tempfile.TemporaryDirectory(prefix="chempotpy-fortran-core-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-fortran-core-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_fortran_core"

@@ -15,7 +15,7 @@ from typing import Sequence
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempotpy.core.registry import discover_surface_sources  # noqa: E402
+from chempeslib.core.registry import discover_surface_sources  # noqa: E402
 
 
 def extension_artifacts(output_root: Path, system: str, surface: str) -> Sequence[Path]:
@@ -87,7 +87,7 @@ def main() -> int:
             external_numerical_links.append(str(artifact))
         source_text = source.path.read_text(errors="replace")
         if re.search(
-            r"\b(?:call\s+dsyev|use\s+chempotpy_linear_algebra)\b",
+            r"\b(?:call\s+dsyev|use\s+chempeslib_linear_algebra)\b",
             source_text,
             flags=re.IGNORECASE,
         ):

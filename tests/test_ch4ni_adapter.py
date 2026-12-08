@@ -66,13 +66,13 @@ class CH4NiAdapterTests(unittest.TestCase):
         if compiler is None:
             self.skipTest("gfortran is not available")
         repository = Path(__file__).resolve().parents[1]
-        core = repository / "chempotpy" / "core"
-        system = repository / "chempotpy" / "CH4Ni"
+        core = repository / "chempeslib" / "core"
+        system = repository / "chempeslib" / "CH4Ni"
         driver_source = """
 program test_ch4ni_release
-    use chempotpy_ch4ni_runtime, only: evaluate_ch4ni_energy
-    use chempotpy_kinds,         only: wp
-    use chempotpy_units,         only: bohr_to_angstrom
+    use chempeslib_ch4ni_runtime, only: evaluate_ch4ni_energy
+    use chempeslib_kinds,         only: wp
+    use chempeslib_units,         only: bohr_to_angstrom
     implicit none
     real(wp) :: components(2), coordinates_bohr(5,3), energy
     integer  :: atom, geometry, geometry_count
@@ -92,7 +92,7 @@ end program test_ch4ni_release
                 " ".join("{:.16e}".format(value) for value in atom)
                 for atom in geometry
             )
-        with tempfile.TemporaryDirectory(prefix="chempotpy-ch4ni-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="chempeslib-ch4ni-") as tmp:
             directory = Path(tmp)
             driver = directory / "driver.f90"
             executable = directory / "test_ch4ni"
@@ -104,11 +104,11 @@ end program test_ch4ni_release
                     "-Wall",
                     "-Wextra",
                     "-Werror",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
-                    str(system / "chempotpy_ch4ni_ni111_parameters.f90"),
-                    str(system / "chempotpy_ch4ni_runtime.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
+                    str(system / "chempeslib_ch4ni_ni111_parameters.f90"),
+                    str(system / "chempeslib_ch4ni_runtime.f90"),
                     str(driver),
                     "-o",
                     str(executable),

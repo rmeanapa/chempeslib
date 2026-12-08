@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chempotpy.core.units import (
+from chempeslib.core.units import (
     BOHR_TO_ANGSTROM,
     EV_PER_ANGSTROM_TO_HARTREE_PER_BOHR,
     EV_TO_HARTREE,
@@ -26,7 +26,7 @@ class H4BMKPImportTests(unittest.TestCase):
     def test_python_adapter_accepts_four_equivalent_hydrogens(self) -> None:
         """Keep equivalent hydrogen atoms in the caller's order."""
 
-        from chempotpy.H4 import check
+        from chempeslib.H4 import check
 
         geometry = [
             ["H", 0.0, 0.0, -0.5],
@@ -50,8 +50,8 @@ class H4BMKPImportTests(unittest.TestCase):
         )
         driver_source = """
 program test_h4_bmkp_import
-    use chempotpy_h4_bmkp_2002_pes, only: evaluate
-    use chempotpy_kinds,             only: wp
+    use chempeslib_h4_bmkp_2002_pes, only: evaluate
+    use chempeslib_kinds,             only: wp
     implicit none
     real(wp) :: coupling(1,1,4,3), coordinates(4,3), energy(1), gradient(1,4,3)
     integer  :: atom, direction, input_status
@@ -64,9 +64,9 @@ program test_h4_bmkp_import
     enddo
 end program test_h4_bmkp_import
 """
-        core = repository / "chempotpy" / "core"
-        source = repository / "chempotpy" / "H4" / "H4_BMKP_2002.f90"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-h4-bmkp-") as temporary:
+        core = repository / "chempeslib" / "core"
+        source = repository / "chempeslib" / "H4" / "H4_BMKP_2002.f90"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-h4-bmkp-") as temporary:
             directory = Path(temporary)
             driver = directory / "driver.f90"
             executable = directory / "test_h4_bmkp"
@@ -81,10 +81,10 @@ end program test_h4_bmkp_import
                     "-Werror",
                     "-Wno-unused-dummy-argument",
                     "-Wno-compare-reals",
-                    str(core / "chempotpy_kinds.f90"),
-                    str(core / "chempotpy_status.f90"),
-                    str(core / "chempotpy_constants.f90"),
-                    str(core / "chempotpy_units.f90"),
+                    str(core / "chempeslib_kinds.f90"),
+                    str(core / "chempeslib_status.f90"),
+                    str(core / "chempeslib_constants.f90"),
+                    str(core / "chempeslib_units.f90"),
                     str(source),
                     str(driver),
                     "-o",

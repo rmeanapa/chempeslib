@@ -13,13 +13,17 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chempotpy.core.registry import ENTRY_POINT_PATTERN, SurfaceSource
+from chempeslib.core.registry import (
+    ENTRY_POINT_PATTERN,
+    SurfaceSource,
+    discover_surface_sources,
+)
 from scripts.capture_library_references import (
     BASELINE_VERSION,
     REGRESSION_GEOMETRY_COUNT,
@@ -51,7 +55,7 @@ REQUIRED_METADATA = (
     ("Notes", r"Notes"),
 )
 PLACEHOLDER_PATTERN = re.compile(
-    r"CHEMPOTPY_IMPLEMENTATION_REQUIRED|{{[A-Z0-9_]+}}|\b(?:TODO|TBD)\b",
+    r"CHEMPESLIB_IMPLEMENTATION_REQUIRED|{{[A-Z0-9_]+}}|\b(?:TODO|TBD)\b",
     re.IGNORECASE,
 )
 FORBIDDEN_SOURCE_PATTERNS = (
@@ -147,8 +151,8 @@ def source_contract_violations(path: Path) -> List[str]:
                 path.parent.name
             )
         )
-    if "use chempotpy_kinds" not in source_text.lower():
-        violations.append("use chempotpy_kinds and real(wp)")
+    if "use chempeslib_kinds" not in source_text.lower():
+        violations.append("use chempeslib_kinds and real(wp)")
     if re.search(r"^\s*implicit\s+none\b", source_text, re.I | re.M) is None:
         violations.append("declare IMPLICIT NONE")
     if re.search(r"^\s*private\s*$", source_text, re.I | re.M) is None:
@@ -234,26 +238,43 @@ def surface_from_path(path: Path) -> SurfaceSource:
     )
 
 
+def uncatalogued_surface_paths(
+    base_surfaces: Mapping[str, object],
+    current_sources: Mapping[str, Path],
+) -> Tuple[Path, ...]:
+    """Return current surface paths whose stable keys are absent from a catalog."""
+
+    added_keys = sorted(set(current_sources)-set(base_surfaces))
+    return tuple(current_sources[key] for key in added_keys)
+
+
 def added_surface_paths(base_ref: str) -> Tuple[Path, ...]:
-    """Return callable Fortran sources added since one Git base revision."""
+    """Return callable surfaces absent from the base revision's catalog."""
 
     completed = subprocess.run(
         [
-            "git", "diff", "--diff-filter=A", "--name-only",
-            "{}...HEAD".format(base_ref), "--", "chempotpy",
+            "git",
+            "show",
+            "{}:{}".format(
+                base_ref,
+                DEFAULT_FIXTURE.relative_to(REPOSITORY_ROOT).as_posix(),
+            ),
         ],
         cwd=str(REPOSITORY_ROOT),
         check=True,
         capture_output=True,
         text=True,
     )
-    paths = []
-    for relative in completed.stdout.splitlines():
-        path = REPOSITORY_ROOT / relative
-        if path.suffix.lower() == ".f90" and path.is_file():
-            if ENTRY_POINT_PATTERN.search(path.read_text(errors="replace")):
-                paths.append(path)
-    return tuple(sorted(paths))
+    base_document = json.loads(completed.stdout)
+    base_surfaces = base_document.get("surfaces")
+    if not isinstance(base_surfaces, dict):
+        raise ValueError("base numerical fixture has no surfaces mapping")
+    current_sources = {
+        "{}/{}".format(source.system_name, source.surface_name): source.path
+        for source in discover_surface_sources()
+        if source.is_surface
+    }
+    return uncatalogued_surface_paths(base_surfaces, current_sources)
 
 
 def standalone_validation_error(source: SurfaceSource) -> str:
@@ -268,7 +289,7 @@ def standalone_validation_error(source: SurfaceSource) -> str:
             source, geometry_count=1, difference_step=1.0e-3
         )
         with tempfile.TemporaryDirectory(
-            prefix="chempotpy-new-pes-standalone-"
+            prefix="chempeslib-new-pes-standalone-"
         ) as temporary_directory:
             directory = Path(temporary_directory)
             source_path = directory / "surface.f90"
@@ -365,7 +386,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if args.paths
             else added_surface_paths(args.base_ref)
         )
-    except (OSError, json.JSONDecodeError, subprocess.CalledProcessError) as error:
+    except (
+        OSError,
+        ValueError,
+        json.JSONDecodeError,
+        subprocess.CalledProcessError,
+    ) as error:
         parser.error(str(error))
     diagnostics = []
     for path in paths:

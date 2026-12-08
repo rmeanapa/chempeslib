@@ -40,7 +40,7 @@ class QuantumModelLibPhenolImportTests(unittest.TestCase):
     def test_python_adapter_preserves_required_atom_order(self) -> None:
         """Pass the full C6H6O geometry through the historical Python boundary."""
 
-        module = importlib.import_module("chempotpy.C6H6O")
+        module = importlib.import_module("chempeslib.C6H6O")
         geometry = [
             [symbol, *point]
             for symbol, point in zip("CCCCCCOHHHHHH", self._geometry(1.2, 0.2))
@@ -57,9 +57,9 @@ class QuantumModelLibPhenolImportTests(unittest.TestCase):
             self.skipTest("gfortran is not available")
         driver_source = """
 program test_qml_phenol_import
-    use chempotpy_c6h6o_phenol_lan_2005_dpem_pes, only: evaluate_diabatic => evaluate
-    use chempotpy_c6h6o_phenol_lan_2005_pes,      only: evaluate_adiabatic => evaluate
-    use chempotpy_kinds,                           only: wp
+    use chempeslib_c6h6o_phenol_lan_2005_dpem_pes, only: evaluate_diabatic => evaluate
+    use chempeslib_c6h6o_phenol_lan_2005_pes,      only: evaluate_adiabatic => evaluate
+    use chempeslib_kinds,                           only: wp
     implicit none
     real(wp) :: coupling(3,3,13,3), coordinates(13,3), diabatic_gradient(3,3,13,3)
     real(wp) :: energies(3), gradient(3,13,3), matrix(3,3)
@@ -69,18 +69,18 @@ program test_qml_phenol_import
     write(*,'(12(ES26.17E3,1X))') matrix, energies
 end program test_qml_phenol_import
 """
-        core = self.repository/"chempotpy/core"
-        system = self.repository/"chempotpy/C6H6O"
-        with tempfile.TemporaryDirectory(prefix="chempotpy-qml-phenol-") as temporary:
+        core = self.repository/"chempeslib/core"
+        system = self.repository/"chempeslib/C6H6O"
+        with tempfile.TemporaryDirectory(prefix="chempeslib-qml-phenol-") as temporary:
             directory = Path(temporary)
             driver = directory/"driver.f90"
             executable = directory/"test_qml_phenol_import"
             driver.write_text(driver_source)
             sources = [
-                core/"chempotpy_kinds.f90", core/"chempotpy_constants.f90",
-                core/"chempotpy_status.f90", core/"chempotpy_geometry.f90",
-                core/"chempotpy_finite_difference.f90", core/"chempotpy_dsyev.f90",
-                core/"chempotpy_linear_algebra.f90", system/"chempotpy_phenol_lan_2005.f90",
+                core/"chempeslib_kinds.f90", core/"chempeslib_constants.f90",
+                core/"chempeslib_status.f90", core/"chempeslib_geometry.f90",
+                core/"chempeslib_finite_difference.f90", core/"chempeslib_dsyev.f90",
+                core/"chempeslib_linear_algebra.f90", system/"chempeslib_phenol_lan_2005.f90",
                 system/"C6H6O_Phenol_Lan_2005_DPEM.f90", system/"C6H6O_Phenol_Lan_2005.f90",
                 driver,
             ]

@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from chempotpy.core.catalog import resolve_atom_symbols, surface_catalog
+from chempeslib.core.catalog import resolve_atom_symbols, surface_catalog
 
 
 class ProviderCatalogTests(unittest.TestCase):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a modern CHEMPOTPY PES or DPEM source scaffold."""
+"""Create a modern CHEMPESLIB PES or DPEM source scaffold."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ except ModuleNotFoundError:
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_ROOT = REPOSITORY_ROOT / "chempotpy"
+PACKAGE_ROOT = REPOSITORY_ROOT / "chempeslib"
 TEMPLATE_ROOT = REPOSITORY_ROOT / "templates"
 NAME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_+\-]*$")
 PLACEHOLDER_PATTERN = re.compile(r"{{([A-Z0-9_]+)}}")
@@ -36,7 +36,7 @@ def validated_name(value: str, label: str) -> str:
 def module_identifier(system: str, surface: str) -> str:
     """Return a valid, deterministic Fortran module-name prefix."""
 
-    combined = "chempotpy_{}_{}".format(system, surface).lower()
+    combined = "chempeslib_{}_{}".format(system, surface).lower()
     return re.sub(r"[^a-z0-9_]", "_", combined)
 
 
@@ -191,7 +191,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for path in created:
         print(path.relative_to(REPOSITORY_ROOT))
     print(
-        "Next: replace CHEMPOTPY_IMPLEMENTATION_REQUIRED, add independently "
+        "Next: replace CHEMPESLIB_IMPLEMENTATION_REQUIRED, add independently "
         "verified references, and follow CONTRIBUTING.md."
     )
     return 0

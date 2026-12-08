@@ -1,6 +1,6 @@
 # Shared potential-energy-surface contract
 
-This is the living design and validation record for modernizing CHEMPOTPY and
+This is the living design and validation record for ChemPESLib and
 interoperating with POLYRATE. It replaces ad hoc conversion and wrapper logic;
 it does not replace published numerical kernels or refit their coefficients.
 
@@ -48,15 +48,15 @@ import, for example `evaluate_a2 => evaluate`. A later runtime registry may
 bind these implementations through one abstract interface without changing the
 surface modules.
 
-CHEMPOTPY does not implement or depend on POLYRATE's object hierarchy. POLYRATE
+ChemPESLib does not implement or depend on POLYRATE's object hierarchy. POLYRATE
 owns an adapter type that extends its abstract potential class and delegates to
-the CHEMPOTPY module procedures. Standalone programs bypass that object adapter
-and call the same CHEMPOTPY module API directly.
+the ChemPESLib module procedures. Standalone programs bypass that object adapter
+and call the same library module API directly.
 
 ## Provider transports
 
 The PES request/result contract is independent of process boundaries. Direct
-Fortran and Python calls remain the preferred path when CHEMPOTPY is linked or
+Fortran and Python calls remain the preferred path when ChemPESLib is linked or
 imported in the same process. The bundled Python socket transport exposes the
 same `PotentialEnergySurface` protocol to a persistent external process; PES
 modules themselves never contain networking, ports, or connection state.
@@ -67,21 +67,21 @@ socket. `serve_connection` publishes any Python object implementing the PES
 protocol. Messages are length-prefixed UTF-8 JSON. Numerical arrays are
 explicitly shaped, big-endian binary64 values encoded with base64, so their
 interpretation does not depend on the hosts' byte order. The protocol carries
-atomic-unit coordinates and results and preserves CHEMPOTPY's adiabatic,
+atomic-unit coordinates and results and preserves ChemPESLib's adiabatic,
 diabatic, and nonadiabatic result shapes.
 
-`chempotpy-socket-client` and `examples/chempotpy_socket_client.f90` are the
+`chempeslib-socket-client` and `examples/chempeslib_socket_client.f90` are the
 Python and Fortran reference consumers. They read an XYZ geometry and request
 the surface's energies or diabatic matrix, gradients, and available electronic
 couplings. Both compute a Cartesian Hessian by central-differencing gradient
 requests over the same persistent connection. The Fortran program implements
 the framing, JSON messages, base64 binary64 arrays, and byte-order conversion
 directly; only its TCP connection calls use POSIX through `ISO_C_BINDING`.
-This composition deliberately does not add a Hessian field to protocol version
-1: existing servers remain compatible, and any local or remote object that
-implements `PotentialEnergySurface` can use the same derivative utility.
+This composition deliberately does not add a Hessian field to native protocol
+version 2: any local or remote object that implements `PotentialEnergySurface`
+can use the same derivative utility.
 
-The socket layer is a CHEMPOTPY transport, not a replacement for MDI or i-PI.
+The socket layer is a ChemPESLib transport, not a replacement for MDI or i-PI.
 The bundled MDI engine maps the standard `<NATOMS`, `<LABELS`, `<ELEMENTS`,
 `<COORDS`, `>COORDS`, `<ENERGY`, and `<FORCES` commands onto the same provider
 contract. `<ELEMENTS` is omitted for abstract model systems that use
@@ -90,8 +90,8 @@ socket sequence (`STATUS`, `INIT`, `POSDATA`, `GETFORCE`, and `EXIT`) and
 returns energy, forces, a zero virial, and identifying JSON extras. All three
 transports use atomic units.
 
-`chempotpy-provider` constructs these bridges from the generated installed
-catalog, which is checked against all 419 numerical-regression entries. The
+`chempeslib-provider` constructs these bridges from the generated installed
+catalog, which is checked against all 502 numerical-regression entries. The
 bridge selects an adiabatic state by zero-based index. For a DPEM it
 diagonalizes the symmetric matrix and transforms its gradient with the
 Hellmann-Feynman expression. If a PES has no published analytic gradient, the
@@ -102,7 +102,7 @@ or i-PI without changing a surface implementation.
 A provider process creates a listener around one configured surface:
 
 ```python
-from chempotpy.core import SocketPESServer
+from chempeslib.core import SocketPESServer
 
 with SocketPESServer.listen_tcp(surface, host="127.0.0.1", port=8021) as server:
     server.serve_forever()
@@ -111,7 +111,7 @@ with SocketPESServer.listen_tcp(surface, host="127.0.0.1", port=8021) as server:
 The consuming process connects through the same PES interface:
 
 ```python
-from chempotpy.core import PESRequest, SocketPESClient
+from chempeslib.core import PESRequest, SocketPESClient
 
 with SocketPESClient.connect_tcp("127.0.0.1", 8021) as surface:
     result = surface.evaluate(coordinates_bohr, PESRequest(gradient=True))
@@ -132,7 +132,7 @@ in hartree/bohr, Hessians are in hartree/bohr^2, and nonadiabatic couplings are
 in 1/bohr. `diabatic_coupling` in the JSON document is the diabatic matrix with
 its diagonal removed, making the off-diagonal electronic couplings explicit.
 
-The first protocol version intentionally serves one configured surface per
+The native protocol intentionally serves one configured surface per
 connection and serializes evaluations on that connection. Process launch,
 authentication, TLS, multi-client scheduling, and HPC resource management are
 orchestrator responsibilities. Remote TCP deployments must use a trusted
@@ -141,7 +141,7 @@ not claim to provide transport security.
 
 The same wire contract is implemented in both languages. The reusable native
 Fortran transport, client support, provider type, and serial listener live in
-`chempotpy/core`. A standalone export generated with
+`chempeslib/core`. A standalone export generated with
 `--with-socket-server` adds a compile-time registry adapter for the selected
 PES and a small listener program. That adapter alone converts the historical
 angstrom/eV entry point to the bohr/hartree contract; the socket layer contains
@@ -159,7 +159,7 @@ The portable low-level boundary uses:
 - Diabatic matrices shaped `(nstates, nstates)` in hartree.
 - Diabatic gradients shaped `(nstates, nstates, natoms, 3)` in hartree/bohr.
 
-CHEMPOTPY's established Python API may continue accepting angstrom and returning
+CHEMPESLIB's established Python API may continue accepting angstrom and returning
 eV or eV/angstrom. Those conversions belong in the Python-facing adapter, not
 inside every PES kernel. POLYRATE wraps the same atomic-unit boundary in its
 Fortran object interface.
@@ -169,7 +169,7 @@ Fortran object interface.
 - A numerical kernel owns its published coefficients, switching-function
   parameters, neural-network weights, fitted constants, and any fit-specific
   internal units.
-- `chempotpy.core` owns Python contract validation, registry discovery, and
+- `chempeslib.core` owns Python contract validation, registry discovery, and
   public-boundary conversions. Its bundled Fortran modules own numerical
   kinds, mathematical and physical constants, shared conversions, Cartesian
   layouts/distances/Jacobians, internal-coordinate and gradient-chain-rule
@@ -177,35 +177,35 @@ Fortran object interface.
   contracts, status values, and small linear-algebra support.
 - POLYRATE owns its abstract Fortran type and program compatibility wrappers.
 - Neither repository copies the other repository's application framework.
-- CHEMPOTPY exposes symmetric diagonalization through
-  `chempotpy_linear_algebra`; its private companion implementation preserves
+- CHEMPESLIB exposes symmetric diagonalization through
+  `chempeslib_linear_algebra`; its private companion implementation preserves
   the historical `DSYEV` ABI without requiring MKL, LAPACK, or BLAS. POLYRATE
   can reuse the same self-contained sources when needed.
 - A future C-interoperable procedural ABI may connect independently built
-  CHEMPOTPY kernels to POLYRATE without exposing Python or Fortran derived
+  CHEMPESLIB kernels to POLYRATE without exposing Python or Fortran derived
   types across the boundary.
 
 ## Bundled Fortran core and standalone surfaces
 
 Standalone means that a compiled PES extension has no separately installed
-CHEMPOTPY or scientific-library dependency. It does not require every maintained
+CHEMPESLIB or scientific-library dependency. It does not require every maintained
 PES source to duplicate constants and geometry utilities.
 
 The maintained bundled core currently contains:
 
-- `chempotpy_kinds`: portable `sp`, `dp`, and `qp` requests plus the single
+- `chempeslib_kinds`: portable `sp`, `dp`, and `qp` requests plus the single
   compile-time working-precision selector `wp`. The default `wp = dp` preserves
   the released binary64 behavior.
-- `chempotpy_atomic_elements`: canonical symbols, atomic-number lookup,
+- `chempeslib_atomic_elements`: canonical symbols, atomic-number lookup,
   validation, and standard atomic masses for all 118 elements. PES modules use
   this owner instead of embedding periodic-table maps.
-- `chempotpy_constants`: the canonical mathematical constants plus generated
+- `chempeslib_constants`: the canonical mathematical constants plus generated
   NIST CODATA 2022 source values and provenance.
-- `chempotpy_units`: canonical conversions for all public atomic-unit
+- `chempeslib_units`: canonical conversions for all public atomic-unit
   boundaries, derived from the versioned physical constants.
-- `chempotpy_legacy_units`: the released Python wrapper conversions, including
+- `chempeslib_legacy_units`: the released Python wrapper conversions, including
   their original default-real rounding behavior.
-- `chempotpy_geometry`: Cartesian distance, three-component dot product, angle
+- `chempeslib_geometry`: Cartesian distance, three-component dot product, angle
   cosine, symmetric distance-matrix operations, and the atom-major
   `(natoms,3)` to `(3*natoms)` Cartesian layout adapter and its inverse. It provides
   dimension-independent lexicographic all-pair distances and distance
@@ -215,33 +215,33 @@ The maintained bundled core currently contains:
   arrays. Its generic
   chain-rule interface maps vector, multi-state, and matrix-valued internal
   gradients to Cartesian gradients through a supplied `dq/dx` Jacobian.
-- `chempotpy_internal_coordinates`: family-level adapters that connect private
+- `chempeslib_internal_coordinates`: family-level adapters that connect private
   internal-coordinate kernels to the Cartesian compatibility contract. The
   triatomic adapter builds the 1-2, 2-3, 1-3 distances and Jacobian, applies the
   canonical unit factors, and packs energy, gradient, and coupling outputs.
-- `chempotpy_legacy_coordinates`: explicit-argument implementations of the
+- `chempeslib_legacy_coordinates`: explicit-argument implementations of the
   historical POTLIB Cartesian input and internal-coordinate setup algorithms,
   including canonical and explicit-release triatomic distance adapters.
-- `chempotpy_status`: the `chempotpy_status_t` result and shared status codes
+- `chempeslib_status`: the `chempeslib_status_t` result and shared status codes
   used by non-printing, non-terminating modern interfaces.
-- `chempotpy_contract`: shared capability, metadata, request, and result types
+- `chempeslib_contract`: shared capability, metadata, request, and result types
   for modern atomic-unit PES interfaces. Shape, capability, and finite-value
-  validation report through `chempotpy_status_t`.
-- `chempotpy_finite_difference`: centered Cartesian gradients and Hessians for
+  validation report through `chempeslib_status_t`.
+- `chempeslib_finite_difference`: centered Cartesian gradients and Hessians for
   validation and standalone application drivers. It owns displacement and
   mixed-derivative bookkeeping so PES modules do not duplicate it.
-- `chempotpy_linear_algebra`: the typed, shape-checked high-level interface for
+- `chempeslib_linear_algebra`: the typed, shape-checked high-level interface for
   real symmetric eigendecomposition. It owns workspace allocation and calls
   the private bundled `DSYEV` companion.
-- `chempotpy_interpolation`: shared cubic-spline coefficient construction and
+- `chempeslib_interpolation`: shared cubic-spline coefficient construction and
   evaluation, including the tabulated relaxation form required by the ClH2
   TTGI surfaces.
-- `chempotpy_blas`: the small BLAS subset required by bundled legacy kernels.
-- `chempotpy_dsyev`: the private standalone `DSYEV` ABI implementation used by
-  `chempotpy_linear_algebra`.
+- `chempeslib_blas`: the small BLAS subset required by bundled legacy kernels.
+- `chempeslib_dsyev`: the private standalone `DSYEV` ABI implementation used by
+  `chempeslib_linear_algebra`.
 
 System- and fit-family support belongs beside the surfaces that own it rather
-than in the generic core. `chempotpy/H3/chempotpy_h3_2002_basis.f90` provides
+than in the generic core. `chempeslib/H3/chempeslib_h3_2002_basis.f90` provides
 the stateless symmetric-polynomial lookup shared only by H3_GEN_A2_2002,
 H3_GEN_A3_2002, H3_GEN_A4_2002, and H3_GEN_CCI_2002. The build and standalone
 export registries include that support source automatically for those four
@@ -258,7 +258,7 @@ external boundary.
 
 `scripts/build_pes.py` resolves bundled module dependencies recursively from
 Fortran `use` statements and compiles the dependency-first source set into each
-extension. It does not link a shared CHEMPOTPY core library. A surface therefore
+extension. It does not link a shared CHEMPESLIB core library. A surface therefore
 remains independently loadable while the maintained source has one definition
 of each core tool.
 
@@ -304,7 +304,7 @@ A new surface should:
 1. Implement its numerical kernel in atomic units in a module that is `private`
    by default and explicitly publishes its evaluator.
 2. Import only the required bundled facilities, for example
-   `use chempotpy_geometry, only: cartesian_distance`.
+   `use chempeslib_geometry, only: cartesian_distance`.
 3. Keep published fit coefficients and model-specific constants beside the
    kernel, with their source and units documented.
 4. Provide the thin historical `pes` or `dpem` adapter needed by the Python API;
@@ -385,7 +385,7 @@ structural formatter used during migration.
   sources, and 19 shared core modules. No callable surface has a competing
   duplicate stem.
 - All 403 callable surfaces have a uniquely named private owning module that
-  publishes `evaluate` with an optional `chempotpy_status_t` result and a thin
+  publishes `evaluate` with an optional `chempeslib_status_t` result and a thin
   historical external `pes` or `dpem` adapter.
   The catalog regression suite enforces exactly one owner module per surface.
   Structural ownership does not by itself complete coefficient-lifecycle
@@ -421,7 +421,7 @@ structural formatter used during migration.
   their fixed unit scale of one and disabled zero-filled permutation tables
   collapsed to direct, explicitly shaped Cartesian assignments. POTLIB
   Cartesian-to-internal transformations remain centralized in
-  `chempotpy_legacy_coordinates`; the distinct F2H2 JBKKL Jacobi transform
+  `chempeslib_legacy_coordinates`; the distinct F2H2 JBKKL Jacobi transform
   remains local to its owning surface.
 - The 71 wrappers that require atom-major one-dimensional Cartesian vectors use
   `flatten_cartesian_coordinates`; the style gate rejects reintroduction of the
@@ -521,6 +521,6 @@ and no MKL, LAPACK, or BLAS link flags.
 The optimized macOS extension gate also builds all 403 callable surfaces. A
 binary audit finds all 403 exact module artifacts, no MKL/LAPACK/BLAS links,
 and an internally defined `DSYEV` symbol in each extension that imports
-`chempotpy_linear_algebra` (currently 78). The only non-system compiled
+`chempeslib_linear_algebra` (currently 78). The only non-system compiled
 dependency observed is the normal GNU Fortran runtime; distributable wheels
 must bundle that runtime according to their platform's wheel policy.

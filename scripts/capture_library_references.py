@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture deterministic outputs from the remaining CHEMPOTPY interfaces."""
+"""Capture deterministic outputs from the remaining CHEMPESLIB interfaces."""
 
 from __future__ import annotations
 
@@ -854,6 +854,14 @@ RUNTIME_CHECK_FLAGS = (
 REGRESSION_GEOMETRY_COUNT = len(REGRESSION_GEOMETRY_NAMES)
 BASELINE_VERSION = 5
 VARIABLE_ATOM_COUNTS = {"nAlkane": 14}
+DEFAULT_EXECUTION_TIMEOUT = 30.0
+RUNTIME_CHECK_EXECUTION_TIMEOUT = 120.0
+SURFACE_EXECUTION_TIMEOUTS = {
+    # These variable-composition VBO evaluators legitimately exceed the
+    # ordinary runtime-check ceiling on shared CI runners.
+    "AlmHn/AlmHn_VBO1": 600.0,
+    "AlmHn/AlmHn_VBO2": 600.0,
+}
 
 
 @dataclass(frozen=True)
@@ -1067,7 +1075,7 @@ def standard_driver(
         call = "call pes( x, 0, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, p({0})".format(index)
+            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "x"
@@ -1085,7 +1093,7 @@ def standard_driver(
         call = "call pes( x, 0, data_path, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, p({0})".format(index)
+            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "x"
@@ -1098,7 +1106,7 @@ def standard_driver(
         call = "call pes( x, {natoms}, 0, p, g, d )".format(natoms=natoms)
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, p({0})".format(index)
+            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "x"
@@ -1111,7 +1119,7 @@ def standard_driver(
         call = "call dpem( x, 0, u, ug )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, u({1},{2})".format(
+            "'CHEMPESLIB_REF', {0}, u({1},{2})".format(
                 (row - 1)*nstates + column, row, column
             )
             for row in range(1, nstates + 1)
@@ -1129,7 +1137,7 @@ def standard_driver(
         call = "call dpem( x, 0, v, tg, td, t, u, ug )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, u({1},{2})".format(
+            "'CHEMPESLIB_REF', {0}, u({1},{2})".format(
                 (row - 1)*nstates + column, row, column
             )
             for row in range(1, nstates + 1)
@@ -1146,7 +1154,7 @@ def standard_driver(
         call = "call pes( xyz, 1, 2, 3, 0, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, p({0})".format(index)
+            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "xyz"
@@ -1160,7 +1168,7 @@ def standard_driver(
         call = "call pes( xyz, 1, 1, 1, 3, 0, p, g, d )"
         writes = "\n".join(
             "    write(*,'(A,1X,I0,1X,ES26.17E3)') "
-            "'CHEMPOTPY_REF', {0}, p({0})".format(index)
+            "'CHEMPESLIB_REF', {0}, p({0})".format(index)
             for index in range(1, nstates + 1)
         )
         coordinate_name = "xyz"
@@ -1226,12 +1234,30 @@ def compile_dependencies(source: Path, source_text: str) -> tuple[Path, ...]:
     return tuple(dependencies)
 
 
+def resolve_execution_timeout(
+    key: str,
+    runtime_checks: bool,
+    requested_timeout: Optional[float] = None,
+) -> float:
+    """Return the explicit, surface-specific, or ordinary run timeout."""
+
+    if requested_timeout is not None:
+        return requested_timeout
+    default_timeout = (
+        RUNTIME_CHECK_EXECUTION_TIMEOUT
+        if runtime_checks
+        else DEFAULT_EXECUTION_TIMEOUT
+    )
+    return SURFACE_EXECUTION_TIMEOUTS.get(key, default_timeout)
+
+
 def capture_source(
     compiler: str,
     source: Path,
     work_root: Path,
     geometry_system_name: Optional[str] = None,
     runtime_checks: bool = False,
+    execution_timeout: Optional[float] = None,
 ) -> CaptureResult:
     """Compile and run one source, returning a serializable reference record."""
 
@@ -1274,7 +1300,7 @@ def capture_source(
             signature,
             natoms,
             nstates,
-            REPOSITORY_ROOT / "chempotpy",
+            REPOSITORY_ROOT / "chempeslib",
             selected_geometry_system,
         ))
         form_flags = (
@@ -1337,12 +1363,15 @@ def capture_source(
         )
         if linked.returncode:
             raise RuntimeError("link failed:\n{}".format(linked.stderr))
+        execution_timeout = resolve_execution_timeout(
+            key, runtime_checks, execution_timeout
+        )
         completed = subprocess.run(
             [str(executable)],
             cwd=source.parent,
             capture_output=True,
             text=True,
-            timeout=120 if runtime_checks else 30,
+            timeout=execution_timeout,
         )
         if completed.returncode:
             raise RuntimeError(
@@ -1353,7 +1382,7 @@ def capture_source(
         values = [
             line.split()[-1]
             for line in completed.stdout.splitlines()
-            if line.startswith("CHEMPOTPY_REF ")
+            if line.startswith("CHEMPESLIB_REF ")
         ]
         expected_count = REGRESSION_GEOMETRY_COUNT*(
             nstates*nstates if entry_point == "dpem" else nstates
@@ -1395,13 +1424,21 @@ def main() -> int:
     parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--runtime-checks", action="store_true")
+    parser.add_argument(
+        "--execution-timeout",
+        type=float,
+        help=(
+            "maximum seconds for each compiled evaluator; defaults to 120 "
+            "with --runtime-checks and 30 otherwise"
+        ),
+    )
     args = parser.parse_args()
     if args.all and args.sources:
         parser.error("sources and --all are mutually exclusive")
     if not args.all and not args.sources:
         parser.error("provide sources or --all")
     if args.all:
-        from chempotpy.core.registry import discover_surface_sources
+        from chempeslib.core.registry import discover_surface_sources
 
         args.sources = [
             item.path for item in discover_surface_sources() if item.is_surface
@@ -1410,7 +1447,7 @@ def main() -> int:
     if compiler is None:
         parser.error("gfortran is required")
     sources = tuple(sorted(path.resolve() for path in args.sources))
-    with tempfile.TemporaryDirectory(prefix="chempotpy-library-reference-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="chempeslib-library-reference-") as tmp:
         work_root = Path(tmp)
         with concurrent.futures.ThreadPoolExecutor(
             max_workers=args.jobs
@@ -1421,6 +1458,7 @@ def main() -> int:
                     source,
                     work_root,
                     runtime_checks=args.runtime_checks,
+                    execution_timeout=args.execution_timeout,
                 ),
                 sources,
             ))
