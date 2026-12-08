@@ -124,6 +124,7 @@ class LegacyRuntime:
                 gradient[:, atom_index, axis] = (
                     np.asarray(energy_forward) - np.asarray(energy_backward)
                 ) / (2.0 * step)
+        gradient[~np.isfinite(energy)] = np.nan
         energy, gradient, _ = prepared.system_module.reverse_order(
             energy,
             gradient,
@@ -179,6 +180,7 @@ class LegacyRuntime:
                 gradient[:, :, atom_index, axis] = (
                     np.asarray(matrix_forward) - np.asarray(matrix_backward)
                 ) / (2.0 * step)
+        gradient[~np.isfinite(matrix)] = np.nan
         return prepared.system_module.reverse_order_dpem(
             matrix,
             gradient,

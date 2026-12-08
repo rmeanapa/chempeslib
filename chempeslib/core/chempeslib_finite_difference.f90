@@ -8,6 +8,7 @@ module chempeslib_finite_difference
     public :: central_finite_difference
     public :: central_finite_difference_gradient
     public :: pes_value_evaluator
+    public :: evaluate_scalar_cartesian
     abstract interface
         !> @brief Evaluate one Cartesian geometry and return a flat vector of PES values.
         subroutine pes_value_evaluator( coordinates, values, status )
@@ -19,6 +20,43 @@ module chempeslib_finite_difference
     end interface
 
     contains
+
+    !> @brief Evaluate a scalar Cartesian PES and expose invalid inputs through status and quiet NaNs.
+    subroutine evaluate_scalar_cartesian( evaluator, coordinates, derivative_order, energy, gradient, status )
+        use chempeslib_status,             only: status_derivative_unavailable
+        use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value
+        procedure(pes_value_evaluator) :: evaluator
+        real(wp), intent(in)  :: coordinates(:,:)
+        integer, intent(in)   :: derivative_order
+        real(wp), intent(out) :: energy(1), gradient(size(coordinates, 1),3)
+        type(chempeslib_status_t), intent(out), optional :: status
+        type(chempeslib_status_t) :: result
+        real(wp) :: flat_gradient(1,3*size(coordinates, 1))
+        integer  :: direction
+        energy   = 0.0_wp
+        gradient = 0.0_wp
+        if( .not. all(ieee_is_finite(coordinates)) )then
+            call result%set(status_invalid_input, 'PES coordinates must be finite')
+        elseif( derivative_order == 0 )then
+            call evaluator(coordinates, energy, result)
+            call require_finite_values(energy, result)
+        elseif( derivative_order == 1 )then
+            call central_finite_difference_gradient(evaluator, coordinates, 1.0e-5_wp, energy, flat_gradient, result)
+            call require_finite_values(flat_gradient(1,:), result)
+            if( .not. result%failed() )then
+                do direction=1, 3
+                    gradient(:,direction) = flat_gradient(1,direction::3)
+                enddo
+            endif
+        else
+            call result%set(status_derivative_unavailable, 'Scalar PES supports energy and first derivatives')
+        endif
+        if( result%code == status_invalid_input .or. result%code == status_numerical_error )then
+            energy   = ieee_value(0.0_wp, ieee_quiet_nan)
+            gradient = ieee_value(0.0_wp, ieee_quiet_nan)
+        endif
+        if( present(status) ) status = result
+    end subroutine evaluate_scalar_cartesian
 
     !> @brief Evaluate values and Cartesian gradients using centered finite differences.
     subroutine central_finite_difference_gradient( evaluator, coordinates, step, values, gradient, status )

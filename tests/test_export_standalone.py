@@ -7,15 +7,18 @@ import subprocess
 import tempfile
 import time
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
+from typing import Iterator
 from unittest.mock import patch
 
 import numpy as np
 
-from chempeslib.core.contract import PESRequest
+from chempeslib.core.contract import PESRequest, Representation
 from chempeslib.core.socket_transport import SocketPESClient
 from chempeslib.core.units import ANGSTROM_TO_BOHR, EV_TO_HARTREE
 from chempeslib.core.registry import discover_surface_sources
+from scripts.capture_library_references import coordinates
 from scripts.export_standalone import (
     combined_source,
     example_driver,
@@ -292,11 +295,12 @@ class ExportStandaloneTests(unittest.TestCase):
                 self.assert_notice_embedded(generated, mit_license)
                 self.assertNotIn("! Notice from LICENSES/CC-BY-4.0.txt", generated)
 
-    def test_native_socket_export_contains_registry_and_server(self) -> None:
+    @contextmanager
+    def native_socket_client(self, selector: str) -> Iterator[SocketPESClient]:
         compiler = shutil.which("gfortran")
         if compiler is None:
             self.skipTest("gfortran is not available")
-        source = select_surface("OH2/OH2_LEPS_JW1977")
+        source = select_surface(selector)
         with tempfile.TemporaryDirectory() as temporary_directory:
             directory = Path(temporary_directory)
             outputs = export_surface(
@@ -313,7 +317,7 @@ class ExportStandaloneTests(unittest.TestCase):
                 generated,
             )
             self.assertIn("program chempeslib_native_socket_server", generated)
-            subprocess.run(
+            compiled = subprocess.run(
                 [
                     compiler,
                     "-std=f2018",
@@ -329,14 +333,13 @@ class ExportStandaloneTests(unittest.TestCase):
                     "-o",
                     str(directory / "native-server"),
                 ],
-                check=True,
                 capture_output=True,
                 text=True,
             )
-            probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            probe.bind(("127.0.0.1", 0))
-            port = probe.getsockname()[1]
-            probe.close()
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+                probe.bind(("127.0.0.1", 0))
+                port = probe.getsockname()[1]
             server = subprocess.Popen(
                 [
                     str(directory / "native-server"),
@@ -350,31 +353,23 @@ class ExportStandaloneTests(unittest.TestCase):
             )
             client = None
             try:
-                for _ in range(100):
+                deadline = time.monotonic() + 10.0
+                while time.monotonic() < deadline and server.poll() is None:
                     try:
                         client = SocketPESClient.connect_tcp(
                             "127.0.0.1",
                             port,
+                            timeout=5.0,
                         )
                         break
                     except ConnectionRefusedError:
                         time.sleep(0.01)
-                self.assertIsNotNone(client)
-                coordinates_angstrom = np.asarray([
-                    [0.00, 0.00, 0.13],
-                    [0.93, 0.11, 0.39],
-                    [1.86, 0.22, 0.00],
-                ])
-                result = client.evaluate(
-                    coordinates_angstrom * ANGSTROM_TO_BOHR,
-                    PESRequest(),
-                )
-                np.testing.assert_allclose(
-                    result.energy,
-                    [0.737493160996366970 * EV_TO_HARTREE],
-                    rtol=1.0e-13,
-                    atol=1.0e-14,
-                )
+                if client is None:
+                    if server.poll() is None:
+                        server.terminate()
+                    stdout, stderr = server.communicate(timeout=5.0)
+                    self.fail("Native server failed to accept a connection: " + stdout + stderr)
+                yield client
                 client.close()
                 client = None
                 stdout, stderr = server.communicate(timeout=5.0)
@@ -384,7 +379,65 @@ class ExportStandaloneTests(unittest.TestCase):
                     client.close()
                 if server.poll() is None:
                     server.terminate()
-                    server.wait(timeout=5.0)
+                server.communicate(timeout=5.0)
+
+    def test_native_socket_export_contains_registry_and_server(self) -> None:
+        with self.native_socket_client("OH2/OH2_LEPS_JW1977") as client:
+            self.assertTrue(client.metadata.capabilities.gradient)
+            self.assertFalse(client.metadata.capabilities.diabatic_gradient)
+            coordinates_angstrom = np.asarray([
+                [0.00, 0.00, 0.13],
+                [0.93, 0.11, 0.39],
+                [1.86, 0.22, 0.00],
+            ])
+            result = client.evaluate(coordinates_angstrom * ANGSTROM_TO_BOHR, PESRequest())
+            np.testing.assert_allclose(
+                result.energy, [0.737493160996366970 * EV_TO_HARTREE],
+                rtol=1.0e-13, atol=1.0e-14,
+            )
+
+    def test_native_registry_preserves_documented_legacy_gradient(self) -> None:
+        # The SiH4Cl source header says zero, but the public evaluator implements igrad=1.
+        registry = native_provider_registry(select_surface("SiH4Cl/SiH4Cl_VBMM"))
+        self.assertRegex(registry, r"capabilities%gradient\s*= \.true\.")
+        self.assertRegex(registry, r"capabilities%diabatic_gradient\s*= \.false\.")
+
+    def test_native_socket_numerical_gradient_capabilities(self) -> None:
+        for selector, representation in (
+            ("CNH/CNH_VQZANOplus_2001", Representation.ADIABATIC),
+            ("H2O/H2O_PES15K_2018", Representation.ADIABATIC),
+            ("H2O/H2O_HOT_WAT_2020", Representation.ADIABATIC),
+            ("H2S/H2S_AYT2_2016", Representation.ADIABATIC),
+            ("HeCO/HeCO_SAPT_1997", Representation.ADIABATIC),
+            ("BeH2/BeH2_2state_NN_2025_DPEM", Representation.DIABATIC),
+            ("SiH2p/SiH2p_2state_NN_2024_DPEM", Representation.DIABATIC),
+        ):
+            with self.subTest(selector=selector), self.native_socket_client(selector) as client:
+                diabatic = representation == Representation.DIABATIC
+                metadata = client.metadata
+                self.assertEqual(metadata.capabilities.gradient, not diabatic)
+                self.assertEqual(metadata.capabilities.diabatic_gradient, diabatic)
+                self.assertEqual(metadata.capabilities.diabatic_matrix, diabatic)
+                self.assertFalse(metadata.capabilities.nonadiabatic_coupling)
+                xyz = ANGSTROM_TO_BOHR * np.asarray(coordinates(
+                    metadata.atom_count, 2, system_name=metadata.system_name
+                ))
+                result = client.evaluate(xyz, PESRequest(representation, gradient=True))
+                derivative = result.diabatic_gradient if diabatic else result.gradient
+                # Displace one Cartesian component and compare in atomic units.
+                displacement = np.zeros_like(xyz)
+                displacement[1, 0] = 2.0e-5
+                plus = client.evaluate(xyz + displacement, PESRequest(representation))
+                minus = client.evaluate(xyz - displacement, PESRequest(representation))
+                change = (
+                    plus.diabatic_matrix - minus.diabatic_matrix if diabatic
+                    else plus.energy - minus.energy
+                )
+                reference = change / (2.0 * displacement[1, 0])
+                self.assertGreater(np.max(np.abs(reference)), 1.0e-9)
+                np.testing.assert_allclose(
+                    derivative[..., 1, 0], reference, rtol=3.0e-5, atol=2.0e-10
+                )
 
     def test_exported_example_compiles_and_runs( self ) -> None:
         compiler = shutil.which("gfortran")

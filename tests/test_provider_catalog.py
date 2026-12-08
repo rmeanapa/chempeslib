@@ -28,6 +28,14 @@ class ProviderCatalogTests(unittest.TestCase):
                         len(resolve_atom_symbols(record)), record.atom_count
                     )
 
+    def test_numerical_imports_do_not_advertise_analytic_gradients(self) -> None:
+        expected = {
+            "BeH2_2state_NN_2025_DPEM", "SiH2p_2state_NN_2024_DPEM", "CNH_VQZANOplus_2001",
+            "H2S_AYT2_2016", "H2O_HOT_WAT_2020", "H2O_PES15K_2018", "HeCO_SAPT_1997",
+        }
+        numerical = {r.surface_name for r in surface_catalog() if not r.analytic_gradient}
+        self.assertTrue(expected <= numerical, expected - numerical)
+
     def test_variable_system_accepts_explicit_symbols(self) -> None:
         record = next(
             item for item in surface_catalog() if item.system_name == "Aln"

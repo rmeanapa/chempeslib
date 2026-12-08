@@ -91,7 +91,7 @@ returns energy, forces, a zero virial, and identifying JSON extras. All three
 transports use atomic units.
 
 `chempeslib-provider` constructs these bridges from the generated installed
-catalog, which is checked against all 502 numerical-regression entries. The
+catalog, which is checked against all 509 numerical-regression entries. The
 bridge selects an adiabatic state by zero-based index. For a DPEM it
 diagonalizes the symmetric matrix and transforms its gradient with the
 Hellmann-Feynman expression. If a PES has no published analytic gradient, the

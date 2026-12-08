@@ -1,0 +1,13 @@
+H2O_HOT_WAT_2020 spectroscopic water potential
+
+Authors: Eamon K. Conway, Iouli E. Gordon, Jonathan Tennyson, Oleg L. Polyansky, Sergei N. Yurchenko, and Kelly Chance.
+Publication: https://doi.org/10.5194/acp-20-10015-2020
+Source release: https://doi.org/10.5194/acp-20-10015-2020-supplement
+Original file: HOT_WAT.f90
+Original SHA-256: c498e6b087739a9f136c7a60f2691ea821cb803ceeb480cdbfce8bcc1c13e279
+
+ChemPESLib transcribed the released coefficients, restructured the scalar
+evaluator as stateless Fortran, and added the Cartesian eV interface.
+The source deposit identifies CC BY 4.0 for the material. The supplement notes that individual parts may have separate terms.
+
+License-File: LICENSES/CC-BY-4.0.txt

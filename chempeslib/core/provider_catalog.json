@@ -782,6 +782,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "BeH2",
+      "surface_name": "BeH2_2state_NN_2025_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "BrH2",
       "surface_name": "BrH2_LEPS_C_1982",
       "entry_point": "pes",
@@ -2022,6 +2032,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CNH",
+      "surface_name": "CNH_VQZANOplus_2001",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CNO",
       "surface_name": "CNO_2Ap_RKHS_2018",
       "entry_point": "pes",
@@ -2523,6 +2543,26 @@
     },
     {
       "system_name": "H2O",
+      "surface_name": "H2O_HOT_WAT_2020",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O",
+      "surface_name": "H2O_PES15K_2018",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O",
       "surface_name": "H2O_PJT_1996",
       "entry_point": "pes",
       "atom_count": 3,
@@ -2546,6 +2586,16 @@
       "surface_name": "H2OBr_PIP",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2S",
+      "surface_name": "H2S_AYT2_2016",
+      "entry_point": "pes",
+      "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -2917,6 +2967,16 @@
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 2,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeCO",
+      "surface_name": "HeCO_SAPT_1997",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
@@ -4918,6 +4978,16 @@
       "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "SiH2p",
+      "surface_name": "SiH2p_2state_NN_2024_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 3,
+      "state_count": 2,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

@@ -18,6 +18,31 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Seven triatomic fits verified against the original Fortran
+
+The public interfaces use Cartesian coordinates in angstrom and energies or
+matrix elements in eV. Each fit includes a source and license record beside
+its implementation. The release fixtures under `tests/data` use the original
+programs' energy zeros and units. Cartesian gradients are numerical.
+
+| Catalog key | Upstream evaluator and independent checks |
+| --- | --- |
+| `SiH2p/SiH2p_2state_NN_2024_DPEM` | Li et al. spin-free `ffpes`. Both diagonal energies, the signed coupling, hydrogen exchange and the short-range cap are checked. [Evaluator](https://doi.org/10.60893/figshare.jcp.26264147.v1) · [Weights](https://doi.org/10.60893/figshare.jcp.26264141.v1) |
+| `BeH2/BeH2_2state_NN_2025_DPEM` | Zhao et al. `behhpes`. Checks include full matrices, hydrogen exchange and approach to the H–H midpoint. The coupling has no unique limit when Be is exactly at the midpoint. [Evaluator and weights](https://doi.org/10.60893/figshare.jcp.30743939.v1) |
+| `CNH/CNH_VQZANOplus_2001` | ExoMol DVR3D `potv`, including its relativistic and adiabatic corrections. Eleven geometries cover linear HCN and HNC, bent configurations and the fitted domain's repulsive walls. A gradient stencil crossing a wall samples a discontinuity. [DVR3D release](https://github.com/ExoMol/dvr3d/tree/81c6ab0449450c7414f4d2dafce39f638481368d/HCN) |
+| `H2S/H2S_AYT2_2016` | The standalone ExoMol PES-Y0125 `poten` provides neutral H₂S reference energies in cm⁻¹. Cases include the quadratic continuation above 50,000 cm⁻¹. [AYT2 release](https://exomol.com/models/H2S/1H2-32S/AYT2/) |
+| `H2O/H2O_PES15K_2018` | The PES15k `potv` for H₂¹⁶O provides energies in hartree. Its fixture includes unequal stretches and high-energy geometries. [PES15k release](https://doi.org/10.6084/m9.figshare.5759709.v2) |
+| `H2O/H2O_HOT_WAT_2020` | The HOT_WAT `potv` for H₂¹⁶O supplies a separate set of reference energies, including the switch to its high-energy fit. The two water fits retain their individual energy zeros. [HOT_WAT supplement](https://doi.org/10.5194/acp-20-10015-2020-supplement) |
+| `HeCO/HeCO_SAPT_1997` | Hibridon's `hecopot` returns the He–CO interaction energy for variable CO length. The angle is zero for linear C–O–He. The fixture checks both ends of the CO axis and the skew minimum. [Hibridon release](https://github.com/hibridon/hibridon/blob/27b79222d0e09d1ea39de6651d465c932125654b/tests/heco/pot_heco_sapt.F90) |
+
+Run the original-release comparisons from the repository root with NumPy and
+GNU Fortran installed.
+
+```sh
+python -m unittest tests.test_xh2_diabatic_import tests.test_cnh_vqzanoplus_import \
+    tests.test_water_spectroscopic_import tests.test_heco_h2s_import -v
+```
+
 ## Current import set
 
 | Surface | Status | Main remaining work |

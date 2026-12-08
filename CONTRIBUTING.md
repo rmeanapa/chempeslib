@@ -90,6 +90,8 @@ Required implementation rules:
   setup/prepotential entry points, `GOTO`, numbered loops, or writes to global
   logical units.
 - Return diagnostics through `chempeslib_status_t`; never terminate the caller.
+- When the evaluator computes first derivatives by finite differences, include
+  `! Gradient method: numerical` in its header so the provider reports its capability accurately.
 - Keep the public boundary in angstrom/eV units used by ChemPESLib and document
   any published-fit compatibility constant that intentionally differs from a
   current core conversion.

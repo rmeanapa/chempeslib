@@ -36,6 +36,9 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"VQZANOplus"), "HCN–HNC isomerization"),
+    (re.compile(r"PES15K|HOT_WAT|AYT2"), "spectroscopic"),
+    (re.compile(r"HeCO_SAPT"), "flexible CO–helium interaction"),
     (re.compile(r"Botschwina", re.IGNORECASE), "spectroscopic polynomial"),
     (re.compile(r"Murrell", re.IGNORECASE), "extended-Rydberg many-body"),
     (re.compile(r"R?CCSDT_F12|CC5", re.IGNORECASE), "coupled-cluster polynomial"),

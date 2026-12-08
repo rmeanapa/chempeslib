@@ -10,6 +10,7 @@ module chempeslib_neural_network
     public :: evaluate_minmax_two_hidden_tanh_network
     public :: evaluate_three_hidden_tanh_network
     public :: evaluate_two_hidden_network
+    public :: evaluate_two_hidden_tanh_outputs
     integer, parameter :: activation_tanh     = 1
     integer, parameter :: activation_logistic = 2
     integer, parameter :: activation_linear   = 3
@@ -30,6 +31,16 @@ module chempeslib_neural_network
             value = argument
         end select
     end function apply_activation
+
+    !> @brief Evaluate an unscaled multi-output tanh network with weights in (destination,source) order.
+    pure subroutine evaluate_two_hidden_tanh_outputs( inputs, w1, b1, w2, b2, w3, b3, outputs )
+        real(wp), intent(in)  :: inputs(:), w1(:,:), b1(:), w2(:,:), b2(:), w3(:,:), b3(:)
+        real(wp), intent(out) :: outputs(size(b3))
+        real(wp)              :: hidden1(size(b1)), hidden2(size(b2))
+        hidden1 = tanh(matmul(w1, inputs)+b1)
+        hidden2 = tanh(matmul(w2, hidden1)+b2)
+        outputs = matmul(w3, hidden2)+b3
+    end subroutine evaluate_two_hidden_tanh_outputs
 
     !> @brief Evaluate a three-hidden-layer tanh network and its full input Jacobian.
     subroutine evaluate_three_hidden_tanh_network( inputs, weights_1, biases_1, weights_2, biases_2, &

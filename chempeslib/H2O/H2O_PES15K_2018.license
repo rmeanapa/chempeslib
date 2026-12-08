@@ -1,0 +1,13 @@
+H2O_PES15K_2018 spectroscopic water potential
+
+Authors: Irina I. Mizus, Aleksandra A. Kyuberis, Nikolai F. Zobov, Vladimir Yu. Makhnev, Oleg L. Polyansky, and Jonathan Tennyson.
+Publication: https://doi.org/10.1098/rsta.2017.0149
+Source release: https://doi.org/10.6084/m9.figshare.5759709.v2
+Original file: rsta20170149_si_001.f
+Original SHA-256: 298a885b928beb4a7da62183e52952baf3779fb5bd1c5ab2d11f4494a7fcb3a7
+
+ChemPESLib transcribed the released coefficients, restructured the scalar
+evaluator as stateless Fortran, and added the Cartesian eV interface.
+The source deposit identifies CC BY 4.0 for the material.
+
+License-File: LICENSES/CC-BY-4.0.txt

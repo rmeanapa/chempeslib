@@ -1,0 +1,16 @@
+HeCO_SAPT_1997 includes the published He–CO SAPT fit by T. G. A. Heijmen,
+R. Moszynski, P. E. S. Wormer and A. van der Avoird, J. Chem. Phys. 107,
+9921–9928 (1997), doi:10.1063/1.475290. The released HECOPOT routine
+credits R. Moszynski (analytic fit, 1996) and T. G. A. Heijmen (1997 update).
+
+Source: https://github.com/hibridon/hibridon/blob/27b79222d0e09d1ea39de6651d465c932125654b/tests/heco/pot_heco_sapt.F90
+Release terms: GNU General Public License version 3, Hibridon v5 distribution.
+License: https://github.com/hibridon/hibridon/blob/27b79222d0e09d1ea39de6651d465c932125654b/LICENSE
+Authors' software deposit: https://doi.org/10.17632/sk9zcvz8vs.1
+The release states the license for the package; the source file records the
+fit authors and carries no separate license text. A copy of GPLv3 accompanies
+ChemPESLib in LICENSE and in its standalone exports.
+
+ChemPESLib embedded the original parameters in immutable arrays, adapted
+HECOPOT to Cartesian coordinates, and added a numerical gradient. The
+released-energy fixture was computed from the original HECOPOT routine.

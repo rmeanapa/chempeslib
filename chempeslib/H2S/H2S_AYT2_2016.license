@@ -1,0 +1,18 @@
+The neutral hydrogen sulfide PES-Y0125 fit is due to A. A. A. Azzam,
+J. Tennyson, S. N. Yurchenko and O. V. Naumenko, MNRAS 460, 4063–4074
+(2016), doi:10.1093/mnras/stw1133.
+
+ChemPESLib used Trovemaster/TROVE commit d7ad47c5cbbc6409372e52e88bf18391aaec1f8b.
+The coefficients and equilibrium geometry come from the H2S input. The
+Morse/cosine polynomial and H–H repulsion follow MLpoten_xy2_tyuterev.
+Source: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/docs/source/input/h2s_step1.inp
+Source: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy2.f90
+Release terms: GNU General Public License version 3, TROVE distribution.
+License: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md
+A copy of GPLv3 accompanies ChemPESLib in LICENSE and its standalone exports.
+
+ChemPESLib embedded the nonzero symmetric monomials, added a Cartesian
+interface and numerical gradient, and matched the rounded constants and
+high-energy quadratic continuation of the independent AYT2 evaluator.
+Released-energy checkpoints were computed using the authors' standalone
+PES-Y0125.f90 from https://exomol.com/models/H2S/1H2-32S/AYT2/.

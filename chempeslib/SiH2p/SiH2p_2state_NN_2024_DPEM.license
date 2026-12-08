@@ -1,0 +1,13 @@
+Wentao Li, Yongping Liang, Xianghong Niu, Di He, Wei Xing, and Yong Zhang (2024).
+Construction of diabatic potential energy surfaces for the SiH2+ system and dynamics
+studies of the Si+(2P1/2,3/2) + H2 reaction.
+Article: https://doi.org/10.1063/5.0219621
+Fortran evaluator: https://doi.org/10.60893/figshare.jcp.26264147.v1
+Fitted coefficients: https://doi.org/10.60893/figshare.jcp.26264141.v1
+
+The AIP Figshare deposits designate both files CC0 1.0 Universal. ChemPESLib adapted the
+spin-free ffpes routine to Cartesian coordinates, embedded the coefficients, and added
+centered differences. The SiH2+ benchmark matrices in tests/data/xh2_diabatic_release.json
+were calculated with the authors' spin-free routine.
+
+License-File: LICENSES/CC0-1.0.txt

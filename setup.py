@@ -37,7 +37,7 @@ setup(
         "terms. See NOTICE and the accompanying license files."
     ),
     python_requires=">=3.8",
-    packages=find_packages(),
+    packages=find_packages(exclude=("tests", "tests.*")),
     package_data={
         "chempeslib": ["*/*.f90", "*/*.license", "core/*.json"],
     },

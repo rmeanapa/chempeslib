@@ -1,0 +1,11 @@
+Chunhong Zhao, Ruyi Liu, Wentao Li, and Di He (2025).
+Global diabatic potential energy surfaces of the BeH2 system constructed using neural network method.
+Article: https://doi.org/10.1063/5.0306629
+Source code and fitted coefficients: https://doi.org/10.60893/figshare.jcp.30743939.v1
+
+The AIP Figshare deposit is licensed under Creative Commons Attribution 4.0 International.
+ChemPESLib extracted the numerical parameters from Supplementary Material.docx, adapted
+the evaluator to Cartesian coordinates, and added centered differences. The BeH2 benchmark
+matrices in tests/data/xh2_diabatic_release.json were calculated with the authors' code.
+
+License-File: LICENSES/CC-BY-4.0.txt

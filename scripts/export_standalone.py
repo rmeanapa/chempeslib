@@ -24,6 +24,7 @@ from scripts.capture_library_references import (
     first_integer_parameter,
     interface_signature,
 )
+from scripts.generate_provider_catalog import DERIVATIVE_PATTERN
 
 
 def select_surface(selector: str) -> SurfaceSource:
@@ -184,8 +185,15 @@ def native_provider_registry(
             )
         )
     symbol_values = ", ".join("'{}'".format(symbol) for symbol in symbols)
-    gradient = ".true." if record.analytic_gradient else ".false."
-    coupling = ".true." if record.nonadiabatic_coupling else ".false."
+    with source.path.open(encoding="utf-8", errors="replace") as evaluator:
+        derivative_match = DERIVATIVE_PATTERN.search(evaluator.read(5000))
+    # Legacy headers can omit implemented derivatives. Newer headers also count numerical gradients.
+    native_gradient = record.analytic_gradient or (
+        derivative_match is not None and int(derivative_match.group(1)) >= 1
+    )
+    gradient = ".true." if entry_point == "pes" and native_gradient else ".false."
+    diabatic_gradient = ".true." if entry_point == "dpem" and native_gradient else ".false."
+    coupling = ".true." if entry_point == "pes" and record.nonadiabatic_coupling else ".false."
     diabatic = ".true." if entry_point == "dpem" else ".false."
     interface = evaluator_interface(entry_point, signature)
     species_counts = tuple(
@@ -226,7 +234,7 @@ module chempeslib_generated_provider_registry
         metadata%capabilities%gradient              = {gradient}
         metadata%capabilities%nonadiabatic_coupling = {coupling}
         metadata%capabilities%diabatic_matrix       = {diabatic}
-        metadata%capabilities%diabatic_gradient     = {gradient}
+        metadata%capabilities%diabatic_gradient     = {diabatic_gradient}
         allocate(metadata%atom_symbols(natoms))
         metadata%atom_symbols = [character(len=3) :: {symbol_values}]
         evaluator => evaluate_registered_surface
@@ -250,6 +258,7 @@ end module chempeslib_generated_provider_registry
         atom_count=atom_count,
         state_count=state_count,
         gradient=gradient,
+        diabatic_gradient=diabatic_gradient,
         coupling=coupling,
         diabatic=diabatic,
         symbol_values=symbol_values,

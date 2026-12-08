@@ -1,0 +1,9 @@
+Shared Darwin and vibrational fit coordinates for the PES15k and HOT_WAT water potentials
+
+The correction coefficients are transcribed from the releases by I. I. Mizus et al.
+(https://doi.org/10.6084/m9.figshare.5759709.v2) and E. K. Conway et al.
+(https://doi.org/10.5194/acp-20-10015-2020-supplement). The original sources
+credit György Tarczay for the two-electron Darwin correction. ChemPESLib
+re-expresses this polynomial in the shared core and adds a Cartesian adapter.
+
+License-File: LICENSES/CC-BY-4.0.txt

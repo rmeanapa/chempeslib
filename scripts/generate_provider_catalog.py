@@ -30,6 +30,7 @@ AVAILABILITY_PATTERN = re.compile(
 DERIVATIVE_PATTERN = re.compile(
     r"(?im)^!\s*Number of derivatives\s*:\s*(\d+)"
 )
+NUMERICAL_GRADIENT_PATTERN = re.compile(r"(?im)^!\s*Gradient method\s*:\s*numerical\b")
 VARIABLE_ATOM_SYSTEMS = {"AlmHn", "Aln", "SiOH", "nAlkane"}
 
 
@@ -65,7 +66,7 @@ def generated_catalog() -> dict:
             "/G" in annotation
             or "/UG" in annotation
             or derivative_count >= 1
-        )
+        ) and not NUMERICAL_GRADIENT_PATTERN.search(source_text)
         records.append({
             "system_name": source.system_name,
             "surface_name": source.surface_name,

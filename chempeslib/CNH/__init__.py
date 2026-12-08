@@ -6,7 +6,7 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("C", "N", "H")
-SURFACES = ("CNH_Murrell_1982",)
+SURFACES = ("CNH_Murrell_1982", "CNH_VQZANOplus_2001")
 
 
 def intro():
@@ -18,7 +18,8 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
-    print("Murrell full-dimensional CNH surface; energy and a numerical gradient are available.")
+    print("CNH_Murrell_1982 and CNH_VQZANOplus_2001 both provide energy and a numerical gradient.")
+    print("VQZANO+ describes HCN/HNC isomerization for 1H-12C-14N, including relativistic and adiabatic corrections.")
 
 
 def check(system, surface, geometry):

@@ -1,0 +1,15 @@
+HCN-HNC VQZANO+ fit by T. van Mourik, G. J. Harris, O. L. Polyansky, J. Tennyson,
+A. G. Csaszar and P. J. Knowles. J. Chem. Phys. 115, 3706 (2001).
+https://doi.org/10.1063/1.1383586
+
+Source and coefficients: G. J. Harris, 2000-2001, ExoMol DVR3D, GPL version 3.
+https://github.com/ExoMol/dvr3d/blob/81c6ab0449450c7414f4d2dafce39f638481368d/HCN/source/pot_HCN.f
+Isotope masses: HCN/jobs/dvr.job at the same revision.
+License: https://github.com/ExoMol/dvr3d/blob/81c6ab0449450c7414f4d2dafce39f638481368d/LICENSE
+
+ChemPESLib adapts the fit and corrections to a free-form Fortran module with
+immutable coefficients, Cartesian geometry in angstrom, eV output and optional
+numerical gradients. The independent reference fixtures were calculated using
+the original DVR3D evaluator. The Legendre expansion uses the ChemPESLib core.
+
+The GPL text is included in the top-level LICENSE.

@@ -178,6 +178,12 @@ SUPPORT_SOURCES = {
     ("H3O2m", "H3O2m_sGDML_2024"): (
         "chempeslib_h3o2m_sgdml_parameters.f90",
     ),
+    ("BeH2", "BeH2_2state_NN_2025_DPEM"): (
+        "chempeslib_beh2_diabatic_parameters.f90",
+    ),
+    ("SiH2p", "SiH2p_2state_NN_2024_DPEM"): (
+        "chempeslib_sih2p_diabatic_parameters.f90",
+    ),
     ("H2Sp", "H2Sp_2QApp_NN_2025_DPEM"): (
         "chempeslib_h2sp_2qapp_nn_2025_parameters.f90",
     ),
@@ -576,6 +582,8 @@ SUPPORT_SOURCES = {
     ("OCS", "OCS_Ames1_2025"): (
         "chempeslib_ocs_ames1_parameters.f90",
     ),
+    ("H2O", "H2O_PES15K_2018"): ("chempeslib_h2o_spectroscopic.f90",),
+    ("H2O", "H2O_HOT_WAT_2020"): ("chempeslib_h2o_spectroscopic.f90",),
     ("HeCO2", "HeCO2_MB_PIP_2026"): (
         "chempeslib_heco2_mb_pip_2026_parameters.f90",
     ),
@@ -645,6 +653,7 @@ CORE_MODULE_SOURCES = {
         CORE_FORTRAN_ROOT / "chempeslib_special_functions.f90"
     ),
     "chempeslib_units": CORE_FORTRAN_ROOT / "chempeslib_units.f90",
+    "chempeslib_xh2_diabatic": CORE_FORTRAN_ROOT / "chempeslib_xh2_diabatic.f90",
 }
 INTERNAL_DSYEV = (
     CORE_FORTRAN_ROOT / "chempeslib_dsyev.f90"
