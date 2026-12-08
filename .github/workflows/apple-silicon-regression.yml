@@ -4,6 +4,14 @@ on:
     schedule:
         - cron: "17 7 * * *"
     workflow_dispatch:
+        inputs:
+            runner:
+                description: Apple Silicon runner image
+                type: choice
+                default: macos-latest
+                options:
+                    - macos-latest
+                    - macos-15
 
 permissions:
     contents: read
@@ -19,7 +27,7 @@ env:
 jobs:
     macos-arm64:
         name: Run complete suite (macOS arm64)
-        runs-on: macos-latest
+        runs-on: ${{ inputs.runner || 'macos-latest' }}
         timeout-minutes: 60
         steps:
             - name: Check out the tested revision
