@@ -1,0 +1,12 @@
+H3p_PPKT_Fit2_2000 — global ab initio potential for H3+, Fit 2.
+O. L. Polyansky, R. Prosmiti, W. Klopper and J. Tennyson,
+Molecular Physics 98, 261–273 (2000). https://doi.org/10.1080/00268970009483290
+Reference evaluator and coefficients: pot_h3p.f90 (ExoMol DVR3D).
+SHA-256: fd8369cfa8b70217c282f167dd78e632c76d2f0f67138d6d45666834a954fbed
+Source: https://github.com/ExoMol/dvr3d/blob/81c6ab0449450c7414f4d2dafce39f638481368d/H3%2BJacobi/source/pot_h3p.f90
+License: https://github.com/ExoMol/dvr3d/blob/81c6ab0449450c7414f4d2dafce39f638481368d/LICENSE
+The DVR3D code and coefficients are distributed under the GNU General Public
+License, version 3. The repository and standalone exports include the GPL.
+ChemPESLib embedded the effective coefficient set, condensed the symmetric
+polynomials and switches, evaluated the continuous equilateral limit and
+added a Cartesian energy and numerical gradient interface.

@@ -1,0 +1,8 @@
+Patkowski et al., He–H2O SAPT potential, J. Mol. Struct. THEOCHEM 591, 231–243 (2002).
+Paper: https://doi.org/10.1016/S0166-1280(02)00244-0
+Source and coefficients: https://github.com/hibridon/hibridon/tree/27b79222d0e09d1ea39de6651d465c932125654b/tests/h2ohe
+Hibridon is distributed under GPLv3. The release credits B. Yang and P. Stancil
+for the angle-resolved evaluator and P. Dagdigian for the Hibridon interface.
+License: https://github.com/hibridon/hibridon/blob/27b79222d0e09d1ea39de6651d465c932125654b/LICENSE
+ChemPESLib embeds the coefficients, preserves the scale of HEH2OSAPT's wavenumber
+output, and adds a Cartesian body-frame projection and numerical gradients.

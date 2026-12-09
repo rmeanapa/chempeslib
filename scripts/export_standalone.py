@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 from pathlib import Path
 import sys
 from typing import Optional, Sequence
@@ -18,6 +19,7 @@ from chempeslib.core.catalog import (
 from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 from scripts.capture_library_references import (
     REGRESSION_GEOMETRY_COUNT,
+    SURFACE_GEOMETRY_SYSTEMS,
     VARIABLE_ATOM_COUNTS,
     assignments,
     compile_dependencies,
@@ -177,6 +179,21 @@ def native_provider_registry(
     entry_point, signature, atom_count, state_count = surface_interface(source)
     record = get_surface_record(source.system_name, source.surface_name)
     symbols = resolve_atom_symbols(record, atom_symbols)
+    if atom_symbols is not None and not record.variable_atom_count:
+        system_module = importlib.import_module(f"chempeslib.{source.system_name}")
+        native_order = getattr(system_module, "SURFACE_ATOM_SYMBOLS", {}).get(
+            source.surface_name, getattr(system_module, "ATOM_SYMBOLS", None)
+        )
+        if native_order is not None and symbols != tuple(native_order):
+            raise ValueError(f"{record.key} expects native atom order {','.join(native_order)}")
+    if record.variable_atom_count and len(signature.split(",")) == 6:
+        atom_count = len(symbols)
+        if atom_count > 10000:
+            raise ValueError("native PES work array supports at most 10000 atoms")
+    if source.system_name == "WaterCluster" and (
+        not 6 <= atom_count <= 3000 or symbols != ("O", "H", "H") * (atom_count // 3)
+    ):
+        raise ValueError("native CCpol23+ requires 2–1000 monomers in O,H,H order")
     if len(symbols) != atom_count:
         raise ValueError(
             "native socket export requires {} atom symbols, found {}".format(
@@ -184,7 +201,10 @@ def native_provider_registry(
                 len(symbols),
             )
         )
-    symbol_values = ", ".join("'{}'".format(symbol) for symbol in symbols)
+    symbol_values = ", &\n            & ".join(
+        ", ".join("'{}'".format(symbol) for symbol in symbols[start:start+12])
+        for start in range(0, len(symbols), 12)
+    )
     with source.path.open(encoding="utf-8", errors="replace") as evaluator:
         derivative_match = DERIVATIVE_PATTERN.search(evaluator.read(5000))
     # Legacy headers can omit implemented derivatives. Newer headers also count numerical gradients.
@@ -597,7 +617,7 @@ def example_driver(
                     atom_count,
                     reference_index,
                     "coordinates",
-                    system_name=source.system_name,
+                    system_name=SURFACE_GEOMETRY_SYSTEMS.get((source.system_name, source.surface_name), source.system_name),
                 ),
                 geometry_index,
             )

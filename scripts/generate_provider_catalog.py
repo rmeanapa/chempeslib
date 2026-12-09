@@ -31,7 +31,7 @@ DERIVATIVE_PATTERN = re.compile(
     r"(?im)^!\s*Number of derivatives\s*:\s*(\d+)"
 )
 NUMERICAL_GRADIENT_PATTERN = re.compile(r"(?im)^!\s*Gradient method\s*:\s*numerical\b")
-VARIABLE_ATOM_SYSTEMS = {"AlmHn", "Aln", "SiOH", "nAlkane"}
+VARIABLE_ATOM_SYSTEMS = {"AlmHn", "Aln", "SiOH", "nAlkane", "WaterCluster"}
 
 
 def availability_map() -> dict[str, str]:

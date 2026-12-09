@@ -18,6 +18,36 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Oxygen–acetylene, spectroscopy and intermolecular potentials
+
+These seven evaluators take Cartesian coordinates in angstrom, return energy in
+eV, and provide numerical Cartesian gradients in eV/angstrom. Each has nine
+catalog energies recorded from the original Fortran. The dedicated tests also
+exercise geometries chosen for the individual fits.
+
+| Surface | What the original Fortran comparison covers |
+| --- | --- |
+| `C2H2O_GRB_Singlet_2013` | O + acetylene on the singlet surface. All 40 Cartesian geometries in the authors’ two XYZ files are evaluated at their printed angstrom coordinates. The fit retains the length calibration of the deposited driver and its absolute electronic energy in hartree. [Fortran and test geometries](https://ccl.net/cca/software/SOURCES/FORTRAN90/potential_energy_surface_O_C2H2/index.shtml) |
+| `C2H2O_GRB_Triplet_2013` | The independent triplet coefficient set is tested at the same 40 geometries. Both fits also have derivative checks and conserve energy under exchange of identical atoms. Their native Fortran atom order is H,H,C,C,O. [Original study](https://doi.org/10.1016/j.cplett.2013.09.060) |
+| `LiOH_Koput_2013` | Koput’s ground-state lithium hydroxide potential from the OYT7 archive. Original energies in cm⁻¹ check linearity, bending and unequal stretches. [ExoMol OYT7](https://exomol.com/db/LiOH/7Li-16O-1H/OYT7/7Li-16O-1H__OYT7__model.zip) |
+| `SiH4_OY2T_2017` | Refined ground-state silane potential from the OY2T release. Comparisons use the released evaluator and coefficients in cm⁻¹ and include asymmetric distortions and hydrogen permutations. [ExoMol OY2T](https://exomol.com/models/SiH4/28Si-1H4/OY2T/) |
+| `H3p_PPKT_Fit2_2000` | Global H₃⁺ Fit 2 from the ExoMol DVR3D distribution. The comparisons preserve the original hartree energy zero and include equilateral, distorted and dissociating geometries. [DVR3D evaluator](https://github.com/ExoMol/dvr3d/blob/81c6ab0449450c7414f4d2dafce39f638481368d/H3%2BJacobi/source/pot_h3p.f90) |
+| `HeH2O_SAPT_2002` | Rigid He–water interaction. The angle-resolved Hibridon `HEH2OSAPT` evaluator supplies reference energies in cm⁻¹ for axial, in-plane and out-of-plane approaches, the minimum and the long-range tail. [Hibridon release](https://github.com/hibridon/hibridon/tree/27b79222d0e09d1ea39de6651d465c932125654b/tests/h2ohe) |
+| `WaterCluster_CCpol23_2014` | The revised CCpol23+ evaluator returns the interaction energy of rigid water monomers in hartree. Supply coordinates in consecutive O,H,H groups. Tests cover dimers, trimers and larger clusters, alongside derivatives and a long-range trimer case. The original uncut three-body term has a documented unphysical tail at large separations. [Author release and errata](https://www.physics.udel.edu/~szalewic/ccpol23/) |
+
+The source and license records beside the evaluators identify the reference
+versions and their terms. The deposited GRB and CCpol23+ archives contain no
+explicit redistribution license.
+
+Run the independent comparisons and the standalone TCP checks from the repository
+root in an environment with NumPy and GNU Fortran.
+
+```sh
+python -m unittest -v tests.test_c2h2o_grb_import tests.test_koput_oy2t_ppkt_import \
+    tests.test_heh2o_sapt_import tests.test_watercluster_ccpol23_import \
+    tests.test_new_batch_providers
+```
+
 ## Seven triatomic fits verified against the original Fortran
 
 The public interfaces use Cartesian coordinates in angstrom and energies or

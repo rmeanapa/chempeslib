@@ -1,0 +1,13 @@
+C2H2O_GRB_Triplet_2013 implements the triplet analytical potential of
+Sophya Garashchuk, Vitaly A. Rassolov and Bastiaan J. Braams, Chemical
+Physics Letters 588, 22–26 (2013), https://doi.org/10.1016/j.cplett.2013.09.060.
+The fitted parameters and the 2009 invariant-polynomial library used as the
+numerical reference were deposited by Sophya Garashchuk at
+https://ccl.net/cca/software/SOURCES/FORTRAN90/potential_energy_surface_O_C2H2/index.shtml.
+The archive and deposit identify the contributors and describe scientific use.
+No explicit redistribution license was found in the deposited archive.
+The original authors retain rights to their material.
+
+ChemPESLib implements the active polynomial terms of the fit, embeds its
+coefficients and supplies a numerical Cartesian gradient. Reference outputs
+come from the deposited Fortran evaluator.

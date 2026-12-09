@@ -45,6 +45,14 @@ SUPPORT_SOURCES = {
         "chempeslib_h2bn_ortho_parameters.f90",
         "chempeslib_h2bn_ortho_runtime.f90",
     ),
+    ("C2H2O", "C2H2O_GRB_Singlet_2013"): (
+        "chempeslib_c2h2o_grb_singlet_parameters.f90", "chempeslib_c2h2o_grb.f90",
+    ),
+    ("C2H2O", "C2H2O_GRB_Triplet_2013"): (
+        "chempeslib_c2h2o_grb_triplet_parameters.f90", "chempeslib_c2h2o_grb.f90",
+    ),
+    ("HeH2O", "HeH2O_SAPT_2002"): ("chempeslib_heh2o_sapt_parameters.f90",),
+    ("WaterCluster", "WaterCluster_CCpol23_2014"): ("chempeslib_ccpol23_parameters.f90",),
     ("nAlkane", "nAlkane_MB_PIP_2024"): (
         "chempeslib_nalkane_bemsa2.f90",
         "chempeslib_nalkane_bemsa3.f90",

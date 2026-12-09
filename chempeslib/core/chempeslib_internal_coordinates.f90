@@ -11,6 +11,7 @@ module chempeslib_internal_coordinates
     public :: chain_tetratomic_coordinates
     public :: finalize_legacy_triatomic_surface
     public :: prepare_legacy_triatomic_coordinates
+    public :: atom_bent_xy2_coordinates
     public :: rigid_diatom_jacobi_coordinates
     public :: rigid_asymmetric_top_linear_coordinates
 
@@ -109,6 +110,36 @@ module chempeslib_internal_coordinates
         cosine_theta = max(-1.0_wp, min(1.0_wp, cosine_theta))
         if( present(valid) ) valid = .true.
     end subroutine rigid_diatom_jacobi_coordinates
+
+    !> @brief Locate an atom in the bisector frame of a bent XY2 monomer, with origin at its mass center.
+    pure subroutine atom_bent_xy2_coordinates( xyz, masses, radius, cosine_theta, phi, valid )
+        real(wp), intent(in)  :: xyz(4,3), masses(3)
+        real(wp), intent(out) :: radius, cosine_theta, phi
+        logical, intent(out)  :: valid
+        real(wp)              :: first(3), second(3), polar(3), planar(3), relative(3), x, y
+        real(wp)              :: length_first, length_second, length_polar, length_planar
+        ! Atom order: external atom, X, Y1, Y2. The polar axis points from X towards the Y atoms.
+        valid = .false.; radius = 0.0_wp; cosine_theta = 0.0_wp; phi = 0.0_wp
+        if( any(masses <= 0.0_wp) ) return
+        first         = xyz(3,:)-xyz(2,:)
+        second        = xyz(4,:)-xyz(2,:)
+        length_first  = norm2(first)
+        length_second = norm2(second)
+        if( min(length_first, length_second) <= tiny(1.0_wp) ) return
+        first        = first/length_first; second = second/length_second
+        polar        = first+second; planar = first-second
+        length_polar = norm2(polar); length_planar = norm2(planar)
+        if( min(length_polar, length_planar) <= epsilon(1.0_wp) ) return
+        polar    = polar/length_polar; planar = planar/length_planar
+        relative = (xyz(1,:)-xyz(2,:))-(masses(2)*(xyz(3,:)-xyz(2,:))+masses(3)*(xyz(4,:)-xyz(2,:)))/sum(masses)
+        radius   = norm2(relative)
+        if( radius <= epsilon(1.0_wp)*max(length_first, length_second) ) return
+        relative     = relative/radius
+        cosine_theta = max(-1.0_wp, min(1.0_wp, dot_product(relative, polar)))
+        x            = dot_product(relative, planar); y = dot_product(relative, cross_product_3d(polar, planar))
+        if( max(abs(x), abs(y)) > tiny(1.0_wp) ) phi = atan2(y, x)
+        valid = .true.
+    end subroutine atom_bent_xy2_coordinates
 
     !> @brief Convert a planar four-atom asymmetric top and a linear rotor to five rigid-rotor coordinates.
     pure subroutine rigid_asymmetric_top_linear_coordinates( coordinates_angstrom, top_masses, radius_bohr, &

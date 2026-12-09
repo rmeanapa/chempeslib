@@ -15,6 +15,7 @@ def intro():
     Single-State Surfaces:
     1.   H3p_UNO_2001      single-state surface of H3p, ground state,  P/G
     2.   H3p_KBNN_2002     single-state surface of H3p, ground state,  P/G
+    3.   H3p_PPKT_Fit2_2000     global ground-state Fit 2,  P/G
 
         """)
 
@@ -50,6 +51,9 @@ def intro_detail():
                                 "Accurate quantum dynamics of electronically nonadiabatic chemical 
                                 reactions in the DH+2 system", 
                                 J. Chem. Phys. 116, 654-665 (2002).
+    3.   H3p_PPKT_Fit2_2000     Global Fit 2 of Polyansky, Prosmiti, Klopper and Tennyson
+                                Mol. Phys. 98, 261-273 (2000), doi:10.1080/00268970009483290.
+                                Energy and numerical Cartesian gradient.
 
 
         """)
@@ -79,7 +83,7 @@ def check(system, surface, geom):
     for iatom in range(natoms):
         rank[iatom][1]=int(iatom)
 
-    if surface=='H3p_UNO_2001' or surface=='H3p_KBNN_2002':
+    if surface=='H3p_UNO_2001' or surface=='H3p_KBNN_2002' or surface=='H3p_PPKT_Fit2_2000':
         for iatom in range(natoms):
             for idir in range(3):
                 xyz[iatom][idir]=geom[iatom][idir+1]

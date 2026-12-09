@@ -36,6 +36,12 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"GRB_Singlet"), "singlet oxygen–acetylene reactive"),
+    (re.compile(r"GRB_Triplet"), "triplet oxygen–acetylene reactive"),
+    (re.compile(r"PPKT_Fit2"), "global H₃⁺ ground-state"),
+    (re.compile(r"Koput|OY2T"), "ground-state spectroscopic"),
+    (re.compile(r"HeH2O_SAPT"), "rigid-water–helium SAPT interaction"),
+    (re.compile(r"CCpol23"), "many-body rigid-water cluster interaction"),
     (re.compile(r"VQZANOplus"), "HCN–HNC isomerization"),
     (re.compile(r"PES15K|HOT_WAT|AYT2"), "spectroscopic"),
     (re.compile(r"HeCO_SAPT"), "flexible CO–helium interaction"),
@@ -68,6 +74,7 @@ MODEL_FAMILIES = (
 )
 
 SPECIAL_COMPOSITIONS = {
+    "WaterCluster": "(H<sub>2</sub>O)<sub>n</sub>",
     "AlmHn": "Al<sub>m</sub>H<sub>n</sub>",
     "CH4_H2O_H2O": "CH<sub>4</sub>·(H<sub>2</sub>O)<sub>2</sub>",
     "COCO": "C<sub>2</sub>O<sub>2</sub>",
@@ -172,7 +179,7 @@ def generated_system_catalog() -> str:
         for system_name in surface_counts
     }
     plain_compositions = {
-        system_name: re.sub(r"<[^>]+>", "", composition)
+        system_name: re.sub(r"<[^>]+>", "", composition).lstrip("(")
         for system_name, composition in compositions.items()
     }
     system_names = sorted(

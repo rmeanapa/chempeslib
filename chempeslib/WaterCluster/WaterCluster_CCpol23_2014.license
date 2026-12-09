@@ -1,0 +1,16 @@
+CCpol23+ water interaction potential by U. Góra, W. Cencek, R. Podeszwa,
+A. van der Avoird and K. Szalewicz, J. Chem. Phys. 140, 194101 (2014).
+https://doi.org/10.1063/1.4875097
+
+Source: https://www.physics.udel.edu/~szalewic/ccpol23/SI/epaps_revised.tar
+Release notes: https://www.physics.udel.edu/~szalewic/ccpol23/
+The authors' revised archive contains cluster_rev.f, fit3b.f, data2, data3
+and the water dimer, tetramer and hexamer test examples. The archive does
+not state a redistribution license. The original fit and parameter rights
+remain with their respective rights holders.
+
+This adaptation embeds the published coefficients, reconstructs the 25
+interaction sites from O,H,H coordinates and evaluates the release's
+uncut CCpol23+ energy. Cartesian gradients are central differences of this
+energy on rigid monomer frames. The authors discuss the large-separation behavior
+of its three-body fit in https://www.physics.udel.edu/~szalewic/ccpol23/errataCCpol23.pdf.

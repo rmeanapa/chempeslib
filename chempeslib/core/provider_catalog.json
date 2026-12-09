@@ -923,6 +923,26 @@
     },
     {
       "system_name": "C2H2O",
+      "surface_name": "C2H2O_GRB_Singlet_2013",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H2O",
+      "surface_name": "C2H2O_GRB_Triplet_2013",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H2O",
       "surface_name": "C2H2O_PIPNN",
       "entry_point": "pes",
       "atom_count": 5,
@@ -2803,6 +2823,16 @@
     },
     {
       "system_name": "H3p",
+      "surface_name": "H3p_PPKT_Fit2_2000",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H3p",
       "surface_name": "H3p_UNO_2001",
       "entry_point": "pes",
       "atom_count": 3,
@@ -3006,6 +3036,16 @@
       "surface_name": "HeCrH_Klos_2016_RCCSDT",
       "entry_point": "pes",
       "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HeH2O",
+      "surface_name": "HeH2O_SAPT_2002",
+      "entry_point": "pes",
+      "atom_count": 4,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -3344,6 +3384,16 @@
     {
       "system_name": "LiH2p",
       "surface_name": "LiH2p_Ground_2003",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiOH",
+      "surface_name": "LiOH_Koput_2013",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,
@@ -4992,6 +5042,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "SiH4",
+      "surface_name": "SiH4_OY2T_2017",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "SiH4Cl",
       "surface_name": "SiH4Cl_VBMM",
       "entry_point": "pes",
@@ -5070,6 +5130,16 @@
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
+    },
+    {
+      "system_name": "WaterCluster",
+      "surface_name": "WaterCluster_CCpol23_2014",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": true
     },
     {
       "system_name": "YRH",

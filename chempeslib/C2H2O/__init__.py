@@ -4,6 +4,12 @@ C2H2O
 import numpy as np
 import sys
 
+SURFACE_ATOM_SYMBOLS = {
+    "C2H2O_PIPNN": ("O", "C", "C", "H", "H"),
+    "C2H2O_GRB_Singlet_2013": ("H", "H", "C", "C", "O"),
+    "C2H2O_GRB_Triplet_2013": ("H", "H", "C", "C", "O"),
+}
+
 def intro():
 
     print("""
@@ -14,6 +20,8 @@ def intro():
 
     Single-State Surfaces:
     1.  C2H2O_PIPNN:          single-state surface of C2H2O, ground state,      P
+    2.  C2H2O_GRB_Singlet_2013: O + acetylene singlet reaction surface, P/G
+    3.  C2H2O_GRB_Triplet_2013: O + acetylene triplet reaction surface, P/G
 
 
 
@@ -33,6 +41,10 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+    C2H2O_GRB_Singlet_2013 and C2H2O_GRB_Triplet_2013: independent singlet and triplet
+    many-body polynomial fits for O + acetylene; numerical Cartesian gradients.
+    S. Garashchuk, V. A. Rassolov and B. J. Braams, Chem. Phys. Lett. 588, 22 (2013).
+
     1.  C2H2O_PIPNN:          single-state surface of C2H2O, ground state,
                               availability: potential energy
                               functional form: PIP-NN
@@ -86,13 +98,12 @@ def check(system, surface, geom):
     for iatom in range(natoms):
         rank[iatom][1]=int(iatom)
 
-    #for C2H2O_PIPNN: input Cartesian should in order of OCCHH
-    if surface=='C2H2O_PIPNN':
-        geom_ordered=sorted(geom, key=lambda x: ("O", "C", "H").index(x[0]))
-        rank_ordered=sorted(rank, key=lambda x: ("O", "C", "H").index(x[0]))
-        for iatom in range(natoms):
-            for idir in range(3):
-                xyz[iatom][idir]=geom_ordered[iatom][idir+1]
+    if surface not in SURFACE_ATOM_SYMBOLS:
+        raise ValueError(f"Unknown C2H2O potential {surface!r}")
+    element_order = SURFACE_ATOM_SYMBOLS[surface]
+    order = sorted(range(natoms), key=lambda i: element_order.index(geom[i][0]))
+    xyz[:] = [[float(value) for value in geom[i][1:4]] for i in order]
+    rank_ordered = [rank[i] for i in order]
 
     return xyz, rank_ordered
 

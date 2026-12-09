@@ -1,0 +1,20 @@
+SiH4_OY2T_2017 — refined OY2T spectroscopic potential for silane.
+A. Owens, A. Yachmenev, W. Thiel, J. Tennyson and S. N. Yurchenko,
+MNRAS 471, 5025–5032 (2017).
+Source: https://exomol.com/models/SiH4/28Si-1H4/OY2T/
+Coefficient file: 28Si-1H4__OY2T__PES.inp
+SHA-256: 1924b769614787db29615b9fc63060cc5f4089f7914841b70855ae10cd774a4a
+Reference evaluator: 28Si-1H4__OY2T__PES.f90
+SHA-256: 679a505dbb2ff71629dfbcb1696b842b60ba6461692d35322973f81030359d90
+
+The ExoMol data and adapted fit parameters are distributed under CC BY-SA 4.0.
+Release terms: https://exomol.com/data/licence/
+License: https://creativecommons.org/licenses/by-sa/4.0/
+The tetrahedral invariant expressions are adapted from potch4_diff_V in
+TROVE (GPL version 3). The repository and standalone exports contain the GPL.
+Source: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_ch4.f90
+License: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md
+ChemPESLib retained the 104 invariants selected by the silane parameter set,
+constructed their coordinates from Cartesian positions and added numerical gradients.
+
+License-File: LICENSES/CC-BY-SA-4.0.txt

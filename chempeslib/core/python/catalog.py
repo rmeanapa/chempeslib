@@ -121,7 +121,9 @@ def resolve_atom_symbols(
                 )
             )
         return resolved
-    module_symbols = getattr(system_module, "ATOM_SYMBOLS", None)
+    module_symbols = getattr(system_module, "SURFACE_ATOM_SYMBOLS", {}).get(
+        record.surface_name, getattr(system_module, "ATOM_SYMBOLS", None)
+    )
     if module_symbols is not None:
         resolved = tuple(str(symbol) for symbol in module_symbols)
     elif record.system_name in _SPECIAL_ATOM_SYMBOLS:

@@ -1,0 +1,18 @@
+LiOH_Koput_2013 — electronic ground-state potential of lithium hydroxide.
+J. Koput, J. Chem. Phys. 138, 234301 (2013), doi:10.1063/1.4810864.
+ExoMol OYT7 release by A. Owens, S. O. M. Wright, Y. Pavlenko,
+A. Mitrushchenkov, J. Koput, S. N. Yurchenko and J. Tennyson, MNRAS 527,
+731–738 (2024), doi:10.1093/mnras/stad3226.
+Source: https://exomol.com/db/LiOH/7Li-16O-1H/OYT7/7Li-16O-1H__OYT7__model.zip
+Coefficient file: lioh_X1SIGMA+_koput_cm.inp
+SHA-256: 355d3a88ad7fc733aa7fdc9ed1c1173a495593eeb311b600b021d53f02199bc3
+Reference evaluator: xyz_lioh_pes_koput_cm.f90
+SHA-256: dcf383ebaaf51ef4cc3ab5182bd917e1651b858e591a19eaa8a0e72e296fd8b5
+
+The ExoMol data and the adapted fit parameters are under CC BY-SA 4.0.
+Release terms: https://exomol.com/data/licence/
+License: https://creativecommons.org/licenses/by-sa/4.0/
+ChemPESLib embedded the fitted parameters, evaluated their powers through
+its polynomial library and added the Cartesian eV interface and gradient.
+
+License-File: LICENSES/CC-BY-SA-4.0.txt
