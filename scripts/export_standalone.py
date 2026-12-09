@@ -325,29 +325,20 @@ def native_evaluator_body(
                 "call pes(coordinates_angstrom, derivative_order, data_path, "
                 "energy_ev, gradient_ev, coupling_per_angstrom)"
             )
-        elif len(arguments) == 6:
-            declarations += "\n        real(wp), allocatable :: workspace(:,:)"
-            call = (
-                "allocate(workspace(10000,3)); workspace = 0.0_wp\n"
-                "        workspace(1:natoms,:) = coordinates_angstrom\n"
-                "        call pes(workspace, natoms, derivative_order, energy_ev, "
-                "gradient_ev, coupling_per_angstrom)"
-            )
-        elif len(arguments) in {8, 9}:
+        elif len(arguments) in {6, 8, 9}:
             if len(species_counts) != len(arguments)-6:
-                raise ValueError(
-                    "could not infer variable-composition counts for {}".format(
-                        signature
-                    )
+                raise ValueError(f"could not infer variable-composition counts for {signature}")
+            count_arguments = ", ".join([*map(str, species_counts), "natoms", "derivative_order"])
+            coordinates = "coordinates_angstrom"
+            call = ""
+            if len(arguments) != 9:
+                declarations += "\n        real(wp), allocatable :: workspace(:,:)"
+                call = (
+                    "allocate(workspace(10000,3)); workspace = 0.0_wp\n"
+                    "        workspace(1:natoms,:) = coordinates_angstrom\n        "
                 )
-            declarations += "\n        real(wp), allocatable :: workspace(:,:)"
-            counts = ", ".join(str(value) for value in species_counts)
-            call = (
-                "allocate(workspace(10000,3)); workspace = 0.0_wp\n"
-                "        workspace(1:natoms,:) = coordinates_angstrom\n"
-                "        call pes(workspace, {}, natoms, derivative_order, energy_ev, "
-                "gradient_ev, coupling_per_angstrom)".format(counts)
-            )
+                coordinates = "workspace"
+            call += f"call pes({coordinates}, {count_arguments}, energy_ev, gradient_ev, coupling_per_angstrom)"
         else:
             raise ValueError(
                 "native socket export does not yet support {}({})".format(
@@ -488,11 +479,10 @@ def evaluator_body(entry_point: str, signature: str) -> str:
         values = energy"""
     if entry_point == "pes" and len(arguments) == 9:
         return """\
-        real(wp) :: workspace(10000,3), energy(nstates)
+        real(wp) :: energy(nstates)
         real(wp) :: gradient(nstates,natoms,3)
         real(wp) :: coupling(nstates,nstates,natoms,3)
-        workspace = 0.0_wp; workspace(1:natoms,:) = coordinates
-        call pes( workspace, 1, 1, 1, natoms, 0, energy, gradient, coupling )
+        call pes( coordinates, 1, 1, 1, natoms, 0, energy, gradient, coupling )
         values = energy"""
     if entry_point == "dpem" and len(arguments) == 4:
         return """\
@@ -540,31 +530,21 @@ def evaluator_interface(entry_point: str, signature: str) -> str:
                 real(wp), intent(out)        :: coupling(nstates,nstates,natoms,3)
             end subroutine pes
         end interface"""
-    if entry_point == "pes" and len(arguments) == 6:
-        return """\
+    if entry_point == "pes" and len(arguments) in {6, 8, 9}:
+        species = [f"species_{index}" for index in range(1, len(arguments)-5)]
+        count_arguments = ", ".join([*species, "atom_count", "igrad"])
+        # The three-species PES uses compact coordinates. The other variable-size ABIs use padded inputs.
+        coordinate_extent = "atom_count" if len(arguments) == 9 else "10000"
+        return f"""\
         interface
-            subroutine pes( workspace, atom_count, igrad, energy, gradient, coupling )
-                import :: wp, natoms, nstates
-                integer, intent(in)   :: atom_count, igrad
-                real(wp), intent(in)  :: workspace(10000,3)
-                real(wp), intent(out) :: energy(nstates), gradient(nstates,natoms,3)
-                real(wp), intent(out) :: coupling(nstates,nstates,natoms,3)
+            subroutine pes( workspace, {count_arguments}, energy, gradient, coupling )
+                import :: wp, nstates
+                integer, intent(in)   :: {count_arguments}
+                real(wp), intent(in)  :: workspace({coordinate_extent},3)
+                real(wp), intent(out) :: energy(nstates), gradient(nstates,atom_count,3)
+                real(wp), intent(out) :: coupling(nstates,nstates,atom_count,3)
             end subroutine pes
         end interface"""
-    if entry_point == "pes" and len(arguments) in {8, 9}:
-        species_arguments = len(arguments)-6
-        species_names = ["species_{}".format(index) for index in range(1, species_arguments+1)]
-        names = ", ".join(species_names)
-        return """\
-        interface
-            subroutine pes( workspace, {names}, atom_count, igrad, energy, gradient, coupling )
-                import :: wp, natoms, nstates
-                integer, intent(in)   :: {names}, atom_count, igrad
-                real(wp), intent(in)  :: workspace(10000,3)
-                real(wp), intent(out) :: energy(nstates), gradient(nstates,natoms,3)
-                real(wp), intent(out) :: coupling(nstates,nstates,natoms,3)
-            end subroutine pes
-        end interface""".format(names=names)
     if entry_point == "dpem" and len(arguments) == 4:
         return """\
         interface

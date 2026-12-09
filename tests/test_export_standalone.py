@@ -9,7 +9,7 @@ import time
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, Optional, Sequence
 from unittest.mock import patch
 
 import numpy as np
@@ -296,7 +296,9 @@ class ExportStandaloneTests(unittest.TestCase):
                 self.assertNotIn("! Notice from LICENSES/CC-BY-4.0.txt", generated)
 
     @contextmanager
-    def native_socket_client(self, selector: str) -> Iterator[SocketPESClient]:
+    def native_socket_client(
+        self, selector: str, atom_symbols: Optional[Sequence[str]] = None,
+    ) -> Iterator[SocketPESClient]:
         compiler = shutil.which("gfortran")
         if compiler is None:
             self.skipTest("gfortran is not available")
@@ -310,6 +312,7 @@ class ExportStandaloneTests(unittest.TestCase):
                 geometry_count=1,
                 difference_step=1.0e-3,
                 with_socket_server=True,
+                atom_symbols=atom_symbols,
             )
             generated = outputs[0].read_text()
             self.assertIn(
@@ -395,6 +398,34 @@ class ExportStandaloneTests(unittest.TestCase):
                 result.energy, [0.737493160996366970 * EV_TO_HARTREE],
                 rtol=1.0e-13, atol=1.0e-14,
             )
+
+    def test_variable_composition_exports_match_catalog(self) -> None:
+        """Exercise the padded Al/H and compact Si/O/H external Fortran interfaces."""
+        compiler = shutil.which("gfortran")
+        if compiler is None:
+            self.skipTest("gfortran is not available")
+        fixture = Path(__file__).parent / "data" / "all_surface_references.json"
+        references = json.loads(fixture.read_text())["surfaces"]
+        for selector, symbols in (
+            ("AlmHn/AlmHn_VBO1", ("Al", "H", "H")),
+            ("SiOH/SiOH_GEN_1988", ("Si", "O", "H")),
+        ):
+            source = select_surface(selector)
+            energies = np.asarray(references[selector]["values"], dtype=float)
+            with self.subTest(selector=selector, export="socket"), self.native_socket_client(selector, symbols) as client:
+                for index, expected in enumerate(energies, start=1):
+                    xyz = np.asarray(coordinates(len(symbols), index, system_name=source.system_name))
+                    result = client.evaluate(xyz * ANGSTROM_TO_BOHR, PESRequest())
+                    np.testing.assert_allclose(result.energy, [expected * EV_TO_HARTREE], rtol=1e-10, atol=1e-12)
+            with self.subTest(selector=selector, export="example"), tempfile.TemporaryDirectory() as temporary_directory:
+                directory = Path(temporary_directory)
+                model, driver = export_surface(source, directory, with_driver=True, geometry_count=1, difference_step=1e-3)
+                executable = directory / "example"
+                subprocess.run([compiler, "-std=f2018", str(model), str(driver), "-o", str(executable)],
+                               cwd=directory, check=True)
+                output = subprocess.check_output([str(executable)], cwd=directory, text=True)
+                reported = [float(line.split()[2]) for line in output.splitlines() if line.startswith("energy ")]
+                np.testing.assert_allclose(reported, energies[:1], rtol=1e-10, atol=1e-12)
 
     def test_native_registry_preserves_documented_legacy_gradient(self) -> None:
         # The SiH4Cl source header says zero, but the public evaluator implements igrad=1.
