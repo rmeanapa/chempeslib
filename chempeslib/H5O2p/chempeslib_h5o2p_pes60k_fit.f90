@@ -1,4 +1,4 @@
-! Ordered product rules of DDbemsa_6PA8000rev.f90.
+! Generated from the released ordered product rules of DDbemsa_6PA8000rev.f90.
 module chempeslib_h5o2p_pes60k_fit
     use chempeslib_kinds, only: wp
     implicit none

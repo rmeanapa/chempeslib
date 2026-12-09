@@ -114,7 +114,7 @@ class AllSurfaceRegressionTests(unittest.TestCase):
         for key, source in self.sources.items():
             text = source.read_text(errors="replace")
             match = re.search(
-                r"(?ims)^\s*subroutine\s+evaluate\b.*?"
+                r"(?ims)^\s*(?:recursive\s+)?subroutine\s+evaluate\b.*?"
                 r"^\s*end(?:\s+subroutine(?:\s+evaluate)?)?\s*$",
                 text,
             )

@@ -23,17 +23,17 @@ RELEASES = {
 }
 OUTPUTS = {
     "HC2O4m_PIP_2026": ("HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90",
-        "0518c48f68be8b6aecafe9f3f544590a902444780ce327617577775afbc8928f"),
+        "e7118b20b9ff429510eeb070a401c876c0b06320d7eacbc88fbd0524600f9e93"),
     "CH5p_Qu_PIP_2024": ("CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90",
-        "a69bcec2945c02d3293f4383fa548ece368eb563fc0030c05a66aed27bebb674"),
+        "260adb430b39a1c8c396696580ebe04189b951eea351c7b29f636cfdda203035"),
     "N2Op_Quartet_PIPNN_2026": ("N2Op/chempeslib_n2op_quartet_fit.f90",
-        "384ed14fcd345f64e93cda394b6ed51bc5135ed0bc71292d3ab744628ee31cc8"),
+        "d494fcf608378f363e3e099b0651962c641b2c04e5048fa9bce3908e693b47f2"),
     "FHFm_CM_2016": ("FHFm/chempeslib_fhfm_cm_fit.f90",
-        "e9b6a82de01599cab949b6a1201df53c470e4ccded926e0be84d40a9fbd43d44"),
+        "b261eafe6475741a3cf59f32bcd8fbcfec17847e6d5b054e0125fff9b14382db"),
     "Na2Rb2_PIPNN_2022": ("Na2Rb2/chempeslib_na2rb2_liu_fit.f90",
-        "3e60449185211b1d003b1e375dabca83bdfafcbc906b6dc7924030d4cde6b12d"),
+        "e4d869a64f15b631dbc4fa2450633b4cd2acc3367f34a0e9ead8afa3c7fb5db5"),
     "HeH2p_ADT_2023_DPEM": ("HeH2p/chempeslib_heh2p_adt_grid.f90",
-        "654f4d831094da5423cf48f31e01b1ed887d7fd43a14319d2da6d9122e4aa2fb"),
+        "15e84db08c4b412246d3b58f41839c95558a7e5cdbd62caa937ca7069ea3bb6e"),
 }
 
 

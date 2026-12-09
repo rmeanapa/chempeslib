@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 import re
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -33,12 +34,19 @@ class SurfaceSource:
         return self.entry_point is not None
 
 
+@lru_cache(maxsize=2048)
+def _entry_point(path: Path, version: tuple) -> Optional[str]:
+    """Cache only the entry-point name, invalidating on file edits and replacements."""
+    match = ENTRY_POINT_PATTERN.search(path.read_text(errors="replace"))
+    return match.group(1).lower() if match else None
+
+
 def discover_surface_sources(
     package_root: Optional[Path] = None,
 ) -> Tuple[SurfaceSource, ...]:
     """Return every visible Fortran PES source in deterministic order."""
 
-    root = package_root or Path(__file__).resolve().parents[2]
+    root = package_root.resolve() if package_root is not None else Path(__file__).resolve().parents[2]
     sources = []
     for system_directory in sorted(root.iterdir()):
         if not system_directory.is_dir():
@@ -51,9 +59,8 @@ def discover_surface_sources(
             continue
         for path in sorted(system_directory.iterdir()):
             if path.is_file() and path.suffix in SOURCE_SUFFIXES:
-                match = ENTRY_POINT_PATTERN.search(
-                    path.read_text(errors="replace")
-                )
+                stat = path.stat()
+                version = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
                 sources.append(
                     SurfaceSource(
                         system_name=system_directory.name,
@@ -63,7 +70,7 @@ def discover_surface_sources(
                             (system_directory.name, path.stem),
                             "free" if path.suffix.lower() == ".f90" else "fixed",
                         ),
-                        entry_point=(match.group(1).lower() if match else None),
+                        entry_point=_entry_point(path, version),
                     )
                 )
     return tuple(sources)

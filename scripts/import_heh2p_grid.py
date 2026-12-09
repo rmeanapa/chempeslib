@@ -29,7 +29,7 @@ def generate(archive, target):
         with generated.open("w") as output:
             def line(text):
                 print(text, file=output)
-            line("! Four adiabatic energies and six adiabatic-to-diabatic transformation angles.")
+            line("! Generated from the released HeH2+ adiabatic energies and six transformation angles.")
             line("module chempeslib_heh2p_adt_grid")
             line("    use chempeslib_kinds, only: wp")
             line("    implicit none\n    private\n    public :: rho_grid, grid_row")

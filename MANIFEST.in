@@ -6,7 +6,7 @@ exclude chempeslib/ClH2/chempeslib_clh2_abc_parameters.f90
 exclude chempeslib/FH2/chempeslib_fh2_abc_parameters.f90
 exclude chempeslib/FNH3/chempeslib_fnh3_finn_parameters.f90
 
-include scripts/import_reactive_pips.py scripts/import_reactive_fits.py scripts/import_heh2p_grid.py scripts/prepare_published_models.py
+include scripts/format_fortran.py scripts/import_reactive_pips.py scripts/import_reactive_fits.py scripts/import_heh2p_grid.py scripts/prepare_published_models.py
 exclude chempeslib/HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90
 exclude chempeslib/CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90
 exclude chempeslib/N2Op/chempeslib_n2op_quartet_fit.f90

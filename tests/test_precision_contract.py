@@ -40,31 +40,10 @@ class PrecisionContractTests( unittest.TestCase ):
     def executable_fortran( source: str ) -> str:
         """Return Fortran code with comments and character contents removed."""
 
-        output = []
-        quote = ""
-        index = 0
-        while index < len(source):
-            character = source[index]
-            if quote:
-                if character == quote:
-                    if index+1 < len(source) and source[index+1] == quote:
-                        output.extend("  ")
-                        index += 2
-                        continue
-                    quote = ""
-                output.append("\n" if character == "\n" else " ")
-            elif character in {"'", '"'}:
-                quote = character
-                output.append(" ")
-            elif character == "!":
-                while index < len(source) and source[index] != "\n":
-                    output.append(" ")
-                    index += 1
-                continue
-            else:
-                output.append(character)
-            index += 1
-        return "".join(output)
+        # A fit may embed millions of coefficients in quoted records. Scan token
+        # spans and retain line breaks without storing one Python object per byte.
+        tokens = r"""'(?:[^']|'')*'|"(?:""|[^"])*"|![^\n]*"""
+        return re.sub(tokens, lambda m: " " + "\n"*m.group().count("\n"), source)
 
     def test_working_precision_defaults_to_portable_double( self ) -> None:
         source = (self.core / "chempeslib_kinds.f90").read_text()

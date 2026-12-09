@@ -1,6 +1,7 @@
 """Tests for automatic CHEMPESLIB surface discovery."""
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,22 @@ from scripts.build_pes import SUPPORT_SOURCES
 
 
 class RegistryTests( unittest.TestCase ):
+    def test_discovery_observes_changes_to_an_existing_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            system = root / "H2"
+            system.mkdir()
+            (system / "__init__.py").touch()
+            source = system / "model.f90"
+            source.write_text("module support\nend module\n")
+            self.assertIsNone(discover_surface_sources(root)[0].entry_point)
+            source.write_text("subroutine pes(x)\nend subroutine\n")
+            self.assertEqual(discover_surface_sources(root)[0].entry_point, "pes")
+            replacement = system / "new"
+            replacement.write_text("subroutine dpem(x)\nend subroutine\n")
+            replacement.replace(source)
+            self.assertEqual(discover_surface_sources(root)[0].entry_point, "dpem")
+
     def test_discovers_library_sources( self ) -> None:
         sources = discover_surface_sources()
         self.assertGreater(len(sources), 300)

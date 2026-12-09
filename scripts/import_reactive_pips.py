@@ -78,7 +78,7 @@ def generate(name, natoms, basis_source, coefficient_source, target):
             assignments.append(f"        {key}({start+1}:{stop}) = {label}")
     owner = f"chempeslib_{name.lower()}_fit"
     target.write_text(
-        f"! Ordered product rules of {basis_source.name}.\nmodule {owner}\n"
+        f"! Generated from the released ordered product rules of {basis_source.name}.\nmodule {owner}\n"
         "    use chempeslib_kinds, only: wp\n    implicit none\n    private\n    public :: product_rules\n"
         f"    integer, parameter, public :: pointer_count = {len(first)}, term_count = {len(left)}\n"
         + constants + "\n    contains\n\n"

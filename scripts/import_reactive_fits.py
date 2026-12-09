@@ -8,13 +8,19 @@ import zlib
 
 import numpy as np
 
+from scripts.format_fortran import format_source_text, normalize_procedures, remove_terminal_returns
+
 
 def module(name, entry, constants, procedures):
-    return (f"! Generated from the authors' release; see the adjacent surface license.\nmodule {name}\n"
+    source = (f"! Generated from the authors' release; see the adjacent surface license.\nmodule {name}\n"
             "    use chempeslib_kinds, only: wp\n"
             "    use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value\n"
             f"    implicit none\n    private\n    public :: {entry}\n{constants}\n    contains\n\n"
             f"{procedures}\nend module {name}\n")
+    source = normalize_procedures(source)
+    source = "\n".join(remove_terminal_returns(source.splitlines())) + "\n"
+    return format_source_text(source)
+
 
 
 def array(name, values):
@@ -112,6 +118,21 @@ def n2op(archive):
     return module("chempeslib_n2op_quartet_fit", "energy_at", constants, "\n\n".join(procedures))
 
 
+def working_precision(statement):
+    """Preserve the release's double literals and math at the library working kind."""
+    def literal(match):
+        mantissa, exponent = match.groups()
+        if int(exponent):
+            return f"{mantissa}e{exponent}_wp"
+        if "." not in mantissa:
+            mantissa += ".0"
+        return mantissa + "_wp"
+
+    statement = re.sub(r"(?<!\w)(\d+\.?\d*|\.\d+)d([+-]?\d+)", literal, statement)
+    statement = re.sub(r"\bd(abs|acos|cos|exp|sin|sqrt)\(", r"\1(", statement)
+    return statement
+
+
 def narb(archive):
     with zipfile.ZipFile(archive) as outer, tarfile.open(fileobj=io.BytesIO(outer.read("PES-Program.tar"))) as source:
         files = {m.name: source.extractfile(m).read().decode("latin1") for m in source.getmembers() if m.isfile()}
@@ -184,8 +205,9 @@ def narb(archive):
                 l=l.replace("goto 1010","then\n            vpes = vcut\n            return\n        endif")
             if l.startswith("1010 "): continue
             l=l.replace("real*8","real(wp)").replace("double precision","real(wp)")
+            l = re.sub(r"^(real\(wp\)|integer)\s+(?!::)(?=\w)", r"\1 :: ", l)
             if re.match(r"(function|subroutine) ",l):
                 lines.append("\n    !> @brief Evaluate the "+l.split("(")[0].split()[1]+" part of the sodium-rubidium fit.")
-            lines.append("        "+l)
+            lines.append("        "+working_precision(l))
         procedures.append("\n".join(lines))
     return module("chempeslib_na2rb2_liu_fit","pes_interface",constants,"\n\n".join(procedures))
