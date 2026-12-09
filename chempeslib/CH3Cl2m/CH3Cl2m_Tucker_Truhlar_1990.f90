@@ -1195,7 +1195,7 @@ module chempeslib_ch3cl2m_tucker_truhlar_1990_pes
     end subroutine leps_long_range
 end module chempeslib_ch3cl2m_tucker_truhlar_1990_pes
 
-!> @brief Expose the CH3Cl2m_Tucker_Truhlar_1990 evaluator to native and Python callers.
+!> @brief Expose CH3Cl2m_Tucker_Truhlar_1990 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_ch3cl2m_tucker_truhlar_1990_pes, only: evaluate
     use chempeslib_kinds,                           only: wp

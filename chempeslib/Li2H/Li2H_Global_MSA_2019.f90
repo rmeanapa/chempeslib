@@ -228,7 +228,7 @@ module chempeslib_li2h_global_msa_2019_pes
     end subroutine differentiate_polynomial
 end module chempeslib_li2h_global_msa_2019_pes
 
-!> @brief Expose the neutral Li2H global MSA surface through the public Cartesian PES interface.
+!> @brief Expose Li2H_Global_MSA_2019 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_kinds,                    only: wp
     use chempeslib_li2h_global_msa_2019_pes, only: evaluate

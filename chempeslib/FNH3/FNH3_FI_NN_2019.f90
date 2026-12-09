@@ -83,7 +83,7 @@ module chempeslib_fnh3_fi_nn_2019_pes
     end subroutine fundamental_invariants
 end module chempeslib_fnh3_fi_nn_2019_pes
 
-!> @brief Expose the neutral F + ammonia energy through the standard PES entry point.
+!> @brief Expose FNH3_FI_NN_2019 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_fnh3_fi_nn_2019_pes, only: evaluate
     use chempeslib_kinds,               only: wp

@@ -83,7 +83,7 @@ module chempeslib_fh2_sw_1996_pes
     end function pair_energy
 end module chempeslib_fh2_sw_1996_pes
 
-!> @brief Expose FH2_SW_1996 through the Python-facing PES interface.
+!> @brief Expose FH2_SW_1996 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_fh2_sw_1996_pes, only: evaluate
     use chempeslib_kinds,           only: wp

@@ -134,7 +134,7 @@ module chempeslib_h3cop_lfc_2010_pes
     end subroutine local_expansion
 end module chempeslib_h3cop_lfc_2010_pes
 
-!> @brief Expose the H3+ + CO energy and analytic gradient through the Python-facing PES interface.
+!> @brief Expose H3COp_LFC_2010 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_h3cop_lfc_2010_pes, only: evaluate
     use chempeslib_kinds,              only: wp

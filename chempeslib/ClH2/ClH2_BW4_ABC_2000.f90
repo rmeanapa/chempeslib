@@ -87,7 +87,7 @@ module chempeslib_clh2_bw4_abc_2000_pes
     end function pair_energy
 end module chempeslib_clh2_bw4_abc_2000_pes
 
-!> @brief Expose ClH2_BW4_ABC_2000 through the Python-facing PES interface.
+!> @brief Expose ClH2_BW4_ABC_2000 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_clh2_bw4_abc_2000_pes, only: evaluate
     use chempeslib_kinds,                 only: wp

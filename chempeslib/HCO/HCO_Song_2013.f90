@@ -126,7 +126,7 @@ module chempeslib_hco_song_2013_pes
     end function legendre
 end module chempeslib_hco_song_2013_pes
 
-!> @brief Expose the Song HCO ground-state surface through the Python-facing PES interface.
+!> @brief Expose HCO_Song_2013 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_hco_song_2013_pes, only: evaluate
     use chempeslib_kinds,             only: wp
