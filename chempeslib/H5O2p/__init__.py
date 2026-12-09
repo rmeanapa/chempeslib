@@ -6,13 +6,13 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("O", "O", "H", "H", "H", "H", "H")
-SURFACES = ("H5O2p_PIP_2005",)
+SURFACES = ("H5O2p_PIP_2005", "H5O2p_PES60K")
 
 
 def intro():
     """Print the surfaces currently registered for this system."""
 
-    print("H5O2p potential energy surfaces: H5O2p_PIP_2005 (energy and gradient)")
+    print("H5O2p potential energy surfaces: H5O2p_PIP_2005 and H5O2p_PES60K (energy and gradient)")
 
 
 def intro_detail():

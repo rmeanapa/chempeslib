@@ -1084,3 +1084,28 @@ geometries, and every source passes strict Fortran 2018 warning compilation.
 The formic-acid dimer requested with this batch was not duplicated. The
 existing `C2H4O4_FAD_PIP` is already the self-contained Qu--Bowman FAD model;
 its complete 13,475-geometry release comparison is documented above.
+
+## Seven reactive models validated against the authors’ Fortran
+
+The Python coordinates are in angstrom. Scalar energies and diabatic matrix elements are in eV, and Cartesian gradients are in eV/angstrom. The atom sequences below apply to direct Fortran calls. The Python interface accepts labeled atoms and restores gradients to the caller’s order.
+
+| Model | Fortran atom order | Independent comparison |
+| --- | --- | --- |
+| HC2O4m_PIP_2026 | O O O O C C H | Four energies and all 21 gradients per point from `oxa_ef`, with the published force sign reversed. [Qu et al.](https://doi.org/10.1063/5.0315917) |
+| CH5p_Qu_PIP_2024 | C H H H H H | Four energies and all 18 gradients per point from `calc_ef`. The author driver takes carbon last and returns forces. [Qu et al.](https://doi.org/10.1080/00268976.2023.2262058) |
+| H5O2p_PES60K | O O H H H H H | Four energies and all 21 analytic gradient components per point from the authors’ Intel-compiled `f` and `g` routines. [Kotaru et al.](https://doi.org/10.1021/acs.jpca.5c07198) |
+| N2Op_Quartet_PIPNN_2026 | O N N | Four energies and all nine Cartesian components per point from `vvdvdx`, using the release’s centered difference with a step of one microbohr. [Huang et al.](https://doi.org/10.1021/acs.jpca.5c08231.s001) |
+| FHFm_CM_2016 | F H F | Four wavenumbers from `FHFm` at linear, bent, and asymmetric geometries. [Cornaton and Marquardt](https://doi.org/10.1021/acs.jpca.6b05325.s001) |
+| Na2Rb2_PIPNN_2022 | Na Na Rb Rb | Five energies from `pes_interface` spanning the collision complex and both asymptotic channels, relative to the D₂h minimum. [Liu et al.](https://doi.org/10.1021/acs.jpca.2c06438.s001) |
+| HeH2p_ADT_2023_DPEM | H H He | Five full four-state matrices from `potential_jacobi`, including two hyperspherical grid nodes and three off-grid points. Every diagonal and signed off-diagonal entry is checked in the authors’ basis. [Naskar et al.](https://doi.org/10.1021/acs.jpca.3c01047.s002) |
+
+Prepare the pinned releases and rerun the original-Fortran comparison from the repository root with a Fortran compiler and NumPy installed.
+
+```bash
+python scripts/prepare_reactive_pes.py --download
+python -m unittest -v tests.test_reactive_seven_original_fortran
+```
+
+The independent reference results and coordinates are in `tests/data/reactive_seven_original_fortran.json`. The test uses absolute tolerances in the public units and checks the symmetry of the full HeH₂⁺ matrix separately. Downloaded release parameters are embedded at build time. The HeH₂⁺ table produces roughly 134 MiB of local Fortran source. The adjacent `.license` files identify the terms for each model.
+
+The original drivers used 0.529177210544 Å/bohr and 27.211386245981 eV/hartree at the interface. Force components were negated before applying the hartree/bohr to eV/angstrom conversion. For PES60K, the reference driver linked the archive’s unmodified `pes_shell.o` and `DDbemsa_6PA8000rev.o` with Intel Fortran on x86-64 Linux. The other six reference drivers used the released Fortran with GNU Fortran.

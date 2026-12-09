@@ -43,6 +43,12 @@ setup(
     },
     exclude_package_data={
         "chempeslib": [
+            "HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90",
+            "CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90",
+            "N2Op/chempeslib_n2op_quartet_fit.f90",
+            "FHFm/chempeslib_fhfm_cm_fit.f90",
+            "Na2Rb2/chempeslib_na2rb2_liu_fit.f90",
+            "HeH2p/chempeslib_heh2p_adt_grid.f90",
             "ClH2/chempeslib_clh2_abc_parameters.f90",
             "FH2/chempeslib_fh2_abc_parameters.f90",
             "FNH3/chempeslib_fnh3_finn_parameters.f90",

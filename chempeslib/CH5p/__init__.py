@@ -13,6 +13,7 @@ def intro():
     For example: P/G means both potential energy and gradient are available. 
 
     Single-State Surfaces:
+    2.  CH5p_Qu_PIP_2024:     updated CCSD(T) methanium fit,                  P/G
     1.  CH5p_PIP:             single-state surface of CH5p, ground state,      P
 
         """)
@@ -30,6 +31,8 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+    2.  CH5p_Qu_PIP_2024:     CCSD(T) refit with analytic gradients, doi:10.1080/00268976.2023.2262058
+
     1.  CH5p_PIP:             single-state surface of CH5p, ground state,
                               availability: potential energy
                               functional form: PIP
@@ -74,7 +77,7 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for CH5p_PIP: input Cartesian should in order of CHHHHH
-    if surface=='CH5p_PIP':
+    if surface in ('CH5p_PIP', 'CH5p_Qu_PIP_2024'):
         geom_ordered=sorted(geom, key=lambda x: ("C", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("C", "H").index(x[0]))
         for iatom in range(natoms):

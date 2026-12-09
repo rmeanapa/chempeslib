@@ -36,6 +36,13 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"HC2O4m_PIP_2026"), "hydrogen oxalate intramolecular proton transfer"),
+    (re.compile(r"CH5p_Qu_PIP_2024"), "fluxional methanium CCSD(T) PIP refit"),
+    (re.compile(r"H5O2p_PES60K"), "Zundel ion PES60K proton transfer and dissociation"),
+    (re.compile(r"N2Op_Quartet"), "quartet N₂O⁺ PIP neural network"),
+    (re.compile(r"FHFm_CM"), "bifluoride proton-transfer and dissociation"),
+    (re.compile(r"Na2Rb2_PIPNN"), "NaRb + NaRb ⇌ Na₂ + Rb₂ exchange"),
+    (re.compile(r"HeH2p_ADT"), "four-state HeH₂⁺ diabatic matrix"),
     (re.compile(r"Li2H_Global_MSA"), "global Li + LiH and H + Li₂ reactive"),
     (re.compile(r"H3COp_LFC"), "H₃⁺ + CO proton-transfer"),
     (re.compile(r"CH3Cl2m_Tucker"), "chloride–methyl chloride identity substitution"),

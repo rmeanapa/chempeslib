@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare local ABC and F + NH3 parameters from verified author releases."""
+"""Prepare local Fortran fit parameters from verified author releases."""
 
 import argparse
 import hashlib
@@ -206,6 +206,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         prepare(ROOT / "chempeslib", **vars(args))
+        if args.download:
+            from scripts.prepare_published_models import prepare as prepare_published
+            prepare_published(ROOT / "chempeslib", args.download_directory)
     except (OSError, ValueError, RuntimeError, tarfile.TarError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"Reactive PES preparation failed: {exc}\n")
     print("Verified local parameter modules for FH2_SW_1996, ClH2_BW4_ABC_2000 and FNH3_FI_NN_2019.")

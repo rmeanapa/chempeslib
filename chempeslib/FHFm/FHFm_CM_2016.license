@@ -1,0 +1,9 @@
+Surface: FHFm_CM_2016
+Authors: Yann Cornaton, Roberto Marquardt
+Source: https://doi.org/10.1021/acs.jpca.6b05325.s001
+License: Creative Commons Attribution-NonCommercial 4.0 International.
+See LICENSES/CC-BY-NC-4.0.txt.
+
+ChemPESLib prepares the fitted data from the pinned author download at build time.
+The local adaptation changes the interface and embeds the release parameters.
+The authors’ terms apply to the fit and to exports containing it.

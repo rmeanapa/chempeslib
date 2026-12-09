@@ -7,6 +7,7 @@ import numpy as np
 
 ATOM_SYMBOLS = ("H", "H", "He")
 SURFACES = (
+    "HeH2p_ADT_2023_DPEM",
     "HeH2p_DIM_1976",
     "HeH2p_MTJS_1987",
     "HeH2p_FCI_RKHS_2019",
@@ -24,6 +25,7 @@ def intro():
 def intro_detail():
     """Print the detailed surface list for this system."""
 
+    print("HeH2p_ADT_2023_DPEM: four-state diabatic potential matrix, energies in eV.")
     print(
         "HeH2p_DIM_1976: single-state diatomics-in-molecules surface with "
         "analytic gradients. W. N. Whitton and P. J. Kurtz, J. Chem. Phys. "

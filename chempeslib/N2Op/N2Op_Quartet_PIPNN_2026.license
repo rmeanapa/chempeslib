@@ -1,0 +1,9 @@
+Surface: N2Op_Quartet_PIPNN_2026
+Authors: Xia Huang, Xi-Long Dou, Guo-Sen Wang, Chang-Min Guo, Xin-Lu Cheng
+Source: https://doi.org/10.1021/acs.jpca.5c08231.s001
+License: Creative Commons Attribution-NonCommercial 4.0 International.
+See LICENSES/CC-BY-NC-4.0.txt.
+
+ChemPESLib prepares the fitted data from the pinned author download at build time.
+The local adaptation changes the interface and embeds the release parameters.
+The authors’ terms apply to the fit and to exports containing it.

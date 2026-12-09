@@ -25,6 +25,13 @@ from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("Na2Rb2", "Na2Rb2_PIPNN_2022"): ("chempeslib_na2rb2_liu_fit.f90",),
+    ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("chempeslib_n2op_quartet_fit.f90",),
+    ("FHFm", "FHFm_CM_2016"): ("chempeslib_fhfm_cm_fit.f90",),
+    ("HeH2p", "HeH2p_ADT_2023_DPEM"): ("chempeslib_heh2p_adt_grid.f90",),
+    ("H5O2p", "H5O2p_PES60K"): ("chempeslib_h5o2p_pes60k_fit.f90",),
+    ("CH5p", "CH5p_Qu_PIP_2024"): ("chempeslib_ch5p_qu_pip_2024_fit.f90",),
+    ("HC2O4m", "HC2O4m_PIP_2026"): ("chempeslib_hc2o4m_pip_2026_fit.f90",),
     ("FNH3", "FNH3_FI_NN_2019"): ("chempeslib_fnh3_finn_parameters.f90",),
     ("FH2", "FH2_SW_1996"): ("chempeslib_fh2_abc_parameters.f90",),
     ("ClH2", "ClH2_BW4_ABC_2000"): ("chempeslib_clh2_abc_parameters.f90",),
@@ -621,6 +628,7 @@ CORE_MODULE_SOURCES = {
     "chempeslib_finite_difference": (
         CORE_FORTRAN_ROOT / "chempeslib_finite_difference.f90"
     ),
+    "chempeslib_generated_pip": CORE_FORTRAN_ROOT / "chempeslib_generated_pip.f90",
     "chempeslib_geometry": CORE_FORTRAN_ROOT / "chempeslib_geometry.f90",
     "chempeslib_internal_coordinates": (
         CORE_FORTRAN_ROOT / "chempeslib_internal_coordinates.f90"
@@ -1100,7 +1108,7 @@ def main() -> int:
             if not (source.path.parent / name).is_file():
                 parser.error(
                     f"missing Fortran support file {source.system_name}/{name}. "
-                    "For the ABC and FNH3 models, see the one-time parameter preparation in README.md."
+                    "See the one-time author parameter preparation in README.md."
                 )
     output_root = (args.output_root or (REPOSITORY_ROOT / "chempeslib")).resolve()
     log_root = (args.log_root or (REPOSITORY_ROOT / "build" / "pes-logs")).resolve()

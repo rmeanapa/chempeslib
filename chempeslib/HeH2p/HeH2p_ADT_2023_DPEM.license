@@ -1,0 +1,9 @@
+Surface: HeH2p_ADT_2023_DPEM
+Authors: Koushik Naskar, Satyam Ravi, Satrajit Adhikari, Michael Baer, Narayanasami Sathyamurthy
+Source: https://doi.org/10.1021/acs.jpca.3c01047.s002
+License: Creative Commons Attribution-NonCommercial 4.0 International.
+See LICENSES/CC-BY-NC-4.0.txt.
+
+ChemPESLib prepares the fitted data from the pinned author download at build time.
+The local adaptation changes the interface and embeds the release parameters.
+The authors’ terms apply to the fit and to exports containing it.
