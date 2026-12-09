@@ -50,9 +50,10 @@ module chempeslib_generated_pip
         k = 1
         do i = 1, n-1
             do j = i+1, n
-                k                = k+1
-                delta            = x(order(i),:)-x(order(j),:)
-                direction        = -delta/norm2(delta)*value(k)*adjoint(k)*angstrom_to_bohr*hartree_to_electronvolt/scale
+                k     = k+1
+                delta = x(order(i),:)-x(order(j),:)
+                direction        = -delta/norm2(delta)*value(k)*adjoint(k)*angstrom_to_bohr*hartree_to_electronvolt/ &
+                    & scale
                 grad(order(i),:) = grad(order(i),:) + direction
                 grad(order(j),:) = grad(order(j),:) - direction
             enddo
