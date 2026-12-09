@@ -1,0 +1,20 @@
+HCO_Song_2013 — H + CO association and HCO dissociation in the ground doublet.
+
+Authors: Lei Song, Ad van der Avoird, Gerrit C. Groenenboom.
+Paper: https://doi.org/10.1021/jp402470b
+Release: https://doi.org/10.1021/jp402470b.s001
+jp402470b_si_001.zip SHA-256: b71a088fe68db6c4ebba0ae94c13ce672004f87e250d89f1ee82e2cc61e18b9b
+test_hcopot.f SHA-256: b1c5626211cb88ac97eac67c0dd88817ce8a3e61f10406891ba168cb4216456f
+Molpro.input SHA-256: 510eeab134a7e146db28b0cbbf921d26aafefd15628c8962fef4ea6d7a5acbf8
+
+The ACS Figshare deposit identifies the supporting information as licensed
+under Creative Commons Attribution-NonCommercial 4.0 International. The
+noncommercial restriction applies to the adapted model, fitted coefficients,
+and original-code regression fixtures. The GPL license on other components
+does not supersede these terms.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+ChemPESLib embeds the original fit and reference RKR data and provides the
+Cartesian energy and numerical gradient. CO RKR coefficients are based on
+A. Le Floch, Mol. Phys. 72, 133–144 (1991).
+License-File: LICENSES/CC-BY-NC-4.0.txt

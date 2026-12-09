@@ -36,6 +36,13 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"Li2H_Global_MSA"), "global Li + LiH and H + Li₂ reactive"),
+    (re.compile(r"H3COp_LFC"), "H₃⁺ + CO proton-transfer"),
+    (re.compile(r"CH3Cl2m_Tucker"), "chloride–methyl chloride identity substitution"),
+    (re.compile(r"FNH3_FI_NN"), "fluorine–ammonia hydrogen abstraction"),
+    (re.compile(r"HCO_Song"), "H + CO association and dissociation"),
+    (re.compile(r"FH2_SW"), "Stark–Werner fluorine–hydrogen abstraction"),
+    (re.compile(r"ClH2_BW4"), "spin-free Bian–Werner chlorine–hydrogen abstraction"),
     (re.compile(r"GRB_Singlet"), "singlet oxygen–acetylene reactive"),
     (re.compile(r"GRB_Triplet"), "triplet oxygen–acetylene reactive"),
     (re.compile(r"PPKT_Fit2"), "global H₃⁺ ground-state"),

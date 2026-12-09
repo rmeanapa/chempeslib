@@ -1,0 +1,39 @@
+Model: the neutral F + NH3 → HF + NH2 ground-state FI-NN surface, by
+L. Tian, Y. Zhu, H. Song and M. Yang, PCCP 21, 11385–11394 (2019).
+https://doi.org/10.1039/C9CP02113B
+
+Source: the authors' AB-CDE package, PES/fnh3_finn.f, published with the
+2024 photodetachment study https://doi.org/10.1038/s41467-024-48202-7.
+Pinned revision: cf80441fe5d67993c1fd824d6f1c800f67bdb4b6
+https://github.com/apmtcc/AB-CDE/blob/cf80441fe5d67993c1fd824d6f1c800f67bdb4b6/PES/fnh3_finn.f
+SHA-256: 52791b5e5f1ff1f79858fb9d1b570ae3f0b9b66b31c98a8370d485ab1f47a3f5
+
+Original source notice: “All Copyrights Reserved by the Original Authors.”
+Corresponding author: Hongwei Song (hwsong@wipm.ac.cn).
+The source asks users to cite all three papers:
+  Phys. Chem. Chem. Phys. 21, 11385–11394 (2019)
+  J. Phys. Chem. A 125, 8025–8032 (2021)
+  Phys. Chem. Chem. Phys. 23, 2715–2722 (2021)
+
+The original authors retain rights to their fitted weights, biases, input
+ranges and output ranges. Their source reserves copyright, and the published
+repository provides no express license for redistribution of the parameters.
+ChemPESLib distributes its independently written evaluator, importer and tests
+under GPL-3.0-or-later. The public FNH3_FI_NN_2019.f90 contains the 20
+H-permutation invariants and combines three 20–30–60–1 networks using the
+core library. It imports the fitted arrays from a separate local module.
+
+To generate chempeslib_fnh3_finn_parameters.f90 from a local copy of the
+pinned authors' file, run this command at the root of the source checkout:
+  python chempeslib/FNH3/import_release.py /path/to/PES/fnh3_finn.f
+
+The generated parameter module, any standalone export embedding its arrays,
+and compiled binaries containing the arrays require separate permission for
+redistribution. Preserve the authors' original notice with these materials.
+The generated support module has SHA-256
+92c019f40bfd1afc3e6c6f4e1ef9085f0e78705c3da994910110f87772e2f8d8.
+
+Independent numerical data: tests/data/fnh3_fi_nn_2019_original.json
+stores double-precision energies obtained by compiling the unmodified
+fixed-form source and invoking PREPOT once followed by FNH3_FINN on each
+H,H,H,N,F Cartesian geometry. The source accepts angstrom and returns eV.

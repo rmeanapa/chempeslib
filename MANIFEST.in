@@ -1,0 +1,7 @@
+include docs/PES_IMPORTS.md
+include scripts/prepare_reactive_pes.py scripts/generate_abc_parameters.py
+
+# These parameter modules are regenerated locally from the authors' releases.
+exclude chempeslib/ClH2/chempeslib_clh2_abc_parameters.f90
+exclude chempeslib/FH2/chempeslib_fh2_abc_parameters.f90
+exclude chempeslib/FNH3/chempeslib_fnh3_finn_parameters.f90

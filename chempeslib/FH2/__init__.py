@@ -13,6 +13,7 @@ def intro():
     For example: P/G means both potential energy and gradient are available.
 
     Single-State Surfaces:
+        FH2_SW_1996: Stark-Werner F + H2 ground-state surface, 1996, energy and numerical gradient
     1.   FH2_GEN_5SEC_1991:       single-state surface of FH2, ground state,      P/G
     2.   FH2_GEN_5SECCOG1_1993:   single-state surface of FH2, ground state,      P/G
     3.   FH2_GEN_5SECCOG2_1993:   single-state surface of FH2, ground state,      P/G
@@ -56,6 +57,7 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+        FH2_SW_1996: Stark-Werner F + H2 ground-state surface, 1996, energy and numerical gradient
     1.   FH2_GEN_5SEC_1991:       single-state surface of FH2, ground state,
                                   availability: potential energy, gradient
                                   functional form: GEN
@@ -322,7 +324,7 @@ def check(system, surface, geom):
         'FH2_LEPS_NO3_1984', 'FH2_LEPS_NO4_1984',
         'FH2_LEPS_NO5_1985', 'FH2_LEPS_NO5a_1985',
         'FH2_LEPS_NO5b_1985', 'FH2_LEPS_NO5z_1985',
-        'FH2_LEPS_SK_1980',
+        'FH2_LEPS_SK_1980', 'FH2_SW_1996',
     }:
         geom_ordered=sorted(geom, key=lambda x: ("F", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("F", "H").index(x[0]))

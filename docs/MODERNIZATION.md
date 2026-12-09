@@ -230,14 +230,14 @@ From the repository root, run the complete Python extension gate with:
 This command divides the detected CPU budget between the extension build and
 parallel unittest modules, runs both branches concurrently, then checks binary
 linkage and extension imports in parallel. Set `JOBS=4` to impose an explicit
-total worker budget. It builds all 516 f2py extensions and performs 4,644
+total worker budget. It builds all 523 f2py extensions and performs 4,707
 numerical evaluations. A successful run ends with counters equivalent to:
 
-    pes_extensions_checked: 516
+    pes_extensions_checked: 523
     missing_or_ambiguous_extensions: 0
     external_mkl_lapack_blas_links: 0
-    python_extensions_checked: 516
-    python_extension_evaluations: 4644
+    python_extensions_checked: 523
+    python_extension_evaluations: 4707
     python_extension_failures: 0
 
 Run the catalog-wide compiler warning gate with:

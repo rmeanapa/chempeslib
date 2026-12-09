@@ -1,0 +1,38 @@
+Model: Gas-phase chloride exchange, Tucker–Truhlar surface S.
+Reference: S. C. Tucker and D. G. Truhlar, J. Am. Chem. Soc. 112, 3338–3347 (1990).
+https://doi.org/10.1021/ja00165a013
+
+Upstream materials: POLYRATE 17-C, University of Minnesota, from the release
+polyrate17C_20190728_withSSQRRK_20190110.tar.gz. The authors distribute the
+program under Apache-2.0 (see LICENSES/Apache-2.0.txt).
+https://comp.chem.umn.edu/polyrate/
+Original source and input file hashes (SHA-256):
+  poten/cmc.F       7e0483657272628b9f8e8cecdc9f1d18aaf7249bf9f314f34896eecbf8535fc5
+  poten/potcmc1.dat 2b6dfd9e8233c635338d3e223167b5c8fe80952f8ab8cb3b2144574896ce6426
+  poten/potcmc2.dat 60c467f412b76e6fa903d8f520f34d53067fcd5bfeef76105eb47caa25196bf4
+
+ChemPESLib adaptation: the LEPS and harmonic force-field evaluator uses the
+released analytical formulas. The interpolation coefficients were captured
+as double-precision values after calling the original SETUP with the two
+unchanged data files. Published fit constants retain the release precision.
+The ChemPESLib version embeds these coefficients, removes COMMON and runtime
+initialization, and uses the core Cartesian Jacobian and CODATA 2022 public
+unit conversions. The modern POLYRATE transcription also informed the port
+(https://github.com/rmeanapa/Polyrate, revision
+503e86c89af2f222aeb2e53e61d9044f3eb2106b). Original ChemPESLib adapter and
+test code use GPL-3.0-or-later.
+
+Coordinate convention: the polynomial acts on body-frame Cartesian
+displacements. Supply C,Cl,H,H,H,Cl with the first Cl on the positive z
+axis, the first H toward positive x in the xz plane, and the remaining H
+atoms toward negative and positive y respectively. The two Cl exchange
+along z. This follows the orientation constraints in testrun/cmc/cmctr1.dat.
+The source translates to the carbon origin internally. An unaligned rigid
+rotation or exchange of like-atom labels changes its force-matrix energy.
+
+Independent numerical data: tests/data/ch3cl2m_tucker_truhlar_1990_original.json
+contains untouched SURF results for the released PROD1 and START inputs,
+intermediate and distorted geometries, a translated configuration, a
+quarter-turn of the reference complex, and all nine catalog geometries.
+Coordinates are angstrom, raw energies are hartree and gradients are
+hartree/bohr in atom-major order.

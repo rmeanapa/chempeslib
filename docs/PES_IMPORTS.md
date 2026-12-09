@@ -18,6 +18,39 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Reactive surfaces with original Fortran references
+
+The public energy unit is eV and Cartesian gradients are in eV/Å. Each fit has nine catalog geometries and a separate fixture from the original Fortran. The fixtures retain their native energy zeros. Each surface's adjacent `.license` file records the source, modifications and applicable terms.
+
+| Surface | Reaction and native atom order | Derivative reference |
+| --- | --- | --- |
+| `Li2H_Global_MSA_2019` | Li + LiH ⇌ H + Li₂. H, Li, Li. The global 252-term fit returns absolute electronic energies. | Original Cartesian gradient. [Release](https://doi.org/10.3390/molecules24010026) |
+| `H3COp_LFC_2010` | H₃⁺ + CO → H₂ + HCO⁺ or H₂ + HOC⁺. H, H, H, O, C. The 1,242 interpolation centers and their confidence metrics are embedded. | Original Cartesian gradient. [Fortran and example](https://doi.org/10.1021/jp1060182.s001) |
+| `CH3Cl2m_Tucker_Truhlar_1990` | Cl⁻ + CH₃Cl identity substitution, surface S. C, Cl, H, H, H, Cl. | Original POLYRATE 17-C body-frame Cartesian gradient. [Paper](https://doi.org/10.1021/ja00165a013) · [POLYRATE](https://comp.chem.umn.edu/polyrate/) |
+| `FNH3_FI_NN_2019` | F + NH₃ → HF + NH₂. H, H, H, N, F. | The authors supply energy only. Use the library's finite-difference interface for a gradient. [Paper](https://doi.org/10.1039/C9CP02113B) · [Fortran](https://github.com/apmtcc/AB-CDE/blob/cf80441fe5d67993c1fd824d6f1c800f67bdb4b6/PES/fnh3_finn.f) |
+| `HCO_Song_2013` | H + CO ⇌ HCO, H, C, O. The interaction fit covers CO stretches of 1.65–2.85 bohr. The released energy includes the CO diatomic potential. | Centered differences of the original energy. [Fortran and examples](https://doi.org/10.1021/jp402470b.s001) |
+| `FH2_SW_1996` | F + H₂ → HF + H. F, H, H. Spin-free Stark–Werner fit. | Centered differences of the original ABC energy. [Paper](https://doi.org/10.1063/1.471372) · [ABC release](https://doi.org/10.17632/r4ccz5y9xs.1) |
+| `ClH2_BW4_ABC_2000` | Cl + H₂ → HCl + H. Cl, H, H. The ABC `BW4` fit retains the 50 eV ceiling of `clh2pt`. | Centered differences of the original ABC energy. [Paper](https://doi.org/10.1063/1.480574) · [ABC release](https://doi.org/10.17632/r4ccz5y9xs.1) |
+
+**Chloride exchange uses the POLYRATE body frame.** Use the released orientation with the first chlorine on the positive z side of carbon and the second on the negative z side. Preserve the methyl hydrogen ordering (+x, −y, +y). The Cartesian force field depends on those axes even for a rigidly rotated copy of the same geometry. The `PROD1` and `START` inputs in the fixture show the convention.
+
+The HCO fixture includes all 44 published sample rows. An additional comparison through the Python extension at all 4,401 released geometries differed from the original evaluator by at most 6.35 × 10⁻¹³ hartree.
+
+Run the independent comparisons from the repository root with GNU Fortran and NumPy installed.
+
+```bash
+python -m unittest tests.test_li2h_global_msa_import tests.test_lfc_song_imports \
+    tests.test_chloride_ammonia_originals tests.test_abc_reactive_import
+```
+
+To prepare all three sets of parameters offline, supply the unpacked ABC ADMX v1.0 distribution and the pinned F + NH₃ Fortran file.
+
+```bash
+python scripts/prepare_reactive_pes.py --abc-source /path/to/abc --fnh3-source /path/to/PES/fnh3_finn.f
+```
+
+Git and the Python source distribution carry the evaluators and importers. The local preparation step embeds the original fitted coefficients in Fortran modules for compilation and standalone export. ABC requires author permission for redistribution of its original or modified program files. The F + NH₃ authors reserve rights in the weights. These terms also apply to downstream exports containing the parameters. The HCO and H₃CO⁺ supplementary deposits specify CC BY-NC 4.0. Each surface's rights record accompanies its source. [ABC license](https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc)
+
 ## Oxygen–acetylene, spectroscopy and intermolecular potentials
 
 These seven evaluators take Cartesian coordinates in angstrom, return energy in

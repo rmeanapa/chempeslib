@@ -1,0 +1,12 @@
+Model: ClH2_BW4_ABC_2000
+Surface publication: W. Bian and H.-J. Werner, J. Chem. Phys. 112, 220 (2000).
+ABC v1.0 (ADMX) by D. Skouteris, J. F. Castillo and D. E. Manolopoulos.
+Original release and coefficients: https://doi.org/10.17632/r4ccz5y9xs.1
+ABC publication: https://doi.org/10.1016/S0010-4655(00)00167-3
+The ABC distribution is subject to the CPC nonprofit use license.
+https://www.elsevier.com/about/policies-and-standards/open-access-licenses/elsevier-user/cpc
+The license requires author permission to redistribute the original or modified
+program. No additional permission is recorded here. The parameter module is
+generated locally from the user's ABC release by scripts/generate_abc_parameters.py.
+The ChemPESLib adapter implements the published analytic form, exposes Cartesian
+coordinates and a numerical gradient, and preserves the released energy scale.

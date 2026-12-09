@@ -1462,6 +1462,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH3Cl2m",
+      "surface_name": "CH3Cl2m_Tucker_Truhlar_1990",
+      "entry_point": "pes",
+      "atom_count": 6,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH3CN",
       "surface_name": "CH3CN_CC_PIPNN_2025",
       "entry_point": "pes",
@@ -1814,6 +1824,16 @@
     {
       "system_name": "Cl2H",
       "surface_name": "Cl2H_LEPS_PK3_1987",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "ClH2",
+      "surface_name": "ClH2_BW4_ABC_2000",
       "entry_point": "pes",
       "atom_count": 3,
       "state_count": 1,
@@ -2482,6 +2502,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "FH2",
+      "surface_name": "FH2_SW_1996",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "FH2O",
       "surface_name": "FH2O_PIPNN",
       "entry_point": "pes",
@@ -2496,6 +2526,16 @@
       "surface_name": "FH2O_SOC_PIPNN",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "FNH3",
+      "surface_name": "FNH3_FI_NN_2019",
+      "entry_point": "pes",
+      "atom_count": 5,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -2782,6 +2822,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H3COp",
+      "surface_name": "H3COp_LFC_2010",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H3FO",
       "surface_name": "H3FO_Tew_2022",
       "entry_point": "pes",
@@ -2956,6 +3006,16 @@
       "surface_name": "HClOH_PIPNN",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "HCO",
+      "surface_name": "HCO_Song_2013",
+      "entry_point": "pes",
+      "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": false,
       "nonadiabatic_coupling": false,
@@ -3308,6 +3368,16 @@
       "atom_count": 3,
       "state_count": 2,
       "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "Li2H",
+      "surface_name": "Li2H_Global_MSA_2019",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

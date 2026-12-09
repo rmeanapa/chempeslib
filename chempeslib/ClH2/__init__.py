@@ -13,6 +13,7 @@ def intro():
     For example: P/G means both potential energy and gradient are available.
 
     Single-State Surfaces:
+        ClH2_BW4_ABC_2000: Bian-Werner spin-free BW4 Cl + H2 surface, ABC 2000, energy and numerical gradient
     1.   ClH2_LEPS_GTM1_1981:      single-state surface of ClH2, ground state,      P/G
     2.   ClH2_LEPS_GTM2_1981:      single-state surface of ClH2, ground state,      P/G
     3.   ClH2_LEPS_GTM3_1981:      single-state surface of ClH2, ground state,      P/G
@@ -46,6 +47,7 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+        ClH2_BW4_ABC_2000: Bian-Werner spin-free BW4 Cl + H2 surface, ABC 2000, energy and numerical gradient
     1.   ClH2_LEPS_GTM1_1981:      single-state surface of ClH2, ground state,
                                    availability: potential energy
                                    functional form: LEPS
@@ -226,7 +228,7 @@ def check(system, surface, geom):
     for iatom in range(natoms):
         rank[iatom][1]=int(iatom)
      
-    if surface=='ClH2_LEPS_GTM1_1981' or surface=='ClH2_LEPS_GTM2_1981' or surface=='ClH2_LEPS_GTM3_1981' or surface=='ClH2_LEPS_GTM4_1982':
+    if surface=='ClH2_BW4_ABC_2000' or surface=='ClH2_LEPS_GTM1_1981' or surface=='ClH2_LEPS_GTM2_1981' or surface=='ClH2_LEPS_GTM3_1981' or surface=='ClH2_LEPS_GTM4_1982':
         geom_ordered=sorted(geom, key=lambda x: ("Cl", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("Cl", "H").index(x[0]))
         for iatom in range(natoms):

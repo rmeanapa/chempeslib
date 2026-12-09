@@ -66,6 +66,9 @@ jobs:
               run: |
                   python -m pip install --upgrade pip numpy
 
+            - name: Prepare author-supplied PES parameters
+              run: python scripts/prepare_reactive_pes.py --download
+
             - name: Run unittest modules concurrently
               run: |
                   python scripts/run_parallel_tests.py \
@@ -201,6 +204,11 @@ jobs:
                   trap 'git worktree remove --force "$base_checkout" >/dev/null 2>&1 || true' EXIT
                   (
                       cd "$base_checkout"
+                      # Earlier base revisions already contain every parameter module they require.
+                      if [[ -f scripts/prepare_reactive_pes.py ]]; then
+                          python scripts/prepare_reactive_pes.py --download \
+                              --download-directory "$RUNNER_TEMP/chempeslib-upstream"
+                      fi
                       python scripts/capture_library_references.py \
                           --all \
                           --jobs "$CHEMPESLIB_JOBS" \
@@ -209,6 +217,11 @@ jobs:
                   echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
                   echo "onboarding_sha=$onboarding_sha" >> "$GITHUB_OUTPUT"
                   echo "fixture=$fixture" >> "$GITHUB_OUTPUT"
+
+            - name: Prepare tested revision with its own verified parameter generator
+              run: |
+                  python scripts/prepare_reactive_pes.py --download \
+                      --download-directory "$RUNNER_TEMP/chempeslib-upstream"
 
             - name: Validate new PES onboarding
               env:

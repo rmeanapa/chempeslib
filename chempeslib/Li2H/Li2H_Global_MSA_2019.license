@@ -1,0 +1,22 @@
+Michiko Ahn Furudate, Denis Hagebaum-Reignier and Gwang-Hi Jeung
+Full-Dimensional Ab Initio Potential Energy Surface and Vibrational Energy Levels of Li2H
+Molecules 24, 26 (2019), first published 21 December 2018.
+Article: https://doi.org/10.3390/molecules24010026
+Original supplement: https://mdpi-res.com/d_attachment/molecules/molecules-24-00026/article_deploy/molecules-24-00026-s001.zip
+Archive SHA-256: 0bdbaee76378fde44d2a19820e5ed42a54d9bb27246685088c3152288a29dbaf
+
+Copyright 2018 by the authors. The article and accompanying supplementary material
+were published by MDPI under the Creative Commons Attribution 4.0 International
+license (https://creativecommons.org/licenses/by/4.0/).
+License-File: LICENSES/CC-BY-4.0.txt
+
+The 252 coefficients and the ordering of the symmetry-adapted basis come from
+fortran_files/Global_PES/coeff.dat and pes_Li2H.f90 in the supplement. The
+authors credit the monomial symmetrization approach of Z. Xie and J. M. Bowman,
+J. Chem. Theory Comput. 6, 26–34 (2010), doi:10.1021/ct9004917.
+
+ChemPESLib embeds the coefficients, encodes the released polynomial recurrence
+as an index table, differentiates it analytically, and converts the public
+input/output to angstrom, eV, and eV/angstrom. New ChemPESLib implementation
+code is under GPL-3.0-or-later. tests/data/li2h_global_msa_2019_release.json
+contains energies and gradients obtained with the original global evaluator.

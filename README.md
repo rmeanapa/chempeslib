@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**167 supported systems · 516 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**172 supported systems · 523 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -69,7 +69,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 55 systems</summary>
+<summary><strong>C</strong> — 56 systems</summary>
 
 <table>
 <thead>
@@ -101,6 +101,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>CH<sub>2</sub>O</td><td align="center">2</td></tr>
 <tr><td>CH<sub>2</sub>O<sub>2</sub></td><td align="center">3</td></tr>
 <tr><td>CH<sub>2</sub>OH</td><td align="center">4</td></tr>
+<tr><td>CH<sub>3</sub>Cl<sub>2</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>CH<sub>3</sub>CN</td><td align="center">1</td></tr>
 <tr><td>CH<sub>3</sub>NH<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>CH<sub>3</sub>OH</td><td align="center">1</td></tr>
@@ -120,7 +121,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>CH<sub>5</sub>O</td><td align="center">1</td></tr>
 <tr><td>CH<sub>5</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Cl<sub>2</sub>H</td><td align="center">4</td></tr>
-<tr><td>ClH<sub>2</sub></td><td align="center">15</td></tr>
+<tr><td>ClH<sub>2</sub></td><td align="center">16</td></tr>
 <tr><td>ClH<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
 <tr><td>ClH<sub>2</sub>O</td><td align="center">1</td></tr>
 <tr><td>ClH<sub>4</sub>N</td><td align="center">1</td></tr>
@@ -137,7 +138,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>D–G</strong> — 7 systems</summary>
+<summary><strong>D–G</strong> — 8 systems</summary>
 
 <table>
 <thead>
@@ -147,8 +148,9 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>D<sub>2</sub>CO–H<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>F<sub>2</sub>H</td><td align="center">2</td></tr>
 <tr><td>F<sub>2</sub>H<sub>2</sub></td><td align="center">3</td></tr>
-<tr><td>FH<sub>2</sub></td><td align="center">25</td></tr>
+<tr><td>FH<sub>2</sub></td><td align="center">26</td></tr>
 <tr><td>FH<sub>2</sub>O</td><td align="center">2</td></tr>
+<tr><td>FNH<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>GeH<sub>4</sub>OH</td><td align="center">1</td></tr>
 <tr><td>GeH<sub>5</sub></td><td align="center">1</td></tr>
 </tbody>
@@ -157,7 +159,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 47 systems</summary>
+<summary><strong>H</strong> — 49 systems</summary>
 
 <table>
 <thead>
@@ -179,6 +181,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>3</sub><sup>+</sup></td><td align="center">3</td></tr>
 <tr><td>H<sub>3</sub>Cl</td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>ClO</td><td align="center">2</td></tr>
+<tr><td>H<sub>3</sub>CO<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>FO</td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>O<sub>2</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>S</td><td align="center">1</td></tr>
@@ -193,6 +196,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>7</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>8</sub></td><td align="center">1</td></tr>
 <tr><td>HClOH</td><td align="center">1</td></tr>
+<tr><td>HCO</td><td align="center">1</td></tr>
 <tr><td>HDCO–H<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>He<sub>4</sub></td><td align="center">1</td></tr>
 <tr><td>HeBeO</td><td align="center">1</td></tr>
@@ -217,7 +221,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>I–M</strong> — 9 systems</summary>
+<summary><strong>I–M</strong> — 10 systems</summary>
 
 <table>
 <thead>
@@ -228,6 +232,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>IH<sub>2</sub></td><td align="center">5</td></tr>
 <tr><td>K<sub>2</sub>Rb<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>KrNO</td><td align="center">1</td></tr>
+<tr><td>Li<sub>2</sub>H</td><td align="center">1</td></tr>
 <tr><td>LiFH</td><td align="center">6</td></tr>
 <tr><td>LiH<sub>2</sub><sup>+</sup></td><td align="center">2</td></tr>
 <tr><td>LiOH</td><td align="center">1</td></tr>
@@ -315,8 +320,11 @@ cd chempeslib
 conda env create --file environment.yml
 conda activate chempeslib
 python -m pip install -e .
+python scripts/prepare_reactive_pes.py --download
 make build
 ```
+
+The preparation step retrieves the authors’ fitted parameters for `FH2_SW_1996`, `ClH2_BW4_ABC_2000`, and `FNH3_FI_NN_2019` and verifies their checksums. These three fits embed the parameters at compile time and run offline. If you already have the releases, use the offline preparation command in the [import record](docs/PES_IMPORTS.md#reactive-surfaces-with-original-fortran-references). The other 520 models can be built individually without this step.
 
 The package includes its numerical support code and does not require external
 MKL, LAPACK, or BLAS libraries. A Fortran compiler is required when building
@@ -671,7 +679,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **516 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **523 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -824,6 +832,7 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td><code>CH2OH_Surfgen_3state_2017</code></td><td>Surfgen multistate potential</td><td align="center">3</td></tr>
 <tr><td><code>CH2OH_Surfgen_3state_2017_DPEM</code></td><td>Surfgen multistate diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>2</sub><sup>+</sup></strong></td><td><code>CH2p_3x3_DPEM_2025</code></td><td>Neural-network coupled diabatic representation</td><td align="center">3</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub>Cl<sub>2</sub><sup>−</sup></strong></td><td><code>CH3Cl2m_Tucker_Truhlar_1990</code></td><td>Chloride–methyl chloride identity substitution potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub>CN</strong></td><td><code>CH3CN_CC_PIPNN_2025</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>CH<sub>3</sub>NH<sub>2</sub></strong></td><td><code>CH3NH2_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>CH3NH2_APRP_DPEM</code></td><td>Anchor-points reactive diabatic representation</td><td align="center">2</td></tr>
@@ -860,7 +869,8 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td><code>Cl2H_LEPS_PK3_1987</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>Cl2H_LEPS_BCMR_1983</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>Cl2H_LEPS_KNPRY_1966</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
-<tr><td rowspan="15" valign="top"><strong>ClH<sub>2</sub></strong></td><td><code>ClH2_LEPS_ALTG1_1996</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
+<tr><td rowspan="16" valign="top"><strong>ClH<sub>2</sub></strong></td><td><code>ClH2_BW4_ABC_2000</code></td><td>Spin-free Bian–Werner chlorine–hydrogen abstraction potential</td><td align="center">1</td></tr>
+<tr><td><code>ClH2_LEPS_ALTG1_1996</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2_LEPS_ALTG2_1996</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2_LEPS_STSBLTG1_1989</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>ClH2_LEPS_STSBLTG2_1989</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
@@ -901,7 +911,8 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td rowspan="3" valign="top"><strong>F<sub>2</sub>H<sub>2</sub></strong></td><td><code>F2H2_GEN_S2_1996</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>F2H2_GEN_SQSBDE_1995</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>F2H2_GEN_JBKKL_1990</code></td><td>General analytic potential</td><td align="center">1</td></tr>
-<tr><td rowspan="25" valign="top"><strong>FH<sub>2</sub></strong></td><td><code>FH2_GEN_5SECCOG1_1993</code></td><td>General analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="26" valign="top"><strong>FH<sub>2</sub></strong></td><td><code>FH2_SW_1996</code></td><td>Stark–Werner fluorine–hydrogen abstraction potential</td><td align="center">1</td></tr>
+<tr><td><code>FH2_GEN_5SECCOG1_1993</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>FH2_GEN_5SECCOG2_1993</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>FH2_GEN_5SECCOG3_1993</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>FH2_GEN_5SECG1_1993</code></td><td>General analytic potential</td><td align="center">1</td></tr>
@@ -928,6 +939,7 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td><code>FH2_LEPS_M5SK_1966</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>FH<sub>2</sub>O</strong></td><td><code>FH2O_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>FH2O_SOC_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>FNH<sub>3</sub></strong></td><td><code>FNH3_FI_NN_2019</code></td><td>Fluorine–ammonia hydrogen abstraction potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>GeH<sub>4</sub>OH</strong></td><td><code>GeH4OH_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>GeH<sub>5</sub></strong></td><td><code>GeH5_LEPS</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub></strong></td><td><code>H2_H2O20_SPCE_2005</code></td><td>Analytic potential</td><td align="center">1</td></tr>
@@ -956,6 +968,7 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>Cl</strong></td><td><code>H3Cl_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>H<sub>3</sub>ClO</strong></td><td><code>H3ClO_PIP_2013</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td><code>H3ClO_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>CO<sup>+</sup></strong></td><td><code>H3COp_LFC_2010</code></td><td>H₃⁺ + CO proton-transfer potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>FO</strong></td><td><code>H3FO_Tew_2022</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub><sup>−</sup></strong></td><td><code>H3m_AS_2004</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>O<sub>2</sub><sup>−</sup></strong></td><td><code>H3O2m_sGDML_2024</code></td><td>Symmetric gradient-domain machine-learning potential</td><td align="center">1</td></tr>
@@ -974,6 +987,7 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><code>H7p_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>8</sub></strong></td><td><code>H8_paraH2_4B_NN_2024</code></td><td>Neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HClOH</strong></td><td><code>HClOH_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HCO</strong></td><td><code>HCO_Song_2013</code></td><td>H + CO association and dissociation potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HDCO–H<sub>2</sub></strong></td><td><code>HDCO_H2_VLM_2026</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>He<sub>4</sub></strong></td><td><code>He4_4B_NA_GP_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeBeO</strong></td><td><code>HeBeO_Klos_2013</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
@@ -1009,6 +1023,7 @@ The catalog exposes **516 callable surfaces**. Within each system, surface names
 <tr><td><code>IH2_LEPS_KNPRY_1966</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>K<sub>2</sub>Rb<sub>2</sub></strong></td><td><code>K2Rb2_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>KrNO</strong></td><td><code>KrNO_Klos_2009</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
+<tr><td rowspan="1" valign="top"><strong>Li<sub>2</sub>H</strong></td><td><code>Li2H_Global_MSA_2019</code></td><td>Global Li + LiH and H + Li₂ reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="6" valign="top"><strong>LiFH</strong></td><td><code>LiFH_LEPS_JHTP1_2002</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHTP1_2002_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHTP2_2002</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>

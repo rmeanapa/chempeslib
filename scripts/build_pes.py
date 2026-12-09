@@ -25,6 +25,11 @@ from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("FNH3", "FNH3_FI_NN_2019"): ("chempeslib_fnh3_finn_parameters.f90",),
+    ("FH2", "FH2_SW_1996"): ("chempeslib_fh2_abc_parameters.f90",),
+    ("ClH2", "ClH2_BW4_ABC_2000"): ("chempeslib_clh2_abc_parameters.f90",),
+    ("H3COp", "H3COp_LFC_2010"): ("chempeslib_h3cop_lfc_parameters.f90",),
+    ("HCO", "HCO_Song_2013"): ("chempeslib_hco_song_parameters.f90",),
     ("He4", "He4_4B_NA_GP_2023"): (
         "chempeslib_he4_classifier.f90",
         "chempeslib_he4_gp_parameters.f90",
@@ -1090,6 +1095,13 @@ def main() -> int:
     surfaces = select_surfaces(args.system, args.surface)
     if not surfaces:
         parser.error("no callable surfaces matched the requested scope")
+    for source in surfaces:
+        for name in SUPPORT_SOURCES.get((source.system_name, source.surface_name), ()):
+            if not (source.path.parent / name).is_file():
+                parser.error(
+                    f"missing Fortran support file {source.system_name}/{name}. "
+                    "For the ABC and FNH3 models, see the one-time parameter preparation in README.md."
+                )
     output_root = (args.output_root or (REPOSITORY_ROOT / "chempeslib")).resolve()
     log_root = (args.log_root or (REPOSITORY_ROOT / "build" / "pes-logs")).resolve()
     report_path = args.report or (REPOSITORY_ROOT / "build" / "pes-build.json")

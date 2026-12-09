@@ -1,0 +1,21 @@
+H3COp_LFC_2010 — Proton transfer from H3+ to CO yielding HCO+ or HOC+.
+
+Authors: Hai-Anh Le, Terry J. Frankcombe, Michael A. Collins.
+Paper: https://doi.org/10.1021/jp1060182
+Release: https://doi.org/10.1021/jp1060182.s001
+jp1060182_si_001.zip SHA-256: 8f5436a021f8821dac4c06e0c564cc96ec3db57f8c099fcd07c082205f2a0db2
+POT SHA-256: 0f8004e78dd7fe6dddfe1187523f9ef01a59e766a5182010f969b6780462fc3e
+IN_ATOMPERMS SHA-256: 8d78316a726d54ad99f94cc8b5bd77174cbf710e509850a4c10ce79c14a6296f
+
+The ACS Figshare deposit identifies the supporting information as licensed
+under Creative Commons Attribution-NonCommercial 4.0 International. The
+noncommercial restriction applies to the adapted model, fitted coefficients,
+and original-code regression fixtures. The GPL license on other components
+does not supersede these terms.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+ChemPESLib embeds the numerical Taylor data and confidence metrics,
+reimplements the modified Shepard interpolation, and adds the Cartesian
+energy and analytic gradient interface. Confidence metrics are the output of
+the released radius.f and confidradtraj.f applied to the published POT file.
+License-File: LICENSES/CC-BY-NC-4.0.txt

@@ -57,6 +57,9 @@ jobs:
               run: |
                   python -m pip install --upgrade pip numpy
 
+            - name: Prepare author-supplied PES parameters
+              run: python scripts/prepare_reactive_pes.py --download
+
             - name: Run unittest modules concurrently
               run: |
                   python scripts/run_parallel_tests.py \

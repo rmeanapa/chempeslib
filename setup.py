@@ -41,6 +41,13 @@ setup(
     package_data={
         "chempeslib": ["*/*.f90", "*/*.license", "core/*.json"],
     },
+    exclude_package_data={
+        "chempeslib": [
+            "ClH2/chempeslib_clh2_abc_parameters.f90",
+            "FH2/chempeslib_fh2_abc_parameters.f90",
+            "FNH3/chempeslib_fnh3_finn_parameters.f90",
+        ],
+    },
     install_requires=[
         'numpy',
     ],

@@ -13,3 +13,8 @@ __pycache__/
 dist
 chempeslib.egg-info
 build
+
+# Locally generated from the authors' releases by scripts/prepare_reactive_pes.py
+/chempeslib/FH2/chempeslib_fh2_abc_parameters.f90
+/chempeslib/ClH2/chempeslib_clh2_abc_parameters.f90
+/chempeslib/FNH3/chempeslib_fnh3_finn_parameters.f90
