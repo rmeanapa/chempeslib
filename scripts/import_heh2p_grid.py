@@ -40,15 +40,10 @@ def generate(archive, target):
             line("    !> @brief Return the encoded phi slice at one rho and theta.")
             line("    subroutine grid_row( ir, it, row )")
             line("        integer, intent(in) :: ir, it\n        character(25270), intent(out) :: row")
-            line("        select case(ir)")
-            for i in range(50):
-                line(f"        case({i+1}); call plane_{i+1}(it, row)")
-            line("        end select\n    end subroutine grid_row")
+            # Reference one contiguous table by a runtime index. Separate strings
+            # in executable CASE arms overflow older Apple ARM64 assemblers'
+            # relocation addends once the read-only section exceeds 8 MiB.
             for i, plane in enumerate(grid):
-                line(f"\n    !> @brief Select a theta slice of radial plane {i+1}.")
-                line(f"    subroutine plane_{i+1}( it, row )")
-                line("        integer, intent(in) :: it\n        character(25270), intent(out) :: row")
-                line("        select case(it)")
                 for j, row in enumerate(plane):
                     scaled = np.rint(row[:, 3:] * 1e8).astype(np.int64)
                     if np.max(np.abs(scaled)) >= 2**41 or np.max(np.abs(scaled/1e8-row[:, 3:])) > 1e-13:
@@ -56,12 +51,21 @@ def generate(archive, target):
                     unsigned = scaled + 2**41
                     digits = ((unsigned[..., None] >> np.arange(36, -1, -6)) & 63) + 48
                     text = digits.astype(np.uint8).tobytes().decode("ascii")
-                    line(f"        case({j+1})")
+                    label = f"slice_{i+1}_{j+1}"
                     # Keep every continuation and source line within the standard limits.
-                    line("            row = &")
+                    line(f"        character(25270), parameter :: {label} = &")
                     for k in range(0, len(text), 108):
                         line("                '" + text[k:k+108] + ("' // &" if k+108 < len(text) else "'"))
-                line(f"        end select\n    end subroutine plane_{i+1}")
+                line(f"        character(25270), parameter :: plane_{i+1}(91) = [ &")
+                for j in range(0, 91, 5):
+                    names = [f"slice_{i+1}_{k+1}" for k in range(j, min(91, j+5))]
+                    line("            " + ", ".join(names) + (", &" if j+5 < 91 else " ]"))
+            line("        character(25270), parameter :: table(4550) = [ &")
+            for i in range(0, 50, 5):
+                names = [f"plane_{k+1}" for k in range(i, i+5)]
+                line("            " + ", ".join(names) + (", &" if i+5 < 50 else " ]"))
+            line("        row = table((ir-1)*91+it)")
+            line("    end subroutine grid_row")
             line("end module chempeslib_heh2p_adt_grid")
         os.replace(generated, target)
 
