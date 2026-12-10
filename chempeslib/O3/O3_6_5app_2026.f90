@@ -24036,7 +24036,7 @@ end module chempeslib_o3_6_5app_2026_pes
 !> @brief Expose O3_6_5app_2026 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_o3_6_5app_2026_pes, only: evaluate
-    use chempeslib_kinds,            only: wp
+    use chempeslib_kinds,              only: wp
     implicit none
     integer, parameter    :: natoms  = 3
     integer, parameter    :: nstates = 6
