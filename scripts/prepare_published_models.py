@@ -27,9 +27,9 @@ RELEASES = {
 }
 OUTPUTS = {
     "LiFH_AP_IITK": ("LiFH/chempeslib_lifh_ap_parameters.f90",
-        "fd4bd3a394817a3c99e8a406080b9d52701e84ce7a96c9d5bfa223f0903ee40a"),
+        "b3f2137998762d5d8ce570665589a55653ac1c646d171bd14ec2e49af99fe809"),
     "CNH_Makhnev_2018": ("CNH/chempeslib_cnh_makhnev_parameters.f90",
-        "d2abb20d873d58c88ad5ed8fbbbd14b3f7051e3c3ff3c04f9118551758a6ea2a"),
+        "71df42ad373a5ee6e4ca5e985d6dda447900aa2a5f69ada34bff6e3d0cb7a824"),
     "HC2O4m_PIP_2026": ("HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90",
         "e7118b20b9ff429510eeb070a401c876c0b06320d7eacbc88fbd0524600f9e93"),
     "CH5p_Qu_PIP_2024": ("CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90",

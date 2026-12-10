@@ -29,6 +29,6 @@ def parameters(path):
     lines.append("    integer, parameter :: powers(3,98) = reshape([ &")
     for i in range(0, 98, 8):
         block = terms[i:i+8]
-        suffix = ", &" if i+len(block)<98 else " ], [3,98])"
+        suffix = ", &" if i+len(block)<98 else " ], [3, 98])"
         lines.append("        "+", ".join(", ".join(t[k] for k in (3,5,7)) for t in block)+suffix)
     return "\n".join(lines+["end module chempeslib_lifh_ap_parameters", ""])

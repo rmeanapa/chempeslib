@@ -29,6 +29,6 @@ def parameters(archive_path):
     lines.append("    integer, parameter :: powers(3,246) = reshape([ &")
     for start in range(0, len(powers), 8):
         chunk = powers[start:start+8]
-        suffix = ", &" if start+len(chunk) < len(powers) else " ], [3,246])"
+        suffix = ", &" if start+len(chunk) < len(powers) else " ], [3, 246])"
         lines.append("        "+", ".join(", ".join(term[1:]) for term in chunk)+suffix)
     return "\n".join(lines+["end module chempeslib_cnh_makhnev_parameters", ""])
