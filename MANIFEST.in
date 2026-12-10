@@ -13,3 +13,6 @@ exclude chempeslib/N2Op/chempeslib_n2op_quartet_fit.f90
 exclude chempeslib/FHFm/chempeslib_fhfm_cm_fit.f90
 exclude chempeslib/Na2Rb2/chempeslib_na2rb2_liu_fit.f90
 exclude chempeslib/HeH2p/chempeslib_heh2p_adt_grid.f90
+include scripts/import_cnh_makhnev.py scripts/import_lifh_ap.py
+exclude chempeslib/CNH/chempeslib_cnh_makhnev_parameters.f90
+exclude chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90

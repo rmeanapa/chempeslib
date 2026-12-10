@@ -471,6 +471,14 @@ SYSTEM_GEOMETRIES = {
             (-1.0245287937634324, 0.3356497542516530, -0.7438790897794574),
         ),
     ),
+    "LiFH_AP_path": (
+        ((-4.1, 0.3, 0.1), (0., 0., 0.), (0.28, 0.87, 0.02)),
+        ((-1.56, 0.10, 0.), (0., 0., 0.), (1.17, 3.45, -0.09)),
+    ),
+    "CNH_Makhnev_path": (
+        ((0., 0., 0.), (1.153, 0., 0.), (-0.63, 1.15, 0.02)),
+        ((0., 0., 0.), (1.171, 0., 0.), (1.76, 1.13, -0.05)),
+    ),
     "CNH": (
         (
             (0.000000000000, 0.000000000000, 0.000000000000),
@@ -1018,6 +1026,8 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    ("LiFH", "LiFH_AP_IITK"): "LiFH_AP_path",
+    ("CNH", "CNH_Makhnev_2018"): "CNH_Makhnev_path",
     "NH3_MBMW_1984": "NH3_inversion",
     ("HeH2p", "HeH2p_ADT_2023_DPEM"): "HeH2p_ADT_2023_DPEM",
     ("Na2Rb2", "Na2Rb2_PIPNN_2022"): "Na2Rb2_PIPNN_2022",

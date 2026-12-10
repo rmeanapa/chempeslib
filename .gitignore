@@ -26,3 +26,6 @@ build
 /chempeslib/FHFm/chempeslib_fhfm_cm_fit.f90
 /chempeslib/Na2Rb2/chempeslib_na2rb2_liu_fit.f90
 /chempeslib/HeH2p/chempeslib_heh2p_adt_grid.f90
+
+/chempeslib/CNH/chempeslib_cnh_makhnev_parameters.f90
+/chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90

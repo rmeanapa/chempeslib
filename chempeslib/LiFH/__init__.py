@@ -4,6 +4,10 @@ LiFH
 import numpy as np
 import sys
 
+from chempeslib.core.python.geometry import reorder_geometry
+
+SURFACE_ATOM_SYMBOLS = {"LiFH_AP_IITK": ("Li", "F", "H")}
+
 def intro():
 
     print("""
@@ -13,6 +17,9 @@ def intro():
     UG: gradient of diabatic potential energy matrix
     This is listed at the end of description to show the availability.
     For example: P/G means both potential energy and gradient are available.
+
+    Single-state surfaces:
+    LiFH_AP_IITK: Li + HF exchange with an analytic gradient (P/G).
 
     Multi-State Surfaces:
     1.   LiFH_LEPS_JHCTP_2001:       multi-state surface of LiFH, 1-2 states,    P/G/D
@@ -37,6 +44,9 @@ def intro_detail():
     PIP: permutationally invariant polynomials
     PIP-NN: permutationally invariant polynomials followed by neural network 
     DDNN: diabatization by deep neural network 
+
+    Single-state surfaces:
+    LiFH_AP_IITK: Li + HF exchange with an analytic gradient (P/G).
 
     Multi-State Surfaces:
     1.   LiFH_LEPS_JHCTP_2001:     multi-state surface of LiFH, 1-2 states,
@@ -69,6 +79,9 @@ def intro_detail():
     return
 
 def check(system, surface, geom):
+    if surface in SURFACE_ATOM_SYMBOLS:
+        return reorder_geometry(geom, SURFACE_ATOM_SYMBOLS[surface], system)
+
 
     n_hydrogen=0
     n_fluorine=0

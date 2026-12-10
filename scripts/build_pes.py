@@ -25,6 +25,8 @@ from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("LiFH", "LiFH_AP_IITK"): ("chempeslib_lifh_ap_parameters.f90",),
+    ("CNH", "CNH_Makhnev_2018"): ("chempeslib_cnh_makhnev_parameters.f90",),
     ("Na2Rb2", "Na2Rb2_PIPNN_2022"): ("chempeslib_na2rb2_liu_fit.f90",),
     ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("chempeslib_n2op_quartet_fit.f90",),
     ("FHFm", "FHFm_CM_2016"): ("chempeslib_fhfm_cm_fit.f90",),

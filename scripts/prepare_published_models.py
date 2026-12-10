@@ -6,10 +6,14 @@ import subprocess
 import tarfile
 import tempfile
 
-from scripts import import_heh2p_grid, import_reactive_fits, import_reactive_pips
+from scripts import import_cnh_makhnev, import_heh2p_grid, import_lifh_ap, import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "lifh_ap": ("LiHF_AP.f", "09b79002ca5f7c69bcf80d0e1335748d88436eea6d978ffbb030943024a10f54",
+        "https://home.iitk.ac.in/~nsath/potentials/LiHF_AP.f"),
+    "cnh": ("jp7b10483_si_004.zip", "0810e12d7c82349ffd6324c1ed0ae6b8742803f4484b7c87860149ca03598160",
+        "https://ndownloader.figshare.com/files/10325601"),
     "pippes": ("pippes.tar.gz", "f8efc1c146cf4a98ede4ea8cb4d94f5bf8470acc60049a2934543201a6242b9f",
         "https://codeload.github.com/szquchen/pippes/tar.gz/faddf3a8648282ff8266a4c12c980a5d06b68060"),
     "fhf": ("fhf-source.pdf", "9a3bad272e8c551db163eb2c7715f06a7a98e8159cbb62fec0220e4e26654752",
@@ -22,6 +26,10 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "LiFH_AP_IITK": ("LiFH/chempeslib_lifh_ap_parameters.f90",
+        "fd4bd3a394817a3c99e8a406080b9d52701e84ce7a96c9d5bfa223f0903ee40a"),
+    "CNH_Makhnev_2018": ("CNH/chempeslib_cnh_makhnev_parameters.f90",
+        "d2abb20d873d58c88ad5ed8fbbbd14b3f7051e3c3ff3c04f9118551758a6ea2a"),
     "HC2O4m_PIP_2026": ("HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90",
         "e7118b20b9ff429510eeb070a401c876c0b06320d7eacbc88fbd0524600f9e93"),
     "CH5p_Qu_PIP_2024": ("CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90",
@@ -90,6 +98,10 @@ def prepare(package, cache):
                         dest.write_bytes(archive.extractfile(item).read())
                         paths.append(dest)
                 import_reactive_pips.generate(name, 7 if ox else 6, *paths, out)
+            elif name == "LiFH_AP_IITK":
+                out.write_text(import_lifh_ap.parameters(release("lifh_ap")))
+            elif name == "CNH_Makhnev_2018":
+                out.write_text(import_cnh_makhnev.parameters(release("cnh")))
             elif name.startswith("HeH2p_"):
                 import_heh2p_grid.generate(release("he"),out)
             elif name.startswith("N2Op_"):

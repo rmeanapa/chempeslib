@@ -1,0 +1,13 @@
+LiFH_AP_IITK implements the single-state Paniagua Li + HF surface identified
+as LiHF_AP.f in N. Sathyamurthy's IIT Kanpur collection.
+Source: https://home.iitk.ac.in/~nsath/potentials/LiHF_AP.f
+Collection: https://home.iitk.ac.in/~nsath/potentials.html
+SHA-256: 09b79002ca5f7c69bcf80d0e1335748d88436eea6d978ffbb030943024a10f54
+Related papers on this family of fits:
+https://doi.org/10.1063/1.473185 and https://doi.org/10.1063/1.474145
+
+The distributed Fortran file credits Paniagua and contains no explicit
+redistribution license. ChemPESLib provides its own GPL-3.0-or-later
+evaluator and derivative implementation. The parameters are prepared
+locally from the checksum-pinned author file. The GPL grant covers the
+original ChemPESLib contributions. Rights in the fit remain with its owners.

@@ -46,6 +46,8 @@ setup(
             "HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90",
             "CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90",
             "N2Op/chempeslib_n2op_quartet_fit.f90",
+            "CNH/chempeslib_cnh_makhnev_parameters.f90",
+            "LiFH/chempeslib_lifh_ap_parameters.f90",
             "FHFm/chempeslib_fhfm_cm_fit.f90",
             "Na2Rb2/chempeslib_na2rb2_liu_fit.f90",
             "HeH2p/chempeslib_heh2p_adt_grid.f90",

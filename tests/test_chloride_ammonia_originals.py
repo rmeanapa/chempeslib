@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.build_pes import core_fortran_dependencies
+from scripts.build_pes import SUPPORT_SOURCES, core_fortran_dependencies
 from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
 
 
@@ -29,12 +29,7 @@ def native_results(surface, natoms, calls):
         raise unittest.SkipTest("gfortran is required for the independent PES comparisons")
     system = surface.split("_")[0]
     source = ROOT / "chempeslib" / system / (surface + ".f90")
-    support = []
-    if surface == FNH3:
-        parameters = source.with_name("chempeslib_fnh3_finn_parameters.f90")
-        if not parameters.is_file():
-            raise AssertionError("Import the FNH3 parameters first with chempeslib/FNH3/import_release.py")
-        support.append(parameters)
+    support = [source.with_name(name) for name in SUPPORT_SOURCES.get((system, surface), ())]
     dependencies = core_fortran_dependencies(source.read_text(), support)
     driver = f"""program compare_surface
     use chempeslib_{surface.lower()}_pes, only: evaluate

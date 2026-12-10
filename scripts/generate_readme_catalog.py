@@ -36,6 +36,8 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"LiFH_AP_IITK"), "Li + HF ⇌ LiF + H on the Aguado–Paniagua many-body"),
+    (re.compile(r"CNH_Makhnev_2018"), "HCN ⇌ HNC isomerization on the corrected global MRCI"),
     (re.compile(r"H2Ni_LD_LEPS_1986"), "H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo"),
     (re.compile(r"NH3_MBMW_1984"), "ammonia umbrella inversion, Maessen–Bopp–McLaughlin–Wolfsberg"),
     (re.compile(r"CH3_MHG_2006"), "CH + H₂ ⇌ CH₂ + H via the ground-state methyl radical"),

@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**179 supported systems · 534 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**179 supported systems · 536 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -128,7 +128,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>ClH<sub>4</sub>N</td><td align="center">1</td></tr>
 <tr><td>ClH<sub>6</sub>NO</td><td align="center">1</td></tr>
 <tr><td>ClNH<sub>3</sub></td><td align="center">1</td></tr>
-<tr><td>CNH</td><td align="center">2</td></tr>
+<tr><td>CNH</td><td align="center">3</td></tr>
 <tr><td>CNO</td><td align="center">3</td></tr>
 <tr><td>CO<sub>2</sub></td><td align="center">5</td></tr>
 <tr><td>CO<sub>2</sub>CO</td><td align="center">1</td></tr>
@@ -237,7 +237,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>K<sub>2</sub>Rb<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>KrNO</td><td align="center">1</td></tr>
 <tr><td>Li<sub>2</sub>H</td><td align="center">1</td></tr>
-<tr><td>LiFH</td><td align="center">6</td></tr>
+<tr><td>LiFH</td><td align="center">7</td></tr>
 <tr><td>LiH<sub>2</sub><sup>+</sup></td><td align="center">2</td></tr>
 <tr><td>LiOH</td><td align="center">1</td></tr>
 <tr><td>MCH</td><td align="center">10</td></tr>
@@ -331,7 +331,7 @@ python scripts/prepare_reactive_pes.py --download
 make build
 ```
 
-The preparation step downloads the authors’ releases for nine models, checks their SHA-256 digests, and generates Fortran parameters that the build embeds in the evaluators. All models run offline after compilation. A shared download cache can be reused with `--download-directory DIR`. See the [import record](docs/PES_IMPORTS.md#seven-reactive-models-validated-against-the-authors-fortran) for sources, derivative conventions, and regression tests.
+The preparation step downloads the authors’ releases for eleven models, checks their SHA-256 digests, and generates Fortran parameters that the build embeds in the evaluators. All models run offline after compilation. A shared download cache can be reused with `--download-directory DIR`. See the [import record](docs/PES_IMPORTS.md#seven-reactive-models-validated-against-the-authors-fortran) for sources, derivative conventions, and regression tests.
 
 The package includes its numerical support code and does not require external
 MKL, LAPACK, or BLAS libraries. A Fortran compiler is required when building
@@ -686,7 +686,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **534 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **536 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -901,7 +901,8 @@ The catalog exposes **534 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>4</sub>N</strong></td><td><code>NH3_HCl_FI_NN_2026</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClH<sub>6</sub>NO</strong></td><td><code>NH3_HCl_H2O_FI_NN_2026</code></td><td>Fundamental-invariant neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>ClNH<sub>3</sub></strong></td><td><code>ClNH3_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
-<tr><td rowspan="2" valign="top"><strong>CNH</strong></td><td><code>CNH_VQZANOplus_2001</code></td><td>HCN–HNC isomerization potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>CNH</strong></td><td><code>CNH_Makhnev_2018</code></td><td>HCN ⇌ HNC isomerization on the corrected global MRCI potential</td><td align="center">1</td></tr>
+<tr><td><code>CNH_VQZANOplus_2001</code></td><td>HCN–HNC isomerization potential</td><td align="center">1</td></tr>
 <tr><td><code>CNH_Murrell_1982</code></td><td>Extended-Rydberg many-body potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>CNO</strong></td><td><code>CNO_2Ap_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td><code>CNO_2App_RKHS_2018</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
@@ -1038,12 +1039,13 @@ The catalog exposes **534 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>K<sub>2</sub>Rb<sub>2</sub></strong></td><td><code>K2Rb2_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>KrNO</strong></td><td><code>KrNO_Klos_2009</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Li<sub>2</sub>H</strong></td><td><code>Li2H_Global_MSA_2019</code></td><td>Global Li + LiH and H + Li₂ reactive potential</td><td align="center">1</td></tr>
-<tr><td rowspan="6" valign="top"><strong>LiFH</strong></td><td><code>LiFH_LEPS_JHTP1_2002</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
+<tr><td rowspan="7" valign="top"><strong>LiFH</strong></td><td><code>LiFH_LEPS_JHTP1_2002</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHTP1_2002_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHTP2_2002</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHTP2_2002_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHCTP_2001</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHCTP_2001_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
+<tr><td><code>LiFH_AP_IITK</code></td><td>Li + HF ⇌ LiF + H on the Aguado–Paniagua many-body potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>LiH<sub>2</sub><sup>+</sup></strong></td><td><code>LiH2p_Excited_2003</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>LiH2p_Ground_2003</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>LiOH</strong></td><td><code>LiOH_Koput_2013</code></td><td>Ground-state spectroscopic potential</td><td align="center">1</td></tr>

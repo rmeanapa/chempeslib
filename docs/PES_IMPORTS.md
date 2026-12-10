@@ -18,6 +18,28 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## HCN isomerization and Li + HF exchange
+
+| Model | Domain and energy reference | Original comparison | Max absolute ΔE (eV) | Max absolute Δgradient (eV/Å) |
+|---|---|---|---:|---:|
+| `CNH_Makhnev_2018` | Global ground-state HCN ⇌ HNC fit for ¹H¹²C¹⁴N, in C,N,H order. Preserves the released energy shift and short-range walls. | 17 energies and 153 Cartesian components from five-point differences of original energies | 3.00 × 10⁻¹¹ | 2.79 × 10⁻⁶ |
+| `LiFH_AP_IITK` | Li + HF ⇌ LiF + H, in Li,F,H order. The zero is set by the released HF equilibrium energy. | 17 wrapper energies and 153 Cartesian components from the original analytic radial derivatives | 6.22 × 10⁻¹⁴ | 3.56 × 10⁻¹⁵ |
+
+The HCN evaluator uses the 277-parameter global MRCI+P-r table, the isotopic diagonal Born–Oppenheimer correction and the MVD1 scalar-relativistic correction enabled in the release. The deposition also contains a CBS table fitted to the low-energy HCN well. Its published domain ends before isomerization. The global fit is distinct from the 2001 VQZANO+ surface already in the catalog. [Paper](https://doi.org/10.1021/acs.jpca.7b10483) · [Original Fortran and parameters](https://doi.org/10.1021/acs.jpca.7b10483.s004)
+
+The LiFH evaluator combines three diatomic curves with a seventh-degree, 98-term three-body expansion. The source wrapper accepts Li–F, Li–H and F–H distances in bohr. Its internal derivative routines return partials for Li–F, F–H and Li–H, which the comparison driver transforms independently to Cartesian coordinates. The source identifies this fit as `LiHF_AP`; the catalog preserves that identifier without assigning an AP generation. In the separate `LiHF_BO.f` candidate, the original initialization assigns `a3=a2e` with `a2e` undefined. The resulting HF repulsion exponent depends on that initialization. A GNU Fortran run with signaling NaNs and invalid-operation trapping stopped in setup. That fit remains deferred pending an authoritative parameter or corrected source. [IIT Kanpur Fortran collection](https://home.iitk.ac.in/~nsath/potentials.html)
+
+Each fixture includes all nine catalog geometries and eight additional physical configurations. HCN covers both near-linear wells, bent isomerization geometries and the short-CN wall. LiFH covers separated channels, a bent abstraction geometry, stretched HF, compression and linear exchange. The references were compiled with GNU Fortran 16.2 at `-O0`. HCN uses independent five-point differences at 0.00004 Å against ChemPESLib’s centered 0.00001 Å stencil. Cancellation near the HNC well limits gradient agreement. LiFH compares directly with analytic derivatives. Both replays use 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
+
+The model-specific license records accompany the evaluators. The normal preparation command authenticates the two releases, then embeds the parameters locally for offline evaluation and standalone export. Run the permanent tests, or replay the original Fortran with downloaded originals:
+
+```bash
+python scripts/prepare_reactive_pes.py --download
+python -m unittest -v tests.test_cnh_lifh_imports
+python tests/verify_cnh_makhnev.py /path/to/jp7b10483_si_004.zip
+python tests/verify_lifh_ap.py /path/to/LiHF_AP.f
+```
+
 ## Dissociative adsorption and ammonia inversion in POLYRATE 17-C
 
 | ChemPESLib model | Coordinates and domain | Largest absolute energy / gradient component difference |

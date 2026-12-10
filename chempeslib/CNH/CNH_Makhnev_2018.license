@@ -1,0 +1,13 @@
+CNH_Makhnev_2018 uses the global HCN/HNC surface of V. Yu. Makhnev,
+A. A. Kyuberis, N. F. Zobov, L. Lodi, J. Tennyson and O. L. Polyansky.
+J. Phys. Chem. A 122, 1326–1343 (2018). https://doi.org/10.1021/acs.jpca.7b10483
+Author supplement: https://doi.org/10.1021/acs.jpca.7b10483.s004
+Archive SHA-256: 0810e12d7c82349ffd6324c1ed0ae6b8742803f4484b7c87860149ca03598160
+Figshare lists CC BY-NC 4.0 for the supplement:
+https://creativecommons.org/licenses/by-nc/4.0/
+
+ChemPESLib supplies a new free-form evaluator and numerical gradient under
+GPL-3.0-or-later. The separate parameter preparation step reproduces the
+released global fit table and correction polynomial in a local Fortran
+module for compilation. The authors' terms apply to those fitted data,
+including standalone exports containing them.
