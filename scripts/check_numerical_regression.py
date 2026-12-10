@@ -17,6 +17,7 @@ from typing import Dict, List, Optional, Tuple
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
+from chempeslib.core.catalog import RENAMED_SURFACE_KEYS
 from chempeslib.core.registry import discover_surface_sources
 from scripts.capture_library_references import BASELINE_VERSION, capture_source
 
@@ -118,6 +119,14 @@ def select_baseline(
         )
     if baseline_version is None:
         return current, True
+    # A pure upstream rename retains the protected values from the base revision.
+    if any(old in baseline for old in RENAMED_SURFACE_KEYS):
+        baseline = baseline.copy()
+        for old, new in RENAMED_SURFACE_KEYS.items():
+            if old in baseline:
+                if new in baseline:
+                    raise ValueError("base fixture has both names for {}".format(new))
+                baseline[new] = baseline.pop(old)
     if baseline_version == BASELINE_VERSION-1:
         selected = dict(baseline)
         compared_fields = METADATA_FIELDS+("values",)

@@ -73,7 +73,7 @@
          N2O_11_1App_AE_2025
     O3: O3_14_3Ap_2022, O3_14_3Ap_2023, O3_6_5Ap_2023, O3_14_3Ap_2023a,
         O3_6_5Ap_2023a, O3_14_3Ap_2024, O3_16_3App_2026, O3_16_3App_AE_2026,
-        O3_6_5App_2026, O3_6_5App_AE_2026
+        O3_6_5app_2026, O3_6_5app_AE_2026
     OH3: OH3_PIP_FFW1_2019, OH3_PIP_FFW2_2022
     MCH: MCHWL_LEPS_ModelSurface, MCHWB_LEPS_ModelSurface,
          MCHSL_LEPS_ModelSurface, MCHSB_LEPS_ModelSurface,
@@ -779,8 +779,8 @@
     347. M10. O3_14_3Ap_2024_DPEM:  14-state, triplet, A' symmetry, U/UG
     352. M11. O3_16_3App_2026:      16-state, triplet, A'' symmetry, P/G
     353. A1.  O3_16_3App_AE_2026:   16-state, triplet, A'' symmetry, P/G
-    354. M12. O3_6_5App_2026:       6-state, quintet, A' symmetry, P/G
-    355. A2.  O3_6_5App_AE_2026:    6-state, quintet, A' symmetry, P/G
+    354. M12. O3_6_5app_2026:       6-state, quintet, A'' symmetry, P/G
+    355. A2.  O3_6_5app_AE_2026:    6-state, quintet, A'' symmetry, P/G
 
     O4:
     313. Z1.  O4_singlet_ZV:       single-state, singlet, P/G

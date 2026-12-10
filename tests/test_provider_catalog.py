@@ -4,10 +4,19 @@ import json
 import unittest
 from pathlib import Path
 
-from chempeslib.core.catalog import resolve_atom_symbols, surface_catalog
+from chempeslib.core.catalog import get_surface_record, resolve_atom_symbols, surface_catalog
 
 
 class ProviderCatalogTests(unittest.TestCase):
+    def test_renamed_quintet_ozone_models(self):
+        for suffix in ("2026", "AE_2026"):
+            canonical = "O3_6_5app_" + suffix
+            record = get_surface_record("O3", canonical)
+            self.assertEqual(record.state_count, 6)
+            self.assertTrue(record.analytic_gradient)
+            for alias in ("O3_5app_" + suffix, "O3_6_5App_" + suffix):
+                self.assertEqual(get_surface_record("O3", alias), record)
+
     def test_catalog_covers_every_callable_surface(self) -> None:
         records = surface_catalog()
         fixture = json.loads(

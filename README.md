@@ -1158,8 +1158,8 @@ The catalog exposes **538 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>O<sub>2</sub>H<sub>3</sub></strong></td><td><code>O2H3_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="36" valign="top"><strong>O<sub>3</sub></strong></td><td><code>O3_16_3App_2026</code></td><td>Analytic potential</td><td align="center">16</td></tr>
 <tr><td><code>O3_16_3App_AE_2026</code></td><td>Analytic potential</td><td align="center">16</td></tr>
-<tr><td><code>O3_5app_2026</code></td><td>Analytic potential</td><td align="center">6</td></tr>
-<tr><td><code>O3_5app_AE_2026</code></td><td>Analytic potential</td><td align="center">6</td></tr>
+<tr><td><code>O3_6_5app_2026</code></td><td>Analytic potential</td><td align="center">6</td></tr>
+<tr><td><code>O3_6_5app_AE_2026</code></td><td>Analytic potential</td><td align="center">6</td></tr>
 <tr><td><code>O3_14_3Ap_2024</code></td><td>Analytic potential</td><td align="center">14</td></tr>
 <tr><td><code>O3_14_3Ap_2024_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">14</td></tr>
 <tr><td><code>O3_14_3Ap_2023</code></td><td>Analytic potential</td><td align="center">14</td></tr>

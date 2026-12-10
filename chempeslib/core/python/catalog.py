@@ -23,7 +23,22 @@ _SPECIAL_ATOM_SYMBOLS = {
     "YRH": ("Y", "R", "H"),
     "malonaldehyde": ("C", "C", "O", "C", "O", "H", "H", "H", "H"),
 }
+# Preserve input names used before upstream renamed the two six-state quintet fits.
+RENAMED_SURFACE_KEYS = {
+    "O3/O3_5app_2026": "O3/O3_6_5app_2026",
+    "O3/O3_5app_AE_2026": "O3/O3_6_5app_AE_2026",
+}
 _FORMULA_TOKEN = re.compile(r"([A-Z][a-z]?)([0-9]*)")
+
+
+def canonical_surface_name(system_name: str, surface_name: str) -> str:
+    """Resolve earlier ozone names to the exact case of the upstream filenames."""
+    key = system_name + "/" + surface_name
+    if key in RENAMED_SURFACE_KEYS:
+        return RENAMED_SURFACE_KEYS[key].split("/")[1]
+    if system_name == "O3" and surface_name in ("O3_6_5App_2026", "O3_6_5App_AE_2026"):
+        return surface_name.replace("5App", "5app")
+    return surface_name
 
 
 class SurfaceCatalogError( ValueError ):
@@ -74,6 +89,7 @@ def get_surface_record(
 ) -> CatalogSurfaceRecord:
     """Return one catalog record or raise a descriptive error."""
 
+    surface_name = canonical_surface_name(system_name, surface_name)
     for record in surface_catalog():
         if (
             record.system_name == system_name

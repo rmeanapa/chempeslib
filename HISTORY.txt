@@ -33,4 +33,4 @@ Current (no official version released):
   O3_16_3App_2026.f90, O3_16_3App_AE_2026.f90
 
   YS, Oct. 2, 2026, Add:
-  O3_6_5App_2026.f90, O3_6_5App_AE_2026.f90
+  O3_6_5app_2026.f90, O3_6_5app_AE_2026.f90

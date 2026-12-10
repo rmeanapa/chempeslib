@@ -9,6 +9,8 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 
 import numpy as np
 
+from .catalog import canonical_surface_name
+
 
 NUMERICAL_STEP_ANGSTROM = 1.0e-3
 MAX_VARIABLE_ATOMS = 10000
@@ -65,6 +67,7 @@ class LegacyRuntime:
     ) -> PreparedSurface:
         """Validate atom ordering and import one compiled surface extension."""
 
+        surface_name = canonical_surface_name(system_name, surface_name)
         system_module = self._importer("chempeslib.{}".format(system_name))
         coordinates, rank_ordered = system_module.check(
             system_name, surface_name, geometry

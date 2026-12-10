@@ -19,6 +19,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
+from chempeslib.core.catalog import RENAMED_SURFACE_KEYS
 from chempeslib.core.registry import (
     ENTRY_POINT_PATTERN,
     SurfaceSource,
@@ -244,7 +245,8 @@ def uncatalogued_surface_paths(
 ) -> Tuple[Path, ...]:
     """Return current surface paths whose stable keys are absent from a catalog."""
 
-    added_keys = sorted(set(current_sources)-set(base_surfaces))
+    known_keys = {RENAMED_SURFACE_KEYS.get(key, key) for key in base_surfaces}
+    added_keys = sorted(set(current_sources)-known_keys)
     return tuple(current_sources[key] for key in added_keys)
 
 

@@ -499,8 +499,8 @@
     347. M10. O3_14_3Ap_2024_DPEM:  14-state, triplet, A' symmetry, U/UG
     352. M11. O3_16_3App_2026:      16-state, triplet, A'' symmetry, P/G
     353. M12. O3_16_3App_AE_2026:   16-state, triplet, A'' symmetry, P/G
-    354. M12. O3_6_5App_2026:       6-state, quintet, A' symmetry, P/G
-    355. A2.  O3_6_5App_AE_2026:    6-state, quintet, A' symmetry, P/G
+    354. M12. O3_6_5app_2026:       6-state, quintet, A'' symmetry, P/G
+    355. A2.  O3_6_5app_AE_2026:    6-state, quintet, A'' symmetry, P/G
 
     O4:
     313. Z1.  O4_singlet_ZV:       single-state, singlet, P/G

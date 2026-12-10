@@ -169,6 +169,14 @@ class NumericalRegressionTests(unittest.TestCase):
         self.assertEqual(selected["values"], ["1.0"])
         self.assertEqual(selected["natoms"], 4)
 
+    def test_ozone_rename_keeps_the_original_protected_record(self):
+        old, new = "O3/O3_5app_2026", "O3/O3_6_5app_2026"
+        previous, current = {old: record(["1.0"])}, {new: record(["2.0"])}
+        selected, _ = select_baseline(BASELINE_VERSION, previous, BASELINE_VERSION, current)
+        self.assertEqual(set(selected), {new})
+        self.assertIs(selected[new], previous[old])
+        self.assertTrue(compare_records(new, selected[new], current[new])[0])
+
     def test_existing_surface_uses_base_revision_values(self) -> None:
         baseline = {"H3/example": record(["1.0"])}
         selected = comparison_record(

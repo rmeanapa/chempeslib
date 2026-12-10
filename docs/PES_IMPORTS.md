@@ -35,6 +35,8 @@ The exported Fortran was also compared directly with both original evaluators on
 
 Only adiabatic energies and gradients are registered for HBr. The release explicitly flags its diabatic implementation as unverified. Its derivative-coupling assignments also leave the reverse of the (7,12) element zero when the forward element is nonzero. The ANT HOCO candidate remains pending because the archive includes `hoco.f` but omits its `traj.inc` include and interpolation inputs such as `IN_CNT`, `IN_ZMA` and `POT`.
 
+The ANT release also contains three H–X–X models (`HX2ad.f`, `HX2exb.f`, and `HX2OH.f`) designed to test nonadiabatic dynamics algorithms. Their X sites are placeholders. ChemPESLib excludes these benchmark models from the PES catalog.
+
 Run the permanent comparison, or replay both original evaluators from the unpacked author release:
 
 ```bash

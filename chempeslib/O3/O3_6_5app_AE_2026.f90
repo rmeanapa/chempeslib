@@ -6,7 +6,7 @@
 !   Functional form: parametrically managed compatibilization by
 !                               deep neural network (PM-CDNN)
 !   Common name:           O3 6-states quintet A’’ 2026
-!   Number of derivatives: first derivatives of adiabatic surfaces
+!   Number of derivatives: 1 (analytic Cartesian gradients of the adiabatic surfaces)
 !   Number of bodies:      3
 !   Number of surfaces:         6
 !   Notes:                      -Compile the subroutine requires LAPACK
@@ -18,8 +18,8 @@
 !   Reference:
 !   Q. Meng, Y. Shu, Z. Varga, and D. G. Truhlar, to be published.
 
-!> @brief Implement O3_5app_AE_2026, a potential energy surface for O3.
-module chempeslib_o3_5app_ae_2026_pes
+!> @brief Implement O3_6_5app_AE_2026, a potential energy surface for O3.
+module chempeslib_o3_6_5app_ae_2026_pes
     use chempeslib_linear_algebra, only: symmetric_eigendecomposition
     use chempeslib_geometry,       only: all_pair_distance_jacobian, all_pair_distances, &
         & transform_internal_gradient_to_cartesian
@@ -30,7 +30,7 @@ module chempeslib_o3_5app_ae_2026_pes
 
     contains
 
-    !> @brief Evaluate the O3_5app_AE_2026 potential energy surface for O3.
+    !> @brief Evaluate the O3_6_5app_AE_2026 potential energy surface for O3.
     subroutine evaluate( x, igrad, p, g, d, status )
         use chempeslib_status, only: chempeslib_status_t
         use chempeslib_kinds,  only: wp
@@ -24073,11 +24073,11 @@ module chempeslib_o3_5app_ae_2026_pes
             endif
         enddo
     end subroutine ev2gm2
-end module chempeslib_o3_5app_ae_2026_pes
+end module chempeslib_o3_6_5app_ae_2026_pes
 
-!> @brief Expose O3_5app_AE_2026 through the Python-facing PES entry point.
+!> @brief Expose O3_6_5app_AE_2026 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
-    use chempeslib_o3_5app_ae_2026_pes, only: evaluate
+    use chempeslib_o3_6_5app_ae_2026_pes, only: evaluate
     use chempeslib_kinds,               only: wp
     implicit none
     integer, parameter    :: natoms  = 3
