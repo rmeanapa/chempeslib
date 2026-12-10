@@ -1109,3 +1109,43 @@ python -m unittest -v tests.test_reactive_seven_original_fortran
 The independent reference results and coordinates are in `tests/data/reactive_seven_original_fortran.json`. The test uses absolute tolerances in the public units and checks the symmetry of the full HeH₂⁺ matrix separately. Downloaded release parameters are embedded at build time. The HeH₂⁺ table produces roughly 134 MiB of local Fortran source. The adjacent `.license` files identify the terms for each model.
 
 The original drivers used 0.529177210544 Å/bohr and 27.211386245981 eV/hartree at the interface. Force components were negated before applying the hartree/bohr to eV/angstrom conversion. For PES60K, the reference driver linked the archive’s unmodified `pes_shell.o` and `DDbemsa_6PA8000rev.o` with Intel Fortran on x86-64 Linux. The other six reference drivers used the released Fortran with GNU Fortran.
+
+## Methyl exchange and triplet O + HCl from POLYRATE 17-C
+
+Both single-state fits come from the Apache-2.0 POLYRATE 17-C release. The
+Fortran atom orders are C,H,H,H and O,H,Cl respectively. The adjacent
+license records identify the implementation, coefficients and original source
+hashes. Both evaluators are self-contained. [POLYRATE distribution](https://comp.chem.umn.edu/polyrate/)
+
+| Model | Reactive domain and reference | Largest energy difference (eV) | Largest Cartesian gradient difference (eV/Å) |
+| --- | --- | ---: | ---: |
+| CH3_MHG_2006 | CH + H₂ ⇌ CH₂ + H through the methyl well. Four switched polynomial fits reproduce the released CH + H₂ energy zero. [Medvedev, Harding and Gray](https://doi.org/10.1080/00268970500238663) | 2.71 × 10⁻¹² | 7.60 × 10⁻⁷ |
+| OHCl_RSW_4C_1999 | O(³P) + HCl ⇌ OH + Cl on the lowest triplet A″ surface, relative to separated O + HCl at equilibrium. The fit was developed for this abstraction channel. [Ramachandran et al.](https://doi.org/10.1063/1.480264) | 6.20 × 10⁻¹⁴ | 5.31 × 10⁻¹³ |
+
+Each original-Fortran fixture includes nine reaction-specific geometries and
+all nine catalog geometries. The methyl set exercises both asymptotic switches,
+the methyl well, the global fit and permutations of the isolated hydrogen.
+The release provides methyl energies only. Its reference gradients use a
+five-point stencil at 0.00004 Å, independent of ChemPESLib’s two-point
+0.00001 Å derivative. The 2 × 10⁻⁶ eV/Å test tolerance accommodates rounding
+in differences of the released 924-term fits. The RSW comparison uses all
+nine analytic Cartesian components returned by the original SURF and CHAIN3
+routines at each geometry, including linear, bent and nearly perpendicular
+arrangements. A separate test exercises the exact right-angle limit.
+
+The fixtures were produced with GNU Fortran 16.2 and the original source at
+-O0 with -std=legacy. The interface uses 0.529177210544 Å/bohr and
+27.211386245981 eV/hartree. Run the first command for routine testing. The
+second replays the fixture using a local copy of the original distribution.
+
+```bash
+python -m unittest -v tests.test_mhg_rsw_original_fortran
+python tests/verify_polyrate17_mhg_rsw.py /path/to/polyrate17
+```
+
+The hydrated chloride-exchange CWMC model remains a candidate. The POLYRATE
+migration records a disagreement between the released gradient and finite
+differences for carbon and both chlorine atoms. Resolving it would establish
+which derivatives to expose. The CHIPR-4.0 acetylene example ships four-body
+fitting inputs and a lower-body evaluator. It still needs a verified final
+four-body fit for independent comparison. [POLYRATE migration notes](https://github.com/rmeanapa/Polyrate/blob/462a1e75e2fdb28189d01a36c2df40d56b5fc5d5/potential/MIGRATION.md) · [CHIPR distribution](https://doi.org/10.17632/8wdv87gt5x.2)

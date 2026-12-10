@@ -36,6 +36,8 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"CH3_MHG_2006"), "CH + H₂ ⇌ CH₂ + H via the ground-state methyl radical"),
+    (re.compile(r"OHCl_RSW_4C_1999"), "triplet O + HCl ⇌ OH + Cl, RSW 4C"),
     (re.compile(r"HC2O4m_PIP_2026"), "hydrogen oxalate intramolecular proton transfer"),
     (re.compile(r"CH5p_Qu_PIP_2024"), "fluxional methanium CCSD(T) PIP refit"),
     (re.compile(r"H5O2p_PES60K"), "Zundel ion PES60K proton transfer and dissociation"),

@@ -1,0 +1,23 @@
+Model: ground-state methyl radical, CH + H2 -> CH2 + H.
+D. M. Medvedev, L. B. Harding and S. K. Gray, Molecular Physics 104,
+73–81 (2006). https://doi.org/10.1080/00268970500238663
+
+Source and coefficients: Stephen K. Gray supplied the Cartesian evaluator
+distributed in POLYRATE 17-C, University of Minnesota, Apache-2.0.
+https://comp.chem.umn.edu/polyrate/  See LICENSES/Apache-2.0.txt.
+Archive: polyrate17C_20190728_withSSQRRK_20190110.tar.gz
+poten/ch3.F SHA-256: ae50d08166e63b49f4d9974119d2048e75279149e9ce2e9d02dab48eb4070c0f.
+The POLYRATE modern transcription also informed the switching routines:
+https://github.com/rmeanapa/Polyrate/tree/462a1e75e2fdb28189d01a36c2df40d56b5fc5d5
+
+Modifications: the four 924-term expansions share one exponent table and
+one evaluator. Coefficients retain the default-real rounding of the
+published Fortran literals before conversion to working precision.
+The global and local switches, equivalent hydrogen arrangements and the
+original CH + H2 energy zero are preserved. ChemPESLib provides Cartesian
+gradients by centered differences. Overlapping asymptotic switches report
+a status error. The original routine stopped the calling process.
+
+Original ChemPESLib interface and tests are GPL-3.0-or-later. The fixture
+contains released Fortran energies and five-point differences of those
+energies. The independent driver is in tests/verify_polyrate17_mhg_rsw.py.

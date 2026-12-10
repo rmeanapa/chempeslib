@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**176 supported systems · 530 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**178 supported systems · 532 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -69,7 +69,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>C</strong> — 56 systems</summary>
+<summary><strong>C</strong> — 57 systems</summary>
 
 <table>
 <thead>
@@ -101,6 +101,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>CH<sub>2</sub>O</td><td align="center">2</td></tr>
 <tr><td>CH<sub>2</sub>O<sub>2</sub></td><td align="center">3</td></tr>
 <tr><td>CH<sub>2</sub>OH</td><td align="center">4</td></tr>
+<tr><td>CH<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>CH<sub>3</sub>Cl<sub>2</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>CH<sub>3</sub>CN</td><td align="center">1</td></tr>
 <tr><td>CH<sub>3</sub>NH<sub>2</sub></td><td align="center">2</td></tr>
@@ -281,7 +282,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>O–Z</strong> — 18 systems</summary>
+<summary><strong>O–Z</strong> — 19 systems</summary>
 
 <table>
 <thead>
@@ -295,6 +296,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>OCS</td><td align="center">1</td></tr>
 <tr><td>OH<sub>2</sub></td><td align="center">9</td></tr>
 <tr><td>OH<sub>3</sub></td><td align="center">6</td></tr>
+<tr><td>OHCl</td><td align="center">1</td></tr>
 <tr><td>PO<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Rb<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Rb<sub>3</sub></td><td align="center">1</td></tr>
@@ -683,7 +685,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **530 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **532 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -836,6 +838,7 @@ The catalog exposes **530 callable surfaces**. Within each system, surface names
 <tr><td><code>CH2OH_Surfgen_3state_2017</code></td><td>Surfgen multistate potential</td><td align="center">3</td></tr>
 <tr><td><code>CH2OH_Surfgen_3state_2017_DPEM</code></td><td>Surfgen multistate diabatic representation</td><td align="center">3</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>2</sub><sup>+</sup></strong></td><td><code>CH2p_3x3_DPEM_2025</code></td><td>Neural-network coupled diabatic representation</td><td align="center">3</td></tr>
+<tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub></strong></td><td><code>CH3_MHG_2006</code></td><td>CH + H₂ ⇌ CH₂ + H via the ground-state methyl radical potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub>Cl<sub>2</sub><sup>−</sup></strong></td><td><code>CH3Cl2m_Tucker_Truhlar_1990</code></td><td>Chloride–methyl chloride identity substitution potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>CH<sub>3</sub>CN</strong></td><td><code>CH3CN_CC_PIPNN_2025</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>CH<sub>3</sub>NH<sub>2</sub></strong></td><td><code>CH3NH2_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">2</td></tr>
@@ -1203,6 +1206,7 @@ The catalog exposes **530 callable surfaces**. Within each system, surface names
 <tr><td><code>OH3_PIP_FFW1_2019_DPEM</code></td><td>Permutationally invariant polynomial diabatic representation</td><td align="center">3</td></tr>
 <tr><td><code>OH3_CXZ_2013</code></td><td>Segmented neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>OH3_LEPS_SE_1986</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>OHCl</strong></td><td><code>OHCl_RSW_4C_1999</code></td><td>Triplet O + HCl ⇌ OH + Cl, RSW 4C potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>PO<sub>2</sub></strong></td><td><code>PO2_CHIPR_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Rb<sub>2</sub></strong></td><td><code>Rb2_3Su_RPRKHS_2021</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Rb<sub>3</sub></strong></td><td><code>Rb3_4A2p_RPRKHS_2021</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>

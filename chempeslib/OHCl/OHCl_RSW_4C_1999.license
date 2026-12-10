@@ -1,0 +1,20 @@
+Model: RSW 4C triplet O(3P) + HCl -> OH + Cl, lowest triplet A-double-prime state.
+Publication: B. Ramachandran, E. A. Schrader III, J. Senekowitsch and R. E. Wyatt,
+J. Chem. Phys. 111, 3862–3873 (1999). https://doi.org/10.1063/1.480264
+
+Source and fit parameters: POLYRATE 17-C, University of Minnesota, Apache-2.0.
+https://comp.chem.umn.edu/polyrate/  See LICENSES/Apache-2.0.txt.
+The release labels the fit RSW 4C, version 15 February 1999.
+Archive: polyrate17C_20190728_withSSQRRK_20190110.tar.gz
+poten/ohcl.F SHA-256: f8da1a21e94911e6e70070f36ba90d6f91125de4f480c38d57765771344bc7c2.
+The POLYRATE modern transcription also informed this adaptation:
+https://github.com/rmeanapa/Polyrate/tree/462a1e75e2fdb28189d01a36c2df40d56b5fc5d5
+
+Modifications: embedded the pair and three-body fit as immutable parameters,
+retained the O + HCl minimum energy zero and used the shared Cartesian
+distance and gradient transformations. Differentiating the powers of the
+angle cosine directly also gives their finite limit at 90 degrees.
+Original ChemPESLib interface and tests are GPL-3.0-or-later. The independent
+fixture uses outputs of unmodified POLYRATE SURF, COORD3, POT and CHAIN3.
+All the original-file hashes and the comparison driver are in
+tests/verify_polyrate17_mhg_rsw.py.
