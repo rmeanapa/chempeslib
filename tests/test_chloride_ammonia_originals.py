@@ -22,7 +22,7 @@ CMC = "CH3Cl2m_Tucker_Truhlar_1990"
 FNH3 = "FNH3_FI_NN_2019"
 
 
-def native_results(surface, natoms, calls):
+def native_results(surface, natoms, calls, nstates=1):
     """Compile the public module with bounds checks and evaluate each requested geometry."""
     compiler = shutil.which("gfortran")
     if not compiler:
@@ -36,15 +36,15 @@ def native_results(surface, natoms, calls):
     use chempeslib_status, only: chempeslib_status_t
     use chempeslib_kinds, only: wp
     implicit none
-    integer, parameter :: n = {natoms}
-    real(wp) :: x(n,3), p(1), g(1,n,3), d(1,1,n,3)
-    integer :: i, igrad, ios
+    integer, parameter :: n = {natoms}, ns = {nstates}
+    real(wp) :: x(n,3), p(ns), g(ns,n,3), d(ns,ns,n,3)
+    integer :: i, state, igrad, ios
     type(chempeslib_status_t) :: status
     do
         read(*,*,iostat=ios) igrad, (x(i,:), i=1,n)
         if (ios /= 0) exit
         call evaluate(x, igrad, p, g, d, status)
-        write(*,'(i3,*(1x,es26.17e3))') status%code, p, (g(1,i,:), i=1,n), maxval(abs(d))
+        write(*,'(i3,*(1x,es26.17e3))') status%code, p, ((g(state,i,:), i=1,n), state=1,ns), maxval(abs(d))
     enddo
 end program compare_surface
 """

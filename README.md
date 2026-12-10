@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**179 supported systems · 536 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**181 supported systems · 538 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -161,7 +161,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 51 systems</summary>
+<summary><strong>H</strong> — 53 systems</summary>
 
 <table>
 <thead>
@@ -198,6 +198,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>6</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>7</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>8</sub></td><td align="center">1</td></tr>
+<tr><td>HBr</td><td align="center">1</td></tr>
 <tr><td>HC<sub>2</sub>O<sub>4</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>HClOH</td><td align="center">1</td></tr>
 <tr><td>HCO</td><td align="center">1</td></tr>
@@ -211,6 +212,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>HeH<sub>2</sub><sup>+</sup></td><td align="center">6</td></tr>
 <tr><td>HeH<sub>2</sub>O</td><td align="center">1</td></tr>
 <tr><td>HeNO</td><td align="center">1</td></tr>
+<tr><td>HN<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>HNi</td><td align="center">3</td></tr>
 <tr><td>HNNH<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>HNO<sub>2</sub></td><td align="center">1</td></tr>
@@ -686,7 +688,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **536 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **538 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -999,6 +1001,7 @@ The catalog exposes **536 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>6</sub></strong></td><td><code>H6_paraH2_3B_RKHS_2022</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><code>H7p_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>8</sub></strong></td><td><code>H8_paraH2_4B_NN_2024</code></td><td>Neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HBr</strong></td><td><code>HBr_VTJ_2008</code></td><td>HBr photodissociation on the spin-coupled Valero–Truhlar–Jasper potential</td><td align="center">12</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HC<sub>2</sub>O<sub>4</sub><sup>−</sup></strong></td><td><code>HC2O4m_PIP_2026</code></td><td>Hydrogen oxalate intramolecular proton transfer potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HClOH</strong></td><td><code>HClOH_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HCO</strong></td><td><code>HCO_Song_2013</code></td><td>H + CO association and dissociation potential</td><td align="center">1</td></tr>
@@ -1018,6 +1021,7 @@ The catalog exposes **536 callable surfaces**. Within each system, surface names
 <tr><td><code>HeH2p_MTJS_1987</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>HeH2p_DIM_1976</code></td><td>Diatomics-in-molecules potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>HeNO</strong></td><td><code>HeNO_Klos_2000</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
+<tr><td rowspan="1" valign="top"><strong>HN<sub>2</sub></strong></td><td><code>HN2_KSW_1991</code></td><td>Diazenyl decay to H + N₂ on the Koizumi–Schatz–Walch potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>HNi</strong></td><td><code>HNi_EAM7_1998</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
 <tr><td><code>HNi_EAM6_1996</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>
 <tr><td><code>HNi_EAM5_1995</code></td><td>Embedded-atom potential</td><td align="center">1</td></tr>

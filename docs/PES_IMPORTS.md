@@ -18,6 +18,32 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## ANT dissociation surfaces for HN₂ and HBr
+
+Both modules use immutable parameter tables derived from the authors’ [ANT 2023 revision B Fortran release](https://doi.org/10.5281/zenodo.10011563). The comparison compiles the original fixed-form source separately with GNU Fortran at `-O0 -std=legacy -ffixed-line-length-72`. The 72-column setting preserves the sequence fields in the original HN₂ spline routines. Source checksums are recorded in the replay script.
+
+| Model | Reaction and reference | Original outputs compared | Largest absolute energy / gradient difference |
+|---|---|---|---|
+| `HN2_KSW_1991` | HN₂ → H + N₂ in H,N,N order, with the ANT BS2 correction to the [Koizumi–Schatz–Walch fit](https://doi.org/10.1063/1.460768) | 18 energies and 162 Cartesian derivatives | 1.45 × 10⁻¹⁵ eV / 3.70 × 10⁻¹² eV/Å |
+| `HBr_VTJ_2008` | HBr photodissociation in H,Br order, on the 12 [Valero–Truhlar–Jasper adiabatic states](https://doi.org/10.1021/jp800738b) | 192 energies and 1,152 analytic Cartesian derivatives at 16 geometries | 3.73 × 10⁻¹⁰ eV / 8.53 × 10⁻¹⁰ eV/Å |
+
+HN₂ uses the release’s 40 × 10 distance–angle spline for the three Morse parameters, its short- and long-range continuations, and its H + equilibrium N₂ energy reference. The distributed evaluator subtracts the BS2 exponential correction. The NH + N channel is outside its scope. The test covers both N ends, linear and perpendicular arrangements, the spline boundaries, and separated H + N₂. The Cartesian derivative uses the release’s centered 0.001-bohr displacement. The independent driver calls the original `POT` in bohr and hartree.
+
+HBr retains the eight distinct radial fits, their degeneracies and state order, and the release’s adiabatic ground-state minimum energy zero. The adapter accepts the paper’s 0.85–9 Å electronic-structure grid interval. The comparison includes both limits, the well, the switching region, and rotated bonds. It invokes the original `POT` and reverses its legacy unit conversions to recover the fitted eV and Å units. Near 9 Å large short-range terms cancel in the switching expression. The optimized native comparison at this endpoint uses absolute tolerances of 10⁻⁹ eV and 3 × 10⁻⁹ eV/Å. The tests preserve separate checks for every state and every gradient component.
+
+The exported Fortran was also compared directly with both original evaluators on Linux x86-64 (GNU Fortran 8.5). Across the same geometries, the largest energy and gradient differences were 1.45 × 10⁻¹⁵ eV and 3.09 × 10⁻¹² eV/Å for HN₂, and 3.56 × 10⁻¹⁵ eV and 8.53 × 10⁻¹⁴ eV/Å for HBr. The table above reports the larger differences observed across the tested builds.
+
+Only adiabatic energies and gradients are registered for HBr. The release explicitly flags its diabatic implementation as unverified. Its derivative-coupling assignments also leave the reverse of the (7,12) element zero when the forward element is nonzero. The ANT HOCO candidate remains pending because the archive includes `hoco.f` but omits its `traj.inc` include and interpolation inputs such as `IN_CNT`, `IN_ZMA` and `POT`.
+
+Run the permanent comparison, or replay both original evaluators from the unpacked author release:
+
+```bash
+python -m unittest -v tests.test_ant_dissociation
+python tests/verify_ant_dissociation.py /path/to/ANT2023_versionB/pot
+```
+
+To reproduce the bundled spline and fit tables, run `python scripts/import_ant_dissociation.py /path/to/ANT2023_versionB/pot` with GNU Fortran available. Installed evaluators and standalone exports need no ANT installation or external parameter files.
+
 ## HCN isomerization and Li + HF exchange
 
 | Model | Domain and energy reference | Original comparison | Max absolute ΔE (eV) | Max absolute Δgradient (eV/Å) |

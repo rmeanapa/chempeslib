@@ -22,7 +22,7 @@ module chempeslib_finite_difference
     contains
 
     !> @brief Evaluate a scalar Cartesian PES and expose invalid inputs through status and quiet NaNs.
-    subroutine evaluate_scalar_cartesian( evaluator, coordinates, derivative_order, energy, gradient, status )
+    subroutine evaluate_scalar_cartesian( evaluator, coordinates, derivative_order, energy, gradient, status, step_angstrom )
         use chempeslib_status,             only: status_derivative_unavailable
         use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value
         procedure(pes_value_evaluator) :: evaluator
@@ -30,8 +30,9 @@ module chempeslib_finite_difference
         integer, intent(in)   :: derivative_order
         real(wp), intent(out) :: energy(1), gradient(size(coordinates, 1),3)
         type(chempeslib_status_t), intent(out), optional :: status
+        real(wp), intent(in), optional :: step_angstrom
         type(chempeslib_status_t) :: result
-        real(wp) :: flat_gradient(1,3*size(coordinates, 1))
+        real(wp) :: step, flat_gradient(1,3*size(coordinates, 1))
         integer  :: direction
         energy   = 0.0_wp
         gradient = 0.0_wp
@@ -41,7 +42,9 @@ module chempeslib_finite_difference
             call evaluator(coordinates, energy, result)
             call require_finite_values(energy, result)
         elseif( derivative_order == 1 )then
-            call central_finite_difference_gradient(evaluator, coordinates, 1.0e-5_wp, energy, flat_gradient, result)
+            step = 1.0e-5_wp
+            if( present(step_angstrom) ) step = step_angstrom
+            call central_finite_difference_gradient(evaluator, coordinates, step, energy, flat_gradient, result)
             call require_finite_values(flat_gradient(1,:), result)
             if( .not. result%failed() )then
                 do direction=1, 3

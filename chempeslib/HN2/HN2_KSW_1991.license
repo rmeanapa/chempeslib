@@ -1,0 +1,10 @@
+HN2_KSW_1991 adapts the ANT 2023 revision B release, DOI 10.5281/zenodo.10011563.
+Released source: ANT2023_versionB/pot/HN2.f.
+Surface authors: H. Koizumi, G. C. Schatz and S. P. Walch.
+ANT 2023 authors: Y. Shu, L. Zhang, J. Zheng, Z. H. Li, A. W. Jasper,
+D. A. Bonhommeau, R. Valero, R. Meana-Pañeda, S. L. Mielke, Z. Varga and D. G. Truhlar.
+Release and derived fit tables: Apache License 2.0 (LICENSES/Apache-2.0.txt).
+Paper: https://doi.org/10.1063/1.460768. Release: https://doi.org/10.5281/zenodo.10011563.
+ChemPESLib replaces the released evaluator with a free-form module and embedded
+parameters and adds Cartesian interface tests. Original ChemPESLib contributions
+are licensed under GPL-3.0-or-later. Retain the upstream attribution and terms.

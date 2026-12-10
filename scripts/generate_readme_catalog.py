@@ -36,6 +36,8 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"HN2_KSW_1991"), "Diazenyl decay to H + N₂ on the Koizumi–Schatz–Walch"),
+    (re.compile(r"HBr_VTJ_2008"), "HBr photodissociation on the spin-coupled Valero–Truhlar–Jasper"),
     (re.compile(r"LiFH_AP_IITK"), "Li + HF ⇌ LiF + H on the Aguado–Paniagua many-body"),
     (re.compile(r"CNH_Makhnev_2018"), "HCN ⇌ HNC isomerization on the corrected global MRCI"),
     (re.compile(r"H2Ni_LD_LEPS_1986"), "H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo"),
