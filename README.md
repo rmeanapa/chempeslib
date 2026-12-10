@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**182 supported systems · 540 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**182 supported systems · 541 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -195,7 +195,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>4</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>S<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>4</sub>SiCl</td><td align="center">1</td></tr>
-<tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td align="center">2</td></tr>
+<tr><td>H<sub>5</sub>O<sub>2</sub><sup>+</sup></td><td align="center">3</td></tr>
 <tr><td>H<sub>6</sub></td><td align="center">1</td></tr>
 <tr><td>H<sub>7</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>8</sub></td><td align="center">1</td></tr>
@@ -689,7 +689,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **540 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **541 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -999,7 +999,8 @@ The catalog exposes **540 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>O<sub>2</sub></strong></td><td><code>H4O2_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>S<sub>2</sub></strong></td><td><code>H4S2_CC_PIPNN_2024</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>4</sub>SiCl</strong></td><td><code>H4SiCl_CC_PIPNN_2022</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
-<tr><td rowspan="2" valign="top"><strong>H<sub>5</sub>O<sub>2</sub><sup>+</sup></strong></td><td><code>H5O2p_PIP_2005</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>H<sub>5</sub>O<sub>2</sub><sup>+</sup></strong></td><td><code>H5O2p_PIP_2005</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td><code>H5O2p_PES110K</code></td><td>Zundel ion PES110K proton transfer and dissociation potential</td><td align="center">1</td></tr>
 <tr><td><code>H5O2p_PES60K</code></td><td>Zundel ion PES60K proton transfer and dissociation potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>6</sub></strong></td><td><code>H6_paraH2_3B_RKHS_2022</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>7</sub><sup>+</sup></strong></td><td><code>H7p_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>

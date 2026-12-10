@@ -30,6 +30,10 @@ def product_graph(source, pair_count):
     for procedure, output in (("evmono", "m"), ("evpoly", "p")):
         pattern = rf"^\s*subroutine {procedure}\d*\(.*?^\s*end\s+subroutine"
         section = re.search(pattern, source, re.MULTILINE | re.DOTALL).group()
+        if procedure == "evmono":
+            # Some releases name the Morse-coordinate argument "morse" instead of "x".
+            argument = re.search(r"subroutine evmono\d*\(\s*(\w+)\s*,", section).group(1)
+            section = re.sub(rf"\b{argument}\s*\(", "x(", section)
         section = re.sub(r"&\s*\n\s*&?", "", section)
         assignments = re.findall(rf"^\s*({output}\(\s*\d+\s*\))\s*=([^!\n]+)", section, re.MULTILINE)
         for target, expression in assignments:

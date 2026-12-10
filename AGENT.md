@@ -9,6 +9,8 @@ Use this procedure when the maintainer asks to find and add models to ChemPESLib
 3. Identify a fit by composition, charge, spin and electronic state, fitted data or coefficients, method, and release version. Compare those details across aliases. Singlet and triplet surfaces for the same reaction can be distinct models. A renamed copy of the same coefficient set is already covered.
 4. Inspect the actual release. Record the paper DOI, versioned source URL or commit, parameter files, atom order, coordinate domain, units, energy zero, and available outputs. Identify component-specific redistribution terms in the adjacent surface license record. Where appropriate, use the existing author-download procedure with pinned input checksums and local, build-time parameter generation.
 
+For open-ended reactive batches, prioritize complete polyatomic systems that undergo bond exchange, proton transfer, isomerization, or dissociation. Keep isolated diatomic curves as components of their parent models unless the maintainer requests standalone curves.
+
 If an essential file is missing, a download contains only training geometries, or the state or phase convention cannot be established, record the specific missing evidence. Continue with other independently usable candidates in the requested batch.
 
 ## Implement and compare

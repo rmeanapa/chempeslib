@@ -1045,6 +1045,7 @@ SURFACE_GEOMETRY_SYSTEMS = {
     ("Na2Rb2", "Na2Rb2_PIPNN_2022"): "Na2Rb2_PIPNN_2022",
     ("FHFm", "FHFm_CM_2016"): "FHFm_CM_2016",
     ("N2Op", "N2Op_Quartet_PIPNN_2026"): "N2Op_Quartet_PIPNN_2026",
+    ("H5O2p", "H5O2p_PES110K"): "H5O2p_PES60K",
     ("H5O2p", "H5O2p_PES60K"): "H5O2p_PES60K",
     ("CH5p", "CH5p_Qu_PIP_2024"): "CH5p_Qu_PIP_2024",
     ("HC2O4m", "HC2O4m_PIP_2026"): "HC2O4m_PIP_2026",

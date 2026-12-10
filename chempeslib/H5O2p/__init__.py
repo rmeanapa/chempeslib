@@ -6,13 +6,13 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("O", "O", "H", "H", "H", "H", "H")
-SURFACES = ("H5O2p_PIP_2005", "H5O2p_PES60K")
+SURFACES = ("H5O2p_PIP_2005", "H5O2p_PES60K", "H5O2p_PES110K")
 
 
 def intro():
     """Print the surfaces currently registered for this system."""
 
-    print("H5O2p potential energy surfaces: H5O2p_PIP_2005 and H5O2p_PES60K (energy and gradient)")
+    print("H5O2p potential energy surfaces: " + ", ".join(SURFACES) + " (energy and gradient)")
 
 
 def intro_detail():
@@ -22,7 +22,9 @@ def intro_detail():
         "H5O2p_PIP_2005: single-state permutation-invariant polynomial "
         "surface with analytic gradients. X. Huang, B. J. Braams, and "
         "J. M. Bowman, J. Chem. Phys. 122, 044308 (2005), "
-        "doi:10.1063/1.1834500."
+        "doi:10.1063/1.1834500.\n"
+        "H5O2p_PES60K and H5O2p_PES110K: proton transfer and dissociation PIPs "
+        "with analytic gradients. Kotaru et al., doi:10.1021/acs.jpca.5c07198."
     )
 
 

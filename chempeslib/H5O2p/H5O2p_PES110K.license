@@ -1,0 +1,7 @@
+Surface: H5O2p_PES110K
+Authors: Saikiran Kotaru, Chen Qu, Paul L. Houston, Qi Yu, Riccardo Conte, Apurba Nandi, Joel M. Bowman
+Publication: https://doi.org/10.1021/acs.jpca.5c07198
+Source archive: PES110K.zip from https://github.com/jmbowma/QM-22/tree/d05fa944864334fcc305b23e70bac7d6cbb55875/H5O2%2B
+License: Apache License 2.0. See LICENSES/Apache-2.0.txt.
+Published fit: seventh-degree PIP, 8717 coefficients, upper fitting energy 110046 cm^-1.
+Changes: ordered polynomial rules, embedded coefficients, analytic reverse derivatives, and Cartesian eV interface.

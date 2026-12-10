@@ -18,6 +18,25 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Proton transfer and dissociation of the Zundel ion on PES110K
+
+`H5O2p_PES110K` is Kotaru and co-workers’ seventh-degree, 8,717-coefficient fit to electronic energies up to 110,046 cm⁻¹ above the minimum. It describes the seven-atom H₅O₂⁺ system, including shared-proton motion and separation into H₃O⁺ and H₂O. PES60K uses a separate basis and a lower fitting ceiling. PES110K accepts O,O,H,H,H,H,H coordinates in Å and preserves the original absolute electronic energy zero. It returns energies in eV and analytic Cartesian gradients in eV/Å. The corresponding model, coefficients and packaged reference outputs are attributed in the adjacent license record. [Paper](https://doi.org/10.1021/acs.jpca.5c07198) · [Original Fortran, parameters and example outputs](https://github.com/jmbowma/QM-22/blob/d05fa944864334fcc305b23e70bac7d6cbb55875/H5O2%2B/PES110K.zip)
+
+The independent fixture comes from the authors’ Intel-compiled Fortran `f` and `g` in the pinned archive. A Linux driver passes positions in bohr and collects energies in hartree and gradients in hartree/bohr. All 18 distinct geometries are checked, including the nine catalog geometries, four stationary structures, a proton displaced toward either oxygen, and H₃O⁺ + H₂O with O–O distances of 3.5, 5 and 8 Å. The first catalog geometry also reproduces the rounded energy and gradient in the authors’ `geom.out`.
+
+The native Linux builds at `-O0` and `-O2` agreed with the independent reference to within 1.03 × 10⁻⁷ eV for energies and 9.46 × 10⁻⁸ eV/Å for gradient components. The labeled-atom macOS ARM64 comparison, including permutations of the H and O sites, stayed within 1.03 × 10⁻⁷ eV and 1.63 × 10⁻⁷ eV/Å. The permanent test uses absolute tolerances of 2 × 10⁻⁷ in the respective units for the large polynomial contraction. The original-versus-ported comparison covers all 378 gradient components.
+
+```bash
+python scripts/build_pes.py --system H5O2p --surface H5O2p_PES110K
+python -m unittest -v tests.test_zundel_pes110k
+# Replay the independently distributed Fortran objects on Linux x86-64 with Intel Fortran.
+python tests/verify_zundel_pes110k.py /path/to/PES110K.zip --compiler ifx --release-objects
+```
+
+Omitting `--release-objects` compiles the full original Fortran source. The distributed example uses 0.5291772083 Å/bohr for its printed diagnostic. The replay and regression use the ChemPESLib boundary values, 0.529177210544 Å/bohr and 27.211386245981 eV/hartree.
+
+Two separate exchange surfaces remain candidates. Both papers describe Fortran supplements. The journal downloads available during this audit did not yield the source archives, so neither model has an independently verified import. [C + Si₂ → SiC + Si](https://doi.org/10.1093/mnras/stad1109) · [P + H₂ → PH + H](https://doi.org/10.1039/D2CP02690B)
+
 ## Bromochloromethane photodissociation
 
 The Valero–Truhlar Hamiltonian describes competing C–Br and C–Cl cleavage in CH₂BrCl on 24 spin-coupled electronic states. The fitted coefficients are embedded in one system module. Two entries expose the same fit in adiabatic and diabatic representations. The native atom order is Br, C, Cl, H, H. The labeled Python interface accepts any atom order. The evaluators retain the energy zero of the released fit. [Original paper](https://doi.org/10.1063/1.4747704) · [ANT 2023 revision B Fortran release](https://doi.org/10.5281/zenodo.10011563)

@@ -3033,6 +3033,16 @@
     },
     {
       "system_name": "H5O2p",
+      "surface_name": "H5O2p_PES110K",
+      "entry_point": "pes",
+      "atom_count": 7,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H5O2p",
       "surface_name": "H5O2p_PES60K",
       "entry_point": "pes",
       "atom_count": 7,
