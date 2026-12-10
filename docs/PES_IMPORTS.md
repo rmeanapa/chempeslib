@@ -18,6 +18,28 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Dissociative adsorption and ammonia inversion in POLYRATE 17-C
+
+| ChemPESLib model | Coordinates and domain | Largest absolute energy / gradient component difference |
+|---|---|---|
+| `H2Ni_LD_LEPS_1986` | Two H atoms in the fixed Ni(100) substrate frame. The origin is a Ni site in the top layer, with vacuum along +z. The released 817-site fcc half-sphere is implicit. | 1.47 × 10⁻¹⁰ eV / 1.44 × 10⁻¹⁰ eV/Å |
+| `NH3_MBMW_1984` | N, H, H, H. Local vibrational and umbrella-inversion model through the planar structure joining the two equivalent pyramids. | 4.56 × 10⁻¹² eV / 4.83 × 10⁻¹¹ eV/Å |
+
+The nickel surface describes H₂ dissociation into two adsorbed H atoms. It retains the release’s finite cluster, cutoff, and energy shift. Supply absolute Cartesian coordinates for the two hydrogens. Translation relative to the substrate changes the energy. The one-H Ni(111) EAM models already in the catalog describe a different process. The ammonia fit uses the released C₃ᵥ equilibrium energy zero. Its domain is intramolecular inversion near equilibrium. [Lee and DePristo](https://doi.org/10.1063/1.450889) · [Maessen et al.](https://doi.org/10.1515/zna-1984-1017) · [POLYRATE 17-C release](https://comp.chem.umn.edu/polyrate/)
+
+The independent fixture contains 15 geometries per surface, including all nine catalog points. The additional nickel points cover the released molecular, path-start and dissociated geometries, tilted approach, the cutoff shell, and asymmetric adsorption. The ammonia points cover both pyramids, the planar structure, two near-planar displacements and asymmetric stretch/bend motion. The checks compare all six or twelve analytic Cartesian components, exercise permutation of labeled Python inputs and independently difference energies at an asymmetric point. The core supplies π at working precision. The original fits use rounded values of π, which account for differences at the scale reported above.
+
+Run the permanent comparison, then optionally replay the checksum-pinned original Fortran with an unpacked release:
+
+```bash
+python -m unittest tests.test_adsorption_inversion_fortran
+python tests/verify_polyrate17_adsorption_inversion.py /path/to/polyrate17
+```
+
+The reference executables were built with GNU Fortran 16.2.0. The original driver reads bohr and returns hartree and hartree/bohr. The fixture converts to Å, eV, and eV/Å. GNU Fortran's `-fno-automatic` gives the old ammonia routine its expected static local arrays, including its partially assigned quartic-derivative array. The ChemPESLib routine computes all six polynomial derivatives explicitly.
+
+When both H atoms are outside all nickel cutoffs, the released embedding derivative divides by zero. ChemPESLib uses the zero-density limit there. A separate test verifies the shifted gas-phase Morse energy and all six gradient components against the closed form. That point is excluded from the original-Fortran error statistics.
+
 ## Reactive surfaces with original Fortran references
 
 The public energy unit is eV and Cartesian gradients are in eV/Å. Each fit has nine catalog geometries and a separate fixture from the original Fortran. The fixtures retain their native energy zeros. Each surface's adjacent `.license` file records the source, modifications and applicable terms.

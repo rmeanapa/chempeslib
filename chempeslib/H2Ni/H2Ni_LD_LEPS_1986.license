@@ -1,0 +1,15 @@
+H2Ni_LD_LEPS_1986
+C.-Y. Lee and A. E. DePristo, J. Chem. Phys. 85, 4161 (1986).
+https://doi.org/10.1063/1.450889
+
+Reference implementation and parameters distributed with POLYRATE 17-C,
+University of Minnesota, under Apache-2.0. See LICENSES/Apache-2.0.txt.
+https://comp.chem.umn.edu/polyrate/
+Archive: polyrate17C_20190728_withSSQRRK_20190110.tar.gz
+SHA-256 of reference inputs:
+poten/h2ni.F  2445f6f727d56e639d80922138115d41ecb888a846a1bcf6230aa798d2f838c8
+poten/poth2niads.dat  a7342528e9326042df4c365e52eef994157f232f706077eccb9ce007feb283ca
+poten/poth2nilat.dat  09587f6048dce4094979208fabd704357dc800c2250c912e5b1977b171ae13c2
+
+ChemPESLib supplies a new Cartesian evaluator and analytic derivatives.
+Original ChemPESLib code and tests are GPL-3.0-or-later.

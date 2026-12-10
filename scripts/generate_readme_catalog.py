@@ -36,6 +36,8 @@ SYSTEM_INDEX_GROUPS = (
     ("O–Z", "OPQRSTUVWXYZ"),
 )
 MODEL_FAMILIES = (
+    (re.compile(r"H2Ni_LD_LEPS_1986"), "H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo"),
+    (re.compile(r"NH3_MBMW_1984"), "ammonia umbrella inversion, Maessen–Bopp–McLaughlin–Wolfsberg"),
     (re.compile(r"CH3_MHG_2006"), "CH + H₂ ⇌ CH₂ + H via the ground-state methyl radical"),
     (re.compile(r"OHCl_RSW_4C_1999"), "triplet O + HCl ⇌ OH + Cl, RSW 4C"),
     (re.compile(r"HC2O4m_PIP_2026"), "hydrogen oxalate intramolecular proton transfer"),

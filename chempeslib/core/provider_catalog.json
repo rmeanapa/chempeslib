@@ -2622,6 +2622,16 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "H2Ni",
+      "surface_name": "H2Ni_LD_LEPS_1986",
+      "entry_point": "pes",
+      "atom_count": 2,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "H2NSi",
       "surface_name": "H2NSi_RCCSDT_F12a_2011",
       "entry_point": "pes",
@@ -4347,6 +4357,16 @@
       "entry_point": "dpem",
       "atom_count": 4,
       "state_count": 2,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NH3",
+      "surface_name": "NH3_MBMW_1984",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false

@@ -1,0 +1,13 @@
+NH3_MBMW_1984
+B. Maessen, P. Bopp, D. R. McLaughlin and M. Wolfsberg, Z. Naturforsch. A 39, 1005 (1984).
+https://doi.org/10.1515/zna-1984-1017
+
+Reference implementation and parameters distributed with POLYRATE 17-C,
+University of Minnesota, under Apache-2.0. See LICENSES/Apache-2.0.txt.
+https://comp.chem.umn.edu/polyrate/
+Archive: polyrate17C_20190728_withSSQRRK_20190110.tar.gz
+SHA-256 of reference inputs:
+poten/nh3.F  714236edc946dd91b2fc7fdc06baf7d30c7a69dea6c201e0729d323f580ef11e
+
+ChemPESLib supplies a new Cartesian evaluator and analytic derivatives.
+Original ChemPESLib code and tests are GPL-3.0-or-later.

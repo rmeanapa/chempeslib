@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**178 supported systems · 532 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**179 supported systems · 534 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -161,7 +161,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 50 systems</summary>
+<summary><strong>H</strong> — 51 systems</summary>
 
 <table>
 <thead>
@@ -170,6 +170,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tbody>
 <tr><td>H<sub>2</sub>BN</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>CO</td><td align="center">1</td></tr>
+<tr><td>H<sub>2</sub>Ni</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>NSi</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>O</td><td align="center">3</td></tr>
 <tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">1</td></tr>
@@ -268,7 +269,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>nAlkane</td><td align="center">1</td></tr>
 <tr><td>NeH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>NeNO</td><td align="center">2</td></tr>
-<tr><td>NH<sub>3</sub></td><td align="center">6</td></tr>
+<tr><td>NH<sub>3</sub></td><td align="center">7</td></tr>
 <tr><td>NH<sub>3</sub>CN</td><td align="center">1</td></tr>
 <tr><td>NH<sub>3</sub>OH</td><td align="center">1</td></tr>
 <tr><td>NH<sub>4</sub></td><td align="center">2</td></tr>
@@ -685,7 +686,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **532 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **534 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -954,6 +955,7 @@ The catalog exposes **532 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>·(H<sub>2</sub>O)<sub>20</sub></strong></td><td><code>H2_H2O20_SPCE_2005</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>BN</strong></td><td><code>H2BN_Ortho_PIPNN_2025</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>CO</strong></td><td><code>H2CO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>Ni</strong></td><td><code>H2Ni_LD_LEPS_1986</code></td><td>H₂ dissociative adsorption on rigid Ni(100), Lee–DePristo potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>NSi</strong></td><td><code>H2NSi_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>H<sub>2</sub>O</strong></td><td><code>H2O_HOT_WAT_2020</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>H2O_PES15K_2018</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
@@ -1123,12 +1125,13 @@ The catalog exposes **532 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>NeH<sub>2</sub><sup>+</sup></strong></td><td><code>NeH2p_CCSDT_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NeNO</strong></td><td><code>NeNO_Klos_2016_v0</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NeNO_Klos_2016_v2</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
-<tr><td rowspan="6" valign="top"><strong>NH<sub>3</sub></strong></td><td><code>NH3_Surfgen_2state_2012</code></td><td>Surfgen multistate potential</td><td align="center">2</td></tr>
+<tr><td rowspan="7" valign="top"><strong>NH<sub>3</sub></strong></td><td><code>NH3_Surfgen_2state_2012</code></td><td>Surfgen multistate potential</td><td align="center">2</td></tr>
 <tr><td><code>NH3_Surfgen_2state_2012_DPEM</code></td><td>Surfgen multistate diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NH3_GEN_FFW2_2007</code></td><td>General analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NH3_GEN_FFW2_2007_DPEM</code></td><td>General analytic diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NH3_GEN_FFW1_2006</code></td><td>General analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NH3_GEN_FFW1_2006_DPEM</code></td><td>General analytic diabatic representation</td><td align="center">2</td></tr>
+<tr><td><code>NH3_MBMW_1984</code></td><td>Ammonia umbrella inversion, Maessen–Bopp–McLaughlin–Wolfsberg potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NH<sub>3</sub>CN</strong></td><td><code>NH3CN_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>NH<sub>3</sub>OH</strong></td><td><code>NH3OH_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NH<sub>4</sub></strong></td><td><code>NH4_VBMM_2010</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>

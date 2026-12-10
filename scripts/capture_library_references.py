@@ -31,6 +31,14 @@ ENTRY_PATTERN = re.compile(
 )
 INTEGER_PATTERN = r"\b{}\s*=\s*(\d+)"
 SYSTEM_GEOMETRIES = {
+    "H2Ni": (
+        ((1.30, 0.46, 3.20), (1.84, -0.08, 3.06)),
+        ((-0.008, 1.767, 0.536), (1.767, -0.008, 0.536)),
+    ),
+    "NH3_inversion": (
+        ((0.0, 0.0, 0.38), (0.954, 0.0, 0.0), (-0.477, -0.826, 0.0), (-0.477, 0.826, 0.0)),
+        ((0.03, -0.02, -0.37), (0.965, 0.03, 0.01), (-0.49, -0.84, 0.02), (-0.46, 0.82, -0.01)),
+    ),
     "OHCl": (
         ((0.0, 0.0, 0.0), (3.05, 0.15, 0.05), (4.32, 0.08, 0.13)),
         ((0.0, 0.0, 0.0), (0.97, 0.03, 0.01), (4.12, 0.41, -0.24)),
@@ -1010,6 +1018,7 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    "NH3_MBMW_1984": "NH3_inversion",
     ("HeH2p", "HeH2p_ADT_2023_DPEM"): "HeH2p_ADT_2023_DPEM",
     ("Na2Rb2", "Na2Rb2_PIPNN_2022"): "Na2Rb2_PIPNN_2022",
     ("FHFm", "FHFm_CM_2016"): "FHFm_CM_2016",

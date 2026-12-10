@@ -14,6 +14,9 @@ def intro():
     This is listed at the end of description to show the availability.
     For example: P/G means both potential energy and gradient are available. 
 
+    Single-State Surfaces:
+    NH3_MBMW_1984: ammonia umbrella inversion, energy and analytic gradient.
+
     Multi-State Surfaces:
     1.  NH3_GEN_FFW1_2006:      multi-state surface of NH3, 1-2 state,     P/G/D
     2.  NH3_GEN_FFW2_2007:      multi-state surface of NH3, 1-2 state,     P/G/D
@@ -38,6 +41,9 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+    NH3_MBMW_1984: ammonia umbrella inversion, energy and analytic gradient.
+
+    Multi-State Surfaces:
     1.  NH3_GEN_FFW1_2006:    multi-state surface of NH3, 1-2 state,
                               availability: potential energy, gradient, nonadiabatic coupling vector
                               functional form: GEN
@@ -99,7 +105,7 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for NH3_GEN_FFW1_2006 and NH3_GEN_FFW2_2006: input Cartesian should in order of NHHH
-    if surface in {'NH3_GEN_FFW1_2006', 'NH3_GEN_FFW2_2007',
+    if surface in {'NH3_MBMW_1984', 'NH3_GEN_FFW1_2006', 'NH3_GEN_FFW2_2007',
                    'NH3_GEN_FFW1_2006_DPEM', 'NH3_GEN_FFW2_2007_DPEM',
                    'NH3_Surfgen_2state_2012', 'NH3_Surfgen_2state_2012_DPEM'}:
         geom_ordered=sorted(geom, key=lambda x: ("N", "H").index(x[0]))
