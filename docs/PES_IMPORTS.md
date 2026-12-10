@@ -18,6 +18,27 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Bromochloromethane photodissociation
+
+The Valero–Truhlar Hamiltonian describes competing C–Br and C–Cl cleavage in CH₂BrCl on 24 spin-coupled electronic states. The fitted coefficients are embedded in one system module. Two entries expose the same fit in adiabatic and diabatic representations. The native atom order is Br, C, Cl, H, H. The labeled Python interface accepts any atom order. The evaluators retain the energy zero of the released fit. [Original paper](https://doi.org/10.1063/1.4747704) · [ANT 2023 revision B Fortran release](https://doi.org/10.5281/zenodo.10011563)
+
+| Entry | Outputs compared against original Fortran | Maximum absolute difference across tested macOS ARM64 and Linux x86-64 builds |
+|---|---|---|
+| `CH2BrCl_VT_2012` | All 24 adiabatic energies, their Cartesian gradients, and all 276 independent nonadiabatic coupling vectors | 9.1 × 10⁻¹³ eV, 2.5 × 10⁻⁹ eV/Å, and 2.1 × 10⁻⁹ Å⁻¹, respectively |
+| `CH2BrCl_VT_2012_DPEM` | All 300 independent elements of the real symmetric diabatic matrix and their Cartesian gradients | 9.2 × 10⁻¹³ eV and 2.5 × 10⁻⁹ eV/Å, respectively |
+
+Both entries use the release’s centered 0.001 Å displacement for energy derivatives. Signed nonadiabatic couplings use the phase convention that the largest-magnitude component of each eigenvector is positive. At an unresolved degeneracy an individual coupling vector is undefined. Request energies, or use the diabatic matrix and its derivatives there.
+
+The fixture stores 149,184 original Fortran values at 16 geometries, including the nine catalog geometries, compressed bonds, the switching regions and both dissociation channels. The replay script checks the release source’s SHA-256 digest, compiles its original `POT` routine serially with GNU Fortran and LAPACK, and converts its outputs back to the fitted eV and Å units. Run these commands from the repository root:
+
+```bash
+python scripts/build_pes.py --system CH2BrCl --jobs 2
+python -m unittest -v tests.test_ch2brcl_vt
+python tests/verify_ch2brcl_vt.py /path/to/ANT2023_versionB/pot/BrCH2Cl-openmp.for
+```
+
+Two other reactive fits remain candidates. The public materials located for the two coupled ¹A″ states of neutral H₂S and the two-state H + O₂ ⇌ OH + O fit did not provide a complete original Fortran evaluator with its fitted parameters for independent verification. [H₂S photodissociation](https://doi.org/10.1039/D3CP03026A) · [H + O₂ exchange](https://doi.org/10.1021/acs.jctc.3c00291)
+
 ## ANT dissociation surfaces for HN₂ and HBr
 
 Both modules use immutable parameter tables derived from the authors’ [ANT 2023 revision B Fortran release](https://doi.org/10.5281/zenodo.10011563). The comparison compiles the original fixed-form source separately with GNU Fortran at `-O0 -std=legacy -ffixed-line-length-72`. The 72-column setting preserves the sequence fields in the original HN₂ spline routines. Source checksums are recorded in the replay script.

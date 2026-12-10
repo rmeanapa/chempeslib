@@ -1362,6 +1362,26 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "CH2BrCl",
+      "surface_name": "CH2BrCl_VT_2012",
+      "entry_point": "pes",
+      "atom_count": 5,
+      "state_count": 24,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": true,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "CH2BrCl",
+      "surface_name": "CH2BrCl_VT_2012_DPEM",
+      "entry_point": "dpem",
+      "atom_count": 5,
+      "state_count": 24,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "CH2O",
       "surface_name": "CH2O_PIPNN",
       "entry_point": "pes",

@@ -1,0 +1,8 @@
+CH2BrCl_VT_2012_DPEM adapts R. Valero and D. G. Truhlar's photodissociation Hamiltonian
+(J. Chem. Phys. 137, 22A539, https://doi.org/10.1063/1.4747704).
+Source: ANT 2023 revision B, pot/BrCH2Cl-openmp.for, https://doi.org/10.5281/zenodo.10011563.
+Release authors: Y. Shu, L. Zhang, J. Zheng, Z. H. Li, A. W. Jasper, D. A. Bonhommeau,
+R. Valero, R. Meana-Pañeda, S. L. Mielke, Z. Varga and D. G. Truhlar.
+Release code and parameters: Apache-2.0 (LICENSES/Apache-2.0.txt).
+The shared free-form kernel, public interfaces and tests are ChemPESLib adaptations.
+Original ChemPESLib contributions use GPL-3.0-or-later.

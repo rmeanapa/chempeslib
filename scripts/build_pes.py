@@ -25,6 +25,8 @@ from chempeslib.core.registry import SurfaceSource, discover_surface_sources
 
 
 SUPPORT_SOURCES = {
+    ("CH2BrCl", "CH2BrCl_VT_2012"): ("chempeslib_ch2brcl_vt.f90",),
+    ("CH2BrCl", "CH2BrCl_VT_2012_DPEM"): ("chempeslib_ch2brcl_vt.f90",),
     ("HN2", "HN2_KSW_1991"): ("chempeslib_hn2_ant_parameters.f90",),
     ("HBr", "HBr_VTJ_2008"): ("chempeslib_hbr_ant_parameters.f90",),
     ("LiFH", "LiFH_AP_IITK"): ("chempeslib_lifh_ap_parameters.f90",),

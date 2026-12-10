@@ -31,6 +31,7 @@ DERIVATIVE_PATTERN = re.compile(
     r"(?im)^!\s*Number of derivatives\s*:\s*(\d+)"
 )
 NUMERICAL_GRADIENT_PATTERN = re.compile(r"(?im)^!\s*Gradient method\s*:\s*numerical\b")
+COUPLING_PATTERN = re.compile(r"(?im)^!\s*Nonadiabatic coupling\s*:\s*available\s*$")
 VARIABLE_ATOM_SYSTEMS = {"AlmHn", "Aln", "SiOH", "nAlkane", "WaterCluster"}
 
 
@@ -74,7 +75,7 @@ def generated_catalog() -> dict:
             "atom_count": reference["natoms"],
             "state_count": reference["nstates"],
             "analytic_gradient": analytic_gradient,
-            "nonadiabatic_coupling": "/D" in annotation,
+            "nonadiabatic_coupling": "/D" in annotation or bool(COUPLING_PATTERN.search(source_text)),
             "variable_atom_count": (
                 source.system_name in VARIABLE_ATOM_SYSTEMS
             ),
