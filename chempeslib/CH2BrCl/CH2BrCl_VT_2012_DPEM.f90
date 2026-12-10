@@ -58,7 +58,7 @@ module chempeslib_ch2brcl_vt_2012_dpem_pes
     end subroutine evaluate
 end module chempeslib_ch2brcl_vt_2012_dpem_pes
 
-!> @brief Expose the Valero–Truhlar DPEM through the Python-facing Fortran interface.
+!> @brief Expose CH2BrCl_VT_2012_DPEM through the Python-facing DPEM entry point.
 subroutine dpem( x, igrad, u, ug )
     use chempeslib_ch2brcl_vt_2012_dpem_pes, only: evaluate
     use chempeslib_kinds,                    only: wp

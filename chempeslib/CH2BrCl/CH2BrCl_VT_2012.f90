@@ -97,7 +97,7 @@ module chempeslib_ch2brcl_vt_2012_pes
     end subroutine derivative_couplings
 end module chempeslib_ch2brcl_vt_2012_pes
 
-!> @brief Expose the Valero–Truhlar PES through the Python-facing Fortran interface.
+!> @brief Expose CH2BrCl_VT_2012 through the Python-facing PES entry point.
 subroutine pes( x, igrad, p, g, d )
     use chempeslib_ch2brcl_vt_2012_pes, only: evaluate
     use chempeslib_kinds,               only: wp
