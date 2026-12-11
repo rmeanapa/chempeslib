@@ -49,6 +49,8 @@ MODEL_FAMILIES = (
     (re.compile(r"CH5p_Qu_PIP_2024"), "fluxional methanium CCSD(T) PIP refit"),
     (re.compile(r"C2H6O_Ethanol_DeltaPIP_2022"), "Ethanol trans–gauche torsional isomerization CCSD(T) delta-PIP"),
     (re.compile(r"C3H7NO_NMA_DeltaPIP_2021"), "N-methylacetamide cis–trans amide isomerization CCSD(T) delta-PIP"),
+    (re.compile(r"H2O2_APTY_2016"), "Hydrogen peroxide torsional isomerization (APTY)"),
+    (re.compile(r"H3Op_eXeL_2020"), "Hydronium umbrella inversion (eXeL)"),
     (re.compile(r"H5O2p_PES110K"), "Zundel ion PES110K proton transfer and dissociation"),
     (re.compile(r"H5O2p_PES60K"), "Zundel ion PES60K proton transfer and dissociation"),
     (re.compile(r"N2Op_Quartet"), "quartet N₂O⁺ PIP neural network"),

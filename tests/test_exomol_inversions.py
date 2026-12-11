@@ -1,0 +1,53 @@
+"""Regress hydronium inversion and both hydrogen peroxide torsional barriers against TROVE."""
+import importlib.util
+import json
+import unittest
+
+import numpy as np
+
+import chempeslib
+from scripts.capture_library_references import REGRESSION_GEOMETRY_NAMES, coordinates
+from tests.test_chloride_ammonia_originals import native_results
+from tests.verify_exomol_inversions import FIXTURE
+
+
+class ExomolInversionTests(unittest.TestCase):
+    def test_native_and_catalog(self):
+        catalog = json.loads(FIXTURE.with_name("all_surface_references.json").read_text())["surfaces"]
+        for model, points in json.loads(FIXTURE.read_text()).items():
+            with self.subTest(model=model):
+                xyz = np.asarray([p["xyz_angstrom"] for p in points])
+                energies = [p["energy_ev"] for p in points]
+                gradients = [p["gradient_ev_per_angstrom"] for p in points]
+                calls = [(1, x) for x in xyz] + [(0, xyz[0]), (2, xyz[0]), (0, np.zeros_like(xyz[0]))]
+                rows = native_results(model, 4, calls)
+                np.testing.assert_array_equal(rows[:-2,0], 0)
+                np.testing.assert_allclose(rows[:-3,1], energies, rtol=0, atol=1e-11)
+                np.testing.assert_allclose(rows[:-3,2:-1].reshape(-1,4,3), gradients, rtol=0, atol=3e-8)
+                np.testing.assert_array_equal(rows[:-3,-1], 0)
+                self.assertAlmostEqual(rows[-3,1], energies[0], delta=1e-11)
+                np.testing.assert_array_equal(rows[-3,2:], 0)
+                np.testing.assert_array_equal(rows[-2:,0], [1,2])
+                self.assertTrue(np.isnan(rows[-1,1]))
+                count = len(REGRESSION_GEOMETRY_NAMES)
+                for i, name in enumerate(REGRESSION_GEOMETRY_NAMES):
+                    self.assertEqual(points[i]["region"], name)
+                    np.testing.assert_allclose(xyz[i], coordinates(4,i+1,system_name=model), rtol=0, atol=2e-15)
+                key = model.split("_")[0] + "/" + model
+                np.testing.assert_allclose(np.asarray(catalog[key]["values"], dtype=float), energies[:count], rtol=0, atol=1e-11)
+
+    def test_shuffled_python_derivatives(self):
+        for model, points in json.loads(FIXTURE.read_text()).items():
+            system = model.split("_")[0]
+            with self.subTest(model=model):
+                if importlib.util.find_spec(f"chempeslib.{system}.{model}") is None:
+                    self.skipTest("Build the Python extension for " + model)
+                atoms = "HOOH" if system == "H2O2" else "OHHH"
+                rng = np.random.default_rng(907)
+                for point in points:
+                    order = rng.permutation(4)
+                    geom = [[atoms[i], *point["xyz_angstrom"][i]] for i in order]
+                    energy, gradient = chempeslib.pg(system, model, geom)
+                    self.assertAlmostEqual(energy[0], point["energy_ev"], delta=1e-11)
+                    np.testing.assert_allclose(gradient[0], np.asarray(point["gradient_ev_per_angstrom"])[order],
+                                               rtol=0, atol=3e-8)

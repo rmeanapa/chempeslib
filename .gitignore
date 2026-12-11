@@ -31,3 +31,5 @@ build
 /chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90
 /chempeslib/C2H6O/chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90
 /chempeslib/C3H7NO/chempeslib_c3h7no_nma_deltapip_2021_fit.f90
+/chempeslib/H2O2/chempeslib_h2o2_apty_2016_fit.f90
+/chempeslib/H3Op/chempeslib_h3op_exel_2020_fit.f90

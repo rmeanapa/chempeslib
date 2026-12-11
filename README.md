@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**182 supported systems · 543 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**183 supported systems · 545 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -162,7 +162,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>H</strong> — 53 systems</summary>
+<summary><strong>H</strong> — 54 systems</summary>
 
 <table>
 <thead>
@@ -175,7 +175,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>2</sub>NSi</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>O</td><td align="center">3</td></tr>
 <tr><td>(H<sub>2</sub>O)<sub>n</sub></td><td align="center">1</td></tr>
-<tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">1</td></tr>
+<tr><td>H<sub>2</sub>O<sub>2</sub></td><td align="center">2</td></tr>
 <tr><td>H<sub>2</sub>OBr</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>S</td><td align="center">1</td></tr>
 <tr><td>H<sub>2</sub>S<sup>+</sup></td><td align="center">1</td></tr>
@@ -187,6 +187,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>H<sub>3</sub>ClO</td><td align="center">2</td></tr>
 <tr><td>H<sub>3</sub>CO<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>FO</td><td align="center">1</td></tr>
+<tr><td>H<sub>3</sub>O<sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>O<sub>2</sub><sup>−</sup></td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub>S</td><td align="center">1</td></tr>
 <tr><td>H<sub>3</sub><sup>−</sup></td><td align="center">1</td></tr>
@@ -689,7 +690,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **543 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **545 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -968,7 +969,8 @@ The catalog exposes **543 callable surfaces**. Within each system, surface names
 <tr><td rowspan="3" valign="top"><strong>H<sub>2</sub>O</strong></td><td><code>H2O_HOT_WAT_2020</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>H2O_PES15K_2018</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>H2O_PJT_1996</code></td><td>Analytic potential</td><td align="center">1</td></tr>
-<tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><code>H2O2_GEN_1998</code></td><td>General analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>H<sub>2</sub>O<sub>2</sub></strong></td><td><code>H2O2_APTY_2016</code></td><td>Hydrogen peroxide torsional isomerization (APTY) potential</td><td align="center">1</td></tr>
+<tr><td><code>H2O2_GEN_1998</code></td><td>General analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>OBr</strong></td><td><code>H2OBr_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>S</strong></td><td><code>H2S_AYT2_2016</code></td><td>Spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>2</sub>SiN</strong></td><td><code>H2SiN_RCCSDT_F12a_2011</code></td><td>Coupled-cluster polynomial potential</td><td align="center">1</td></tr>
@@ -991,6 +993,7 @@ The catalog exposes **543 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>FO</strong></td><td><code>H3FO_Tew_2022</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub><sup>−</sup></strong></td><td><code>H3m_AS_2004</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>O<sub>2</sub><sup>−</sup></strong></td><td><code>H3O2m_sGDML_2024</code></td><td>Symmetric gradient-domain machine-learning potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>H<sub>3</sub>O<sup>+</sup></strong></td><td><code>H3Op_eXeL_2020</code></td><td>Hydronium umbrella inversion (eXeL) potential</td><td align="center">1</td></tr>
 <tr><td rowspan="3" valign="top"><strong>H<sub>3</sub><sup>+</sup></strong></td><td><code>H3p_KBNN_2002</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td><code>H3p_UNO_2001</code></td><td>Analytic potential</td><td align="center">3</td></tr>
 <tr><td><code>H3p_PPKT_Fit2_2000</code></td><td>Global H₃⁺ ground-state potential</td><td align="center">1</td></tr>

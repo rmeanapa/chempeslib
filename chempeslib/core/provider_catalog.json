@@ -2723,6 +2723,16 @@
     },
     {
       "system_name": "H2O2",
+      "surface_name": "H2O2_APTY_2016",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H2O2",
       "surface_name": "H2O2_GEN_1998",
       "entry_point": "pes",
       "atom_count": 4,
@@ -2948,6 +2958,16 @@
       "atom_count": 5,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "H3Op",
+      "surface_name": "H3Op_eXeL_2020",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },

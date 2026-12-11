@@ -18,6 +18,32 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Peroxide torsional isomerization and hydronium umbrella inversion
+
+Both models are gas-phase, ground-state spectroscopic fits to intact molecules. APTY describes interconversion of the two gauche H₂O₂ conformers through either planar barrier. Its refined coefficients distinguish it from the catalog’s 1998 Koput surface. The eXeL hydronium model connects the two equivalent pyramidal H₃O⁺ configurations through planar H₃O⁺. [APTY paper](https://doi.org/10.1093/mnras/stw1295) · [eXeL paper](https://doi.org/10.1093/mnras/staa2034)
+
+| Model | Native Cartesian order | Fit and energy convention | Independent geometries |
+| --- | --- | --- | ---: |
+| `H2O2_APTY_2016` | H,O,O,H, with each terminal H bonded to its adjacent O | 162 symmetrized stretch/bend and torsion terms. Preserves the original energy origin and TROVE’s internal scale of 219474.63067 cm⁻¹ per polynomial unit. | 18 |
+| `H3Op_eXeL_2020` | O,H,H,H | 307 model entries specify the equilibrium geometry, Morse range, and symmetry-adapted polynomial. Preserves the published equilibrium energy origin. | 16 |
+
+The build reads the active `POTEN` blocks of the ExoMol model downloads and checks their SHA-256 hashes. The potential blocks in the APTY step 1 and step 3 files agree. For eXeL the active potential uses the first value after each fitting flag in the list. The compiled evaluators accept Å and return eV, with all parameters embedded. Both original Fortran evaluators return energies in cm⁻¹. ChemPESLib adds a numerical Cartesian gradient in eV/Å using its shared centered-difference routine. [APTY model](https://www.exomol.com/models/H2O2/1H2-16O2/APTY/) · [eXeL model](https://www.exomol.com/models/H3O_p/1H3-16O_p/eXeL/)
+
+The reference driver compiles the original TROVE function bodies with GNU Fortran at `-O0`, uses binary64 arithmetic, and reads the parameters directly from the author files. The peroxide tests include both minima, cis and trans planar geometries, intermediate torsions, and an asymmetric distortion. Hydronium tests include both pyramids, the planar midpoint, displacements on either side, and unequal O–H lengths and angles. Nine geometries per model are included in the catalog regression. Each Cartesian derivative was checked against a five-point stencil of original energies (0.0002 Å step), independently of the library’s two-point calculation (0.00001 Å step). These are fixed-geometry comparisons. [Original peroxide routine](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_abcd.f90) · [Original hydronium routine](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90)
+
+Across the native and shuffled-atom Python comparisons on macOS ARM64, maximum absolute energy differences were 4.45 × 10⁻¹⁶ eV for APTY and 1.20 × 10⁻¹⁵ eV for eXeL. Maximum component differences were 6.06 × 10⁻⁹ and 7.09 × 10⁻⁹ eV/Å, respectively. The tests allow 10⁻¹¹ eV and 3 × 10⁻⁸ eV/Å to accommodate roundoff and finite-difference truncation.
+
+```bash
+python scripts/prepare_reactive_pes.py --download
+python scripts/build_pes.py --system H2O2 --surface H2O2_APTY_2016
+python scripts/build_pes.py --system H3Op --surface H3Op_eXeL_2020
+python -m unittest -v tests.test_exomol_inversions
+```
+
+To replay the original Fortran, put the linked APTY step 1 and eXeL model files in a directory as `apty.inp` and `exel.inp`, alongside the pinned `pot_abcd.f90` and `pot_xy3.f90`. Run `python tests/verify_exomol_inversions.py DIRECTORY`. The script verifies all four input hashes.
+
+The six 2023 LiH₂⁺ singlet and triplet fits remain candidates for a bond-exchange batch. The publisher describes six Fortran evaluators in the supplement. The source archive could not be retrieved for numerical verification in this batch. [LiH₂⁺ paper and supplement](https://doi.org/10.1039/D3CP02959J)
+
 ## Ethanol and N-methylacetamide torsional isomerization
 
 | Model | Gas-phase domain | DFT + correction basis sizes | Native atom order |

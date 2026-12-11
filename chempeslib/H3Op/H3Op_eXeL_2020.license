@@ -1,0 +1,6 @@
+Surface: H3Op_eXeL_2020
+Publication: https://doi.org/10.1093/mnras/staa2034
+ExoMol model: https://www.exomol.com/db/H3O_p/1H3-16O_p/eXeL/1H3-16O_p__eXeL__model-TROVE.inp
+Original Fortran: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90
+TROVE code: GNU General Public License version 3 (https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md).
+Fitted parameters are prepared from the authors' model download. Cite the publication and retain the original terms on export.

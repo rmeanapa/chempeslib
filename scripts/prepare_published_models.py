@@ -6,10 +6,17 @@ import subprocess
 import tarfile
 import tempfile
 
-from scripts import import_cnh_makhnev, import_heh2p_grid, import_lifh_ap, import_reactive_fits, import_reactive_pips
+from scripts import import_cnh_makhnev, import_exomol_inversions, import_heh2p_grid, import_lifh_ap
+from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "trove_xy3": ("pot_xy3.f90", "142ddeea872086d2c4e58315732677e8a9fcf67779f4434b568b82cc8b65c5c5",
+        "https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90"),
+    "exel": ("exel.inp", "33b0722d9a995ea8c0756d3921c3cf472f6a5ad088bea385812d1958544cd7b1",
+        "https://www.exomol.com/db/H3O_p/1H3-16O_p/eXeL/1H3-16O_p__eXeL__model-TROVE.inp"),
+    "apty": ("apty.inp", "9f97fa95d09abebb7cd363a7f93d78b62ba053ccff3413c1075b8d5f9ba291bb",
+        "https://www.exomol.com/db/H2O2/1H2-16O2/APTY/1H2-16O2__APTY__TROVE_step1.model"),
     "lifh_ap": ("LiHF_AP.f", "09b79002ca5f7c69bcf80d0e1335748d88436eea6d978ffbb030943024a10f54",
         "https://home.iitk.ac.in/~nsath/potentials/LiHF_AP.f"),
     "cnh": ("jp7b10483_si_004.zip", "0810e12d7c82349ffd6324c1ed0ae6b8742803f4484b7c87860149ca03598160",
@@ -26,6 +33,10 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "H3Op_eXeL_2020": ("H3Op/chempeslib_h3op_exel_2020_fit.f90",
+        "31c92d1a60b709280518d92688f474d240655b7022f906e70437207a647da94a"),
+    "H2O2_APTY_2016": ("H2O2/chempeslib_h2o2_apty_2016_fit.f90",
+        "deb97a719cf4a09e21541dc30f363bf892cf23a76857b2116a7185264140f119"),
     "C3H7NO_NMA_DeltaPIP_2021": ("C3H7NO/chempeslib_c3h7no_nma_deltapip_2021_fit.f90",
         "678908631ddd9d902efd736b1fa4272385db40a14fe51ba3818dc6fb54b22328"),
     "C2H6O_Ethanol_DeltaPIP_2022": ("C2H6O/chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90",
@@ -89,7 +100,11 @@ def prepare(package, cache):
         for name in sorted(needed):
             relative, sha = OUTPUTS[name]
             out = work/Path(relative).name
-            if name in ("C2H6O_Ethanol_DeltaPIP_2022", "C3H7NO_NMA_DeltaPIP_2021"):
+            if name == "H2O2_APTY_2016":
+                out.write_text(import_exomol_inversions.generate(name, release("apty")))
+            elif name == "H3Op_eXeL_2020":
+                out.write_text(import_exomol_inversions.generate(name, release("exel"), release("trove_xy3")))
+            elif name in ("C2H6O_Ethanol_DeltaPIP_2022", "C3H7NO_NMA_DeltaPIP_2021"):
                 folder, natoms = ("04_ethanol", 9) if name.startswith("C2H6O_") else ("05_NMA", 12)
                 components = []
                 with tarfile.open(release("pippes")) as archive:

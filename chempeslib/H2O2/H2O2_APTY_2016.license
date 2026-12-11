@@ -1,0 +1,6 @@
+Surface: H2O2_APTY_2016
+Publication: https://doi.org/10.1093/mnras/stw1295
+ExoMol model: https://www.exomol.com/db/H2O2/1H2-16O2/APTY/1H2-16O2__APTY__TROVE_step1.model
+Original Fortran: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_abcd.f90
+TROVE code: GNU General Public License version 3 (https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md).
+Fitted parameters are prepared from the authors' model download. Cite the publication and retain the original terms on export.

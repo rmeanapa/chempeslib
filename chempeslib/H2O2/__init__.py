@@ -13,6 +13,7 @@ def intro():
     For example: P/G means both potential energy and gradient are available.
 
     Single-State Surfaces:
+    H2O2_APTY_2016: Hydrogen peroxide torsional isomerization, numerical Cartesian gradient
     1.   H2O2_GEN_1998:      single-state surface of H2O2, ground state,      P/G
 
 
@@ -33,6 +34,7 @@ def intro_detail():
     DDNN: diabatization by deep neural network 
 
     Single-State Surfaces:
+    H2O2_APTY_2016: Hydrogen peroxide torsional isomerization, numerical Cartesian gradient
     1.   H2O2_GEN_1998:     single-state surface of H2O2, ground state,
                             availability: potential energy, gradient
                             functional form: GEN
@@ -75,7 +77,7 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for H2O2_GEN_1998: input Cartesian should in order of HOOH 
-    if surface=='H2O2_GEN_1998':
+    if surface in ('H2O2_GEN_1998', 'H2O2_APTY_2016'):
         geom_ordered=sorted(geom, key=lambda x: ("O", "H").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("O", "H").index(x[0]))
         for iatom in range(natoms):

@@ -18,3 +18,6 @@ exclude chempeslib/HeH2p/chempeslib_heh2p_adt_grid.f90
 include scripts/import_cnh_makhnev.py scripts/import_lifh_ap.py
 exclude chempeslib/CNH/chempeslib_cnh_makhnev_parameters.f90
 exclude chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90
+exclude chempeslib/H2O2/chempeslib_h2o2_apty_2016_fit.f90
+exclude chempeslib/H3Op/chempeslib_h3op_exel_2020_fit.f90
+include scripts/import_exomol_inversions.py
