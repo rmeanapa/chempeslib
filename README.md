@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**183 supported systems · 545 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**184 supported systems · 548 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -273,7 +273,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>nAlkane</td><td align="center">1</td></tr>
 <tr><td>NeH<sub>2</sub><sup>+</sup></td><td align="center">1</td></tr>
 <tr><td>NeNO</td><td align="center">2</td></tr>
-<tr><td>NH<sub>3</sub></td><td align="center">7</td></tr>
+<tr><td>NH<sub>3</sub></td><td align="center">9</td></tr>
 <tr><td>NH<sub>3</sub>CN</td><td align="center">1</td></tr>
 <tr><td>NH<sub>3</sub>OH</td><td align="center">1</td></tr>
 <tr><td>NH<sub>4</sub></td><td align="center">2</td></tr>
@@ -287,7 +287,7 @@ This compact index shows the chemical systems available in the library. The comp
 </details>
 
 <details>
-<summary><strong>O–Z</strong> — 19 systems</summary>
+<summary><strong>O–Z</strong> — 20 systems</summary>
 
 <table>
 <thead>
@@ -302,6 +302,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>OH<sub>2</sub></td><td align="center">9</td></tr>
 <tr><td>OH<sub>3</sub></td><td align="center">6</td></tr>
 <tr><td>OHCl</td><td align="center">1</td></tr>
+<tr><td>PH<sub>3</sub></td><td align="center">1</td></tr>
 <tr><td>PO<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Rb<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>Rb<sub>3</sub></td><td align="center">1</td></tr>
@@ -690,7 +691,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **545 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **548 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -1140,8 +1141,10 @@ The catalog exposes **545 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>NeH<sub>2</sub><sup>+</sup></strong></td><td><code>NeH2p_CCSDT_RKHS_2023</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>NeNO</strong></td><td><code>NeNO_Klos_2016_v0</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NeNO_Klos_2016_v2</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">2</td></tr>
-<tr><td rowspan="7" valign="top"><strong>NH<sub>3</sub></strong></td><td><code>NH3_Surfgen_2state_2012</code></td><td>Surfgen multistate potential</td><td align="center">2</td></tr>
+<tr><td rowspan="9" valign="top"><strong>NH<sub>3</sub></strong></td><td><code>NH3_CoYuTe_2019</code></td><td>Ammonia umbrella inversion (CoYuTe spectroscopic fit) potential</td><td align="center">1</td></tr>
+<tr><td><code>NH3_Surfgen_2state_2012</code></td><td>Surfgen multistate potential</td><td align="center">2</td></tr>
 <tr><td><code>NH3_Surfgen_2state_2012_DPEM</code></td><td>Surfgen multistate diabatic representation</td><td align="center">2</td></tr>
+<tr><td><code>NH3_BYTe_2011</code></td><td>Ammonia umbrella inversion (BYTe spectroscopic fit) potential</td><td align="center">1</td></tr>
 <tr><td><code>NH3_GEN_FFW2_2007</code></td><td>General analytic potential</td><td align="center">2</td></tr>
 <tr><td><code>NH3_GEN_FFW2_2007_DPEM</code></td><td>General analytic diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>NH3_GEN_FFW1_2006</code></td><td>General analytic potential</td><td align="center">2</td></tr>
@@ -1225,6 +1228,7 @@ The catalog exposes **545 callable surfaces**. Within each system, surface names
 <tr><td><code>OH3_CXZ_2013</code></td><td>Segmented neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>OH3_LEPS_SE_1986</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>OHCl</strong></td><td><code>OHCl_RSW_4C_1999</code></td><td>Triplet O + HCl ⇌ OH + Cl, RSW 4C potential</td><td align="center">1</td></tr>
+<tr><td rowspan="1" valign="top"><strong>PH<sub>3</sub></strong></td><td><code>PH3_SAlTY_2015</code></td><td>Phosphine umbrella inversion (SAlTY spectroscopic fit) potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>PO<sub>2</sub></strong></td><td><code>PO2_CHIPR_2023</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Rb<sub>2</sub></strong></td><td><code>Rb2_3Su_RPRKHS_2021</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>Rb<sub>3</sub></strong></td><td><code>Rb3_4A2p_RPRKHS_2021</code></td><td>RKHS-fitted potential</td><td align="center">1</td></tr>

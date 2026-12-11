@@ -38,6 +38,13 @@ SUPPORT_SOURCES = {
     ("C2H6O", "C2H6O_Ethanol_DeltaPIP_2022"): ("chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90",),
     ("C3H7NO", "C3H7NO_NMA_DeltaPIP_2021"): ("chempeslib_c3h7no_nma_deltapip_2021_fit.f90",),
     ("H2O2", "H2O2_APTY_2016"): ("chempeslib_h2o2_apty_2016_fit.f90",),
+    ("PH3", "PH3_SAlTY_2015"): ("chempeslib_ph3_salty_2015_fit.f90",),
+    ("NH3", "NH3_BYTe_2011"): (
+        "chempeslib_nh3_byte_2011_fit.f90",
+    ),
+    ("NH3", "NH3_CoYuTe_2019"): (
+        "chempeslib_nh3_coyute_2019_fit.f90",
+    ),
     ("H3Op", "H3Op_eXeL_2020"): ("chempeslib_h3op_exel_2020_fit.f90",),
     ("H5O2p", "H5O2p_PES110K"): ("chempeslib_h5o2p_pes110k_fit.f90",),
     ("H5O2p", "H5O2p_PES60K"): ("chempeslib_h5o2p_pes60k_fit.f90",),
@@ -627,6 +634,8 @@ SUPPORT_SOURCES = {
 }
 CORE_FORTRAN_ROOT = REPOSITORY_ROOT / "chempeslib" / "core"
 CORE_MODULE_SOURCES = {
+    "chempeslib_xy3_morbid": CORE_FORTRAN_ROOT / "chempeslib_xy3_morbid.f90",
+    "chempeslib_xy3_morbid_basis": CORE_FORTRAN_ROOT / "chempeslib_xy3_morbid_basis.f90",
     "chempeslib_ames_spectroscopic": (
         CORE_FORTRAN_ROOT / "chempeslib_ames_spectroscopic.f90"
     ),

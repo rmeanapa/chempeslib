@@ -1,0 +1,6 @@
+TROVE MORBID symmetry-adapted XY3 basis, licensed under GPL version 3.
+Original Fortran by the TROVE authors:
+https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90
+Original license: https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md
+ChemPESLib extracts the polynomial, changes its numerical kind and declaration, and applies free-form formatting.
+The full license accompanies ChemPESLib in LICENSE.

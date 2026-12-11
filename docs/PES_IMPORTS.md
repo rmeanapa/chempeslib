@@ -18,6 +18,33 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Ammonia and phosphine umbrella inversion
+
+These three ground-state fits connect the two equivalent pyramidal configurations of intact NH₃ or PH₃ through the planar geometry. The native order is N,H,H,H or P,H,H,H. Cartesian input is in Å, energy in eV and the optional numerical gradient in eV/Å. Each surface preserves the energy origin of its release. In particular, CoYuTe's additive correction gives a nonzero energy at the structural parameters in the input deck.
+
+| Model | Public model and fit | Geometries | Max. energy difference (eV) | Max. gradient component difference (eV/Å) |
+| --- | --- | ---: | ---: | ---: |
+| `NH3_BYTe_2011` | 109-coefficient MORBID expansion. [Model](https://www.exomol.com/models/NH3/14N-1H3/BYTe/) · [Fit paper](https://doi.org/10.1016/j.jms.2011.04.005) | 15 | 1.00 × 10⁻¹⁵ | 6.73 × 10⁻⁹ |
+| `NH3_CoYuTe_2019` | 304-coefficient expansion plus a separately weighted correction in raw N–H distances. [Model](https://www.exomol.com/models/NH3/14N-1H3/CoYuTe/) · [Fit paper](https://doi.org/10.1016/j.jqsrt.2018.07.022) | 15 | 1.45 × 10⁻¹⁵ | 8.65 × 10⁻⁹ |
+| `PH3_SAlTY_2015` | Refined 109-coefficient phosphine expansion. [Model](https://www.exomol.com/models/PH3/31P-1H3/SAlTY/) · [Fit paper](https://doi.org/10.1093/mnras/stu2246) | 16 | 6.00 × 10⁻¹⁵ | 1.25 × 10⁻⁸ |
+
+Each comparison covers the nine catalog geometries, both pyramids, the planar configuration, displacements on each side of the plane, and asymmetric stretches and bends. For PH₃ an additional test fixes all three P–H distances at 1.3611 Å in the plane. The computed barrier relative to the reference pyramid is 11,129.96 cm⁻¹, consistent with the authors’ rounded 11,130.0 cm⁻¹. The authors describe this barrier as an extrapolation of the spectroscopic fit. [Tunnelling study](https://doi.org/10.1063/1.4962259)
+
+The independent driver builds the original TROVE function bodies with GNU Fortran 16.2 at `-O0` and reads the active input fields from the releases. BYTe and SAlTY use `MLpoten_xy3_morbid_10`. CoYuTe uses `MLpoten_xy3_morbid_Roman_10`, including its second polynomial in untransformed distances and the negative umbrella sine. The original routines return energies in cm⁻¹. All 552 Cartesian gradient components were independently calculated with five-point differences of original energies at a step of 0.0002 Å. The library uses its shared two-point rule at 0.00001 Å. The table gives upper bounds rounded up across native calls and shuffled-atom Python calls on macOS ARM64. Tests allow 10⁻¹¹ eV and 3 × 10⁻⁸ eV/Å for roundoff and finite-difference truncation. [Original BYTe and SAlTY Fortran](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90) · [Original CoYuTe Fortran](https://github.com/Trovemaster/TROVE/blob/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_NH3_Roman.f90)
+
+Run the following from the repository root. The preparation step downloads the pinned inputs for missing fit modules. The optional replay takes a directory containing `byte-release.inp`, `coyute.inp`, `salty.inp`, `pot_xy3.f90` and `roman.f90` with the hashes in the verifier. These are the filenames used in the download cache.
+
+```bash
+python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
+python scripts/build_pes.py --surface NH3_BYTe_2011
+python scripts/build_pes.py --surface NH3_CoYuTe_2019
+python scripts/build_pes.py --surface PH3_SAlTY_2015
+python -m unittest -v tests.test_exomol_inversions
+python tests/verify_xy3_inversions.py build/author-sources
+```
+
+The CoYuTe-15 line list reuses the CoYuTe potential with different isotope masses, so its electronic potential is already covered. [CoYuTe-15 publication](https://doi.org/10.1093/mnras/stae1849)
+
 ## Peroxide torsional isomerization and hydronium umbrella inversion
 
 Both models are gas-phase, ground-state spectroscopic fits to intact molecules. APTY describes interconversion of the two gauche H₂O₂ conformers through either planar barrier. Its refined coefficients distinguish it from the catalog’s 1998 Koput surface. The eXeL hydronium model connects the two equivalent pyramidal H₃O⁺ configurations through planar H₃O⁺. [APTY paper](https://doi.org/10.1093/mnras/stw1295) · [eXeL paper](https://doi.org/10.1093/mnras/staa2034)

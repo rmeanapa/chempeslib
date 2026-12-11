@@ -95,7 +95,7 @@ end program
         return np.loadtxt(raw.stdout.splitlines(), ndmin=1)*EV_PER_CM
 
 
-def reference_results(model, directory, points, fc="gfortran"):
+def reference_results(model, directory, points, fc="gfortran", evaluator=original_values):
     """Five-point differences of original energies independently check every Cartesian derivative."""
     step = 2e-4
     coords = [np.asarray(point["xyz_angstrom"]) for point in points]
@@ -105,7 +105,7 @@ def reference_results(model, directory, points, fc="gfortran"):
             delta = np.zeros_like(x)
             delta.flat[i] = step
             displaced.extend(x+m*delta for m in (-2,-1,1,2))
-    vals = original_values(model, directory, coords+displaced, fc)
+    vals = evaluator(model, directory, coords+displaced, fc)
     low2, low, high, high2 = vals[len(coords):].reshape(-1,4).T
     return vals[:len(coords)], ((low2-8*low+8*high-high2)/(12*step)).reshape(-1,4,3)
 

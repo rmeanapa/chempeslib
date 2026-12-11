@@ -6,11 +6,20 @@ import subprocess
 import tarfile
 import tempfile
 
+from scripts import import_xy3_inversions
 from scripts import import_cnh_makhnev, import_exomol_inversions, import_heh2p_grid, import_lifh_ap
 from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "ph3_salty": ("salty.inp", "51a564ad19a9a9c0011e545f7855a75c6367a9f3d688cab79beb74d1caf6bc67",
+        "https://www.exomol.com/db/PH3/31P-1H3/SAlTY/31P-1H3__SAlTY__TROVE.model"),
+    "nh3_roman": ("roman.f90", "2e59ccef3a56fc1b3d62bda685d1aaef2423332a4cfc3ceca588a5b85cbd629b",
+        "https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_NH3_Roman.f90"),
+    "nh3_byte": ("byte-release.inp", "302aaba10cb0805b1fb199f6d9f124e463d7dd90c4928a6094a25bb68caf66dd",
+        "https://www.exomol.com/db/NH3/14N-1H3/BYTe/14N-1H3__BYTe__TROVE__step1.inp"),
+    "nh3_coyute": ("coyute.inp", "1e53795754077029b4ae628fbcbe073ec7a7e84edd2272a965b879d545421e07",
+        "https://www.exomol.com/db/NH3/14N-1H3/CoYuTe/14N-1H3__CoYuTe__model-TROVE.inp"),
     "trove_xy3": ("pot_xy3.f90", "142ddeea872086d2c4e58315732677e8a9fcf67779f4434b568b82cc8b65c5c5",
         "https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90"),
     "exel": ("exel.inp", "33b0722d9a995ea8c0756d3921c3cf472f6a5ad088bea385812d1958544cd7b1",
@@ -33,6 +42,14 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "XY3_MORBID_basis": ("core/chempeslib_xy3_morbid_basis.f90",
+        "fa1a8f75b41e66b084125a18fd2f8b1b8352f7e87db4055fdf434574caa9d3b7"),
+    "PH3_SAlTY_2015": ("PH3/chempeslib_ph3_salty_2015_fit.f90",
+        "6fea3eeb8897f031407d8660dd322d84755ddf20447dbeed9c68ab60628325f5"),
+    "NH3_BYTe_2011": ("NH3/chempeslib_nh3_byte_2011_fit.f90",
+        "476176e7d7c396663ee0f577d9181faae4eeb99f49bc815a192ec15e2c93e2d2"),
+    "NH3_CoYuTe_2019": ("NH3/chempeslib_nh3_coyute_2019_fit.f90",
+        "8f28aa35852d7b94e9eea777250162bbde7f30c09ecfbe3f1be0dfaa3110b868"),
     "H3Op_eXeL_2020": ("H3Op/chempeslib_h3op_exel_2020_fit.f90",
         "31c92d1a60b709280518d92688f474d240655b7022f906e70437207a647da94a"),
     "H2O2_APTY_2016": ("H2O2/chempeslib_h2o2_apty_2016_fit.f90",
@@ -102,6 +119,14 @@ def prepare(package, cache):
             out = work/Path(relative).name
             if name == "H2O2_APTY_2016":
                 out.write_text(import_exomol_inversions.generate(name, release("apty")))
+            elif name == "XY3_MORBID_basis":
+                out.write_text(import_xy3_inversions.basis(release("trove_xy3")))
+            elif name == "PH3_SAlTY_2015":
+                out.write_text(import_xy3_inversions.parameters(name, release("ph3_salty")))
+            elif name == "NH3_BYTe_2011":
+                out.write_text(import_xy3_inversions.parameters(name, release("nh3_byte")))
+            elif name == "NH3_CoYuTe_2019":
+                out.write_text(import_xy3_inversions.parameters(name, release("nh3_coyute"), release("nh3_roman")))
             elif name == "H3Op_eXeL_2020":
                 out.write_text(import_exomol_inversions.generate(name, release("exel"), release("trove_xy3")))
             elif name in ("C2H6O_Ethanol_DeltaPIP_2022", "C3H7NO_NMA_DeltaPIP_2021"):

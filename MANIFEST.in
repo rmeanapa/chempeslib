@@ -19,5 +19,10 @@ include scripts/import_cnh_makhnev.py scripts/import_lifh_ap.py
 exclude chempeslib/CNH/chempeslib_cnh_makhnev_parameters.f90
 exclude chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90
 exclude chempeslib/H2O2/chempeslib_h2o2_apty_2016_fit.f90
+exclude chempeslib/PH3/chempeslib_ph3_salty_2015_fit.f90
+exclude chempeslib/core/chempeslib_xy3_morbid_basis.f90
+exclude chempeslib/NH3/chempeslib_nh3_byte_2011_fit.f90
+exclude chempeslib/NH3/chempeslib_nh3_coyute_2019_fit.f90
 exclude chempeslib/H3Op/chempeslib_h3op_exel_2020_fit.f90
+include scripts/import_xy3_inversions.py
 include scripts/import_exomol_inversions.py

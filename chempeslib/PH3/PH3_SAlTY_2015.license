@@ -1,0 +1,7 @@
+Surface: PH3_SAlTY_2015
+Fit publication: https://doi.org/10.1093/mnras/stu2246
+Authors’ model input: https://www.exomol.com/db/PH3/31P-1H3/SAlTY/31P-1H3__SAlTY__TROVE.model
+Original Fortran: https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/pot_xy3.f90
+TROVE polynomial code and adaptation: GNU General Public License version 3, see https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md.
+Fitted numerical parameters are prepared from the authors’ model download. Cite the fit publication and retain the original terms on export.
+ChemPESLib interface and independent comparison fixtures: GPL-3.0-or-later.

@@ -222,7 +222,7 @@ def manual():
     H3ClO HClOH HO3 HOCO-Ar
     I2H IH2 K2Rb2 KrNO LiFH LiH2p LiOH malonaldehyde MCH MXH N2HOCp
     N2O N2O2 N3 N3p N4 NaFH NaH2 NeH2p NeNO NH3 NH3CN NH3OH NH4 NH4m NinR
-    NO2 O2H O2H3 O3 O4 OH2 OH3 OHCl PO2 SiH2p SiH4 SiH4Cl SiH5 SiOH WaterCluster YRH
+    NO2 O2H O2H3 O3 O4 OH2 OH3 OHCl PH3 PO2 SiH2p SiH4 SiH4Cl SiH5 SiOH WaterCluster YRH
     C2N
 
     ====Systems Involve Multi-State Surfaces====
@@ -1021,7 +1021,7 @@ def system():
     H3ClO HClOH HO3 HOCO-Ar
     I2H IH2 K2Rb2 KrNO LiFH LiH2p LiOH malonaldehyde MCH MXH N2HOCp
     N2O N2O2 N3 N3p N4 NaFH NaH2 NeH2p NeNO NH3 NH3CN NH3OH NH4 NH4m NinR
-    NO2 O2H O2H3 O3 O4 OCS OH2 OH3 OHCl PO2 SiH2p SiH4 SiH4Cl SiH5 SiOH WaterCluster YRH
+    NO2 O2H O2H3 O3 O4 OCS OH2 OH3 OHCl PH3 PO2 SiH2p SiH4 SiH4Cl SiH5 SiOH WaterCluster YRH
     C2N
 
         """)

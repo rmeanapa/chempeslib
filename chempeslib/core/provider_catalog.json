@@ -4433,6 +4433,26 @@
     },
     {
       "system_name": "NH3",
+      "surface_name": "NH3_BYTe_2011",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NH3",
+      "surface_name": "NH3_CoYuTe_2019",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "NH3",
       "surface_name": "NH3_GEN_FFW1_2006",
       "entry_point": "pes",
       "atom_count": 4,
@@ -5278,6 +5298,16 @@
       "atom_count": 3,
       "state_count": 1,
       "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "PH3",
+      "surface_name": "PH3_SAlTY_2015",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
       "nonadiabatic_coupling": false,
       "variable_atom_count": false
     },
