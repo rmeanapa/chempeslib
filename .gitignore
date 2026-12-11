@@ -34,6 +34,9 @@ build
 /chempeslib/H2O2/chempeslib_h2o2_apty_2016_fit.f90
 /chempeslib/H3Op/chempeslib_h3op_exel_2020_fit.f90
 /chempeslib/core/chempeslib_xy3_morbid_basis.f90
+/chempeslib/AsH3/chempeslib_ash3_avqz_dk_2019_fit.f90
+/chempeslib/AsH3/chempeslib_ash3_vqz_pp_f12_2019_fit.f90
+/chempeslib/AsH3/chempeslib_ash3_cyt18_2019_fit.f90
 /chempeslib/PH3/chempeslib_ph3_salty_2015_fit.f90
 /chempeslib/NH3/chempeslib_nh3_byte_2011_fit.f90
 /chempeslib/NH3/chempeslib_nh3_coyute_2019_fit.f90

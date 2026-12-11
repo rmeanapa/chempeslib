@@ -209,7 +209,7 @@ def manual():
     To show the list of Systems, use:
       chempeslib.system()
 
-    ALC AlmHn Aln ArN2 ArNO
+    ALC AlmHn Aln ArN2 ArNO AsH3
     BeH2 BrH2 BrHCl BrNH3
     C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O CNH CNO
     C2H6OH C2H7 COCO CO2CO C3H7NO C6H5SH C6H6O C7H8S
@@ -1008,7 +1008,7 @@ def system():
     print("""
 
     ====Alphabetical List of Systems====
-    ALC AlmHn Aln ArN2 ArNO
+    ALC AlmHn Aln ArN2 ArNO AsH3
     BeH2 BrH2 BrHCl BrNH3
     C2H2N2O C2H2O C2H4O4 C2H6Cl C2H6F C2H6H C2H6O CNH CNO
     C2H6OH C2H7 COCO CO2CO C3H7NO C6H5SH C6H6O C7H8S

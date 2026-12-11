@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+import zipfile
 
 from scripts import import_xy3_inversions
 from scripts import import_cnh_makhnev, import_exomol_inversions, import_heh2p_grid, import_lifh_ap
@@ -12,6 +13,8 @@ from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "arsine_supplement": ("arsine-supplement.zip", "23a1800867c99d1bd21931cc6906cb5593185495a998e38c6825d27c87c796d0",
+        "https://web.archive.org/web/20220420051417id_/https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip"),
     "ph3_salty": ("salty.inp", "51a564ad19a9a9c0011e545f7855a75c6367a9f3d688cab79beb74d1caf6bc67",
         "https://www.exomol.com/db/PH3/31P-1H3/SAlTY/31P-1H3__SAlTY__TROVE.model"),
     "nh3_roman": ("roman.f90", "2e59ccef3a56fc1b3d62bda685d1aaef2423332a4cfc3ceca588a5b85cbd629b",
@@ -44,6 +47,12 @@ RELEASES = {
 OUTPUTS = {
     "XY3_MORBID_basis": ("core/chempeslib_xy3_morbid_basis.f90",
         "fa1a8f75b41e66b084125a18fd2f8b1b8352f7e87db4055fdf434574caa9d3b7"),
+    "AsH3_AVQZ_DK_2019": ("AsH3/chempeslib_ash3_avqz_dk_2019_fit.f90",
+        "a4244dd1e53da195d9b508da073a7f32e464961d78069341f94c4cfb83b14a86"),
+    "AsH3_VQZ_PP_F12_2019": ("AsH3/chempeslib_ash3_vqz_pp_f12_2019_fit.f90",
+        "b20593394eeeee326c23b0840a70b4866cbabbf2c9478d1e825151c9e1441a2e"),
+    "AsH3_CYT18_2019": ("AsH3/chempeslib_ash3_cyt18_2019_fit.f90",
+        "bf921a238d8d260343d40057d8c1c6ecdc27aca9a2451ff6eb13e72705f1826b"),
     "PH3_SAlTY_2015": ("PH3/chempeslib_ph3_salty_2015_fit.f90",
         "6fea3eeb8897f031407d8660dd322d84755ddf20447dbeed9c68ab60628325f5"),
     "NH3_BYTe_2011": ("NH3/chempeslib_nh3_byte_2011_fit.f90",
@@ -121,6 +130,11 @@ def prepare(package, cache):
                 out.write_text(import_exomol_inversions.generate(name, release("apty")))
             elif name == "XY3_MORBID_basis":
                 out.write_text(import_xy3_inversions.basis(release("trove_xy3")))
+            elif name.startswith("AsH3_"):
+                fit = "-".join(name.split("_")[1:-1]).lower()
+                with zipfile.ZipFile(release("arsine_supplement")) as archive:
+                    deck = archive.read(f"ash3_{fit}_pes.inp").decode("ascii")
+                out.write_text(import_xy3_inversions.arsine_parameters(name, deck))
             elif name == "PH3_SAlTY_2015":
                 out.write_text(import_xy3_inversions.parameters(name, release("ph3_salty")))
             elif name == "NH3_BYTe_2011":

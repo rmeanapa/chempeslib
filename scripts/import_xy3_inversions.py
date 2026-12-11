@@ -1,4 +1,4 @@
-"""Prepare the MORBID basis and the ground-state ammonia and phosphine fits from TROVE releases."""
+"""Prepare the MORBID basis and the ground-state XY3 inversion fits from TROVE releases."""
 import re
 
 from scripts.format_fortran import format_source_text
@@ -46,4 +46,28 @@ def parameters(model, deck, roman=None):
             correction[int(i)-1] = literal(value)
         code += constant_array("correction", correction, "real(wp)")
         code += f"    real(wp), parameter, public :: weight = {literal(entries[-1][2])}\n"
+    return format_source_text(code + f"end module {module}\n")
+
+
+def arsine_parameters(model, deck):
+    """Map the Coles et al. arsine coefficients to the shared XY3 polynomial."""
+    block = re.search(r"^rho\s+.*?(?=^end\s+-1)", deck, re.M | re.S)[0]
+    rows = [line.split() for line in block.splitlines()]
+    if len(rows) != 184 or [r[0] for r in rows[:4]] != ["rho", "re", "a", "ve"]:
+        raise ValueError(f"Unexpected arsine parameter table for {model}")
+    # In pes_ash3.f90 the entry labeled f1a0 actually multiplies umbrella**8.
+    # TROVE reserves that position for a linear stretch, and uses the opposite fa1 sign.
+    coeff = [row[2] + "_wp" for row in rows[3:]]
+    if not all(rows[i][0] == label for i, label in ((4, "fa1"), (11, "f1a0"))):
+        raise ValueError(f"Unexpected arsine coefficient order for {model}")
+    eighth = coeff[8]
+    coeff[8] = "0.0_wp"
+    coeff[1] = format(-float(rows[4][2]), ".17e") + "_wp"
+    module = f"chempeslib_{model.lower()}_fit"
+    rho, re_angstrom, beta = (row[2] + "_wp" for row in rows[:3])
+    code = (f"module {module}\n    use chempeslib_constants, only: PI\n    use chempeslib_kinds, only: wp\n"
+            f"    implicit none\n    private\n    real(wp), parameter :: rho = {rho} * PI / 180.0_wp\n"
+            f"    real(wp), parameter, public :: re = {re_angstrom}, beta = {beta}, eighth = {eighth}\n"
+            "    real(wp), parameter, public :: alpha = asin(sqrt(3.0_wp)*sin(rho)/2.0_wp)*360.0_wp/PI\n")
+    code += constant_array("coeff", coeff, "real(wp)")
     return format_source_text(code + f"end module {module}\n")

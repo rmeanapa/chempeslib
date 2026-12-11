@@ -42,10 +42,10 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**184 supported systems · 548 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**185 supported systems · 551 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
-<summary><strong>A–B</strong> — 11 systems</summary>
+<summary><strong>A–B</strong> — 12 systems</summary>
 
 <table>
 <thead>
@@ -59,6 +59,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>Ar<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>ArN<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>ArNO</td><td align="center">2</td></tr>
+<tr><td>AsH<sub>3</sub></td><td align="center">3</td></tr>
 <tr><td>BeH<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>BrH<sub>2</sub></td><td align="center">7</td></tr>
 <tr><td>BrHCl</td><td align="center">4</td></tr>
@@ -691,7 +692,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **548 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **551 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -776,6 +777,9 @@ The catalog exposes **548 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>ArN<sub>2</sub></strong></td><td><code>ArN2_Klos_2019</code></td><td>Rare-gas--diatom analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>ArNO</strong></td><td><code>ArNO_Ap_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
 <tr><td><code>ArNO_App_PIPNN</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
+<tr><td rowspan="3" valign="top"><strong>AsH<sub>3</sub></strong></td><td><code>AsH3_AVQZ_DK_2019</code></td><td>Arsine umbrella inversion (AVQZ-DK ab initio fit) potential</td><td align="center">1</td></tr>
+<tr><td><code>AsH3_CYT18_2019</code></td><td>Arsine umbrella inversion (CYT18 spectroscopic fit) potential</td><td align="center">1</td></tr>
+<tr><td><code>AsH3_VQZ_PP_F12_2019</code></td><td>Arsine umbrella inversion (VQZ-PP-F12 ab initio fit) potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>BeH<sub>2</sub></strong></td><td><code>BeH2_2state_NN_2025_DPEM</code></td><td>Neural-network diabatic representation</td><td align="center">2</td></tr>
 <tr><td rowspan="7" valign="top"><strong>BrH<sub>2</sub></strong></td><td><code>BrH2_LEPS_LTBZ1_1995</code></td><td>LEPS reactive potential</td><td align="center">1</td></tr>
 <tr><td><code>BrH2_LEPS_LTBZ2_1995</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>

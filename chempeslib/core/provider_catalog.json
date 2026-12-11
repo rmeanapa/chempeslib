@@ -782,6 +782,36 @@
       "variable_atom_count": false
     },
     {
+      "system_name": "AsH3",
+      "surface_name": "AsH3_AVQZ_DK_2019",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "AsH3",
+      "surface_name": "AsH3_CYT18_2019",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "AsH3",
+      "surface_name": "AsH3_VQZ_PP_F12_2019",
+      "entry_point": "pes",
+      "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": false,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
       "system_name": "BeH2",
       "surface_name": "BeH2_2state_NN_2025_DPEM",
       "entry_point": "dpem",

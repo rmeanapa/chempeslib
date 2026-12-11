@@ -8,7 +8,7 @@ module chempeslib_xy3_morbid
     contains
 
     !> @brief Evaluate the pyramidal MORBID expansion and optional raw-distance CoYuTe correction.
-    subroutine inversion_energy( x, re, alpha, beta, coeff, value, status, correction, weight )
+    subroutine inversion_energy( x, re, alpha, beta, coeff, value, status, correction, weight, umbrella_eighth )
         use chempeslib_constants,        only: PI
         use chempeslib_geometry,         only: bond_angle, cartesian_distance
         use chempeslib_xy3_morbid_basis, only: umbrella_polynomial
@@ -17,7 +17,7 @@ module chempeslib_xy3_morbid
         real(wp), intent(in)  :: x(:,:), re, alpha, beta, coeff(:)
         real(wp), intent(out) :: value
         type(chempeslib_status_t), intent(inout) :: status
-        real(wp), intent(in), optional :: correction(:), weight
+        real(wp), intent(in), optional :: correction(:), weight, umbrella_eighth
         real(wp)                       :: r(3), angles(3), stretch(3), bend1, bend2, sinrho, umbrella
         integer                        :: i, j, k
         value = 0.0_wp
@@ -38,6 +38,7 @@ module chempeslib_xy3_morbid
         bend1    = (2.0_wp*angles(1)-angles(2)-angles(3))/sqrt(6.0_wp)
         bend2    = (angles(2)-angles(3))/sqrt(2.0_wp)
         value    = umbrella_polynomial(stretch(1), stretch(2), stretch(3), bend1, bend2, umbrella, coeff)
+        if( present(umbrella_eighth) ) value = value+umbrella_eighth*umbrella**8
         if( present(correction) .and. present(weight) )then
             value = value+weight*umbrella_polynomial(r(1), r(2), r(3), bend1, bend2, -sinrho, correction)
         endif

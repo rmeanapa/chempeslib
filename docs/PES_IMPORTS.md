@@ -18,6 +18,33 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Arsine umbrella inversion
+
+Three neutral singlet AsH₃ models connect the two equivalent pyramids through the planar inversion barrier. Coles, Yurchenko, Kovacich, Hobby and Tennyson released a separate coefficient table for each model and one Fortran energy function, `potential` in `pes_ash3.f90`. CYT18 refines the VQZ-PP-F12 surface against spectroscopic observations. AVQZ-DK uses a separate relativistic electronic structure calculation. The VQZ-PP-F12 grid spans As–H distances of 1.10–3.74 Å, H–As–H angles of 37–130° and energies up to 27,000 cm⁻¹. The AVQZ-DK grid spans 1.3–1.8 Å, 65–130° and energies below 15,000 cm⁻¹. [Paper](https://doi.org/10.1039/C8CP07110A) · [Archived publisher supplement](https://web.archive.org/web/20220420051417id_/https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip)
+
+| Model | Published fitted energies checked | Max. difference from printed energy (cm⁻¹) | Max. energy difference from double-precision Fortran (eV) | Max. Cartesian gradient component difference (eV/Å) |
+| --- | ---: | ---: | ---: | ---: |
+| `AsH3_CYT18_2019` | 39,873 | 0.01478 | 7.11 × 10⁻¹⁵ | 2.26 × 10⁻⁹ |
+| `AsH3_AVQZ_DK_2019` | 16,396 | 0.01266 | 3.78 × 10⁻¹⁵ | 2.16 × 10⁻⁹ |
+| `AsH3_VQZ_PP_F12_2019` | 39,873 | 0.01312 | 3.56 × 10⁻¹⁵ | 2.17 × 10⁻⁹ |
+
+The native interface takes As,H,H,H Cartesian coordinates in Å and preserves the original fitted energy origin. The checksum-pinned build embeds all 184 parameters for each model. The source returns energies in cm⁻¹. ChemPESLib returns eV and supplies an optional numerical gradient in eV/Å. The compiled library and standalone exports evaluate the fits offline.
+
+The last two columns compare 16 geometries per model, covering nine catalog geometries, the two pyramids, the published planar geometry, displacements to either side of the plane, and asymmetric stretches and bends. The independent driver compiles the original function verbatim using GNU Fortran at `-O0`. Five-point differences at 0.0002 Å supply all 576 reference derivatives. The library uses centered differences at 0.00001 Å. The tests check native Fortran and the labeled Python interface with shuffled atoms.
+
+The original function uses an unsuffixed π literal and implicitly single-precision fifth-order terms. The double-precision comparison uses `-fdefault-real-8 -fdefault-double-8` to match the library’s working precision. The replay also runs the unmodified function at GNU Fortran’s default precision. Across all probes the two reference builds differ by up to 1.08 × 10⁻⁶ eV and 1.55 × 10⁻⁶ eV/Å. A separate test reconstructs Cartesian geometries for every row of the published outputs and compares the compiled extension against the printed fitted energy, given to two decimal places in cm⁻¹.
+
+For CYT18, the paper’s code applies the coefficient labeled `f1a0` to the eighth power of the umbrella coordinate. At the published planar distance of 1.4688 Å it gives 14,494.67 cm⁻¹ above the reference pyramid, consistent with the paper’s rounded 14,495 cm⁻¹. The later ExoMol input routes that coefficient through a linear stretch in TROVE, giving 14,497.76 cm⁻¹ at the same geometry. The catalog entry follows the publisher’s Fortran and counts CYT18 once. [Paper, Table 3](https://doi.org/10.1039/C8CP07110A) · [ExoMol model](https://www.exomol.com/models/AsH3/75As-1H3/CYT18/)
+
+To replay the original Fortran and check all 96,142 published grid energies, run these commands from the repository root. If the fit modules are already prepared, place the archived supplement in the indicated cache as `arsine-supplement.zip`.
+
+```bash
+python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
+python scripts/build_pes.py --system AsH3 --jobs 3
+python tests/verify_arsine_inversions.py build/author-sources --published-grids
+python -m unittest -v tests.test_exomol_inversions
+```
+
 ## Ammonia and phosphine umbrella inversion
 
 These three ground-state fits connect the two equivalent pyramidal configurations of intact NH₃ or PH₃ through the planar geometry. The native order is N,H,H,H or P,H,H,H. Cartesian input is in Å, energy in eV and the optional numerical gradient in eV/Å. Each surface preserves the energy origin of its release. In particular, CoYuTe's additive correction gives a nonzero energy at the structural parameters in the input deck.

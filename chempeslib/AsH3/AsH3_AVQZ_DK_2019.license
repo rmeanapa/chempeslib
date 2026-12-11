@@ -1,0 +1,7 @@
+Surface: AsH3_AVQZ_DK_2019
+Fit publication: https://doi.org/10.1039/C8CP07110A
+Authors’ model input and original Fortran: https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip (ash3_avqz-dk_pes.inp, pes_ash3.f90)
+Archived author download: https://web.archive.org/web/20220420051417id_/https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip
+TROVE polynomial code and adaptation: GNU General Public License version 3, see https://raw.githubusercontent.com/Trovemaster/TROVE/d7ad47c5cbbc6409372e52e88bf18391aaec1f8b/license.md.
+Fitted numerical parameters are prepared from the authors’ model download. Cite the fit publication and retain the original terms on export.
+ChemPESLib interface and independent comparison fixtures: GPL-3.0-or-later.
