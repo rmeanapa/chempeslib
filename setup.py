@@ -43,6 +43,8 @@ setup(
     },
     exclude_package_data={
         "chempeslib": [
+            "C3H7NO/chempeslib_c3h7no_nma_deltapip_2021_fit.f90",
+            "C2H6O/chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90",
             "HC2O4m/chempeslib_hc2o4m_pip_2026_fit.f90",
             "CH5p/chempeslib_ch5p_qu_pip_2024_fit.f90",
             "N2Op/chempeslib_n2op_quartet_fit.f90",

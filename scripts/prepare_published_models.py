@@ -26,6 +26,10 @@ RELEASES = {
         "https://ndownloader.figshare.com/files/40292750"),
 }
 OUTPUTS = {
+    "C3H7NO_NMA_DeltaPIP_2021": ("C3H7NO/chempeslib_c3h7no_nma_deltapip_2021_fit.f90",
+        "678908631ddd9d902efd736b1fa4272385db40a14fe51ba3818dc6fb54b22328"),
+    "C2H6O_Ethanol_DeltaPIP_2022": ("C2H6O/chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90",
+        "a6a771a045f6611f04e19d373e90493f49bf1386a6d649520dac91a18c360363"),
     "LiFH_AP_IITK": ("LiFH/chempeslib_lifh_ap_parameters.f90",
         "b3f2137998762d5d8ce570665589a55653ac1c646d171bd14ec2e49af99fe809"),
     "CNH_Makhnev_2018": ("CNH/chempeslib_cnh_makhnev_parameters.f90",
@@ -85,7 +89,21 @@ def prepare(package, cache):
         for name in sorted(needed):
             relative, sha = OUTPUTS[name]
             out = work/Path(relative).name
-            if name.startswith(("CH5p_", "HC2O4m_")):
+            if name in ("C2H6O_Ethanol_DeltaPIP_2022", "C3H7NO_NMA_DeltaPIP_2021"):
+                folder, natoms = ("04_ethanol", 9) if name.startswith("C2H6O_") else ("05_NMA", 12)
+                components = []
+                with tarfile.open(release("pippes")) as archive:
+                    root = "pippes-faddf3a8648282ff8266a4c12c980a5d06b68060/" + folder
+                    for part in ("DFT", "Delta"):
+                        paths = []
+                        for member in (f"src/basis_{part.lower()}.f90", f"coeff/coeff_{part}.dat"):
+                            dest = work / Path(member).name
+                            with archive.extractfile(root + "/" + member) as source:
+                                dest.write_bytes(source.read())
+                            paths.append(dest)
+                        components.append(paths)
+                import_reactive_pips.generate_delta(name, natoms, components, out)
+            elif name.startswith(("CH5p_", "HC2O4m_")):
                 ox = name.startswith("HC2O4m_")
                 prefix = "02_oxalate" if ox else "03_ch5p"
                 files = (("src/bemsa421.f90","coeff/coeff_421_oxa.dat") if ox

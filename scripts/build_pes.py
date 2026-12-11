@@ -35,6 +35,8 @@ SUPPORT_SOURCES = {
     ("N2Op", "N2Op_Quartet_PIPNN_2026"): ("chempeslib_n2op_quartet_fit.f90",),
     ("FHFm", "FHFm_CM_2016"): ("chempeslib_fhfm_cm_fit.f90",),
     ("HeH2p", "HeH2p_ADT_2023_DPEM"): ("chempeslib_heh2p_adt_grid.f90",),
+    ("C2H6O", "C2H6O_Ethanol_DeltaPIP_2022"): ("chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90",),
+    ("C3H7NO", "C3H7NO_NMA_DeltaPIP_2021"): ("chempeslib_c3h7no_nma_deltapip_2021_fit.f90",),
     ("H5O2p", "H5O2p_PES110K"): ("chempeslib_h5o2p_pes110k_fit.f90",),
     ("H5O2p", "H5O2p_PES60K"): ("chempeslib_h5o2p_pes60k_fit.f90",),
     ("CH5p", "CH5p_Qu_PIP_2024"): ("chempeslib_ch5p_qu_pip_2024_fit.f90",),

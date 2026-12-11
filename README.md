@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**182 supported systems · 541 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**182 supported systems · 543 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 11 systems</summary>
@@ -82,7 +82,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>C<sub>2</sub>H<sub>6</sub>Cl</td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>6</sub>F</td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>6</sub>H</td><td align="center">1</td></tr>
-<tr><td>C<sub>2</sub>H<sub>6</sub>O</td><td align="center">1</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub>O</td><td align="center">2</td></tr>
 <tr><td>C<sub>2</sub>H<sub>6</sub>OH</td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>H<sub>7</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>2</sub>N</td><td align="center">2</td></tr>
@@ -91,7 +91,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>C<sub>3</sub></td><td align="center">5</td></tr>
 <tr><td>C<sub>3</sub>H</td><td align="center">1</td></tr>
 <tr><td>C<sub>3</sub>H<sub>4</sub>O<sub>2</sub> (malonaldehyde)</td><td align="center">1</td></tr>
-<tr><td>C<sub>3</sub>H<sub>7</sub>NO</td><td align="center">1</td></tr>
+<tr><td>C<sub>3</sub>H<sub>7</sub>NO</td><td align="center">2</td></tr>
 <tr><td>C<sub>4</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></td><td align="center">1</td></tr>
 <tr><td>C<sub>6</sub>H<sub>5</sub>SH</td><td align="center">2</td></tr>
@@ -334,7 +334,7 @@ python scripts/prepare_reactive_pes.py --download
 make build
 ```
 
-The preparation step downloads the authors’ releases for eleven models, checks their SHA-256 digests, and generates Fortran parameters that the build embeds in the evaluators. All models run offline after compilation. A shared download cache can be reused with `--download-directory DIR`. See the [import record](docs/PES_IMPORTS.md#seven-reactive-models-validated-against-the-authors-fortran) for sources, derivative conventions, and regression tests.
+The preparation step downloads the authors’ releases for models with separately distributed parameters, checks their SHA-256 digests, and generates Fortran parameters that the build embeds in the evaluators. All models run offline after compilation. A shared download cache can be reused with `--download-directory DIR`. See the [import record](docs/PES_IMPORTS.md) for sources, derivative conventions, and regression tests.
 
 The package includes its numerical support code and does not require external
 MKL, LAPACK, or BLAS libraries. A Fortran compiler is required when building
@@ -689,7 +689,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **541 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **543 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -795,7 +795,8 @@ The catalog exposes **541 callable surfaces**. Within each system, surface names
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>Cl</strong></td><td><code>C2H6Cl_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>F</strong></td><td><code>C2H6F_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>H</strong></td><td><code>C2H6H_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
-<tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>O</strong></td><td><code>C2H6O_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>O</strong></td><td><code>C2H6O_Ethanol_DeltaPIP_2022</code></td><td>Ethanol trans–gauche torsional isomerization CCSD(T) delta-PIP potential</td><td align="center">1</td></tr>
+<tr><td><code>C2H6O_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>6</sub>OH</strong></td><td><code>C2H6OH_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>2</sub>H<sub>7</sub></strong></td><td><code>C2H7_VBMM</code></td><td>Valence-bond molecular-mechanics potential</td><td align="center">1</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>2</sub>N</strong></td><td><code>C2N_PIPNN_Ap</code></td><td>PIP neural-network potential</td><td align="center">1</td></tr>
@@ -807,7 +808,8 @@ The catalog exposes **541 callable surfaces**. Within each system, surface names
 <tr><td><code>C3_1Ap_DMBE_ES_SS_BETA50_2018</code></td><td>Energy-switched DMBE/spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td><code>C3_1Ap_DMBEII_2018</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H</strong></td><td><code>C3H_2Ap_CHIPR_2019</code></td><td>Analytic potential</td><td align="center">1</td></tr>
-<tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H<sub>7</sub>NO</strong></td><td><code>C3H7NO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
+<tr><td rowspan="2" valign="top"><strong>C<sub>3</sub>H<sub>7</sub>NO</strong></td><td><code>C3H7NO_NMA_DeltaPIP_2021</code></td><td>N-methylacetamide cis–trans amide isomerization CCSD(T) delta-PIP potential</td><td align="center">1</td></tr>
+<tr><td><code>C3H7NO_PIP</code></td><td>Permutationally invariant polynomial potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>4</sub></strong></td><td><code>C4_3Ag_DMBE_2018</code></td><td>Double many-body expansion potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>4</sub>H<sub>4</sub>N<sub>2</sub>O<sub>2</sub></strong></td><td><code>C4H4N2O2_Uracil_VCM_2015_DPEM</code></td><td>Analytic diabatic representation</td><td align="center">4</td></tr>
 <tr><td rowspan="2" valign="top"><strong>C<sub>6</sub>H<sub>5</sub>SH</strong></td><td><code>C6H5SH_APRP</code></td><td>Anchor-points reactive potential</td><td align="center">3</td></tr>

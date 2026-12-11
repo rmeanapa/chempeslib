@@ -28,11 +28,11 @@ def product_graph(source, pair_count):
     nodes = {"1.d0": 1, **{f"x({i})": i+1 for i in range(1, pair_count+1)}}
     first, left, right = [1], [], []
     for procedure, output in (("evmono", "m"), ("evpoly", "p")):
-        pattern = rf"^\s*subroutine {procedure}\d*\(.*?^\s*end\s+subroutine"
+        pattern = rf"^\s*subroutine {procedure}(?:\d*|_(?:dft|delta))\(.*?^\s*end\s+subroutine"
         section = re.search(pattern, source, re.MULTILINE | re.DOTALL).group()
         if procedure == "evmono":
             # Some releases name the Morse-coordinate argument "morse" instead of "x".
-            argument = re.search(r"subroutine evmono\d*\(\s*(\w+)\s*,", section).group(1)
+            argument = re.search(r"subroutine evmono(?:\d*|_(?:dft|delta))\(\s*(\w+)\s*,", section).group(1)
             section = re.sub(rf"\b{argument}\s*\(", "x(", section)
         section = re.sub(r"&\s*\n\s*&?", "", section)
         assignments = re.findall(rf"^\s*({output}\(\s*\d+\s*\))\s*=([^!\n]+)", section, re.MULTILINE)
@@ -71,6 +71,38 @@ def generate(name, natoms, basis_source, coefficient_source, target):
     indices = [nodes[f"p({i})"] for i in range(len(coefficients))]
     if indices[-1] != len(nodes):
         raise ValueError("The coefficient count differs from the size of the released basis")
+    write_fit(name, basis_source.name, indices, coefficients, first, left, right, target)
+
+
+def generate_delta(name, natoms, components, target):
+    """Join the two independent PIPs at their shared Morse inputs, subtracting the released correction."""
+    pairs = natoms*(natoms-1)//2
+    first, left, right, indices, coefficients = [1], [], [], [], []
+    for component, (basis_path, coefficient_path) in enumerate(components):
+        nodes, pointers, lhs, rhs = product_graph(basis_path.read_text().lower(), pairs)
+        shift = len(first)-1
+
+        def remap(node):
+            index = abs(node)
+            if index > pairs+1:
+                index += shift
+            return -index if node < 0 else index
+
+        first.extend(len(left)+pointer for pointer in pointers[1:])
+        left.extend(map(remap, lhs))
+        right.extend(map(remap, rhs))
+        values = coefficient_path.read_text().lower().split()
+        if nodes[f"p({len(values)-1})"] != len(nodes):
+            raise ValueError(f"Coefficient count differs from {basis_path.name}")
+        indices.extend(remap(nodes[f"p({i})"]) for i in range(len(values)))
+        for value in values:
+            if component:
+                value = value[1:] if value.startswith("-") else "-"+value.lstrip("+")
+            coefficients.append(value)
+    write_fit(name, "basis_dft.f90 and basis_delta.f90", indices, coefficients, first, left, right, target)
+
+
+def write_fit(name, source_label, indices, coefficients, first, left, right, target):
     constants = constant_array("basis", indices, "integer")
     constants += constant_array("coef", [v.replace("d", "e")+"_wp" for v in coefficients], "real(wp)")
     assignments = []
@@ -82,7 +114,7 @@ def generate(name, natoms, basis_source, coefficient_source, target):
             assignments.append(f"        {key}({start+1}:{stop}) = {label}")
     owner = f"chempeslib_{name.lower()}_fit"
     target.write_text(
-        f"! Generated from the released ordered product rules of {basis_source.name}.\nmodule {owner}\n"
+        f"! Generated from the released ordered product rules of {source_label}.\nmodule {owner}\n"
         "    use chempeslib_kinds, only: wp\n    implicit none\n    private\n    public :: product_rules\n"
         f"    integer, parameter, public :: pointer_count = {len(first)}, term_count = {len(left)}\n"
         + constants + "\n    contains\n\n"

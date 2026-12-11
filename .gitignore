@@ -29,3 +29,5 @@ build
 
 /chempeslib/CNH/chempeslib_cnh_makhnev_parameters.f90
 /chempeslib/LiFH/chempeslib_lifh_ap_parameters.f90
+/chempeslib/C2H6O/chempeslib_c2h6o_ethanol_deltapip_2022_fit.f90
+/chempeslib/C3H7NO/chempeslib_c3h7no_nma_deltapip_2021_fit.f90

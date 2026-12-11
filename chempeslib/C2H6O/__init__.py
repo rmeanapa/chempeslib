@@ -14,6 +14,7 @@ def intro():
 
     Single-State Surfaces:
     1.  C2H6O_VBMM:           single-state surface of C2H6O, ground state,      P
+    2.  C2H6O_Ethanol_DeltaPIP_2022: Ethanol trans/gauche CCSD(T) delta-PIP, P/G
 
         """)
 
@@ -41,6 +42,7 @@ def intro_detail():
                                    based on a new ab initio-based global potential 
                                    energy surface",
                                    Phys. Chem. Chem. Phys. 22, 22591-22601 (2020).
+    2.  C2H6O_Ethanol_DeltaPIP_2022: Ethanol trans/gauche CCSD(T) delta-PIP, P/G
 
         """)
 
@@ -87,6 +89,19 @@ def check(system, surface, geom):
         for iatom in range(natoms):
             for idir in range(3):
                 xyz[iatom][idir]=geom_ordered[iatom][idir+1]
+
+    if surface == "C2H6O_Ethanol_DeltaPIP_2022":
+        # Release order: methylene C, methyl C, O, two methylene H, three methyl H, hydroxyl H.
+        positions = np.asarray([atom[1:4] for atom in geom], dtype=float)
+        oxygen, = (i for i, atom in enumerate(geom) if atom[0] == "O")
+        carbons = [i for i, atom in enumerate(geom) if atom[0] == "C"]
+        hydrogens = [i for i, atom in enumerate(geom) if atom[0] == "H"]
+        methylene, methyl = sorted(carbons, key=lambda i: np.linalg.norm(positions[i] - positions[oxygen]))
+        hydroxyl = min(hydrogens, key=lambda i: np.linalg.norm(positions[i] - positions[oxygen]))
+        hydrogens.remove(hydroxyl)
+        hydrogens.sort(key=lambda i: np.linalg.norm(positions[i] - positions[methylene]))
+        order = [methylene, methyl, oxygen, *hydrogens, hydroxyl]
+        return positions[order], rank[order]
 
     return xyz, rank_ordered
 

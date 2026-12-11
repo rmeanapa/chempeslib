@@ -14,6 +14,7 @@ def intro():
 
     Single-State Surfaces:
     1.  C3H7NO_PIP:           single-state surface of C3H7NO, ground state,      P/G
+    2.  C3H7NO_NMA_DeltaPIP_2021: Cis/trans N-methylacetamide CCSD(T) delta-PIP, P/G
 
     ==VERY IMPORTANT NOTICE==
     the automatic ordering of input coordinates follows the folloiwng rule:
@@ -47,6 +48,7 @@ def intro_detail():
                                    and cis N-methyl acetamide and isomerization 
                                    saddle points",
                                    J. Chem. Phys. 151, 084306 (2019).
+    2.  C3H7NO_NMA_DeltaPIP_2021: Cis/trans N-methylacetamide CCSD(T) delta-PIP, P/G
 
     ==VERY IMPORTANT NOTICE==
     the automatic ordering of input coordinates follows the folloiwng rule:
@@ -100,7 +102,7 @@ def check(system, surface, geom):
         rank[iatom][1]=int(iatom)
 
     #for C3H7NO_PIP: input Cartesian should in order of HHHCNHOCCHHH
-    if surface=='C3H7NO_PIP':
+    if surface in ("C3H7NO_PIP", "C3H7NO_NMA_DeltaPIP_2021"):
         geom_ordered=sorted(geom, key=lambda x: ("H", "C", "N", "O").index(x[0]))
         rank_ordered=sorted(rank, key=lambda x: ("H", "C", "N", "O").index(x[0]))
         #geom_ordered[9]=tmp_row
@@ -175,31 +177,9 @@ def check(system, surface, geom):
     return xyz, rank_ordered
 
 def find_three_smallest_numbers(arr):
-    min1 = arr[0]
-    min2 = float('inf')
-    min3 = float('inf')
-    min1_idx = 0
-    min2_idx = -1
-    min3_idx = -1
-    
-    for i in range(1, len(arr)):
-        if arr[i] < min1:
-            min3 = min2
-            min3_idx = min2_idx
-            min2 = min1
-            min2_idx = min1_idx
-            min1 = arr[i]
-            min1_idx = i
-        elif arr[i] < min2 and arr[i] != min1:
-            min3 = min2
-            min3_idx = min2_idx
-            min2 = arr[i]
-            min2_idx = i
-        elif arr[i] < min3 and arr[i] != min1 and arr[i] != min2:
-            min3 = arr[i]
-            min3_idx = i
-            
-    return min1, min2, min3, min1_idx, min2_idx, min3_idx
+    indices = np.argsort(arr, kind="stable")[:3]
+    return (*(arr[i] for i in indices), *indices)
+
 
 def reverse_order(v, g, d, geom, rank_ordered):
 

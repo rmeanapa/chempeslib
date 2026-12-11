@@ -18,6 +18,30 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Ethanol and N-methylacetamide torsional isomerization
+
+| Model | Gas-phase domain | DFT + correction basis sizes | Native atom order |
+| --- | --- | ---: | --- |
+| `C2H6O_Ethanol_DeltaPIP_2022` | Ethanol trans and gauche conformers | 14,752 + 208 | Methylene C, methyl C, O, two methylene H, three methyl H, hydroxyl H |
+| `C3H7NO_NMA_DeltaPIP_2021` | Cis and trans N-methylacetamide | 8,040 + 569 | Three N-methyl H, N-methyl C, N, amide H, O, carbonyl C, acetyl methyl C, three acetyl methyl H |
+
+Both ground-state singlet models combine a B3LYP PIP with the authors’ CCSD(T) correction. The existing `C3H7NO_PIP` represents the earlier DFT fit. The existing `C2H6O_VBMM` describes O + ethane abstraction. For these two new models, the labeled Python interface identifies the bonded groups from distances in the intact molecule. Native Fortran callers supply the site order above. [Ethanol paper](https://doi.org/10.1021/acs.jctc.2c00760) · [N-methylacetamide paper](https://doi.org/10.1063/5.0038301)
+
+The build prepares the fitted bases and coefficients locally from the pinned author archive. Both terms use exp(−r/2) for distances in bohr. The port preserves the sign of the released correction and the energy offsets of +154.842488763961 and +248.170442116938 hartree, respectively. These offsets place the trans reference at zero. The evaluator returns eV and analytic Cartesian gradients in eV/Å. [Original Fortran, coefficients and example geometries](https://github.com/szquchen/pippes/tree/faddf3a8648282ff8266a4c12c980a5d06b68060)
+
+For each model the fixture contains nine catalog geometries starting at the authors’ optimized trans configuration, the second optimized conformer, and six rigid torsion probes from −120° to 180°. The second catalog endpoint rotates the hydroxyl H or the amide N-side group by 35°. The original `calc_ef` routines take bohr and return hartree and **forces**. The reference driver reverses the force sign before unit conversion. Across the native Fortran and Python comparisons, including reordered atoms, the observed differences were below 4.4 × 10⁻¹¹ eV and 4.0 × 10⁻¹² eV/Å for ethanol, and below 2.3 × 10⁻¹¹ eV and 1.4 × 10⁻¹² eV/Å for N-methylacetamide. The tests allow 2 × 10⁻¹⁰ eV and 5 × 10⁻¹¹ eV/Å for compiler and summation-order differences. The two checks cover 32 energies and 1,008 gradient components.
+
+From the repository root, run the regression and optionally replay the two unchanged Fortran evaluators with GNU Fortran:
+
+```bash
+python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
+python scripts/build_pes.py --system C2H6O --surface C2H6O_Ethanol_DeltaPIP_2022
+python scripts/build_pes.py --system C3H7NO --surface C3H7NO_NMA_DeltaPIP_2021
+python -m unittest -v tests.test_delta_pip_isomers
+# Supply the pinned archive directly if the fit modules were already prepared.
+python tests/verify_delta_pip_isomers.py build/author-sources/pippes.tar.gz
+```
+
 ## Proton transfer and dissociation of the Zundel ion on PES110K
 
 `H5O2p_PES110K` is Kotaru and co-workers’ seventh-degree, 8,717-coefficient fit to electronic energies up to 110,046 cm⁻¹ above the minimum. It describes the seven-atom H₅O₂⁺ system, including shared-proton motion and separation into H₃O⁺ and H₂O. PES60K uses a separate basis and a lower fitting ceiling. PES110K accepts O,O,H,H,H,H,H coordinates in Å and preserves the original absolute electronic energy zero. It returns energies in eV and analytic Cartesian gradients in eV/Å. The corresponding model, coefficients and packaged reference outputs are attributed in the adjacent license record. [Paper](https://doi.org/10.1021/acs.jpca.5c07198) · [Original Fortran, parameters and example outputs](https://github.com/jmbowma/QM-22/blob/d05fa944864334fcc305b23e70bac7d6cbb55875/H5O2%2B/PES110K.zip)

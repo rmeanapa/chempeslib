@@ -993,6 +993,16 @@
     },
     {
       "system_name": "C2H6O",
+      "surface_name": "C2H6O_Ethanol_DeltaPIP_2022",
+      "entry_point": "pes",
+      "atom_count": 9,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C2H6O",
       "surface_name": "C2H6O_VBMM",
       "entry_point": "pes",
       "atom_count": 9,
@@ -1106,6 +1116,16 @@
       "surface_name": "C3H_2Ap_CHIPR_2019",
       "entry_point": "pes",
       "atom_count": 4,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "C3H7NO",
+      "surface_name": "C3H7NO_NMA_DeltaPIP_2021",
+      "entry_point": "pes",
+      "atom_count": 12,
       "state_count": 1,
       "analytic_gradient": true,
       "nonadiabatic_coupling": false,
