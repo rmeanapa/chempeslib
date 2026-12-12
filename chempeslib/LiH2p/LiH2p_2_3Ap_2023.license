@@ -1,0 +1,7 @@
+Surface: LiH2p_2_3Ap_2023
+Authors: Javier Hernández, Cristina Sanz, Pedro Alberto Enríquez, Miguel González and Miguel Paniagua.
+Fit and Fortran listing 5: https://doi.org/10.1039/D3CP02959J
+Original supplement: https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf
+Archived supplement: https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf
+The fitted coefficients and original listing retain the authors' and publisher's terms. Build-time preparation reads the author's download. Cite the fit paper and retain these notices on export.
+ChemPESLib interface, shared evaluator and comparison tests: GPL-3.0-or-later.

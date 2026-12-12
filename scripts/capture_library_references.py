@@ -35,6 +35,10 @@ SYSTEM_GEOMETRIES = {
         ((1.30, 0.46, 3.20), (1.84, -0.08, 3.06)),
         ((-0.008, 1.767, 0.536), (1.767, -0.008, 0.536)),
     ),
+    "LiH2p_exchange": (
+        ((0.00, 0.00, 0.00), (0.75, 0.02, 0.00), (-3.75, 0.40, 0.18)),
+        ((0.15, 0.05, 0.00), (3.70, 0.33, 0.20), (-1.50, 0.16, -0.10)),
+    ),
     "AsH3": (
         ((0.0, 0.0, 0.58), (1.465, 0.0, 0.0), (-0.7325, 1.269, 0.0), (-0.7325, -1.269, 0.0)),
         ((0.01, -0.01, -0.57), (1.48, 0.01, 0.0), (-0.73, 1.26, 0.01), (-0.74, -1.27, -0.01)),
@@ -1128,6 +1132,12 @@ SYSTEM_GEOMETRIES = {
 }
 SYSTEM_GEOMETRIES["N3_RKHS"] = SYSTEM_GEOMETRIES["N3p"]
 SURFACE_GEOMETRY_SYSTEMS = {
+    ("LiH2p", "LiH2p_1_1Ap_2023"): "LiH2p_exchange",
+    ("LiH2p", "LiH2p_2_1Ap_2023"): "LiH2p_exchange",
+    ("LiH2p", "LiH2p_1_1App_2023"): "LiH2p_exchange",
+    ("LiH2p", "LiH2p_1_3Ap_2023"): "LiH2p_exchange",
+    ("LiH2p", "LiH2p_2_3Ap_2023"): "LiH2p_exchange",
+    ("LiH2p", "LiH2p_1_3App_2023"): "LiH2p_exchange",
     ("LiFH", "LiFH_AP_IITK"): "LiFH_AP_path",
     ("CNH", "CNH_Makhnev_2018"): "CNH_Makhnev_path",
     "NH3_MBMW_1984": "NH3_inversion",

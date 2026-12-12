@@ -6,7 +6,15 @@ import numpy as np
 
 
 ATOM_SYMBOLS = ("H", "H", "Li")
-SURFACES = ("LiH2p_Ground_2003", "LiH2p_Excited_2003")
+SURFACES = (
+    "LiH2p_Ground_2003", "LiH2p_Excited_2003",
+    "LiH2p_1_1Ap_2023",
+    "LiH2p_2_1Ap_2023",
+    "LiH2p_1_1App_2023",
+    "LiH2p_1_3Ap_2023",
+    "LiH2p_2_3Ap_2023",
+    "LiH2p_1_3App_2023",
+)
 
 
 def intro():
@@ -23,7 +31,8 @@ def intro_detail():
         "energy only. R. Martinazzo, G. F. Tantardini, E. Bodo, and F. A. "
         "Gianturco, J. Chem. Phys. 119, 11241 (2003).\n"
         "LiH2p_Excited_2003: corresponding first-excited-state many-body "
-        "surface; energy only, from the same reference."
+        "surface; energy only, from the same reference.\n"
+        "Hernández et al. (2023): three singlet and three triplet adiabats, each with analytic gradients."
     )
 
 

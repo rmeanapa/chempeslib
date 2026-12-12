@@ -18,6 +18,32 @@ Every import must have a reference calculation from the released evaluator,
 nine catalog regression geometries, strict compilation, an isolated Python
 extension check, and a standalone-export check.
 
+## Reactive singlet and triplet LiH₂⁺ surfaces
+
+Hernández, Sanz, Enríquez, González and Paniagua published six global adiabatic fits for the H + LiH⁺ and H⁺ + LiH reaction system. Each fit has its own two-body curves and exchange-symmetric three-body expansion. The library keeps the separated-atom energy zero of each listing. For example, the first singlet A′ dissociates to Li⁺ + H + H, while the second singlet A′ uses Li + H + H⁺. Comparing absolute energies across states requires aligning their reference limits. These six fits are distinct from the two Martinazzo et al. 2003 surfaces. [Paper](https://doi.org/10.1039/D3CP02959J) · [Original Fortran, supplementary information pp. 21–54](https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf) · [Archived supplement](https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf)
+
+| Electronic state | ChemPESLib identifier | Max absolute energy error (eV) | Max Cartesian gradient error (eV/Å) |
+| --- | --- | ---: | ---: |
+| 1 ¹A′ | `LiH2p_1_1Ap_2023` | 2.7e-15 | 1.8e-14 |
+| 2 ¹A′ | `LiH2p_2_1Ap_2023` | 1.7e-11 | 9.4e-12 |
+| 1 ¹A″ | `LiH2p_1_1App_2023` | 1.1e-13 | 5.1e-13 |
+| 1 ³A′ | `LiH2p_1_3Ap_2023` | 1.4e-12 | 1.2e-11 |
+| 2 ³A′ | `LiH2p_2_3Ap_2023` | 3.9e-13 | 6.2e-13 |
+| 1 ³A″ | `LiH2p_1_3App_2023` | 6.9e-12 | 6.2e-11 |
+
+The table rounds the largest differences upward across both the native Fortran and reordered Python interfaces on macOS ARM64 with GNU Fortran 16. Each comparison uses 19 geometries, including the nine catalog geometries, the reported T-shaped and collinear stationary geometries in Tables S2–S5, a bent complex, separated diatomic channels and separated atoms. Each listing supplies one energy and three analytic radial derivatives. The independent reference driver passes distances in bohr in the order Li–H₁, Li–H₂, H₁–H₂, then projects the derivatives onto all nine Cartesian components in eV/Å. The public native atom order is H,H,Li. The Python test supplies Li first and exchanges the hydrogens.
+
+The test compiles each published listing separately. The printed derivative routines access index −1 when a radial power is zero. For bounds-checked replay the driver extends the three power arrays by one zero sentinel. This gave identical energies and derivatives to the unmodified listings at all 114 model–geometry combinations with GNU Fortran at `-O0`. Production computes the derivative of a constant power directly. The regression allows 2e-10 eV and 3e-10 eV/Å for roundoff in the fitted polynomial sums and also checks all nine analytic components by finite differences at a bent geometry.
+
+Prepare the immutable coefficients from the authenticated supplement, build the models, and run the comparisons from the repository root. The final command optionally replays the independent reference using a Python environment with NumPy and `pypdf` with layout extraction support.
+
+```sh
+python scripts/prepare_reactive_pes.py --download --download-directory build/author-sources
+python scripts/build_pes.py --system LiH2p
+python -m unittest tests.test_lih2p_hernandez -v
+python tests/verify_lih2p_hernandez.py build/author-sources/lih2p-hernandez.pdf
+```
+
 ## Arsine umbrella inversion
 
 Three neutral singlet AsH₃ models connect the two equivalent pyramids through the planar inversion barrier. Coles, Yurchenko, Kovacich, Hobby and Tennyson released a separate coefficient table for each model and one Fortran energy function, `potential` in `pes_ash3.f90`. CYT18 refines the VQZ-PP-F12 surface against spectroscopic observations. AVQZ-DK uses a separate relativistic electronic structure calculation. The VQZ-PP-F12 grid spans As–H distances of 1.10–3.74 Å, H–As–H angles of 37–130° and energies up to 27,000 cm⁻¹. The AVQZ-DK grid spans 1.3–1.8 Å, 65–130° and energies below 15,000 cm⁻¹. [Paper](https://doi.org/10.1039/C8CP07110A) · [Archived publisher supplement](https://web.archive.org/web/20220420051417id_/https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip)
@@ -96,7 +122,6 @@ python -m unittest -v tests.test_exomol_inversions
 
 To replay the original Fortran, put the linked APTY step 1 and eXeL model files in a directory as `apty.inp` and `exel.inp`, alongside the pinned `pot_abcd.f90` and `pot_xy3.f90`. Run `python tests/verify_exomol_inversions.py DIRECTORY`. The script verifies all four input hashes.
 
-The six 2023 LiH₂⁺ singlet and triplet fits remain candidates for a bond-exchange batch. The publisher describes six Fortran evaluators in the supplement. The source archive could not be retrieved for numerical verification in this batch. [LiH₂⁺ paper and supplement](https://doi.org/10.1039/D3CP02959J)
 
 ## Ethanol and N-methylacetamide torsional isomerization
 

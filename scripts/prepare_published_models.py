@@ -7,12 +7,15 @@ import tarfile
 import tempfile
 import zipfile
 
+from scripts import import_lih2p_hernandez
 from scripts import import_xy3_inversions
 from scripts import import_cnh_makhnev, import_exomol_inversions, import_heh2p_grid, import_lifh_ap
 from scripts import import_reactive_fits, import_reactive_pips
 
 
 RELEASES = {
+    "lih2p_hernandez": ("lih2p-hernandez.pdf", "a0d6c89490c53e1080f3c4dd76f93a1408100063ef273c5d7cb474d7b4ff772b",
+        "https://web.archive.org/web/20240415103507id_/https://www.rsc.org/suppdata/d3/cp/d3cp02959j/d3cp02959j1.pdf"),
     "arsine_supplement": ("arsine-supplement.zip", "23a1800867c99d1bd21931cc6906cb5593185495a998e38c6825d27c87c796d0",
         "https://web.archive.org/web/20220420051417id_/https://www.rsc.org/suppdata/c8/cp/c8cp07110a/c8cp07110a1.zip"),
     "ph3_salty": ("salty.inp", "51a564ad19a9a9c0011e545f7855a75c6367a9f3d688cab79beb74d1caf6bc67",
@@ -47,6 +50,18 @@ RELEASES = {
 OUTPUTS = {
     "XY3_MORBID_basis": ("core/chempeslib_xy3_morbid_basis.f90",
         "fa1a8f75b41e66b084125a18fd2f8b1b8352f7e87db4055fdf434574caa9d3b7"),
+    "LiH2p_1_1Ap_2023": ("LiH2p/chempeslib_lih2p_1_1ap_2023_fit.f90",
+        "b96a87de038d21a241fbab1e4e5e33d58a3028e5b5f247e2f70a8deac557d75f"),
+    "LiH2p_2_1Ap_2023": ("LiH2p/chempeslib_lih2p_2_1ap_2023_fit.f90",
+        "42a9d5fe889c542911571d3d221a1180d2111e1952b79b02dd6310510b4a5368"),
+    "LiH2p_1_1App_2023": ("LiH2p/chempeslib_lih2p_1_1app_2023_fit.f90",
+        "361a28ab8745b2b07b369d7f87195526e3ecd205cba7d5d4df47d126bba414d7"),
+    "LiH2p_1_3Ap_2023": ("LiH2p/chempeslib_lih2p_1_3ap_2023_fit.f90",
+        "06fe2bade009d1402638fbd8f9dd2f3f4ae4925afdf2eb6f06d1b450eb7c0ced"),
+    "LiH2p_2_3Ap_2023": ("LiH2p/chempeslib_lih2p_2_3ap_2023_fit.f90",
+        "4e3eaf2e64b59882e1d48ad51bbbaf343881f3cad89ba9b36d7cfc4cd880beea"),
+    "LiH2p_1_3App_2023": ("LiH2p/chempeslib_lih2p_1_3app_2023_fit.f90",
+        "184ec9432c104cfc9ecf206a031e07bfe69e510257b24a14cc534fed9156ef73"),
     "AsH3_AVQZ_DK_2019": ("AsH3/chempeslib_ash3_avqz_dk_2019_fit.f90",
         "a4244dd1e53da195d9b508da073a7f32e464961d78069341f94c4cfb83b14a86"),
     "AsH3_VQZ_PP_F12_2019": ("AsH3/chempeslib_ash3_vqz_pp_f12_2019_fit.f90",
@@ -123,11 +138,16 @@ def prepare(package, cache):
                     staging.unlink(missing_ok=True)
             return saved
 
+        lih2p_sources = {}
         for name in sorted(needed):
             relative, sha = OUTPUTS[name]
             out = work/Path(relative).name
             if name == "H2O2_APTY_2016":
                 out.write_text(import_exomol_inversions.generate(name, release("apty")))
+            elif name in import_lih2p_hernandez.MODELS:
+                if not lih2p_sources:
+                    lih2p_sources = import_lih2p_hernandez.listings(release("lih2p_hernandez").read_bytes())
+                out.write_text(import_lih2p_hernandez.parameters(name, lih2p_sources[name]))
             elif name == "XY3_MORBID_basis":
                 out.write_text(import_xy3_inversions.basis(release("trove_xy3")))
             elif name.startswith("AsH3_"):

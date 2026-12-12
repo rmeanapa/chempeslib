@@ -3653,6 +3653,66 @@
     },
     {
       "system_name": "LiH2p",
+      "surface_name": "LiH2p_1_1Ap_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2p",
+      "surface_name": "LiH2p_1_1App_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2p",
+      "surface_name": "LiH2p_1_3Ap_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2p",
+      "surface_name": "LiH2p_1_3App_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2p",
+      "surface_name": "LiH2p_2_1Ap_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2p",
+      "surface_name": "LiH2p_2_3Ap_2023",
+      "entry_point": "pes",
+      "atom_count": 3,
+      "state_count": 1,
+      "analytic_gradient": true,
+      "nonadiabatic_coupling": false,
+      "variable_atom_count": false
+    },
+    {
+      "system_name": "LiH2p",
       "surface_name": "LiH2p_Excited_2003",
       "entry_point": "pes",
       "atom_count": 3,

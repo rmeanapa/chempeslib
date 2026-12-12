@@ -42,7 +42,7 @@ This compact index shows the chemical systems available in the library. The comp
 
 <!-- BEGIN GENERATED SYSTEM CATALOG -->
 
-**185 supported systems · 551 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
+**185 supported systems · 557 callable surfaces.** Each row shows a system composition and its surface count; exact Python keys and surface names are listed in the detailed catalog below.
 
 <details>
 <summary><strong>A–B</strong> — 12 systems</summary>
@@ -243,7 +243,7 @@ This compact index shows the chemical systems available in the library. The comp
 <tr><td>KrNO</td><td align="center">1</td></tr>
 <tr><td>Li<sub>2</sub>H</td><td align="center">1</td></tr>
 <tr><td>LiFH</td><td align="center">7</td></tr>
-<tr><td>LiH<sub>2</sub><sup>+</sup></td><td align="center">2</td></tr>
+<tr><td>LiH<sub>2</sub><sup>+</sup></td><td align="center">8</td></tr>
 <tr><td>LiOH</td><td align="center">1</td></tr>
 <tr><td>MCH</td><td align="center">10</td></tr>
 <tr><td>MXH</td><td align="center">6</td></tr>
@@ -692,7 +692,7 @@ This table groups every callable PES and DPEM entry by chemical composition. Eac
 
 <!-- BEGIN GENERATED PES CATALOG -->
 
-The catalog exposes **551 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
+The catalog exposes **557 callable surfaces**. Within each system, surface names containing a four-digit year are listed newest to oldest; entries without a year follow in alphabetical order. The final column gives the number of electronic surfaces represented by each callable PES or DPEM entry.
 
 <table>
 <thead>
@@ -1064,7 +1064,13 @@ The catalog exposes **551 callable surfaces**. Within each system, surface names
 <tr><td><code>LiFH_LEPS_JHCTP_2001</code></td><td>LEPS reactive potential</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_LEPS_JHCTP_2001_DPEM</code></td><td>LEPS reactive diabatic representation</td><td align="center">2</td></tr>
 <tr><td><code>LiFH_AP_IITK</code></td><td>Li + HF ⇌ LiF + H on the Aguado–Paniagua many-body potential</td><td align="center">1</td></tr>
-<tr><td rowspan="2" valign="top"><strong>LiH<sub>2</sub><sup>+</sup></strong></td><td><code>LiH2p_Excited_2003</code></td><td>Analytic potential</td><td align="center">1</td></tr>
+<tr><td rowspan="8" valign="top"><strong>LiH<sub>2</sub><sup>+</sup></strong></td><td><code>LiH2p_1_1Ap_2023</code></td><td>LiH₂⁺ hydrogen exchange, first singlet A prime potential</td><td align="center">1</td></tr>
+<tr><td><code>LiH2p_1_1App_2023</code></td><td>LiH₂⁺ hydrogen exchange, first singlet A double prime potential</td><td align="center">1</td></tr>
+<tr><td><code>LiH2p_1_3Ap_2023</code></td><td>LiH₂⁺ hydrogen exchange, first triplet A prime potential</td><td align="center">1</td></tr>
+<tr><td><code>LiH2p_1_3App_2023</code></td><td>LiH₂⁺ hydrogen exchange, first triplet A double prime potential</td><td align="center">1</td></tr>
+<tr><td><code>LiH2p_2_1Ap_2023</code></td><td>LiH₂⁺ hydrogen exchange, second singlet A prime potential</td><td align="center">1</td></tr>
+<tr><td><code>LiH2p_2_3Ap_2023</code></td><td>LiH₂⁺ hydrogen exchange, second triplet A prime potential</td><td align="center">1</td></tr>
+<tr><td><code>LiH2p_Excited_2003</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td><code>LiH2p_Ground_2003</code></td><td>Analytic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>LiOH</strong></td><td><code>LiOH_Koput_2013</code></td><td>Ground-state spectroscopic potential</td><td align="center">1</td></tr>
 <tr><td rowspan="1" valign="top"><strong>C<sub>3</sub>H<sub>4</sub>O<sub>2</sub> (malonaldehyde)</strong></td><td><code>malonaldehyde_MHT_2014</code></td><td>Analytic potential</td><td align="center">1</td></tr>
